@@ -61,6 +61,15 @@ Para a rima, compare os sons a partir da última vogal tônica. As letras indica
 | Imagens | O rosto é a máscara por trás da qual o espírito chora. | Um inimigo oculto é comparado a uma chaga cancerosa que ninguém vê. |
 | Percurso | A mesma expressão de quantidade abre os versos 7, 9 e 12, com o riso nas duas últimas entradas. | O verso 13 nomeia a felicidade e o 14 devolve a mesma raiz no que os outros veem. |
 
+### [Soneto · Guimarães Passos](guimaraes-passos/soneto/avaliacao.md)
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Rimas | Quartetos ABBA ABBA, com as mesmas duas rimas. | Tercetos CDC EDE, com o verso 10 rimando com o 13. |
+| Sentido | O amante deseja que ela seja diferente das outras mulheres. | Sobe só para procurá-la e, lá do alto, a vê no lugar de onde partiu. |
+| Imagens | A imagem dela numa nuvem de ouro e a asa encantada da paixão. | A mesma loucura dos olhos é lúcida e os deixa cegos. |
+| Percurso | “Na terra” volta no verso 8, depois de situar o amante no 1. | O mesmo substantivo nomeia a ventura sonhada ao longe no 13 e a que está perto no 14. |
+
 Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).

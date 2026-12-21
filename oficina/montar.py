@@ -75,6 +75,14 @@ BOOKS = {
             'https://digital.bbm.usp.br/bitstream/bbm/7827/1/45000024962_Output.o.pdf#page=12',
         ),
     },
+    'guimaraes-passos/soneto': {
+        'title': 'Soneto', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('Longe e perto', 'translation.md'),
+            ('Aos olhos', 'versoes/02.md'),
+            ('O lugar de partida', 'versoes/03.md'),
+        ],
+    },
 }
 
 
@@ -200,6 +208,8 @@ def panel(folder, slug, book, tags, credits):
         'Ao pé da foto': 'Beside the photograph',
         'O olhar alheio': 'In another’s eyes', 'O espelho': 'The mirror',
         'A nossa voz': 'Our voice',
+        'Longe e perto': 'Far and near', 'Aos olhos': 'To the eyes',
+        'O lugar de partida': 'Where I began',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _, _ in editions)
