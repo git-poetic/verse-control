@@ -12,11 +12,15 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Visão | V4 | ChatGPT | Não registrado | Não registrado | Proposta nº 1. Revisão dos versos 1 a 4 da V3, com “Sweep past”. |
 | The Builders | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”. |
 | The Builders | V2 | ChatGPT | Não registrado | Não registrado | Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”. |
+| Cisnes | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava. |
+| Cisnes | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Versos sem rima, com “feather touching feather”. |
+| Cisnes | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Verso livre, com “saudade” em português. |
 
 ## Como conferir
 
 - *Visão* de Júlio Salusse — [versões de setembro](julio-salusse/visao/alternatives.md), [edição de dezembro](julio-salusse/visao/commentary.md) e [proposta de revisão](https://github.com/git-poetic/verse-control/pull/1).
 - *The Builders* de Henry Wadsworth Longfellow — [versão de setembro](henry-wadsworth-longfellow/the-builders/alternatives.md) e [edição de dezembro](henry-wadsworth-longfellow/the-builders/commentary.md).
+- *Cisnes* de Júlio Salusse — [soneto](julio-salusse/cisnes/translation.md) e [duas alternativas](julio-salusse/cisnes/alternatives.md). O mantenedor informou o nome do modelo ao entregar o poema. Não há identificador técnico de compilação no registro.
 
 “Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 

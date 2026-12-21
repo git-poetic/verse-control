@@ -33,6 +33,14 @@ BOOKS = {
             ('Edição publicada', 'translation.md'),
         ],
     },
+    'julio-salusse/cisnes': {
+        'title': 'Cisnes', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('O soneto · Rimas', 'translation.md'),
+            ('A voz · Sem rima', 'versoes/02.md'),
+            ('A intimidade · Verso livre', 'versoes/03.md'),
+        ],
+    },
 }
 
 

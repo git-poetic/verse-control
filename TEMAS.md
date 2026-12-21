@@ -6,12 +6,13 @@ Um tema é uma pista de leitura. Em *Visão*, o Tempo leva algo embora. Em *Os C
 
 | Tema | English | Poemas | Pista de leitura |
 |---|---|---|---|
-| Amor | Love | — | Como se reconhece o amor? |
+| Amor | Love | cisnes | “Nem sozinho nade” parece um desejo de companhia. O que muda quando ouvimos o verso seguinte? |
 | Aparências | Appearances | visao, the-builders | Uma fada que parece dormir, um enfeite que parece inútil. O que escapa ao primeiro olhar? |
 | Arte | Art | the-builders | O que uma rima e uma pedra bem lavrada têm em comum? |
 | Desilusão | Disillusionment | visao | Entre a ilusão dourada e a ilusão perdida, o olhar desce dos cabelos ao rosto. |
 | Idealização | Idealisation | visao | Por que chamar de deusa uma mulher que se entrevê por um instante? |
 | Rebeldia | Rebellion | — | Contra o que se insurge a voz do poema? |
+| Saudade | Longing | cisnes | Como se sente falta de alguém que ainda está ao nosso lado? |
 | Tempo | Time | visao, the-builders | Um cavaleiro que passa, uma pedreira que nos dá os dias. O que o Tempo leva e o que nos deixa construir? |
 | Trabalho | Work | the-builders | Quem percebe o cuidado posto na parte da obra que ninguém vê? |
 
