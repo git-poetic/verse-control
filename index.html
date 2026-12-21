@@ -86,6 +86,7 @@ footer i{color:var(--gold)}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -115,6 +116,13 @@ footer i{color:var(--gold)}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -165,6 +173,9 @@ footer i{color:var(--gold)}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -475,5 +486,41 @@ h2.long-title em { display:block }
 <a href="https://github.com/git-poetic/verse-control#readme" data-en="Guide · GitHub">Guia · GitHub</a>
 </footer>
 </main>
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body>
 </html>

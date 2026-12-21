@@ -68,6 +68,19 @@
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }

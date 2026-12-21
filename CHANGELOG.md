@@ -2,6 +2,12 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Notas da tradução e versão do site
+
+Cada poema traz as [notas da tradução](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#notas) junto da explicação, com fontes, exemplos e variantes. É possível compartilhar a seção, consultar as notas sem conexão e propor uma edição do texto pelo GitHub.
+
+Na capa e nos poemas, o canto inferior direito liga a página à revisão de `main` publicada no GitHub Pages.
+
 ## 21 de dezembro de 2026 · Contraste
 
 [Contraste · Contrast](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html), de Padre Antônio Tomás, faz par com *Velho Tema*. As esperanças e os desenganos trocam de posição na marcha. [Mude só o último verso](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#versoes-1-3-0-d) para ouvir a diferença entre repetir o passo e completar a rima. A V2 experimenta outra cadência no soneto inteiro.

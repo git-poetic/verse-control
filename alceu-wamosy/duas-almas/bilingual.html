@@ -102,6 +102,7 @@ section[lang="en"] p{font-size:.96em}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -131,6 +132,13 @@ section[lang="en"] p{font-size:.96em}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -181,6 +189,9 @@ section[lang="en"] p{font-size:.96em}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -271,6 +282,19 @@ section[lang="en"] p{font-size:.96em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
@@ -529,7 +553,8 @@ A tender ache for me will take the road with you…</p>
 <div class="credit">Tradução publicada · V1 · ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado</div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
 <summary><span data-en="Compare translations">Comparar traduções</span>
@@ -670,7 +695,25 @@ You’ll have mine…</div></details>
 <p>Twice he says “come in”. Before she can answer, it is already tomorrow in his mind. He can see the sun on the road, the woman setting out again. He even knows what she will take with her.</p>
 <p>The road will be as empty as before. Yet she will be less alone. She will have someone to miss.</p>
 <p>There is one question only the traveller could answer. How does he know she will miss him too?</p></div></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Duas+Almas" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/alceu-wamosy/duas-almas/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Duas+Almas" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/alceu-wamosy/duas-almas/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">Duas Almas · Notas de tradução</small></summary>
+<div class="prose" lang="pt-BR"><h4>A voz à porta</h4>
+<p>O primeiro “Ó tu” mede a distância. O segundo mede o cansaço. A V1 guarda o chamado duplo, mas antecipa um pedido, <em>stay</em>. A <a href="?v=2#top">V2</a> deixa a mulher chegar ao fim do verso antes de lhe pedir que entre.</p>
+<p>“Carinho” passa a <em>warmth</em> na V1. A palavra vale tanto para quem abre a porta quanto para o quarto aquecido. A tradução começa a aproximar essas duas formas de acolhimento uma estrofe antes de aparecer o ninho. <em>My room</em> tem menos intimidade que “minha alcova”.</p>
+<h4>Quem acaba a frase do outro?</h4>
+<blockquote>I’ve never once been loved. I live my life alone.<br>You live your life alone, unloved, day after day…</blockquote>
+<p>A palavra <em>alone</em> chega primeiro ao fim do verso 3, depois ao meio do 4. O inglês perde a diferença de gênero de “sozinho” e “sozinha”. Em seu lugar, ouve-se a troca de <em>I</em> por <em>you</em> e de <em>my</em> por <em>your</em>. <em>Day after day</em> sugere a duração de “sempre”, sem dizer tão categoricamente que ela nunca foi amada.</p>
+<h4>De branco a ouro</h4>
+<p>A neve já embranqueceu a estrada na V1. Na V2, a mudança ainda está em curso. Os pássaros do verso 6 e a porta do 9 são acréscimos da V1. A alvorada que banha as curvas passa a lavar a escuridão. Já o ouro espera o dia seguinte nas três versões.</p>
+<h4>O que se leva</h4>
+<p>Em português, a palavra que fica no fim é “minha”. A V1 a desloca para o meio do último verso. <em>A tender ache for me</em> ocupa o mesmo tempo de <em>A tender ache for you</em>. Depois da pausa, a saudade ganha pernas. Ao fim de um poema em que a estrada parece pertencer só à viajante, alguém mais toma o caminho.</p>
+<p lang="en" class="english-note"><em>English note.</em> In the Portuguese, the two lines end with “tua” and “minha”, yours and mine. The rhymed version lets the pronouns change places halfway through each line. Read as far as “A tender ache for me” and pause. Who is about to set out on the road?</p>
+<h4>Texto e créditos</h4>
+<p>A edição segue a transcrição de <em>Duas Almas</em> entregue à oficina. Preservamos as palavras, as maiúsculas no início dos versos, as vírgulas de “entra, e, sob este teto” e as reticências. Ajustamos a apresentação do título e do nome do autor à da coleção. Não atribuímos a transcrição a uma edição impressa específica.</p>
+<p>A <a href="https://www.arl.org.br/academicos/quadro-academico/alceu-wamosy/">Academia Rio-Grandense de Letras</a> identifica o poeta e jornalista Alceu de Freitas Wamosy (1895–1923) e o poema. <a href="https://literaturabrasileira.ufsc.br/autores?id=1147">Registro da UFSC</a>. Original em domínio público no Brasil, nos termos do <a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm#art41">art. 41 da Lei 9.610/1998</a>.</p>
+<p>Versões inglesas e notas elaboradas com o ChatGPT. <a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos por versão</a> · <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">Licenças</a>.</p></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/alceu-wamosy/duas-almas/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/alceu-wamosy/duas-almas/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · 10/10">Nota da oficina · 10/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR"><p><em>Two Souls</em>, V1. Autoavaliação com assistência de IA. Os dez itens registram correspondências com o texto de Wamosy. A nota não mede a beleza de uma versão.</p>
@@ -682,7 +725,7 @@ You’ll have mine…</div></details>
 <p><strong>Outras leituras.</strong> A V2 e a V3 preservam a forma estrófica, as duas relações de sentido, as imagens e a posição dos convites e da partida. Ambas dispensam os dois esquemas de rimas, ficando com 8/10. Na V3, a saudade se reconhece pela companhia que faz a ausência do outro.</p>
 <p><strong>O que a conta deixa de fora.</strong> Na V1, o verso 14 termina em <em>you</em>. Quem quiser ouvir no fecho um equivalente de “minha” talvez prefira o <em>me</em> da V2 ou o <em>mine</em> da V3.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/alceu-wamosy/duas-almas/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR"><p>Experimente o primeiro quarteto com uma pausa curta em <em>loved</em> e outra, no verso seguinte, em <em>alone</em>. A voz encontra <em>alone</em> duas vezes. A segunda soa como resposta à primeira?</p>
@@ -730,6 +773,9 @@ You’ll have mine…</div></details>
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
@@ -1323,4 +1369,40 @@ You’ll have mine…</div></details>
 })();
 </script>
 <!-- /caderno -->
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body></html>
