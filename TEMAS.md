@@ -7,8 +7,9 @@ Um tema é uma pista de leitura. Em *Visão*, o Tempo leva algo embora. Em *Os C
 | Tema | English | Poemas | Pista de leitura | Reading prompt |
 |---|---|---|---|---|
 | Amor | Love | cisnes, duas-almas | Um cisne não deve voltar a nadar. Uma viajante pode retomar a estrada. O que cada voz pede a quem ama? | A swan must never swim again. A traveller is free to go. What does each speaker ask of the beloved? |
-| Aparências | Appearances | visao, the-builders | Uma fada que parece dormir, um enfeite que parece inútil. O que escapa ao primeiro olhar? | A fairy who seems asleep, an ornament that seems useless. What do we miss at first glance? |
+| Aparências | Appearances | visao, the-builders, se-acaso-uma-alma-se-fotografasse | Uma fada que parece dormir, um enfeite que parece inútil, um rosto no centro da foto. O que escapa ao primeiro olhar? | A fairy who seems asleep, an ornament that seems useless, a face in the middle of a photograph. What do we miss at first glance? |
 | Arte | Art | the-builders | O que uma rima e uma pedra bem lavrada têm em comum? | What do a rhyme and a finely dressed stone have in common? |
+| Autorretrato | Self-portrait | se-acaso-uma-alma-se-fotografasse | Como falar de si sem dizer “eu”? | How do you speak of yourself without saying “I”? |
 | Desilusão | Disillusionment | visao | Entre a ilusão dourada e a ilusão perdida, o olhar desce dos cabelos ao rosto. | Between golden illusion and illusion lost, the eye travels from the hair to the face. |
 | Idealização | Idealisation | visao | Por que chamar de deusa uma mulher que se entrevê por um instante? | Why call a woman glimpsed for an instant a goddess? |
 | Rebeldia | Rebellion | — | Contra o que se insurge a voz do poema? | What is the speaker rebelling against? |

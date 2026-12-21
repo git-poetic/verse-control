@@ -50,6 +50,18 @@ BOOKS = {
             ('A ausência · Verso livre', 'versoes/03.md'),
         ],
     },
+    'euclides-da-cunha/se-acaso-uma-alma-se-fotografasse': {
+        'title': 'Se acaso uma alma se fotografasse', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('O golpe final', 'translation.md'),
+            ('A rima inteira', 'versoes/02.md'),
+            ('Ao pé da foto', 'versoes/03.md'),
+        ],
+        'reference': (
+            'Ver a fotografia · p. 194 do PDF ↗', 'See the photograph · PDF p. 194 ↗',
+            'https://www.academia.org.br/sites/default/files/publicacoes/arquivos/revsita-brasileira-59.pdf#page=194',
+        ),
+    },
 }
 
 
@@ -153,6 +165,9 @@ def panel(folder, slug, book, tags, credits):
     pt, sep, en = reading.partition('<h4>In English</h4>')
     if sep:
         reading = f'<div lang="pt-BR">{pt}</div><div lang="en">{sep}{en}</div>'
+    if 'reference' in book:
+        pt_label, en_label, url = map(escape, book['reference'])
+        reading += f'<p><a href="{url}" data-en="{en_label}">{pt_label}</a></p>'
     score, review = note(folder, 'avaliacao.md')
     review, separator, voice = review.partition('<h4>Declamabilidade</h4>')
     if not separator or not voice.strip():
@@ -165,6 +180,8 @@ def panel(folder, slug, book, tags, credits):
         'A intimidade · Verso livre': 'Intimacy · Free verse',
         'A estrada · Rimas': 'The road · Rhymed', 'O espelho · Sem rima': 'The mirror · Unrhymed',
         'A ausência · Verso livre': 'Absence · Free verse',
+        'O golpe final': 'The last word', 'A rima inteira': 'Full rhyme',
+        'Ao pé da foto': 'Beside the photograph',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _ in editions)

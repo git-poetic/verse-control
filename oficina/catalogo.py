@@ -93,6 +93,7 @@ def shelf(root, books, tags, gh):
         author = escape(original[2].strip('*'))
         translation = (folder / 'translation.md').read_text(encoding='utf-8').splitlines()[0]
         translated = escape(translation.removeprefix('# '))
+        layout = ' class="long-title"' if len(book['title']) + len(translation.removeprefix('# ')) > 48 else ''
         source_lang = 'pt-BR' if book['lang'] == 'en' else 'en'
         path = f'{slug}/bilingual.html'
         count = len(book['versions'])
@@ -105,7 +106,7 @@ def shelf(root, books, tags, gh):
         entries.append(f'''<article data-topics="{keys}">
 <span class="n" aria-hidden="true">{roman(i)}</span>
 <div><p class="author">{author}</p>
-<h2 id="title-{i}"><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
+<h2 id="title-{i}"{layout}><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
 {by_topic(tags, slug)}</div>
 <div class="shelf-actions">
 <a class="read" href="{path}" aria-labelledby="read-{i} title-{i}"><span id="read-{i}" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>

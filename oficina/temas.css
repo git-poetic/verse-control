@@ -17,6 +17,9 @@
 #clues div { font-size:.96rem; margin:1em auto .25em; max-width:36em; color:var(--gold) }
 #clues p { font-size:1.04rem; color:var(--ink); margin:.28em auto 0 }
 article { padding:1.15em .1em }
+h2.long-title { font-size:clamp(1.4rem,3.15vw,2.04rem); text-wrap:balance }
+h2.long-title .sep { display:none }
+h2.long-title em { display:block }
 .shelf-actions { display:flex; flex-direction:column; align-items:flex-end; padding-left:.8em }
 .shelf-actions a { padding:.34em 0 }
 .compare { font-size:.95rem; color:var(--ink) }
