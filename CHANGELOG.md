@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Créditos das traduções
+
+O [registro por versão](CREDITOS.md) identifica **6.3 Astra Pro** nas 21 traduções dos sete poemas novos e, em *Vision*, na revisão dos quatro versos de abertura da V4. O mantenedor confirmou o nome do modelo. O build ainda não foi identificado.
+
 ## 21 de dezembro de 2026 · Soneto de Junqueira Freire
 
 O segundo poema de Rebeldia encontra os amantes da estante. As [três leituras](junqueira-freire/soneto/alternatives.md) experimentam finais diferentes para “desprezo e piso”. As [notas](junqueira-freire/soneto/commentary.md) registram as variantes “Une-se / Una-se” e “dão / são”. A oficina agora distingue obras de mesmo título pelo autor, preservando os votos anteriores.

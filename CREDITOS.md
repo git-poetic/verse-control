@@ -9,7 +9,7 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Visão | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “a headlong steed”. |
 | Visão | V2 | ChatGPT | Não registrado | Não registrado | Transcrição intermediária de setembro de 2026, com “a racing steed”. |
 | Visão | V3 | ChatGPT | Não registrado | Não registrado | Edição bilíngue de 18 de dezembro de 2026, com “astride a steed”. |
-| Visão | V4 | ChatGPT | Não registrado | Não registrado | Proposta nº 1. Revisão dos versos 1 a 4 da V3, com “Sweep past”. |
+| Visão | V4 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor apenas para os versos 1 a 4 da proposta nº 1 (“Sweep past”). Os versos 5 a 14 vêm da V3. |
 | The Builders | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”. |
 | The Builders | V2 | ChatGPT | Não registrado | Não registrado | Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”. |
 | Cisnes | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava. |
@@ -18,33 +18,37 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Duas Almas | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A estrada. “A tender ache for you”. |
 | Duas Almas | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. O espelho. “The ache of missing you”. |
 | Duas Almas | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A ausência. “I’ll have your absence for company”. |
-| Se acaso uma alma se fotografasse | V1 | ChatGPT | Não registrado | Não registrado | O golpe final. O último verso termina em “the ugliest”. |
-| Se acaso uma alma se fotografasse | V2 | ChatGPT | Não registrado | Não registrado | A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”. |
-| Se acaso uma alma se fotografasse | V3 | ChatGPT | Não registrado | Não registrado | Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”. |
-| Mal Secreto | V1 | ChatGPT | Não registrado | Não registrado | O olhar alheio. Soneto rimado, com “their own” e “another’s sight”. |
-| Mal Secreto | V2 | ChatGPT | Não registrado | Não registrado | O espelho. Versos sem rima que repetem “regard”. |
-| Mal Secreto | V3 | ChatGPT | Não registrado | Não registrado | A nossa voz. Verso livre com a fala final dos “outros”. |
-| Soneto | V1 | ChatGPT | Não registrado | Não registrado | Longe e perto. A rima aproxima “clear” e “near”. |
-| Soneto | V2 | ChatGPT | Não registrado | Não registrado | Aos olhos. Os tercetos se dirigem aos olhos do amante. |
-| Soneto | V3 | ChatGPT | Não registrado | Não registrado | O lugar de partida. Sem rima, com a volta de “I rose”. |
-| O rebelde | V1 | ChatGPT | Não registrado | Não registrado | A onda e o sorriso. Soneto rimado com “fold / old”. |
-| O rebelde | V2 | ChatGPT | Não registrado | Não registrado | O resmungo. O mar resmunga consigo mesmo. |
-| O rebelde | V3 | ChatGPT | Não registrado | Não registrado | De cão a cão. Verso livre com “An old sea dog”. |
-| Soneto · Junqueira Freire | V1 | ChatGPT | Não registrado | Não registrado | O nome e o sorriso. A rima de “prize / lies / despise”. |
-| Soneto · Junqueira Freire | V2 | ChatGPT | Não registrado | Não registrado | A terra que me abriga. A repetição de “harbour”. |
-| Soneto · Junqueira Freire | V3 | ChatGPT | Não registrado | Não registrado | O último passo. “Sweet” prepara o golpe de “feet”. |
+| Se acaso uma alma se fotografasse | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O golpe final. O último verso termina em “the ugliest”. |
+| Se acaso uma alma se fotografasse | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”. |
+| Se acaso uma alma se fotografasse | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”. |
+| Mal Secreto | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O olhar alheio. Soneto rimado, com “their own” e “another’s sight”. |
+| Mal Secreto | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O espelho. Versos sem rima que repetem “regard”. |
+| Mal Secreto | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A nossa voz. Verso livre com a fala final dos “outros”. |
+| Soneto | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Longe e perto. A rima aproxima “clear” e “near”. |
+| Soneto | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Aos olhos. Os tercetos se dirigem aos olhos do amante. |
+| Soneto | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O lugar de partida. Sem rima, com a volta de “I rose”. |
+| O rebelde | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A onda e o sorriso. Soneto rimado com “fold / old”. |
+| O rebelde | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O resmungo. O mar resmunga consigo mesmo. |
+| O rebelde | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. De cão a cão. Verso livre com “An old sea dog”. |
+| Soneto · Junqueira Freire | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O nome e o sorriso. A rima de “prize / lies / despise”. |
+| Soneto · Junqueira Freire | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A terra que me abriga. A repetição de “harbour”. |
+| Soneto · Junqueira Freire | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O último passo. “Sweet” prepara o golpe de “feet”. |
 
 ## Como conferir
+
+Em **21 de dezembro de 2026**, o mantenedor confirmou **6.3 Astra Pro** para as três leituras de cada um dos sete poemas de *Cisnes* ao *Soneto* de Junqueira Freire. Em *Visão*, o crédito da V4 abrange só o novo quarteto. O modelo dos demais versos da V4 continua sem registro, como na V3.
+
+O **build** continua em aberto. Para preenchê-lo, é preciso um identificador da compilação associado à resposta que produziu os versos. O nome exibido do modelo, por si só, não comprova o build.
 
 - *Visão* de Júlio Salusse — [versões de setembro](julio-salusse/visao/alternatives.md), [edição de dezembro](julio-salusse/visao/commentary.md) e [proposta de revisão](https://github.com/git-poetic/verse-control/pull/1).
 - *The Builders* de Henry Wadsworth Longfellow — [versão de setembro](henry-wadsworth-longfellow/the-builders/alternatives.md) e [edição de dezembro](henry-wadsworth-longfellow/the-builders/commentary.md).
 - *Cisnes* de Júlio Salusse — [soneto](julio-salusse/cisnes/translation.md) e [duas alternativas](julio-salusse/cisnes/alternatives.md). O mantenedor informou o nome do modelo ao entregar o poema. Não há identificador técnico de compilação no registro.
 - *Duas Almas* de Alceu Wamosy — [três finais](alceu-wamosy/duas-almas/alternatives.md) e [notas de tradução](alceu-wamosy/duas-almas/commentary.md). O registro da dupla não inclui o identificador do build.
-- *Se acaso uma alma se fotografasse* de Euclides da Cunha — [três versões](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/alternatives.md) e [fotografia e notas](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md). Não há identificação do modelo e do build para este poema.
-- *Mal Secreto* de Raimundo Correia — [três finais](raimundo-correia/mal-secreto/alternatives.md) e [fontes e notas](raimundo-correia/mal-secreto/commentary.md). Modelo e build sem identificação documentada para este poema.
-- *Soneto* de Guimarães Passos — [três leituras](guimaraes-passos/soneto/alternatives.md) e [notas de tradução](guimaraes-passos/soneto/commentary.md). Modelo e build sem identificação documentada para este poema.
-- *O rebelde* de Lúcio de Mendonça — [três leituras](lucio-de-mendonca/o-rebelde/alternatives.md) e [fontes e notas](lucio-de-mendonca/o-rebelde/commentary.md). Modelo e build sem identificação documentada para este poema.
-- *Soneto* de Junqueira Freire — [três leituras](junqueira-freire/soneto/alternatives.md) e [notas e fontes](junqueira-freire/soneto/commentary.md). Modelo e build sem identificação documentada para este poema.
+- *Se acaso uma alma se fotografasse* de Euclides da Cunha — [três versões](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/alternatives.md) e [fotografia e notas](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md).
+- *Mal Secreto* de Raimundo Correia — [três finais](raimundo-correia/mal-secreto/alternatives.md) e [fontes e notas](raimundo-correia/mal-secreto/commentary.md).
+- *Soneto* de Guimarães Passos — [três leituras](guimaraes-passos/soneto/alternatives.md) e [notas de tradução](guimaraes-passos/soneto/commentary.md).
+- *O rebelde* de Lúcio de Mendonça — [três leituras](lucio-de-mendonca/o-rebelde/alternatives.md) e [fontes e notas](lucio-de-mendonca/o-rebelde/commentary.md).
+- *Soneto* de Junqueira Freire — [três leituras](junqueira-freire/soneto/alternatives.md) e [notas e fontes](junqueira-freire/soneto/commentary.md).
 
 “Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 
