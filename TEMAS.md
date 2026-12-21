@@ -6,13 +6,13 @@ Um tema é uma pista de leitura. Em *Visão*, o Tempo leva algo embora. Em *Os C
 
 | Tema | English | Poemas | Pista de leitura | Reading prompt |
 |---|---|---|---|---|
-| Amor | Love | cisnes, duas-almas | Um cisne não deve voltar a nadar. Uma viajante pode retomar a estrada. O que cada voz pede a quem ama? | A swan must never swim again. A traveller is free to go. What does each speaker ask of the beloved? |
+| Amor | Love | cisnes, duas-almas, soneto | Um cisne, uma viajante, uma mulher vista numa nuvem de ouro. Que distância separa cada par de amantes? | A swan, a traveller, a woman seen in a cloud of gold. How far apart are the lovers in each poem? |
 | Aparências | Appearances | visao, the-builders, se-acaso-uma-alma-se-fotografasse, mal-secreto | Euclides procura o coração numa fotografia. Correia, num rosto que ri. O que mudaria se pudéssemos vê-lo? | Euclides looks for the heart in a photograph, Correia in a laughing face. What would change if we could see it? |
 | Arte | Art | the-builders | O que uma rima e uma pedra bem lavrada têm em comum? | What do a rhyme and a finely dressed stone have in common? |
 | Autorretrato | Self-portrait | se-acaso-uma-alma-se-fotografasse | Como falar de si sem dizer “eu”? | How do you speak of yourself without saying “I”? |
 | Compaixão | Compassion | mal-secreto | Se víssemos a dor de quem invejamos, o que sentiríamos? | If we could see the pain of those we envy, what would we feel? |
 | Desilusão | Disillusionment | visao, mal-secreto | Salusse vê no rosto a ilusão perdida. Em Correia, a dor destrói cada ilusão ao nascer. O que o rosto deixa ver? | Salusse sees lost illusions in a face. In Correia, grief kills each dream at birth. How much does the face reveal? |
-| Idealização | Idealisation | visao | Por que chamar de deusa uma mulher que se entrevê por um instante? | Why call a woman glimpsed for an instant a goddess? |
+| Idealização | Idealisation | visao, soneto | Salusse chama de deusa uma mulher que mal entrevê. Passos vê a amada numa nuvem de ouro. E quando os dois olham de novo? | Salusse calls a woman he barely glimpses a goddess. Passos sees his beloved in a cloud of gold. What happens when they look again? |
 | Rebeldia | Rebellion | — | Contra o que se insurge a voz do poema? | What is the speaker rebelling against? |
 | Saudade | Longing | cisnes, duas-almas | Como se sente falta de alguém que ainda está ao nosso lado? | How can we miss someone who is still beside us? |
 | Solidão | Solitude | duas-almas | Se a estrada continua deserta, o que faz a viajante partir menos só? | If the road is still empty, why will the traveller feel less alone? |

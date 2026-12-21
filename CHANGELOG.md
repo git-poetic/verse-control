@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Soneto
+
+Guimarães Passos chega à estante em Amor e Idealização. Em [três leituras](guimaraes-passos/soneto/alternatives.md), o amante sobe ao céu para ver o chão de onde saiu. As duas primeiras mantêm os quartetos e mudam a voz dos tercetos. A terceira abre mão da rima e deixa em aberto o que tornaria a amada diferente de todas as outras.
+
 ## 21 de dezembro de 2026 · Trocar de tradução
 
 Cada página agora tem um seletor acima do poema. Para ler, imprimir ou compartilhar uma versão, escolha seu número. Em telas pequenas, os números acompanham a leitura. A edição em destaque, a comparação e os votos são independentes dessa escolha.
