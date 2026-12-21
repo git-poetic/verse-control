@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Se acaso uma alma se fotografasse
+
+Euclides da Cunha entra na estante em **Aparências** e **Autorretrato**. As [duas primeiras traduções](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/alternatives.md) divergem só nos quatro últimos versos. A terceira ensaia uma fala mais próxima da conversa. A [nota de leitura](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md) leva à fotografia do Alto Purus.
+
 ## 21 de dezembro de 2026 · Duas Almas
 
 O segundo poema de amor da oficina traz Alceu Wamosy à estante. [Três versões de *Two Souls*](alceu-wamosy/duas-almas/alternatives.md) experimentam três finais para a mesma despedida. *Duas Almas* e *Cisnes* se encontram nos temas Amor e Saudade. O novo tema Solidão começa com a viajante.
