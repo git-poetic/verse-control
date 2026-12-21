@@ -23,6 +23,8 @@ O corpo de cada poema, o desenho da capa e as licenças das fontes são mantidos
 
 Em [CREDITOS.md](../CREDITOS.md), use o título do original e o número permanente da tradução. A montagem confere se há exatamente um registro por versão. Anote a participação humana ou da ferramenta, o modelo, o build e o registro disponível. Se faltar documentação, não deduza o modelo. Não use barras verticais dentro das células das duas tabelas.
 
+**Dois poemas com o mesmo título.** Preserve o título em `original.md`. Para o novo poema, use “Título · Autor” em `BOOKS` e em `CREDITOS.md`. Esse nome também identifica as conversas e os votos. Mantenha o nome usado no primeiro poema para preservar os votos antigos. Em `TEMAS.md`, identifique pastas homônimas pelo caminho completo para ambos os autores.
+
 ## Cada leitura no seu lugar
 
 Para cada novo poema, proponha como destaque a tradução que recomenda e explique essa escolha. As demais ficam acessíveis para a discussão. Não é preciso esperar uma votação prévia. A escolha pode mudar depois, preservando textos e créditos.

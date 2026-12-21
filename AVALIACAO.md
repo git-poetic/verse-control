@@ -79,6 +79,15 @@ Para a rima, compare os sons a partir da última vogal tônica. As letras indica
 | Imagens | A onda é comparada a um tigre e o dedo a uma garra. | A própria palhoça torta dorme sem rezas, sob a guarda de um enorme cão fiel. |
 | Percurso | O cachimbo surge no verso 8 como seu único amor na terra. | O cão aparece no verso 13 e só no 14 se revela que ele é o mar. |
 
+### [Soneto · Junqueira Freire](junqueira-freire/soneto/avaliacao.md)
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Rimas | Quartetos ABBA ABBA com as mesmas duas rimas. | Tercetos CDC DCD, com as duas rimas alternadas até o fim. |
+| Sentido | O mundo inteiro se alia contra um só. | O nome é dispensável e os cálculos alheios são insensatos. |
+| Imagens | A calúnia destila veneno e a terra que abriga o poeta alimenta ódio por ele. | Ele dorme feliz sobre o sorriso nos lábios de uma mulher. |
+| Percurso | A mesma expressão de capacidade abre os versos 9, 10 e 11. | Só no verso 14 o desprezo pelo restante do que os homens dão se torna um gesto dos pés. |
+
 Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).

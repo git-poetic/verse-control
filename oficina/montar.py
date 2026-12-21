@@ -96,6 +96,19 @@ BOOKS = {
             'https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6',
         ),
     },
+    'junqueira-freire/soneto': {
+        'title': 'Soneto · Junqueira Freire', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('O nome e o sorriso', 'translation.md'),
+            ('A terra que me abriga', 'versoes/02.md'),
+            ('O último passo', 'versoes/03.md'),
+        ],
+        'reference': (
+            'Ler em A Época · 23 de março de 1941 · PDF p. 6 ↗',
+            'Read in A Época · 23 March 1941 · PDF p. 6 ↗',
+            'https://hemeroteca-pdf.bn.gov.br/097209/per097209_1941_00123.pdf#page=6',
+        ),
+    },
 }
 
 
@@ -225,6 +238,9 @@ def panel(folder, slug, book, tags, credits):
         'O lugar de partida': 'Where I began',
         'A onda e o sorriso': 'The wave and the smile', 'O resmungo': 'The grumble',
         'De cão a cão': 'From dog to dog',
+        'O nome e o sorriso': 'The name and the smile',
+        'A terra que me abriga': 'The earth that shelters me',
+        'O último passo': 'The last step',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _, _ in editions)

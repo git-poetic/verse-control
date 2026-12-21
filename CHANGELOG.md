@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Soneto de Junqueira Freire
+
+O segundo poema de Rebeldia encontra os amantes da estante. As [três leituras](junqueira-freire/soneto/alternatives.md) experimentam finais diferentes para “desprezo e piso”. As [notas](junqueira-freire/soneto/commentary.md) registram as variantes “Une-se / Una-se” e “dão / são”. A oficina agora distingue obras de mesmo título pelo autor, preservando os votos anteriores.
+
 ## 21 de dezembro de 2026 · O rebelde
 
 Lúcio de Mendonça estreia o tema Rebeldia e encontra os *Cisnes* de Salusse em Mar. As [três leituras](lucio-de-mendonca/o-rebelde/alternatives.md) traduzem a palhoça que dorme e o cão fiel. As [notas](lucio-de-mendonca/o-rebelde/commentary.md) mostram outras formas do último terceto, inclusive a que circulou em *A Semana* em 1886.
