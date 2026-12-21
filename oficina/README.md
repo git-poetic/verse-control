@@ -36,7 +36,7 @@ Em [CREDITOS.md](../CREDITOS.md), use o título do original e o número permanen
 
 O formulário abre uma *issue* preenchida. Não envia dados em segundo plano. O leitor confere e publica pelo GitHub. O navegador guarda cada seleção local por poema e edição. O botão de limpar só apaga a seleção nesse navegador.
 
-Para conferir uma média, abra as [conversas públicas](https://github.com/git-poetic/verse-control/issues?q=is%3Aissue). O título segue “Voto · Visão” ou “Voto · The Builders”. A última linha identifica a pasta do poema. Os campos válidos são “Poema: 1/5” a “Poema: 5/5”, “Tradução vN: 1/5” a “Tradução vN: 5/5” e “Favorita: vN”, com um número de versão conhecido. É possível preencher só um item.
+Para conferir uma média, abra as [conversas públicas](https://github.com/git-poetic/verse-control/issues?q=is%3Aissue). O título começa com “Voto · ” seguido do título do original, como em “Voto · Cisnes”. A última linha identifica a pasta do poema. Os campos válidos são “Poema: 1/5” a “Poema: 5/5”, “Tradução vN: 1/5” a “Tradução vN: 5/5” e “Favorita: vN”, com um número de versão conhecido. É possível preencher só um item.
 
 Para cada item, conta a *issue* válida de maior número por conta de usuário, aberta ou encerrada. A média do original acompanha o poema. A média da tradução se refere à edição publicada. A preferência compara as versões arquivadas. A contagem pública não identifica uma pessoa por trás de várias contas e não é vinculante.
 

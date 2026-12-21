@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Cisnes
+
+Três leituras inglesas do soneto de Júlio Salusse. A [primeira](julio-salusse/cisnes/translation.md) conserva as rimas. Nas [outras duas](julio-salusse/cisnes/alternatives.md), a voz experimenta outros ritmos e outra relação com a palavra “saudade”. A ficha de [declamabilidade](julio-salusse/cisnes/avaliacao.md#declamabilidade) começa na passagem de um verso ao outro. A estante ganha o primeiro poema de **Amor** e o tema **Saudade**.
+
 ## 21 de dezembro de 2026 · Temas, voz e créditos
 
 **Acervo** — Dois poemas, seis versões de tradução. *Visão* tem duas leituras de setembro, a edição de dezembro e uma candidata. *The Builders* tem a primeira tradução e a edição revista.

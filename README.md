@@ -6,6 +6,7 @@ Leia o original e a tradução lado a lado. **Basta abrir o título.** Não é p
 |---|---|---|
 | [**Visão · Vision**](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html) | Júlio Salusse | [Comparar versões](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#voto) |
 | [**The Builders · Os Construtores**](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html) | Henry Wadsworth Longfellow | [Comparar versões](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#voto) |
+| [**Cisnes · Swans**](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html) | Júlio Salusse | [Comparar versões](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#voto) |
 
 A página abre em **Noite**. No alto, você pode escolher **Papel**, **Tinta** ou **Aurora**. O navegador guarda a escolha.
 
@@ -31,6 +32,7 @@ Os votos orientam a conversa. A decisão de mudar a edição cabe ao responsáve
 |---|---|---|---|
 | *Visão* | [Português](julio-salusse/visao/original.md) · [English](julio-salusse/visao/translation.md) | [Duas vezes “tua”](julio-salusse/visao/explicacao/README.md) | [Notas](julio-salusse/visao/commentary.md) · [Variantes](julio-salusse/visao/alternatives.md) · [Avaliação](julio-salusse/visao/avaliacao.md) |
 | *The Builders* | [English](henry-wadsworth-longfellow/the-builders/original.md) · [Português](henry-wadsworth-longfellow/the-builders/translation.md) | [O que os pés descobrem](henry-wadsworth-longfellow/the-builders/explicacao/README.md) | [Notas](henry-wadsworth-longfellow/the-builders/commentary.md) · [Variantes](henry-wadsworth-longfellow/the-builders/alternatives.md) · [Avaliação](henry-wadsworth-longfellow/the-builders/avaliacao.md) |
+| *Cisnes* | [Português](julio-salusse/cisnes/original.md) · [English](julio-salusse/cisnes/translation.md) | [O lugar ao lado](julio-salusse/cisnes/explicacao/README.md) | [Notas](julio-salusse/cisnes/commentary.md) · [Variantes](julio-salusse/cisnes/alternatives.md) · [Avaliação](julio-salusse/cisnes/avaliacao.md) |
 
 Em **Comparar traduções**, cada versão tem seus [créditos e registro de modelo](CREDITOS.md). As primeiras traduções nasceram de uma conversa entre um leitor e o ChatGPT. As versões anteriores ao repositório foram transcritas. A [primeira proposta de revisão](https://github.com/git-poetic/verse-control/pull/1) retoma a pergunta de [como traduzir “Vi passar”](julio-salusse/visao/alternatives.md#um-cavaleiro-que-passa).
 
