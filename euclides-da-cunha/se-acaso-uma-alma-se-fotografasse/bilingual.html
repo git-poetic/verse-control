@@ -102,6 +102,7 @@ section[lang="en"] p{font-size:.96em}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -131,6 +132,13 @@ section[lang="en"] p{font-size:.96em}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -181,6 +189,9 @@ section[lang="en"] p{font-size:.96em}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -271,6 +282,19 @@ section[lang="en"] p{font-size:.96em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
@@ -536,7 +560,8 @@ The saddest, the palest, the ugliest.</p>
 <div class="credit">Tradução publicada · V1 · ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado</div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
 <summary><span data-en="Compare translations">Comparar traduções</span>
@@ -677,7 +702,23 @@ the saddest, the palest, the ugliest.</div></details>
 <p>Euclides gives his friend a clue. Right in the middle. The poet occupies the centre of a photograph of eight men associated with the Upper Purus commission. Yet in the poem he never says “I”.</p>
 <p>Consider the compliment he has just paid himself. He can afford to call himself the fairest, the strongest, the most ardent because he is about to call himself the ugliest. And he can afford to call himself the ugliest because by now he has taught us to mistrust the photograph.</p>
 <p>Which would have been harder to say to a friend without the joke?</p></div><p><a href="https://www.academia.org.br/sites/default/files/publicacoes/arquivos/revsita-brasileira-59.pdf#page=194" data-en="See the photograph · PDF p. 194 ↗">Ver a fotografia · p. 194 do PDF ↗</a></p></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Se+acaso+uma+alma+se+fotografasse" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Se+acaso+uma+alma+se+fotografasse" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">A luz, a chapa e o amigo</small></summary>
+<div class="prose" lang="pt-BR"><h4>A fotografia existe</h4>
+<p><a href="https://www.academia.org.br/sites/default/files/publicacoes/arquivos/revsita-brasileira-59.pdf#page=194">Veja a página 194 da <em>Revista Brasileira</em>, nº 59, no acervo da Academia Brasileira de Letras</a>. Em <em>Euclides e sua Ars Poetica</em>, Leopoldo M. Bernucci reproduz o retrato de oito homens ligados à comissão mista de exploração do Alto Purus. Identifica Euclides no centro e conta que o soneto acompanhou a fotografia enviada a amigos.</p>
+<p>O título e os catorze versos desta edição seguem a transcrição entregue à oficina, inclusive “Amigo!”, o “tu” minúsculo e o ponto final. Há outros registros. O <a href="https://www.anenet.com.br/wp-content/uploads/2015/11/Jornal_ANE_impressao_autorizado62.pdf#page=2"><em>Jornal da ANE</em>, nº 62, fevereiro e março de 2015, p. 2</a> traz “Amigo!” com outra pontuação no soneto. <a href="https://brujula.ucdavis.edu/sites/g/files/dgvnsk13236/files/inline-files/bealsophia_br1.pdf#page=5">Sophia Beal, em <em>Brújula</em>, vol. 10, p. 5</a>, situa o poema em 1905, cita uma variante com “Poeta!” e registra o título <em>Dedicatória</em>. Não fundimos as versões.</p>
+<h4>Negativos e traços vivos</h4>
+<p>A palavra <em>features</em> serve bem para as feições de um rosto. Dar feições também ao coração, <em>the features of our heart and of our face</em>, é pedir ao inglês a mesma pequena impossibilidade que o poeta pede à luz. A repetição de <em>selfsame</em> sublinha que não se trata de juntar duas chapas ou de fazer duas exposições.</p>
+<h4>Cativos e fugitivos</h4>
+<p>No começo e no fim do segundo quarteto rimam “cativos” e “fugitivos”. Há sonhos que se guardam tão bem que ninguém os vê. E há sinais de emoção que escapam no instante em que aparecem. Uma só chapa teria de apanhar ambos.</p>
+<p>Lemos “cativos” como os sonhos mais presos, mais guardados. A V1 e a V2 preferem <em>kept out of sight</em>. O desaparecimento do traço se ouve na rima <em>sight / flight</em> e na pausa instável entre <em>efface</em> e <em>Themselves</em>. A V3 retém <em>captive</em> e procura fazer a marca sumir depressa na boca, <em>the faintest, fleetest trace</em>.</p>
+<h4>Precisamente</h4>
+<p>O homem que se põe entre “estes sujeitos” ainda pede um instante para ser preciso. Na V1, <em>to be precise</em> cria uma pequena interrupção no exato lugar em que já queremos ouvir o predicado. A V3 conserva o advérbio, <em>precisely</em>, sem as vírgulas. A V2 sacrifica essa demora para fechar as rimas.</p>
+<p lang="en" class="english-note"><em>English note.</em> The Portuguese words for captive and fleeting rhyme. A camera fit for the job would have to catch both the dreams we keep locked up and the feeling that escapes before we know it. Then, just before the last line, the speaker takes a moment to be precise.</p>
+<h4>Procedência e créditos</h4>
+<p><a href="https://www.academia.org.br/academicos/euclides-da-cunha/biografia">Euclides da Cunha (1866–1909), Academia Brasileira de Letras</a>. Original em domínio público no Brasil conforme o <a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm#art41">art. 41 da Lei 9.610/1998</a>. A fotografia é consultada no acervo indicado acima. Traduções e notas de oficina preparadas com o ChatGPT. <a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos por versão</a> · <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">Licenças</a>.</p></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · 9/10">Nota da oficina · 9/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR"><p><em>If One Could Photograph a Soul</em>, V1. Autoavaliação com assistência de IA. Os dez pontos verificam correspondências com o original. A leitura recomendada não é a que obtém a maior soma.</p>
@@ -689,7 +730,7 @@ the saddest, the palest, the ugliest.</div></details>
 <p><strong>V2 · 10/10.</strong> Os dez primeiros versos são os mesmos da V1. <em>Shot / lot</em> e <em>concealed / revealed</em> completam o desenho CCD EED. O homem continua no centro. O ardor passa à frente da beleza e da força, mas os três atributos ainda antecedem a inversão do verso 14. A conta não registra que a última palavra agora é <em>lot</em>.</p>
 <p><strong>V3 · 8/10.</strong> Preserva a forma estrófica, a luz comum ao coração e ao rosto, os sonhos cativos, o sinal fugaz e os dois momentos da revelação. O mesmo homem recebe os seis superlativos. A tradução deixa de seguir os dois esquemas de rima.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR"><p>Nos versos 7 e 8, tente sustentar <em>efface</em> até se ouvir a rima com <em>trace</em>, sem perder o impulso que leva a <em>Themselves</em>. A frase precisa atravessar a quebra para que se saiba o que as linhas apagam.</p>
@@ -737,6 +778,9 @@ the saddest, the palest, the ugliest.</div></details>
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
@@ -1330,4 +1374,40 @@ the saddest, the palest, the ugliest.</div></details>
 })();
 </script>
 <!-- /caderno -->
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body></html>

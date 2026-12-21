@@ -102,6 +102,7 @@ section[lang="en"] p{font-size:.96em}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -131,6 +132,13 @@ section[lang="en"] p{font-size:.96em}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -181,6 +189,9 @@ section[lang="en"] p{font-size:.96em}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -271,6 +282,19 @@ section[lang="en"] p{font-size:.96em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
@@ -532,7 +556,8 @@ Our brightest hopes fall one by one behind.</p>
 <div class="credit">Tradução publicada · V1 · ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado</div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
 <summary><span data-en="Compare translations">Comparar traduções</span>
@@ -672,7 +697,27 @@ Our brightest hopes fall farther back each day.</div></details>
 <p>The march sounds as though it could last for ever. First we laugh, then we sing, then we march. There is still room for the long, leisurely word “descuidosamente”, without a care. Old age takes us by surprise.</p>
 <p>Only then do we see. See what? The word “exatamente” hangs at the end of the first tercet. Across the white space comes “o contrário”, the reverse. It takes the last two lines to show us just how exact that reversal is.</p>
 <p>We are still on the road with the same companions. Disappointments were with us even as boys. In old age our hopes are with us still. Perhaps they are harder to see because now we would have to look back.</p></div><p><a href="https://www.academiacearensedeletras.org.br/revista/Colecao_Diversos/Poetas_Academia/ACL_Poetas_da_Academia_26_Antonio_Tomas_padre.pdf#page=2" data-en="Another reading at the Academia Cearense de Letras · p. 83 ↗">Outra leitura na Academia Cearense de Letras · p. 83 ↗</a></p></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Contraste" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/padre-antonio-tomas/contraste/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Contraste" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/padre-antonio-tomas/contraste/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">Duas maneiras de ouvir o fim</small></summary>
+<div class="prose" lang="pt-BR"><h4>A estrada e o passo</h4>
+<p>A primeira imagem já prepara o caminho. O “verdor” dos anos passa para as flores da estrada. <em>The green of youth</em> permite ao inglês conservar a cor e a inexperiência. Na V1 e na V3, duas sílabas fortes de cada lado bastam para trocar os viajantes: <em>BRIGHTest HOPES</em>, <em>BROken DREAMS</em>. Até o ataque em <em>br</em> é comum aos dois.</p>
+<p>A expressão “desenganos” pode nomear tanto a dor de uma expectativa frustrada quanto a descoberta de que se vivia enganado. <em>Broken dreams</em> dá mais peso à dor. A V2 prefere <em>disappointments</em>. Nenhuma delas reproduz inteiramente o que se ouve no original: a velhice mata os “enganos” no verso 8, mas eles voltam dentro de “desenganos” no 13.</p>
+<h4>A chegada</h4>
+<p>No verso 7, as duas leituras rimadas tiram o verbo da chegada. <em>Then, all at once, old age!</em> O nome aparece antes que a frase possa se organizar. <em>Dead</em> fecha o verso e volta logo depois da quebra. A palavra <em>dear</em> em <em>the dear deceits</em> é uma interpretação: talvez houvesse enganos aos quais éramos afeiçoados.</p>
+<p>A V2 deixa a sintaxe correr até o fim de <em>how fast life goes, how well it fools us!</em> A segunda metade do verso tem o mesmo impulso da primeira. Só depois de andar tão depressa com a vida é que ouvimos o que ela nos fez.</p>
+<h4>Por que maio?</h4>
+<p>O mês não está no original. Em <em>all the world was May</em>, a primavera do hemisfério norte devolve por um instante ao leitor de inglês a estrada em flor. O verso acrescenta uma estação e uma geografia. Na V2, a comparação com o tempo de rapaz dispensa ambas.</p>
+<h4>Um verso decide a rima</h4>
+<p>O português faz as duas coisas de uma vez. No verso 4, “atrás” vem antes de “os desenganos”. No 14, o poeta põe “as esperanças” no início e deixa “atrás” para a última palavra. Assim recupera o movimento do verso 4 e ainda rima com “falaz” e “rapaz”.</p>
+<p>A V1 faz os quatro versos marcharem com o sujeito na frente. O ouvido reconhece imediatamente a troca, mas <em>behind</em> repete a rima do primeiro quarteto. A V3 troca só a segunda metade do verso final para que <em>day</em> responda a <em>way</em> e <em>May</em>.</p>
+<p lang="en" class="english-note"><em>English note.</em> In the Portuguese fourth line, the disappointments that fall behind come last in the sentence. In the fourteenth, the hopes come first and the word for “behind” comes last. That small change in word order lets the poet bring back the old movement and complete a new rhyme.</p>
+<h4>Texto e fontes</h4>
+<p>Traduzimos a transcrição recebida, inclusive “descuidosamente”, o segundo “e” no verso 7 e o “só” do verso 9. Mantivemos as diferenças em relação às referências consultadas.</p>
+<div class="witnesses" tabindex="0" role="region" aria-label="Variantes do texto"><table><thead><tr><th scope="col">Verso</th><th scope="col">Texto da oficina</th><th scope="col"><a href="https://www.academiacearensedeletras.org.br/revista/Colecao_Diversos/Poetas_Academia/ACL_Poetas_da_Academia_26_Antonio_Tomas_padre.pdf#page=2">Antologia da Academia Cearense de Letras, p. 83</a></th></tr></thead><tbody><tr><th scope="row">6</th><td>descuidosamente</td><td>descuidadosamente</td></tr><tr><th scope="row">7</th><td>a velhice, e de repente</td><td>a velhice de repente</td></tr><tr><th scope="row">9</th><td>E é só então que vemos claramente</td><td>Então nós enxergamos claramente</td></tr><tr><th scope="row">10</th><td>Quanto a existência</td><td>Como a existência</td></tr></tbody></table></div>
+<p>Na <a href="https://www.antoniomiranda.com.br/poesia_brasis/ceara/antonio_thomaz.html">transcrição de Antonio Miranda</a>, que remete à antologia de Laudelino Freire de 1929, também se lê “descuidosamente”, mas a abertura traz “vigor” em vez de “verdor”. Não se procurou fixar uma redação definitiva do poema.</p>
+<p><a href="https://academiacearensedeletras.org.br/membros/pe-antonio-tomas/">Padre Antônio Tomás (1868–1941), Academia Cearense de Letras</a>. Original em domínio público no Brasil segundo o <a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm#art41">art. 41 da Lei 9.610/1998</a>. Traduções e notas preparadas com o ChatGPT. <a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos por versão</a> · <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">Licenças</a>.</p></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/padre-antonio-tomas/contraste/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/padre-antonio-tomas/contraste/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · 9/10">Nota da oficina · 9/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR"><p><em>Contrast</em>, V1. Autoavaliação com assistência de IA. A leitura recomendada perde um ponto que a V3 recupera mudando só o verso 14.</p>
@@ -684,7 +729,7 @@ Our brightest hopes fall farther back each day.</div></details>
 <p><strong>V2 · 8/10.</strong> Perde os dois pontos das rimas regulares. Conserva as estrofes, a revelação tardia, a troca de posições, as duas imagens e a chegada da velhice no verso 7. Os movimentos retornam intactos em <em>go on ahead of us</em> e <em>fall behind</em>.</p>
 <p><strong>V3 · 10/10.</strong> Tudo o que a V1 preserva dos dez traços continua presente. <em>Day</em> completa a rima de <em>way / May</em>. As esperanças ainda ficam para trás no verso 14, embora a perda de terreno passe a ser medida em dias. O critério de percurso pede a volta dos movimentos, sem exigir as mesmas palavras.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/padre-antonio-tomas/contraste/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR"><p>Na V1, dê o mesmo tempo aos pares <em>brightest hopes / broken dreams</em> e depois <em>broken dreams / brightest hopes</em>. Experimente fazer durar o silêncio depois de <em>old age!</em> e emendar os dois <em>dead</em> sem respirar entre eles. A marcha consegue recomeçar depois desse tropeço?</p>
@@ -732,6 +777,9 @@ Our brightest hopes fall farther back each day.</div></details>
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
@@ -1325,4 +1373,40 @@ Our brightest hopes fall farther back each day.</div></details>
 })();
 </script>
 <!-- /caderno -->
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body></html>

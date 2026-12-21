@@ -102,6 +102,7 @@ section[lang="en"] p{font-size:.96em}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -131,6 +132,13 @@ section[lang="en"] p{font-size:.96em}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -181,6 +189,9 @@ section[lang="en"] p{font-size:.96em}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -271,6 +282,19 @@ section[lang="en"] p{font-size:.96em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
@@ -530,7 +554,8 @@ How blind to happiness that lies so near!</p>
 <div class="credit">Tradução publicada · V1 · ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado</div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
 <summary><span data-en="Compare translations">Comparar traduções</span>
@@ -668,7 +693,21 @@ and cannot see the joy before their eyes.</div></details>
 <p>Did she come down from the cloud? Look again. What he saw in it was “your image”. What he saw from above was “you”. Only one of the two has had to move.</p>
 <p>“On earth” opens the first line and comes back at the start of the eighth. In between, the lover has flown high enough to put the whole sky between himself and the woman he went looking for.</p>
 <p>Then he stops saying “I”. Whose eyes are we looking through now? The last two lines give us the same word twice, once for the happiness we dream of far away and once for the happiness close at hand.</p></div></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Soneto" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/guimaraes-passos/soneto/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Soneto" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/guimaraes-passos/soneto/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">A distância de um verso</small></summary>
+<div class="prose" lang="pt-BR"><h4>O primeiro desejo</h4>
+<p>“Te queria / De todas as mulheres diferente” deixa por dizer em que ela teria de ser diferente. A V1 arrisca <em>a grace</em>, um encanto que nenhuma outra pudesse ter. É uma escolha que estreita o desejo. A V3 mantém a pergunta em aberto com <em>unlike all other women</em>. Qual das duas você ouviria na voz de alguém apaixonado?</p>
+<h4>A asa e a pausa</h4>
+<p>Nos quartetos rimados, <em>enshrined</em> põe o rosto da mulher num pequeno santuário. O “fervor dum crente” autoriza a leitura, mas o santuário é da tradução. Na V3, <em>your image</em> e <em>the enchanted wing that passion spread</em> devolvem à cena dois pormenores: é uma imagem que ele vê, e a paixão abre a asa para ele.</p>
+<p>Nas duas primeiras versões, a frase para em <em>I saw you.</em> Sobram três palavras no verso: <em>You were there</em>. Se a voz se demorar em <em>there</em>, ainda podemos pensar que ele a encontrou no alto. O verso seguinte tem duas sílabas para nos corrigir: <em>On earth</em>.</p>
+<h4>O que a rima aproxima</h4>
+<p>Na V1, experimente ouvir só os fins dos versos 12 e 14: <em>clear / near</em>. Aquilo que está <strong>perto</strong> é a única coisa que esses olhos não veem com <strong>clareza</strong>. A V2 troca esse par por <em>skies / eyes</em>. O céu cabe dentro dos olhos, até no som.</p>
+<p lang="en" class="english-note"><em>English note.</em> Where do you imagine her when you hear “You were there”? Try stopping there before reading on. In V3 the speaker sees her “all at once”. The little interval of suspense is gone, but the repeated “I rose” lets us hear him retrace his flight.</p>
+<h4>Procedência e créditos</h4>
+<p>O texto de partida é a transcrição recebida pela oficina, com o título <em>Soneto</em> e a grafia “vêem”. Os catorze versos também podem ser lidos sob o número <strong>XXXIV</strong> na <a href="https://nuhtaradahab.wordpress.com/2008/12/02/caldeirao-literario-do-alagoas-arriete-vilela-guimaraens-passos-rosiane-rodrigues/">transcrição de Oceano de Letras</a>. É uma referência de cotejo, não uma identificação da primeira edição.</p>
+<p><a href="https://www.academia.org.br/academicos/guimaraes-passos/biografia">Guimarães Passos (1867–1909), Academia Brasileira de Letras</a>. Original em domínio público no Brasil segundo o <a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm#art41">art. 41 da Lei 9.610/1998</a>. Traduções e notas preparadas com o ChatGPT. <a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos por versão</a> · <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">Licenças</a>.</p></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/guimaraes-passos/soneto/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/guimaraes-passos/soneto/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · 10/10">Nota da oficina · 10/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR"><p><em>Sonnet</em>, V1. Autoavaliação com assistência de IA. Os dez pontos registram traços do original. Duas leituras chegam à mesma soma por caminhos diferentes.</p>
@@ -680,7 +719,7 @@ and cannot see the joy before their eyes.</div></details>
 <p><strong>V2 · 10/10.</strong> Mesma forma e mesmos quartetos. Os olhos, agora interpelados, são cegados pelo próprio brilho. <em>Bright / sight</em>, <em>gleam / dream</em> e <em>skies / eyes</em> mantêm as três rimas. A ventura é <em>bliss</em> nas duas últimas linhas.</p>
 <p><strong>V3 · 8/10.</strong> Ficam a divisão das estrofes, o desejo de que ela seja diferente, a busca, a descoberta e as imagens, inclusive <em>lucid madness</em>. <em>On earth</em> e <em>joy</em> voltam nos mesmos versos do original. Perde os dois pontos das rimas. A ideia de que o amante conhece de cor o lugar onde se perde é uma liberdade da tradução.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/guimaraes-passos/soneto/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR"><p>Nas duas primeiras versões, tente respirar depois de <em>I saw you.</em> Diga <em>You were there</em> sem apontar ainda para o chão. Onde um ouvinte imaginou que ela estivesse antes do verso 8?</p>
@@ -728,6 +767,9 @@ and cannot see the joy before their eyes.</div></details>
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
@@ -1321,4 +1363,40 @@ and cannot see the joy before their eyes.</div></details>
 })();
 </script>
 <!-- /caderno -->
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body></html>

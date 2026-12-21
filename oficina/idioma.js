@@ -30,6 +30,9 @@
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')

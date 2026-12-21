@@ -102,6 +102,7 @@ section[lang="en"] p{font-size:.96em}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -131,6 +132,13 @@ section[lang="en"] p{font-size:.96em}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -181,6 +189,9 @@ section[lang="en"] p{font-size:.96em}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -271,6 +282,19 @@ section[lang="en"] p{font-size:.96em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
@@ -531,7 +555,8 @@ The sea, still grumbling, sullen, vast and old.</p>
 <div class="credit">Tradução publicada · V1 · ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado</div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
 <summary><span data-en="Compare translations">Comparar traduções</span>
@@ -673,7 +698,23 @@ The old sea, growling low in the dark.</div></details>
 <p>“A rebel too.” The little word “too” gives the sailor his double. He even takes it upon himself to decide who belongs in the Church. Out go the priests.</p>
 <p>And who sleeps? The hut. We have known since line six that the sea never sleeps. Now we know what it does all night.</p>
 <p><strong>Another reading.</strong> In the right-hand column of <em>A Semana</em> in 1886, it is the man who sleeps without praying, and the dog is fierce. Here the dog is faithful. Which side of the door would you rather be on?</p></div><p><a href="https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6" data-en="Another reading in A Semana · 1886 · p. 36 ↗">Outra leitura em A Semana · 1886 · p. 36 ↗</a></p></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=O+rebelde" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/lucio-de-mendonca/o-rebelde/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=O+rebelde" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/lucio-de-mendonca/o-rebelde/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">Um lobo, um tigre e um cão</small></summary>
+<div class="prose" lang="pt-BR"><h4>O sono da casa</h4>
+<p>A oficina traduz a transcrição recebida, inclusive a pontuação e a combinação <strong>palhoça torta / cão fiel</strong>. Vale confrontar os versos 12 e 13 com outras leituras. Na <a href="https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6">página 36 de <em>A Semana</em>, 30 de janeiro de 1886</a>, procure a coluna da direita, logo abaixo de “O espectro”. O contraste se ouve mesmo sem ler o restante do soneto.</p>
+<div class="witnesses" tabindex="0" role="region" aria-label="Variantes do texto"><table><thead><tr><th scope="col">Texto</th><th scope="col">Quem dorme sem rezar?</th><th scope="col">Que cão guarda a porta?</th></tr></thead><tbody><tr><th scope="row"><a href="#top">Transcrição da oficina</a></th><td>A palhoça torta</td><td>Fiel</td></tr><tr><th scope="row"><a href="https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6"><em>A Semana</em>, ano II, nº 57, p. 36, acervo da USP</a></th><td>O homem. A voz pergunta “Que importa?”</td><td>Feroz</td></tr><tr><th scope="row"><a href="https://www.academia.org.br/academicos/lucio-de-mendonca/textos-escolhidos">Academia Brasileira de Letras, <em>Textos escolhidos</em></a></th><td>O homem. Também há uma pergunta.</td><td>Fiel</td></tr><tr><th scope="row"><a href="https://pt.scribd.com/document/688026783/1889-Lucio-de-Mendonca-Vergastas">Transcrição digital de <em>Vergastas</em></a></th><td>A palhoça torta</td><td>Feroz</td></tr></tbody></table></div>
+<p>A Academia remete a <em>Vergastas</em> (1889). A última linha da tabela vem de uma transcrição de terceiros, sem cotejo com um exemplar impresso do livro. Não conseguimos determinar a edição de origem da combinação recebida. A tabela não estabelece uma sequência de revisões do poeta.</p>
+<p>Em “que importa?”, a voz parece disposta a discutir com alguém. A casa que dorme não responde a ninguém. O adjetivo “feroz” põe o leitor do lado de fora da porta. “Fiel” permite que ele durma lá dentro.</p>
+<h4>A distância entre dois animais</h4>
+<p>O inglês oferece <em>old sea dog</em> para o marinheiro experiente. A V1 e a V2 guardam o lobo para que o cão surpreenda no fim. A V3 aceita a antecipação e faz o caminho inverso. O homem é <em>sea dog</em> na abertura. No fecho, o <em>dog</em> é o próprio <em>sea</em>.</p>
+<p><em>Mutineer</em> dá ao “revoltoso” uma história possível a bordo. Um comandante saberia reconhecer um motim. A V1 toma duas liberdades que se correspondem. Primeiro, a espuma da onda vira o branco dos dentes do tigre. Depois, no rosto do homem, o sorriso quebra como uma onda.</p>
+<h4>Quem pode excomungar?</h4>
+<p>Na V1, <em>casts the priests out of the fold</em> expulsa os padres do rebanho. A imagem acrescenta um animal implícito ao poema e permite que <em>fold</em> encontre <em>old</em> no fim. Em troca, desaparece a palavra mais atrevida do original. Na V2 e na V3 o marinheiro fica com o verbo inteiro.</p>
+<p lang="en" class="english-note"><em>English note.</em> Listen for the change in scale. A wave can cover a whole beach. A finger can barely circle a pipe. By the last line the whole sea fits on a doorstep.</p>
+<h4>Procedência e créditos</h4>
+<p><a href="https://www.academia.org.br/academicos/lucio-de-mendonca/biografia">Lúcio de Mendonça (1854–1909), Academia Brasileira de Letras</a>. Original em domínio público no Brasil segundo o <a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm#art41">art. 41 da Lei 9.610/1998</a>. Traduções e notas preparadas com o ChatGPT. <a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos por versão</a> · <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">Licenças</a>.</p></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/lucio-de-mendonca/o-rebelde/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/lucio-de-mendonca/o-rebelde/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · 10/10">Nota da oficina · 10/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR"><p><em>The Rebel</em>, V1. Autoavaliação com assistência de IA, a partir da leitura com “palhoça torta” e “cão fiel”. A nota mede dez correspondências. Não decide, por exemplo, se valeu a pena trocar o verbo “excomungar” por uma imagem.</p>
@@ -685,7 +726,7 @@ The old sea, growling low in the dark.</div></details>
 <p><strong>V2 · 8/10.</strong> Mantém forma, sentidos, imagens e posições. O gesto do dedo especifica até a parte do cachimbo que ele envolve. A cabana recupera a palha. Perde os dois pontos de rima, embora conserve a cadência dos versos.</p>
 <p><strong>V3 · 8/10.</strong> Conserva os catorze versos e a divisão das estrofes, os dois sentidos e os dois pares de imagens. O cachimbo continua no verso 8. O marinheiro é chamado de cão na abertura, mas a identidade do cão que guarda a porta permanece oculta até o verso 14. Abre mão dos dois esquemas de rimas.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/lucio-de-mendonca/o-rebelde/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR"><p>Na V1, experimente apoiar a voz nos dois <em>heap</em> do verso 4. Depois leia <em>A great hound, ever faithful, guards his door</em> como se o retrato já estivesse completo. Quanto silêncio cabe antes de <em>The sea</em>?</p>
@@ -733,6 +774,9 @@ The old sea, growling low in the dark.</div></details>
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
@@ -1326,4 +1370,40 @@ The old sea, growling low in the dark.</div></details>
 })();
 </script>
 <!-- /caderno -->
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body></html>

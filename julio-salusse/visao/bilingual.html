@@ -101,6 +101,7 @@ section[lang="en"] p{font-size:.96em}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -130,6 +131,13 @@ section[lang="en"] p{font-size:.96em}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -180,6 +188,9 @@ section[lang="en"] p{font-size:.96em}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -270,6 +281,19 @@ section[lang="en"] p{font-size:.96em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
@@ -509,7 +533,8 @@ Within my arms, is your own Youth, now dead!”</p>
 <div class="credit">Tradução publicada · V3 · ChatGPT · Modelo e build não registrados</div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
 <summary><span data-en="Compare translations">Comparar traduções</span>
@@ -701,7 +726,18 @@ To death and life alike he paid no heed!</div></div></div>
 </div><div lang="en"><h4>In English</h4>
 <p>“Is that goddess, then, your love?” The speaker thinks he has caught a glimpse of someone else’s love story. Time turns a single word back on him. The <em>your</em> in “your love” points to the rider. The <em>your</em> in “your own Youth” points to the man left standing in the road.</p>
 <p>Until the very last word, Sleeping Beauty gives us reason to hope that the pale young woman might wake.</p></div></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/julio-salusse/visao/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/julio-salusse/visao/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">Visão · Notas de leitura</small></summary>
+<div class="prose" lang="pt-BR"><p><strong>Texto de partida.</strong> Júlio Salusse. A transcrição recebida pela oficina mantém “a toda a brida” e “a Bela Adormecida”. A edição em duas línguas usa travessão no quarto verso. A <a href="https://www.antoniomiranda.com.br/poesia_brasis/rio_de_janeiro/julio_salusse.html">antologia de Antonio Miranda</a>, sob o título “Soneto”, permite conferir essa família de leituras.</p>
+<p>Há uma variante importante na revista <a href="https://hemeroteca-pdf.bn.gov.br/120588/per120588_1943_00761.pdf#page=26"><em>A Noite Ilustrada</em>, 5 de outubro de 1943, p. 27</a>. Sob o título <em>Visão</em>, o quinto verso traz “Tinha nos braços, como adormecida,”. É uma comparação com o sono; na versão de trabalho, há uma alusão ao conto de fadas. A diferença importa para quem traduz <em>Sleeping Beauty</em>. A data da revista, por si só, não diz qual leitura o poeta preferiu.</p>
+<h4>O que o cavaleiro leva</h4>
+<p><strong>I.</strong> O verbo “passar” dá ao leitor uma pista antes de se saber o nome do cavaleiro. Na edição inglesa, o gigante aparece no verso 3 e <em>passed</em> só chega no verso 11. A leitura da abertura está <a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/alternatives.md">em discussão</a>.</p>
+<p><strong>II.</strong> <em>Fair-haired fairy</em> e <em>As fair as Sleeping Beauty</em> fazem o ouvido reencontrar o “bela / Bela”. Em <em>illusion spun to gold</em> e <em>illusion swept away</em>, a mesma palavra se repete. Mudam os verbos: um fia os cabelos, o outro desfaz a ilusão.</p>
+<p><strong>III–IV.</strong> A resposta do Tempo atravessa os três últimos versos. <em>Now dead</em> devolve à última palavra a secura que <em>now numbered with the dead</em> diluía. O ponto de partida desta edição é o HTML de 18 de dezembro de 2026, com rimas ABBA ABBA CCD EED.</p>
+<p lang="en" class="english-note"><em>Editorial note.</em> The two Portuguese readings differ even in the image of sleep. The workshop follows the text that explicitly names Sleeping Beauty. Whether the opening can recover the sense of passing without losing the delayed appearance of the giant remains open.</p>
+<p>Tradução e notas de oficina com assistência do ChatGPT. Texto original em domínio público; <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">termos para as contribuições</a>.</p></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/julio-salusse/visao/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · 9/10">Nota da oficina · 9/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR"><p><em>Vision</em>, edição de 18 de dezembro de 2026. Autoavaliação com assistência de IA.</p>
@@ -711,7 +747,7 @@ To death and life alike he paid no heed!</div></div></div>
 <p><strong>Imagens · 2/2.</strong> A Bela Adormecida reaparece no verso 6. O ouro dos cabelos contrasta com a palidez do rosto nos versos 7 e 8.</p>
 <p><strong>Percurso · 1/2.</strong> O gigante só se revela no verso 3. Mas <em>raced my way</em> o traz na direção de quem fala. O “passar” que abre o soneto só se completa em <em>as he passed me</em>, no verso 11.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR"><p>No último terceto, experimente dizer <em>bear / Within my arms</em> de um só fôlego. Dê a <em>bear</em> tempo suficiente para que se ouça o eco de <em>everywhere</em>, mas guarde a pausa para a vírgula depois de <em>arms</em>.</p>
@@ -759,6 +795,9 @@ To death and life alike he paid no heed!</div></div></div>
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
@@ -1352,4 +1391,40 @@ To death and life alike he paid no heed!</div></div></div>
 })();
 </script>
 <!-- /caderno -->
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body></html>

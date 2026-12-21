@@ -30,6 +30,12 @@ Escolha duas versões e um trecho. O sublinhado mostra o que muda em cada verso.
 
 **Ler em voz alta.** O que acontece quando a frase continua depois da rima? Experimente [o último terceto de *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#voz) e [a primeira quadra de *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#voz). A [declamabilidade](AVALIACAO.md#declamabilidade) é comentada à parte, sem alterar a nota.
 
+**Notas da tradução.** Na oficina, ao lado de **Entender o poema**, abra **Notas da tradução**. Você pode ler as escolhas de palavras, as rimas e as fontes sem sair da página. Experimente [o último verso de *Contraste*](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#notas). Para compartilhar as notas, use o atalho da oficina e copie o endereço que termina em `#notas`.
+
+*Choose [Translation notes](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html?lang=en#notas) to read the English note first, followed by the full commentary in Portuguese.*
+
+**Versão do site.** No canto inferior direito, o código depois de `main` leva à publicação no GitHub. Em telas menores ele fica no fim da página. Se aparecer apenas `main ↗`, o link abre o histórico. V1, V2 e V3 são as versões da tradução. O campo **Build** nos créditos identifica a compilação do modelo de IA, quando conhecida.
+
 ## De leitor a colaborador
 
 Abaixo de cada poema fica a oficina. Lá você pode explorar uma interpretação, ler as outras versões e ver o que alguém propôs mudar. Experimente [ouvir a diferença entre duas aberturas de *Visão*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#propostas). Quanto tempo o cavaleiro leva para passar por nós?

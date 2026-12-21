@@ -133,6 +133,7 @@ footer svg{width:5em}
 /* oficina */
 /* Printing uses the original book plate, never the reader's colours. */
 .palette { display:none }
+#site-build { display:none }
 @media screen {
   :root {
     color-scheme:dark;
@@ -162,6 +163,13 @@ footer svg{width:5em}
   }
 
   body { background:var(--outside); color:var(--text) }
+  #site-build {
+    display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
+    font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
+    background:var(--outside); border:1px solid var(--ridge);
+    padding:.42em .8em; border-radius:2em; text-decoration:none;
+  }
+  #site-build:hover, #site-build:focus-visible { color:var(--accent); border-color:currentColor }
   main {
     position:relative; color:var(--text);
     background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
@@ -212,6 +220,9 @@ footer svg{width:5em}
   .palette select:hover { background:var(--wash) }
   .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
   .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (min-width:1360px) {
+  #site-build { position:fixed; z-index:2; right:0; bottom:0 }
 }
 @media screen and (max-width:780px) {
   .tools { top:17px; right:18px }
@@ -302,6 +313,19 @@ footer svg{width:5em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
+  #notas blockquote, #notas .english-note {
+    border-left:2px solid var(--muted); padding:.75em 1em;
+    margin:1.1em 0; background:var(--wash);
+  }
+  #notas blockquote { line-height:1.6; font-style:italic }
+  #notas .witnesses { overflow-x:auto; margin:1.1em 0; max-width:100% }
+  #notas table { border-collapse:collapse; width:100%; font-size:.93em; line-height:1.45 }
+  #notas th, #notas td {
+    padding:.65em .8em; border-bottom:1px solid var(--rule);
+    min-width:7.5em; text-align:left; vertical-align:top;
+  }
+  #notas thead th { background:var(--wash); color:var(--muted) }
+  #notas tbody th { font-weight:normal; color:var(--accent) }
   #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
   #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
   #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
@@ -536,7 +560,8 @@ footer svg{width:5em}
 <div class="credit">Tradução publicada · V2 · ChatGPT · Modelo e build não registrados</div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
 <summary><span data-en="Compare translations">Comparar traduções</span>
@@ -735,7 +760,18 @@ E uma só amplidão de céu sem fim.</div></details>
 </div><div lang="en"><h4>In English</h4>
 <p>Who will ever notice a gap in the stonework? Longfellow gives two answers. The gods see everything. Two stanzas later, a foot stumbles. We have to climb the very stairs we build.</p>
 <p>For much of the poem we have been bending over the work, looking closely at the smallest hidden detail. When at last we look up from the turrets, the whole world comes into view.</p></div></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/henry-wadsworth-longfellow/the-builders/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/henry-wadsworth-longfellow/the-builders/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">The Builders · Notas de leitura</small></summary>
+<div class="prose" lang="pt-BR"><p><strong>Texto de partida.</strong> Henry Wadsworth Longfellow, <em>The Builders</em>, de <em>The Seaside and the Fireside</em>. A transcrição usada na oficina conserva as grafias <em>to-days</em>, <em>to-day</em> e <em>to-morrow</em>. Referência de leitura: <a href="https://www.hwlongfellow.org/poems_poem.php?pid=118">Maine Historical Society · Henry Wadsworth Longfellow</a>.</p>
+<h4>O que o ornamento sustenta</h4>
+<p><strong>I–II.</strong> A rima em “fino” pede continuação. Só no verso seguinte aparece o “rendilhado”. Assim, o ornamento de que fala Longfellow também liga os dois versos. A segunda quadra fecha o argumento: “O enfeite que supérfluo parecia / Sustenta o que só vinha embelezar.”</p>
+<p><strong>III–IV.</strong> “Pedreira” dá corpo ao estoque de materiais do Tempo. É uma liberdade da tradução; o inglês não nomeia uma pedreira. “Fileira por fileira” repete o gesto de assentar os blocos. O imperativo “Talhai-os” já encontra a pedra à espera.</p>
+<p><strong>V–VI.</strong> A mão do construtor antigo volta como “a nossa mão”. A oposição entre o oculto e o visível passa a ser a das duas faces da pedra, uma à sombra, outra ao sol.</p>
+<p><strong>VII–IX.</strong> O degrau que falta na escada reaparece na ordem de construir hoje. A tradução dá a esse degrau um lugar explícito sob o amanhã. O último verso vem da primeira versão.</p>
+<p lang="en" class="english-note"><em>Editorial note.</em> The Portuguese edition follows the alternating rhymes of the nine English quatrains. The quarry and the individual step are interpretative choices. The <a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/alternatives.md">earlier draft</a> keeps closer to the source at those points.</p>
+<p>Edição de 18 de dezembro de 2026. Tradução e notas de oficina com assistência do ChatGPT. Texto original em domínio público; <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">termos para as contribuições</a>.</p></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/henry-wadsworth-longfellow/the-builders/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · 8/10">Nota da oficina · 8/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR"><p><em>Os Construtores</em>, edição de 18 de dezembro de 2026. Autoavaliação com assistência de IA.</p>
@@ -745,7 +781,7 @@ E uma só amplidão de céu sem fim.</div></details>
 <p><strong>Imagens · 2/2.</strong> A pedra partida e os pés que tropeçam recompõem a escada em ruínas nos versos 26 a 28. Do alto, toda a Terra cabe em uma planície no verso 35.</p>
 <p><strong>Percurso · 1/2.</strong> “Talhai-os” dá a primeira ordem no verso 13, como no original. Na oitava quadra, o inglês faz esperar até o verso 32 por <em>to-morrow</em>. Em português, o “amanhã” chega um verso antes.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR"><p>Nos versos 3 e 4, onde tomar fôlego? Se a voz parar em “fino”, ouvimos a rima com “Destino”, mas o adjetivo fica à espera do substantivo. Se a voz correr, a rima pode escapar.</p>
@@ -793,6 +829,9 @@ E uma só amplidão de céu sem fim.</div></details>
   const explanation = book.querySelector('#explicacao .prose');
   const translation = explanation.querySelector('[lang="en"]');
   if (translation) explanation.prepend(translation);
+  const notes = book.querySelector('#notas .prose');
+  const englishNote = notes.querySelector('.english-note');
+  if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   book.querySelectorAll('.credit').forEach(el => {
     el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
@@ -1576,4 +1615,40 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
+<!-- revisao -->
+<a id="site-build" href="https://github.com/git-poetic/verse-control/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+// A newer push can reach main before its Pages build reaches this reader.
+(async function () {
+  const link = document.getElementById('site-build');
+  if (location.hostname !== 'git-poetic.github.io') return;
+
+  const published = Date.parse(document.lastModified);
+  if (!Number.isFinite(published)) return;
+  const key = 'verse-control:pages:' + published;
+  function show(sha) {
+    if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha)) return false;
+    link.href = 'https://github.com/git-poetic/verse-control/commit/' + sha;
+    link.textContent = 'main · ' + sha.slice(0, 8);
+    link.title = 'GitHub Pages · main · ' + sha;
+    return true;
+  }
+
+  try { if (show(sessionStorage.getItem(key))) return; } catch (_) {}
+  try {
+    const url = 'https://api.github.com/repos/git-poetic/verse-control/deployments' +
+      '?environment=github-pages&per_page=10';
+    const response = await fetch(url, { credentials:'omit', cache:'no-cache' });
+    if (!response.ok) return;
+    const builds = await response.json();
+    const build = builds.find(item => item.ref === 'main' &&
+      item.environment === 'github-pages' && Date.parse(item.created_at) <= published &&
+      published <= Date.parse(item.updated_at));
+    if (build && show(build.sha)) sessionStorage.setItem(key, build.sha);
+  } catch (_) {
+    // Offline or rate limited: keep the link to main rather than guessing a SHA.
+  }
+})();
+</script>
+<!-- /revisao -->
 </body></html>

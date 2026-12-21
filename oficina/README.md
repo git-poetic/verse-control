@@ -17,6 +17,16 @@ python3 oficina/montar.py --check
 
 O corpo de cada poema, o desenho da capa e as licenças das fontes são mantidos nos próprios HTML. Os trechos delimitados por `tema`, `paleta`, `oficina`, `estante` e `caderno` são gerados. As fontes comuns ficam em [tema.css](tema.css), [tema.js](tema.js), [leitura.css](leitura.css) e [leitura.js](leitura.js). A impressão usa as regras claras da edição original.
 
+## Versão do site
+
+Na capa e nos poemas, [revisao.js](revisao.js) consulta as publicações de `main` no ambiente `github-pages`. Compara a última modificação do HTML com o intervalo da publicação para evitar apontar uma página antiga para um commit que ainda não chegou ao site. Guarda o resultado na sessão por data do documento. Sem correspondência, fora do Pages ou sem acesso à API, fica o link para o histórico. O indicador não é impresso. A montagem atualiza o bloco `revisao` de cada página.
+
+## Notas da tradução
+
+Edite o `commentary.md` da pasta do poema. A montagem inclui as notas no HTML, ao lado de **Entender o poema**. O link `#notas` abre a seção. Não é preciso editar o HTML nem manter uma segunda cópia das notas.
+
+Use um título `#`, a linha de navegação iniciada por `[Original](original.md) · ` e uma linha em branco entre os blocos. A página usa sua própria navegação. [notas.py](notas.py) aceita subtítulos `##`, parágrafos, itálico, negrito, links, citações com `> ` em cada verso e tabelas com a primeira coluna como cabeçalho das linhas. Na interface inglesa, o parágrafo que começa com `*English note.*` ou `*Editorial note.*` aparece primeiro. Confira os links, em especial os de outras versões, depois de rodar a montagem.
+
 ## Uma estante por tema
 
 [catalogo.py](catalogo.py) lê duas tabelas em Markdown. Em [TEMAS.md](../TEMAS.md), cada linha gera um filtro e uma pista de leitura. Um tema reservado, sem poemas, oferece o formulário de sugestão. [temas.js](temas.js) e [temas.css](temas.css) cuidam da seleção e da aparência. O endereço pode ser compartilhado, por exemplo [#tema-aparencias](https://git-poetic.github.io/verse-control/#tema-aparencias). Para preservar os links, mantenha o nome do tema estável.

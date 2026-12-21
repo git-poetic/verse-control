@@ -7,6 +7,7 @@ import sys
 from urllib.parse import quote_plus
 from comparar import compare
 from catalogo import by_topic, catalog, credit_line, shelf
+from notas import commentary
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -238,6 +239,7 @@ def proposal(folder, book):
 
 def panel(folder, slug, book, tags, credits):
     title, reading = note(folder, 'explicacao/README.md')
+    notes_title, notes = commentary(read(folder / 'commentary.md'), folder, ROOT, GH, inline)
     pt, sep, en = reading.partition('<h4>In English</h4>')
     if sep:
         reading = f'<div lang="pt-BR">{pt}</div><div lang="en">{sep}{en}</div>'
@@ -295,7 +297,8 @@ def panel(folder, slug, book, tags, credits):
 {credit_line(book, credits, book['edition'], current=True)}
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
-<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 {contrast}
 <div id="voto" class="part">
@@ -318,11 +321,15 @@ def panel(folder, slug, book, tags, credits):
 </div>
 <details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> <small lang="pt-BR">{title}</small></summary>
 <div class="prose" lang="pt-BR">{reading}</div>
-<div class="actions"><a href="{issue}" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="{GH}/edit/main/{slug}/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+<div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="{issue}" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="{GH}/edit/main/{slug}/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">{notes_title}</small></summary>
+<div class="prose" lang="pt-BR">{notes}</div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="{ghfile}/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="{GH}/edit/main/{slug}/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
 <details class="part" id="nota"><summary><span data-en="Workshop score · {score.split(' · ')[-1]}">{score}</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
 <div class="prose" lang="pt-BR">{review}</div>
-<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="{ghfile}/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
 <details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
 <div class="prose" lang="pt-BR">{voice.strip()}</div>
@@ -362,7 +369,13 @@ def build(file, tags, credits, slug=None, book=None):
     else:
         html = section(html, 'estante', shelf(ROOT, BOOKS, tags, GH))
         css += '\n' + read(HERE / 'temas.css')
-    return section(html, 'oficina', css, css=True)
+    html = section(html, 'oficina', css, css=True)
+    if '<!-- revisao -->' not in html:
+        html = html.replace('</body>', '<!-- revisao -->\n<!-- /revisao -->\n</body>')
+    return section(html, 'revisao', f'''<a id="site-build" href="{GH}/commits/main/" title="GitHub Pages · main">main ↗</a>
+<script>
+{read(HERE / 'revisao.js')}
+</script>''')
 
 
 def main():
