@@ -2,6 +2,10 @@
 
 Leia o original e a tradução lado a lado. **Basta abrir o título.** Não é preciso baixar arquivos, criar conta ou conhecer o GitHub.
 
+**Trocar a tradução.** Acima do poema, escolha **V1**, **V2** ou outra versão. O original fica no lugar. Para compartilhar ou imprimir a leitura escolhida, copie o endereço do navegador ou use **Imprimir**. Experimente [a V4 de *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html?v=4). Trocar a leitura não registra voto. As estrelas avaliam a edição publicada. Para preferir outra, use **Qual versão você prefere?** na oficina.
+
+*Choose a version above the poem. The original stays in place. Copy the address or print to keep that reading. Switching versions does not cast a vote.*
+
 | Poema · Poem | Autor | Depois da leitura |
 |---|---|---|
 | [**Visão · Vision**](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html) | Júlio Salusse | [Comparar versões](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#voto) |

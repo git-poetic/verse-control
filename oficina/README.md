@@ -35,6 +35,9 @@ O endereço `#versoes-1-3-4-s` abre V1 e V3 na quarta estrofe com o original. Us
 
 ### Fontes e versões
 
+- [alternar.js](alternar.js) monta o seletor acima do poema a partir das leituras e dos rótulos bilíngues já presentes na página. A segunda coluna segue a escolha do leitor, inclusive ao imprimir. O endereço `?v=2` abre a V2. Uma versão ausente ou inválida abre a edição em destaque. A escolha é independente do comparador, das estrelas e do voto de preferência.
+- Para títulos diferentes, a montagem lê a primeira linha do Markdown de cada tradução. Leituras antigas sem arquivo próprio usam o título da edição em destaque. Confira também os recuos de Longfellow e os nomes das versões em telas estreitas.
+
 - A pasta `explicacao/` de cada poema contém um `README.md` para editar. A nota em `avaliacao.md` segue a [rubrica](../AVALIACAO.md). Use um título com #, parágrafos separados por linhas em branco e, se necessário, *itálico*, **negrito** e subtítulos com ##.
 - Termine cada ficha de avaliação com o título `## Declamabilidade` e uma sugestão concreta de leitura. A página mostra essa parte em `#voz`, separada da nota. Registre uma experiência real de declamação apenas se tiver sido feita e identificada como tal.
 - As versões completas são numeradas em ordem de registro. A primeira linha de uma leitura arquivada aponta para ela em `alternatives.md`. Para duas versões com a mesma abertura, dê a cada uma seu próprio arquivo em `versoes/`. O registro intermediário de *Vision* é uma transcrição de trabalho. Sua procedência está descrita nas [variantes](../julio-salusse/visao/alternatives.md).

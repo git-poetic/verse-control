@@ -138,11 +138,14 @@ def versions(folder, book):
     archive = read(folder / 'alternatives.md')
     for index, (name, source) in enumerate(book['versions'], 1):
         if source.endswith('.md'):
-            text = poem(read(folder / source))
+            markdown = read(folder / source)
+            title = markdown.splitlines()[0].removeprefix('# ')
+            text = poem(markdown)
         else:
+            title = ''
             start = archive.index('\n' + source) + 1
             text = '\n\n'.join(archive[start:].split('\n\n')[:n])
-        yield index, name, clean(text)
+        yield index, name, clean(text), title
 
 
 def proposal(folder, book):
@@ -199,7 +202,7 @@ def panel(folder, slug, book, tags, credits):
         'A nossa voz': 'Our voice',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
-                   f'V{i} · {escape(name)}</option>' for i, name, _ in editions)
+                   f'V{i} · {escape(name)}</option>' for i, name, _, _ in editions)
 
     def stars(field, pt, en):
         controls = []
@@ -264,6 +267,9 @@ def panel(folder, slug, book, tags, credits):
 </div>
 <script>
 {read(HERE / 'idioma.js')}
+</script>
+<script>
+{read(HERE / 'alternar.js')}
 </script>
 <script>
 {read(HERE / 'comparar.js')}

@@ -15,9 +15,9 @@
   book.lang = english ? 'en' : 'pt-BR';
   const change = document.getElementById('change-lang');
   change.hidden = false;
-  const dest = new URL(location.href);
-  dest.searchParams.set('lang', english ? 'pt' : 'en');
   function refresh() {
+    const dest = new URL(location.href);
+    dest.searchParams.set('lang', english ? 'pt' : 'en');
     dest.hash = location.hash || '#workshop';
     change.href = dest.href;
   }
