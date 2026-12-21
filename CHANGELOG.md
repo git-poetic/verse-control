@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Contraste
+
+[Contraste · Contrast](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html), de Padre Antônio Tomás, faz par com *Velho Tema*. As esperanças e os desenganos trocam de posição na marcha. [Mude só o último verso](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#versoes-1-3-0-d) para ouvir a diferença entre repetir o passo e completar a rima. A V2 experimenta outra cadência no soneto inteiro.
+
 ## 21 de dezembro de 2026 · Velho Tema
 
 [Velho Tema · An Old Theme](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html) abre a série sobre a desilusão. O que fazemos com a felicidade: nós a pomos ou a plantamos? [Compare os finais](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#versoes-1-3-0-d) das duas leituras rimadas ou experimente a V2, que termina com as palavras de uma conversa. A estante ganha o tema **Esperança**.

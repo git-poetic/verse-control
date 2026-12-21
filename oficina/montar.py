@@ -122,6 +122,19 @@ BOOKS = {
             'https://digital.bbm.usp.br/bitstream/bbm/5144/1/003930_COMPLETO.pdf#page=29',
         ),
     },
+    'padre-antonio-tomas/contraste': {
+        'title': 'Contraste', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('O mesmo passo', 'translation.md'),
+            ('Sem pressa de rimar', 'versoes/02.md'),
+            ('A cada dia', 'versoes/03.md'),
+        ],
+        'reference': (
+            'Outra leitura na Academia Cearense de Letras · p. 83 ↗',
+            'Another reading at the Academia Cearense de Letras · p. 83 ↗',
+            'https://www.academiacearensedeletras.org.br/revista/Colecao_Diversos/Poetas_Academia/ACL_Poetas_da_Academia_26_Antonio_Tomas_padre.pdf#page=2',
+        ),
+    },
 }
 
 
@@ -256,6 +269,8 @@ def panel(folder, slug, book, tags, credits):
         'O último passo': 'The last step',
         'Os frutos de ouro': 'Golden fruit', 'Onde estamos': 'Where we are',
         'Onde plantamos': 'Where we plant',
+        'O mesmo passo': 'The same step', 'Sem pressa de rimar': 'In no hurry to rhyme',
+        'A cada dia': 'Each day',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _, _ in editions)

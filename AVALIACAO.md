@@ -97,6 +97,15 @@ Para a rima, compare os sons a partir da última vogal tônica. As letras indica
 | Imagens | A alma exilada sonha com uma hora feliz que se adia para sempre. | A felicidade é uma árvore sonhada, carregada de frutos de ouro. |
 | Percurso | A expressão que abrange a vida inteira fecha os versos 1 e 8. | O verbo que designa o que fazemos com a felicidade passa do verso 13 ao 14, onde é negado. |
 
+### [Contraste · Padre Antônio Tomás](padre-antonio-tomas/contraste/avaliacao.md)
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Rimas | Dois quartetos ABBA ABBA com as mesmas rimas. | Tercetos BCB CBC. A rima do verso 3 volta nos versos 9, 11 e 13. |
+| Sentido | Só com a velhice percebemos a brevidade da vida e o quanto ela nos engana. | Esperanças e desenganos trocam de posição na marcha, sem que nenhum dos dois desapareça. |
+| Imagens | O verde da juventude e a estrada em flor. | Riso e canto acompanham a marcha ligeira e orgulhosa. |
+| Percurso | A velhice chega de súbito no verso 7. | Os versos 13 e 14 retomam, na mesma ordem, os dois movimentos dos versos 3 e 4, com os sujeitos trocados. |
+
 Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).
