@@ -88,6 +88,15 @@ Para a rima, compare os sons a partir da última vogal tônica. As letras indica
 | Imagens | A calúnia destila veneno e a terra que abriga o poeta alimenta ódio por ele. | Ele dorme feliz sobre o sorriso nos lábios de uma mulher. |
 | Percurso | A mesma expressão de capacidade abre os versos 9, 10 e 11. | Só no verso 14 o desprezo pelo restante do que os homens dão se torna um gesto dos pés. |
 
+### [Velho Tema · Vicente de Carvalho](vicente-de-carvalho/velho-tema/avaliacao.md)
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Rimas | Quartetos ABAB BABA. As mesmas duas rimas trocam de ordem. | Tercetos CDC DCD, alternando as duas rimas. |
+| Sentido | Só a esperança leve disfarça a pena de viver, e a vida se resume a uma grande esperança frustrada. | A felicidade existe e nos escapa porque nós mesmos a situamos onde não estamos. |
+| Imagens | A alma exilada sonha com uma hora feliz que se adia para sempre. | A felicidade é uma árvore sonhada, carregada de frutos de ouro. |
+| Percurso | A expressão que abrange a vida inteira fecha os versos 1 e 8. | O verbo que designa o que fazemos com a felicidade passa do verso 13 ao 14, onde é negado. |
+
 Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).

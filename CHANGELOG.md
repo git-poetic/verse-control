@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Velho Tema
+
+[Velho Tema · An Old Theme](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html) abre a série sobre a desilusão. O que fazemos com a felicidade: nós a pomos ou a plantamos? [Compare os finais](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#versoes-1-3-0-d) das duas leituras rimadas ou experimente a V2, que termina com as palavras de uma conversa. A estante ganha o tema **Esperança**.
+
 ## 21 de dezembro de 2026 · Créditos das traduções
 
 O [registro por versão](CREDITOS.md) identifica **6.3 Astra Pro** nas 21 traduções dos sete poemas novos e, em *Vision*, na revisão dos quatro versos de abertura da V4. O mantenedor confirmou o nome do modelo. O build ainda não foi identificado.

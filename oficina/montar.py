@@ -109,6 +109,19 @@ BOOKS = {
             'https://hemeroteca-pdf.bn.gov.br/097209/per097209_1941_00123.pdf#page=6',
         ),
     },
+    'vicente-de-carvalho/velho-tema': {
+        'title': 'Velho Tema', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('Os frutos de ouro', 'translation.md'),
+            ('Onde estamos', 'versoes/02.md'),
+            ('Onde plantamos', 'versoes/03.md'),
+        ],
+        'reference': (
+            'Ler em Poemas e canções · 1917 · PDF p. 29 ↗',
+            'Read in Poemas e canções · 1917 · PDF p. 29 ↗',
+            'https://digital.bbm.usp.br/bitstream/bbm/5144/1/003930_COMPLETO.pdf#page=29',
+        ),
+    },
 }
 
 
@@ -241,6 +254,8 @@ def panel(folder, slug, book, tags, credits):
         'O nome e o sorriso': 'The name and the smile',
         'A terra que me abriga': 'The earth that shelters me',
         'O último passo': 'The last step',
+        'Os frutos de ouro': 'Golden fruit', 'Onde estamos': 'Where we are',
+        'Onde plantamos': 'Where we plant',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _, _ in editions)
