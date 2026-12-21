@@ -1,6 +1,6 @@
 # Quem fez cada tradução
 
-[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes) · [Comparar *Sonnet* · Guimarães Passos](https://git-poetic.github.io/verse-control/guimaraes-passos/soneto/bilingual.html#versoes) · [Comparar *The Rebel*](https://git-poetic.github.io/verse-control/lucio-de-mendonca/o-rebelde/bilingual.html#versoes) · [Comparar *Sonnet* · Junqueira Freire](https://git-poetic.github.io/verse-control/junqueira-freire/soneto/bilingual.html#versoes) · [Comparar *An Old Theme*](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#versoes)
+[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes) · [Comparar *Sonnet* · Guimarães Passos](https://git-poetic.github.io/verse-control/guimaraes-passos/soneto/bilingual.html#versoes) · [Comparar *The Rebel*](https://git-poetic.github.io/verse-control/lucio-de-mendonca/o-rebelde/bilingual.html#versoes) · [Comparar *Sonnet* · Junqueira Freire](https://git-poetic.github.io/verse-control/junqueira-freire/soneto/bilingual.html#versoes) · [Comparar *An Old Theme*](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#versoes) · [Comparar *Contrast*](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#versoes)
 
 As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
 
@@ -36,10 +36,13 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Velho Tema | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Os frutos de ouro. Três ocorrências de “set”. |
 | Velho Tema | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Onde estamos. Nova leitura em verso sem rima regular. |
 | Velho Tema | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Onde plantamos. Quartetos da V1, novos tercetos com “plant”. |
+| Contraste | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O mesmo passo. “Brightest hopes” e “broken dreams” trocam de lugar. |
+| Contraste | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Sem pressa de rimar. Tradução integral em verso livre. |
+| Contraste | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A cada dia. A V1 com novo verso 14 para fechar a rima. |
 
 ## Como conferir
 
-Em **21 de dezembro de 2026**, o mantenedor confirmou **6.3 Astra Pro** para as três leituras de cada um dos oito poemas de *Cisnes* a *Velho Tema*. Em *Visão*, o crédito da V4 abrange só o novo quarteto. O modelo dos demais versos da V4 continua sem registro, como na V3.
+Em **21 de dezembro de 2026**, o mantenedor confirmou **6.3 Astra Pro** para as três leituras de cada um dos nove poemas de *Cisnes* a *Contraste*. Em *Visão*, o crédito da V4 abrange só o novo quarteto. O modelo dos demais versos da V4 continua sem registro, como na V3.
 
 O **build** continua em aberto. Para preenchê-lo, é preciso um identificador da compilação associado à resposta que produziu os versos. O nome exibido do modelo, por si só, não comprova o build.
 
@@ -55,6 +58,7 @@ O **build** continua em aberto. Para preenchê-lo, é preciso um identificador d
 - *O rebelde* de Lúcio de Mendonça — [três leituras](lucio-de-mendonca/o-rebelde/alternatives.md) e [fontes e notas](lucio-de-mendonca/o-rebelde/commentary.md).
 - *Soneto* de Junqueira Freire — [três leituras](junqueira-freire/soneto/alternatives.md) e [notas e fontes](junqueira-freire/soneto/commentary.md).
 - *Velho Tema* de Vicente de Carvalho — [três leituras](vicente-de-carvalho/velho-tema/alternatives.md) e [notas e fontes](vicente-de-carvalho/velho-tema/commentary.md).
+- *Contraste* de Padre Antônio Tomás — [três leituras](padre-antonio-tomas/contraste/alternatives.md) e [notas e fontes](padre-antonio-tomas/contraste/commentary.md).
 
 “Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 
