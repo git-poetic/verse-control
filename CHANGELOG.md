@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · O rebelde
+
+Lúcio de Mendonça estreia o tema Rebeldia e encontra os *Cisnes* de Salusse em Mar. As [três leituras](lucio-de-mendonca/o-rebelde/alternatives.md) traduzem a palhoça que dorme e o cão fiel. As [notas](lucio-de-mendonca/o-rebelde/commentary.md) mostram outras formas do último terceto, inclusive a que circulou em *A Semana* em 1886.
+
 ## 21 de dezembro de 2026 · Soneto
 
 Guimarães Passos chega à estante em Amor e Idealização. Em [três leituras](guimaraes-passos/soneto/alternatives.md), o amante sobe ao céu para ver o chão de onde saiu. As duas primeiras mantêm os quartetos e mudam a voz dos tercetos. A terceira abre mão da rima e deixa em aberto o que tornaria a amada diferente de todas as outras.

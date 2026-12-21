@@ -70,6 +70,15 @@ Para a rima, compare os sons a partir da última vogal tônica. As letras indica
 | Imagens | A imagem dela numa nuvem de ouro e a asa encantada da paixão. | A mesma loucura dos olhos é lúcida e os deixa cegos. |
 | Percurso | “Na terra” volta no verso 8, depois de situar o amante no 1. | O mesmo substantivo nomeia a ventura sonhada ao longe no 13 e a que está perto no 14. |
 
+### [O rebelde · Lúcio de Mendonça](lucio-de-mendonca/o-rebelde/avaliacao.md)
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Rimas | ABBA BAAB. As duas rimas invertem os papéis no segundo quarteto. | CCD EED. A rima liga o último verso de cada terceto. |
+| Sentido | O homem reconhece no mar insone outro rebelde. | Ele odeia os reis e toma para si o poder de excomungar os padres. |
+| Imagens | A onda é comparada a um tigre e o dedo a uma garra. | A própria palhoça torta dorme sem rezas, sob a guarda de um enorme cão fiel. |
+| Percurso | O cachimbo surge no verso 8 como seu único amor na terra. | O cão aparece no verso 13 e só no 14 se revela que ele é o mar. |
+
 Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).
