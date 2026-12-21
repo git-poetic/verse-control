@@ -19,13 +19,13 @@ def catalog(root, books):
     folders = {slug.split('/')[-1]: slug for slug in books}
     if len(folders) != len(books):
         raise ValueError('Escolha nomes de pasta distintos para os poemas')
-    for pt, en, names, hint in rows(root / 'TEMAS.md', 4):
+    for pt, en, names, hint, prompt in rows(root / 'TEMAS.md', 5):
         token = normalize('NFKD', pt).encode('ascii', 'ignore').decode().lower()
         key = re.sub('[^a-z0-9]+', '-', token).strip('-')
         names = [] if names == '—' else [name.strip() for name in names.split(',')]
         if not key or key in tags or not set(names) <= folders.keys() or len(set(names)) != len(names):
             raise ValueError(f'TEMAS.md: confira o tema e as pastas de {pt}')
-        tags[key] = (pt, en, hint, [folders[name] for name in names])
+        tags[key] = (pt, en, (hint, prompt), [folders[name] for name in names])
 
     for poem, version, credit, model, build, source in rows(root / 'CREDITOS.md', 6):
         key = poem, version
@@ -40,7 +40,9 @@ def catalog(root, books):
 
 
 def by_topic(tags, slug, prefix=''):
-    links = [f'<a href="{prefix}#tema-{key}" title="{escape(en)}">{escape(pt)}</a>'
+    # The cover switches languages; keep the English tooltip on the reading pages.
+    label = 'title' if prefix else 'data-en'
+    links = [f'<a href="{prefix}#tema-{key}" {label}="{escape(en)}">{escape(pt)}</a>'
              for key, (pt, en, _, paths) in tags.items() if slug in paths]
     if not links:
         raise ValueError(f'TEMAS.md: falta classificar {slug}')
@@ -70,16 +72,17 @@ def roman(n):
 
 
 def shelf(root, books, tags, gh):
-    active = ['<a href="#temas" aria-current="true">Todos</a>']
+    active = ['<a href="#temas" aria-current="true" data-en="All">Todos</a>']
     reserve, clues, entries = [], [], []
-    for key, (pt, en, hint, paths) in tags.items():
+    for key, (pt, en, (hint, prompt), paths) in tags.items():
         if paths:
-            active.append(f'<a href="#tema-{key}" title="{escape(en)}">{escape(pt)}</a>')
-            clues.append(f'<div data-topic="{key}" hidden><strong>{escape(pt)}</strong> · '
-                         f'<i lang="en">{escape(en)}</i><p>{escape(hint)}</p></div>')
+            active.append(f'<a href="#tema-{key}" data-en="{escape(en)}">{escape(pt)}</a>')
+            clues.append(f'<div data-topic="{key}" hidden>'
+                         f'<strong data-en="{escape(en)}">{escape(pt)}</strong>'
+                         f'<p data-en="{escape(prompt)}">{escape(hint)}</p></div>')
         else:
             url = f'{gh}/issues/new?template=poem.yml&amp;topic={quote_plus(pt)}'
-            reserve.append(f'<a href="{url}" title="{escape(en)}">{escape(pt)}</a>')
+            reserve.append(f'<a href="{url}" data-en="{escape(en)}">{escape(pt)}</a>')
 
     for i, (slug, book) in enumerate(books.items(), 1):
         folder = root / slug
@@ -92,19 +95,30 @@ def shelf(root, books, tags, gh):
         translated = escape(translation.removeprefix('# '))
         source_lang = 'pt-BR' if book['lang'] == 'en' else 'en'
         path = f'{slug}/bilingual.html'
+        count = len(book['versions'])
+        compare = ''
+        if count > 1:
+            compare = (f'<a class="compare" href="{path}#versoes" aria-labelledby="compare-{i} title-{i}">'
+                       f'<span id="compare-{i}" data-en="Compare {count} versions">'
+                       f'Comparar {count} versões</span></a>')
         keys = ' '.join(key for key, (_, _, _, names) in tags.items() if slug in names)
         entries.append(f'''<article data-topics="{keys}">
 <span class="n" aria-hidden="true">{roman(i)}</span>
 <div><p class="author">{author}</p>
-<h2><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
+<h2 id="title-{i}"><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
 {by_topic(tags, slug)}</div>
-<a class="read" href="{path}" aria-label="Ler {title} · Read {translated}">Ler · <i lang="en">Read</i> <span aria-hidden="true">→</span></a>
+<div class="shelf-actions">
+<a class="read" href="{path}" aria-labelledby="read-{i} title-{i}"><span id="read-{i}" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
+{compare}
+</div>
 </article>''')
     invitation = ''
     if reserve:
-        invitation = '<p class="reserve">Sugira um poema sobre ' + ' ou '.join(reserve) + '.</p>'
-    return f'''<nav id="temas" aria-label="Explorar por tema · Browse by theme">
-<div class="topic-title">Temas <i lang="en">· Themes</i></div>
+        choices = ' <span data-en="or">ou</span> '.join(reserve)
+        invitation = ('<p class="reserve"><span data-en="Suggest a poem about">'
+                      f'Sugira um poema sobre</span> {choices}.</p>')
+    return f'''<nav id="temas" aria-labelledby="topic-title">
+<div class="topic-title" id="topic-title" data-en="Themes">Temas</div>
 <div class="choices">{' '.join(active)}</div>
 <noscript>Os temas estão junto aos títulos. Ative o JavaScript para filtrar a estante.</noscript>
 <div id="clues" aria-live="polite">{''.join(clues)}</div>

@@ -5,17 +5,23 @@
   const gh = 'https://github.com/git-poetic/verse-control';
   const api = 'https://api.github.com/repos/git-poetic/verse-control/';
   const byId = id => document.getElementById(id);
+  const english = document.documentElement.dataset.lang === 'en';
+  const label = (pt, en) => english ? en : pt;
   const form = byId('ballot');
   const favourite = form.elements.favourite;
   const valid = Array.from(favourite.options).slice(1).map(option => option.value);
   const fields = ['poem', 'translation', 'favourite'];
   const key = 'verse-control:ballot:' + folder + ':' + edition;
+  // The public vote format stays the same in either interface language.
   const voteTitle = 'Voto · ' + title;
   const signature = 'Verse Control · ' + folder;
 
   // Native details stay usable when scripting is disabled.
+  function panelFor(hash) {
+    return byId(hash.startsWith('#versoes-') ? 'versoes' : hash.slice(1));
+  }
   function reveal() {
-    const panel = byId(location.hash.slice(1));
+    const panel = panelFor(location.hash);
     if (panel && book.contains(panel) && panel.tagName === 'DETAILS') {
       panel.open = true;
       panel.scrollIntoView();
@@ -23,18 +29,9 @@
   }
   window.addEventListener('hashchange', reveal);
   book.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
-    const target = byId(a.hash.slice(1));
+    const target = panelFor(a.hash);
     if (target && target.tagName === 'DETAILS') target.open = true;
   }));
-  book.querySelectorAll('.pick').forEach(select => {
-    function display() {
-      select.closest('div').querySelectorAll('[data-version]').forEach(lines => {
-        lines.hidden = lines.dataset.version !== select.value;
-      });
-    }
-    select.addEventListener('change', display);
-    display();
-  });
 
   function getChoices() {
     const result = {};
@@ -57,9 +54,12 @@
     try {
       if (chosen) localStorage.setItem(key, JSON.stringify(values));
       else localStorage.removeItem(key);
-      byId('local').textContent = chosen ? 'Seleção salva neste navegador.' : 'Seleção local apagada.';
+      byId('local').textContent = chosen
+        ? label('Seleção salva neste navegador.', 'Selection saved in this browser.')
+        : label('Seleção local apagada.', 'Local selection cleared.');
     } catch (_) {
-      byId('local').textContent = 'Não foi possível salvar neste aparelho. Você ainda pode publicar o voto.';
+      byId('local').textContent = label('Não foi possível salvar neste aparelho. Você ainda pode publicar o voto.',
+        'Could not save your selection on this device. You can still publish your vote.');
     }
   }
   try {
@@ -115,14 +115,17 @@
     }
     for (const field of ['poem', 'translation']) {
       const set = scores(field);
-      const mean = set.length && (set.reduce((a,b) => a+b, 0) / set.length).toFixed(1).replace('.', ',');
+      const mean = set.length && (set.reduce((a,b) => a+b, 0) / set.length).toFixed(1).replace('.', label(',', '.'));
+      const votes = set.length === 1 ? label('voto público', 'public vote') : label('votos públicos', 'public votes');
       byId('average-' + field).textContent = set.length
-        ? mean + ' de 5 · ' + set.length + (set.length === 1 ? ' voto público' : ' votos públicos')
-        : 'Sem votos públicos';
+        ? mean + label(' de 5 · ', ' out of 5 · ') + set.length + ' ' + votes
+        : label('Sem votos públicos', 'No public votes');
     }
     const choices = scores('favourite');
-    byId('counts').textContent = !choices.length ? 'Ainda não há favoritas na votação pública.'
-      : 'Votos por versão · ' + valid.map(id => 'V' + id + ' — ' + choices.filter(n => n === Number(id)).length).join('   /   ');
+    byId('counts').textContent = !choices.length
+      ? label('Ainda não há favoritas na votação pública.', 'No one has voted for a favourite yet.')
+      : label('Votos por versão · ', 'Votes per version · ') +
+        valid.map(id => 'V' + id + ' — ' + choices.filter(n => n === Number(id)).length).join('   /   ');
   }
 
   // GitHub provides only public data here. Untrusted text never becomes HTML.
@@ -187,13 +190,16 @@
     }
     return body;
   }
+  function proposalLabel(number) {
+    return label('Em discussão · Proposta nº ', 'Under discussion · Proposal #') + number;
+  }
   function showPR(pr, files) {
     const path = '/pull/' + pr.number;
     const card = node('div', '', 'proposal');
-    card.append(node('div', 'Em discussão · Proposta nº ' + pr.number, 'eyebrow'), node('h3', pr.title));
+    card.append(node('div', proposalLabel(pr.number), 'eyebrow'), node('h3', pr.title));
     if (pr.body) card.append(description(pr.body));
     const diff = node('details', '', 'diff');
-    diff.append(node('summary', 'Ver as mudanças · Diff'));
+    diff.append(node('summary', label('Ver as mudanças', 'View changes')));
     for (const file of files) {
       if (!file.filename.endsWith('.md') || !file.patch) continue;
       diff.append(node('h4', file.filename.slice(folder.length + 1)));
@@ -205,9 +211,9 @@
       }
       diff.append(patch);
     }
-    diff.append(link('Todos os arquivos no GitHub ↗', path + '/files'));
+    diff.append(link(label('Todos os arquivos no GitHub ↗', 'All files on GitHub ↗'), path + '/files'));
     const actions = node('div', '', 'actions');
-    actions.append(link('Comentar a proposta ↗', path));
+    actions.append(link(label('Comentar a proposta ↗', 'Comment on this proposal ↗'), path));
     card.append(diff, actions);
     byId('live-proposals').append(card);
   }
@@ -224,7 +230,7 @@
       snap.hidden = !same;
       if (same) {
         count++;
-        byId('snapshot-label').textContent = 'Em discussão · Proposta nº ' + known.number;
+        byId('snapshot-label').textContent = proposalLabel(known.number);
       }
     }
     for (const pr of pulls) {
@@ -236,22 +242,24 @@
         showPR(pr, files);
       }
     }
-    status.textContent = count ? '' : 'Nenhuma revisão em aberto para este poema. ';
-    if (!count) status.append(link('Sugerir uma leitura ↗', '/issues/new?template=verse.yml&where=' + encodeURIComponent(title)));
+    status.textContent = count ? '' : label('Nenhuma revisão em aberto para este poema. ', 'No open proposals for this poem. ');
+    if (!count) status.append(link(label('Sugerir uma leitura ↗', 'Suggest a reading ↗'),
+      '/issues/new?template=verse.yml&where=' + encodeURIComponent(title)));
   }
 
   async function loadVotes() {
     try {
       tally(await list('issues?state=all'));
     } catch (_) {
-      byId('counts').textContent = 'Contagem pública indisponível. Sua seleção continua local.';
+      byId('counts').textContent = label('Contagem pública indisponível. Sua seleção continua local.',
+        'Public results are unavailable. Your selection remains local.');
     }
   }
   if (location.protocol === 'https:' || location.protocol === 'http:') {
     loadVotes();
     proposals().catch(() => {
-      byId('pr-status').textContent = 'Não foi possível atualizar as propostas. ';
-      byId('pr-status').append(link('Consultar o GitHub ↗', '/pulls'));
+      byId('pr-status').textContent = label('Não foi possível atualizar as propostas. ', 'Could not refresh the proposals. ');
+      byId('pr-status').append(link(label('Consultar o GitHub ↗', 'View on GitHub ↗'), '/pulls'));
     });
     window.addEventListener('focus', () => {
       if (form.dataset.refresh) {
@@ -261,6 +269,7 @@
     });
     form.addEventListener('submit', () => { form.dataset.refresh = 'yes'; });
   } else {
-    byId('counts').textContent = 'Abra a edição online para ver a contagem pública.';
+    byId('counts').textContent = label('Abra a edição online para ver a contagem pública.',
+      'Open the online edition to see the public results.');
   }
 })();

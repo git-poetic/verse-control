@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · A estante em dois idiomas
+
+O [PR nº 3](https://github.com/git-poetic/verse-control/pull/3) publicou a V1 de *Swans*. A capa ganhou a escolha entre português e inglês e um atalho para comparar traduções. Em cada poema, o leitor pode escolher uma estrofe, ver as palavras que mudam, consultar o original e compartilhar a comparação. O [novo formulário](https://github.com/git-poetic/verse-control/issues/new?template=translation.yml) aceita traduções humanas, assistidas ou geradas por IA, de um verso ao poema inteiro.
+
 ## 21 de dezembro de 2026 · Cisnes
 
 Três leituras inglesas do soneto de Júlio Salusse. A [primeira](julio-salusse/cisnes/translation.md) conserva as rimas. Nas [outras duas](julio-salusse/cisnes/alternatives.md), a voz experimenta outros ritmos e outra relação com a palavra “saudade”. A ficha de [declamabilidade](julio-salusse/cisnes/avaliacao.md#declamabilidade) começa na passagem de um verso ao outro. A estante ganha o primeiro poema de **Amor** e o tema **Saudade**.

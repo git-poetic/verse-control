@@ -25,6 +25,16 @@ Em [CREDITOS.md](../CREDITOS.md), use o título do original e o número permanen
 
 ## Cada leitura no seu lugar
 
+Para cada novo poema, proponha como destaque a tradução que recomenda e explique essa escolha. As demais ficam acessíveis para a discussão. Não é preciso esperar uma votação prévia. A escolha pode mudar depois, preservando textos e créditos.
+
+Os seletores de idioma e de cores são independentes. [temas.js](temas.js) controla a capa e [idioma.js](idioma.js) aplica a preferência à oficina. Os dois usam `verse-control:lang` com `pt` ou `en`. Para enviar a capa em inglês, use [a edição EN](https://git-poetic.github.io/verse-control/?lang=en). Em `TEMAS.md`, escreva as pistas nas duas línguas. Ao criar um novo rótulo de versão em `montar.py`, acrescente a tradução em `names`.
+
+[comparar.py](comparar.py) inclui os textos e créditos no HTML e oferece os textos completos sem JavaScript. [comparar.js](comparar.js) e [comparar.css](comparar.css) alinham as leituras pela posição na estrofe. O destaque compara palavras e pontuação, inclusive maiúsculas. Não identifica equivalências de sentido nem rastreia palavras deslocadas para outro verso. Quando as estrofes têm extensões diferentes, o original aparece em bloco.
+
+O endereço `#versoes-1-3-4-s` abre V1 e V3 na quarta estrofe com o original. Use zero para o poema inteiro. O sufixo é opcional, na ordem `s` para mostrar o original, `d` para só as diferenças e `p` para suprimir o destaque. O link não contém votos. O [formulário de tradução](../.github/ISSUE_TEMPLATE/translation.yml) recebe o título e o trecho de referência. Uma sugestão começa como conversa pública, sem substituir o texto em destaque.
+
+### Fontes e versões
+
 - A pasta `explicacao/` de cada poema contém um `README.md` para editar. A nota em `avaliacao.md` segue a [rubrica](../AVALIACAO.md). Use um título com #, parágrafos separados por linhas em branco e, se necessário, *itálico*, **negrito** e subtítulos com ##.
 - Termine cada ficha de avaliação com o título `## Declamabilidade` e uma sugestão concreta de leitura. A página mostra essa parte em `#voz`, separada da nota. Registre uma experiência real de declamação apenas se tiver sido feita e identificada como tal.
 - As versões completas são numeradas em ordem de registro. A primeira linha de uma leitura arquivada aponta para ela em `alternatives.md`. Para duas versões com a mesma abertura, dê a cada uma seu próprio arquivo em `versoes/`. O registro intermediário de *Vision* é uma transcrição de trabalho. Sua procedência está descrita nas [variantes](../julio-salusse/visao/alternatives.md).

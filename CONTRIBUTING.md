@@ -1,6 +1,6 @@
 # Como participar · How to contribute
 
-[Voltar aos poemas](https://git-poetic.github.io/verse-control/) · [Sugerir um verso ou uma crítica](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml) · [Sugerir outro poema](https://github.com/git-poetic/verse-control/issues/new?template=poem.yml)
+[Voltar aos poemas](https://git-poetic.github.io/verse-control/) · [Comentar um verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml) · [Propor uma tradução](https://github.com/git-poetic/verse-control/issues/new?template=translation.yml) · [Sugerir outro poema](https://github.com/git-poetic/verse-control/issues/new?template=poem.yml)
 
 ## Basta uma palavra
 
@@ -11,6 +11,14 @@ Pode escrever em português ou inglês. Abra um dos formulários acima, entre no
 Gosto pessoal também vale. Se quiser propor uma leitura de todo o poema, indique “explicação” no campo do verso. Se encontrou um erro de transcrição, cite a fonte. Para indicar um poema novo, bastam título e autor. Um link para a obra ajuda.
 
 Se leu em voz alta, conte em que palavra respirou e se a rima chegou a quem ouviu. Uma quebra de verso pode dar impulso à frase ou pedir ensaio. Os dois casos interessam. Para sugerir um [tema](TEMAS.md), aponte um verso que ajude a enxergá-lo.
+
+## Quero propor minha tradução
+
+No [formulário de tradução](https://github.com/git-poetic/verse-control/issues/new?template=translation.yml), cole um verso, uma estrofe ou o poema inteiro. Se partiu de uma das versões, indique qual e, se quiser, conte o que mudou ao ler em voz alta. Também pode começar diretamente do original.
+
+Indique se a tradução é humana, assistida por IA ou gerada por IA. Use o nome ou pseudônimo que deseja nos créditos. Se usou IA, informe a ferramenta, o modelo e o build que puder identificar. Confira a [licença](LICENSE.md) e publique a proposta. A oficina pode discutir a tradução ali mesmo, sem que você precise editar arquivos.
+
+A escolha da edição é **revisável**. Podemos passar a destacar outra versão ou criar uma nova a partir das sugestões. Cada tradução incorporada à coleção conserva o próprio número e os créditos. Os votos orientam a escolha.
 
 ## Como o voto entra na conta
 
@@ -49,6 +57,10 @@ Indique os créditos desejados e eventual assistência de IA. Confirme que pode 
 
 ## English
 
-Use either form above to comment on a line or suggest a poem. You can rate the original and translation separately and pick a favourite version on the reading page. Confirm the pre-filled GitHub issue to make your vote public. Only the latest valid vote per account and item counts, including votes in closed issues.
+[Comment on a line](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml), [offer a translation](https://github.com/git-poetic/verse-control/issues/new?template=translation.yml) or [suggest a poem](https://github.com/git-poetic/verse-control/issues/new?template=poem.yml). Sign in to GitHub and submit the form to open a public discussion. No file editing is needed.
+
+One line, a stanza or a complete translation is welcome. Mention the version you started from, if any. Tell us how to credit you and whether the work is human, AI-assisted or AI-generated. Include the tool, model and build if known. The featured translation can change as readers respond. Every version added to the collection keeps its number and credits.
+
+You can rate the original and translation separately and pick a favourite version on the reading page. Confirm the pre-filled GitHub issue to make your vote public. Only the latest valid vote per account and item counts, including votes in closed issues. Votes guide the editorial choice.
 
 For edits, open one pull request per decision. Preserve the old reading, show what changes and explain the trade-off. Cite sources, give credit and disclose AI assistance. Submit only material you can share under the [project licences](LICENSE.md). The human maintainer decides whether to publish editorial changes.

@@ -1,6 +1,6 @@
 # Quem fez cada tradução
 
-[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes)
+[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes)
 
 As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
 

@@ -1,0 +1,78 @@
+@media screen {
+  /* The book plate of The Builders has its own rules for verse spans. */
+  #workshop span { display:inline; white-space:normal; padding:0; text-indent:0 }
+  #workshop .eyebrow a { text-transform:none; letter-spacing:.015em; font-size:15px }
+  #workshop .selectors, #workshop .pair-header, #workshop .verse-row {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-column-gap:2rem;
+  }
+  #workshop .selectors { margin-bottom:1em }
+  #workshop .selectors label, #workshop .passage { font-size:16px }
+  #workshop .selectors select { margin:.35em 0 .5em; font-size:17px; background:var(--wash) }
+  #workshop .selectors .attribution > summary { font-size:15px; color:var(--muted); margin:0 }
+  #workshop .attribution .credit { margin:.6em 0 0 }
+  #workshop .passage, #workshop .compare-info, #workshop .filters {
+    display:flex; flex-wrap:wrap; align-items:center;
+  }
+  #workshop .passage { justify-content:flex-start; padding:.5em 0; border-block:1px solid var(--ridge) }
+  #workshop .passage select { margin:.28em .8em; padding:.45em; width:auto }
+  #workshop .filters { margin-left:auto }
+  #workshop .filters label { padding:.55em 0; cursor:pointer }
+  #workshop .filters label + label { margin-left:1.1em }
+  #workshop .filters input { margin:0 .3em 0 0; width:16px; height:16px; vertical-align:-.14em; accent-color:var(--muted); cursor:pointer }
+  #workshop .compare-info { color:var(--muted); font-size:16px; justify-content:space-between; padding:.8em 0 .5em }
+  #workshop #share { font-size:15px; padding:.45em .78em }
+  #workshop #manual-copy { color:var(--text); background:var(--wash); width:100%; padding:.6em; font-size:16px; border:1px solid var(--rule) }
+  #workshop #share-message:not(:empty) { margin:.4em 0 .65em }
+  #workshop .pair-header { position:relative; margin:1em 0 .5em; border-bottom:1px solid var(--ridge); padding-bottom:.48em }
+  #workshop .stanza-name, #workshop .head-id, #workshop .version-id, #workshop .verse-number {
+    font-size:14px; letter-spacing:.045em; color:var(--muted)
+  }
+  #workshop .stanza-name { position:absolute; right:0; top:0 }
+  #workshop .verse-row { position:relative; padding:.23em 0; line-height:1.42; font-size:clamp(16px,1.7vw,18px) }
+  #workshop .verse-number { position:absolute; top:.43em; right:calc(100% + 9px); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+  #workshop .version-id { display:none }
+  #workshop .wording { white-space:pre-wrap }
+  #workshop .source { color:var(--muted); grid-column:1/-1; font-style:italic; margin:.35em 0 .25em; font-size:.96em }
+  #workshop .verse-row:hover { background:var(--wash) }
+  #workshop mark {
+    color:inherit; background:#e6a56628; border-bottom:1px solid var(--accent);
+    box-decoration-break:clone; -webkit-box-decoration-break:clone
+  }
+  #workshop .side-1 mark { background:#56b2b42c; border-color:var(--hatch) }
+  #workshop .side-0.head-id, #workshop .side-0 .version-id { color:var(--accent) }
+  #workshop .side-1.head-id, #workshop .side-1 .version-id { color:var(--text) }
+  #workshop #compare .actions { padding-top:.8em; border-top:1px solid var(--ridge) }
+  #workshop #compare + #archive + .references { margin-top:.25em; font-size:15px }
+  #workshop #archive details { margin:1em 0 }
+}
+@media screen and (max-width:990px) {
+  #workshop .filters { margin:0; width:100% }
+}
+@media screen and (max-width:850px) {
+  #workshop .selectors { grid-column-gap:.75em }
+  #workshop .selectors select { font-size:16px; padding:.55em .32em }
+  #workshop .pair-header { display:block }
+  #workshop .stanza-name { position:static }
+  #workshop .head-id { display:none }
+  #workshop .verse-row { display:block; padding:.55em 0; border-bottom:1px solid var(--ridge) }
+  #workshop .verse { display:grid; grid-template-columns:1.65em 1fr; align-items:baseline }
+  #workshop .verse + .verse { margin-top:.5em }
+  #workshop .version-id { display:block; font-size:14px; letter-spacing:0 }
+  #workshop .verse-number { top:.75em; left:0; right:auto }
+  #workshop .source { padding-left:1.75em; margin:0 0 .4em }
+  #workshop .verse-row:not(.with-source) .verse-number { position:static; text-align:left; margin-bottom:.2em }
+  #workshop .compare-info { font-size:15px }
+  #workshop #share { margin:.25em 0 }
+}
+@media screen and (max-width:650px) {
+  #workshop .selectors { display:block }
+  #workshop .selectors > div { position:relative }
+  #workshop .attribution { margin-bottom:.5em }
+  #workshop .selectors .attribution > summary { position:absolute; right:0; top:0 }
+  #workshop .filters { display:grid; grid-template-columns:1fr 1fr; grid-gap:.1em .65em; font-size:15px }
+  #workshop .filters label, #workshop .filters label + label { display:flex; align-items:center; margin:0; line-height:1.23 }
+  #workshop .filters input { flex-shrink:0; margin-right:.45em }
+  #workshop #share { font-size:14px; padding:.55em }
+  #workshop .verse-row { font-size:16.5px }
+  #workshop .compare-info { align-items:baseline }
+}

@@ -18,4 +18,51 @@
   window.addEventListener('hashchange', update);
   window.addEventListener('pageshow', update);
   update();
+
+  // Wait for the footer, which follows the generated shelf.
+  document.addEventListener('DOMContentLoaded', function () {
+    const key = 'verse-control:lang';
+    const group = document.getElementById('language');
+    const buttons = group.querySelectorAll('button');
+    const palette = document.getElementById('theme');
+    const colours = { dark: 'Night', light: 'Paper', tinta: 'Ink', aurora: 'Dawn' };
+    for (const option of palette.options) option.dataset.en = colours[option.value];
+    const labels = document.querySelectorAll('[data-en]');
+    labels.forEach(el => { el.dataset.pt = el.textContent; });
+
+    function apply(lang) {
+      const english = lang === 'en';
+      document.documentElement.lang = english ? 'en' : 'pt-BR';
+      labels.forEach(el => { el.textContent = el.dataset[lang]; });
+      group.setAttribute('aria-label', english ? 'Language' : 'Idioma');
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === lang)));
+      palette.title = english ? 'Colour scheme' : 'Cores da página';
+      palette.setAttribute('aria-label', palette.title);
+    }
+    function save(lang) {
+      try { localStorage.setItem(key, lang); } catch (_) {}
+    }
+    function restore() {
+      const query = new URLSearchParams(location.search).get('lang');
+      if (query === 'pt' || query === 'en') {
+        apply(query);
+        save(query);
+        return;
+      }
+      let lang;
+      try { lang = localStorage.getItem(key); } catch (_) {}
+      apply(lang === 'en' ? 'en' : 'pt');
+    }
+    buttons.forEach(button => button.addEventListener('click', function () {
+      apply(button.value);
+      save(button.value);
+      const url = new URL(location.href);
+      url.searchParams.set('lang', button.value);
+      try { history.replaceState(history.state, '', url); } catch (_) {}
+    }));
+    restore();
+    group.hidden = false;
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    window.addEventListener('popstate', restore);
+  });
 })();

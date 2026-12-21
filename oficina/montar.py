@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import quote_plus
+from comparar import compare
 from catalogo import by_topic, catalog, credit_line, shelf
 
 HERE = Path(__file__).resolve().parent
@@ -132,92 +133,99 @@ def proposal(folder, book):
 <h3>{escape(question)}</h3>
 <div class="pair">{''.join(columns)}</div>
 <div class="prose">{prose(notes)}</div>
-<details class="diff"><summary>Ver as mudanças verso a verso · Diff</summary>
+<details class="diff"><summary data-en="See changes line by line">Ver as mudanças verso a verso</summary>
 <div class="patch" lang="{book['lang']}">{''.join(changes)}</div>
-<a href="{url}/changes/{sha}">Ver todos os arquivos desta revisão no GitHub ↗</a></details>
-<div class="actions"><a href="#versoes">Ler as versões completas ↓</a><a href="#voto">Votar na favorita ↓</a><a href="{url}">Comentar a proposta nº {number} ↗</a></div>
+<a href="{url}/changes/{sha}" data-en="All changes on GitHub ↗">Ver todos os arquivos desta revisão no GitHub ↗</a></details>
+<div class="actions"><a href="#versoes" data-en="Compare the versions ↑">Comparar as versões ↑</a><a href="#voto" data-en="Vote for a favourite ↑">Votar na favorita ↑</a><a href="{url}" data-en="Comment on proposal #{number} ↗">Comentar a proposta nº {number} ↗</a></div>
 </div>'''
 
 
 def panel(folder, slug, book, tags, credits):
     title, reading = note(folder, 'explicacao/README.md')
+    pt, sep, en = reading.partition('<h4>In English</h4>')
+    if sep:
+        reading = f'<div lang="pt-BR">{pt}</div><div lang="en">{sep}{en}</div>'
     score, review = note(folder, 'avaliacao.md')
     review, separator, voice = review.partition('<h4>Declamabilidade</h4>')
     if not separator or not voice.strip():
         raise ValueError(f'{slug}/avaliacao.md: falta a seção ## Declamabilidade')
     editions = list(versions(folder, book))
-    opts = ''.join(f'<option value="{i}">{i} · {escape(name)}</option>' for i, name, _ in editions)
-
-    def column(side, initial):
-        picked = opts.replace(f'value="{initial}"', f'value="{initial}" selected')
-        blocks = []
-        for i, name, verse in editions:
-            hidden = '' if i == initial else ' hidden'
-            blocks.append(f'<div data-version="{i}"{hidden}>{credit_line(book, credits, i)}'
-                          f'<div class="lines" lang="{book["lang"]}">{escape(verse)}</div></div>')
-        return f'''<div><label>Leitura {side}<select class="pick">{picked}</select></label>
-{''.join(blocks)}</div>'''
+    names = {
+        'Primeira tradução': 'First translation', 'Registro intermediário': 'Earlier draft',
+        'Edição publicada': 'Published edition', 'Candidata · Sweep past': 'Proposal · Sweep past',
+        'O soneto · Rimas': 'Sonnet · Rhymed', 'A voz · Sem rima': 'Voice · Unrhymed',
+        'A intimidade · Verso livre': 'Intimacy · Free verse',
+    }
+    opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
+                   f'V{i} · {escape(name)}</option>' for i, name, _ in editions)
 
     def stars(field, pt, en):
         controls = []
         for n in range(1, 6):
             controls.append(f'<label><input type="radio" name="{field}" value="{n}" aria-label="{n} de 5"><b aria-hidden="true"></b></label>')
-        return f'''<fieldset><legend>{pt}<small lang="en">{en}</small></legend>
+        return f'''<fieldset><legend data-en="{en}">{pt}</legend>
 <div class="stars">{''.join(controls)}</div><output id="average-{field}"></output></fieldset>'''
 
     ghfile = f'{GH}/blob/main/{slug}'
     issue = f'{GH}/issues/new?template=verse.yml&amp;where={quote_plus(book["title"])}'
-    return f'''<div id="workshop" role="region" aria-label="Oficina · Workshop" data-folder="{slug}" data-edition="{book['edition']}" data-title="{escape(book['title'])}">
-<div class="eyebrow">Oficina de leitura <em>✦</em> Workshop</div>
+    offer = (f'{GH}/issues/new?template=translation.yml&amp;poem={quote_plus(book["title"])}'
+             f'&amp;title={quote_plus("Tradução · " + book["title"])}')
+    contrast = compare(editions, book, clean(poem(read(folder / 'original.md'))), credits, issue, offer,
+                       f'{ghfile}/alternatives.md', f'{GH}/blob/main/CREDITOS.md')
+    return f'''<div id="workshop" role="region" aria-labelledby="work-title" data-folder="{slug}" data-edition="{book['edition']}" data-title="{escape(book['title'])}">
+<div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
+<em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
 {by_topic(tags, slug, '../../index.html')}
 {credit_line(book, credits, book['edition'], current=True)}
-<nav aria-label="Participar" class="jump">
-<a href="#propostas">Propostas</a><a href="#versoes">Versões</a><a href="#voto">Avaliar</a>
-<a href="#explicacao">Entender o poema</a><a href="#voz">Ler em voz alta</a><a href="#conversar">Sugerir</a></nav>
-<div id="propostas" class="part">
-<div id="live-proposals"></div>
-{proposal(folder, book)}
-<div id="pr-status" class="fine" role="status">Consulte também as <a href="{GH}/pulls">propostas no GitHub ↗</a></div>
-</div>
-<details id="versoes" class="part">
-<summary>Comparar traduções <small>{len(editions)} versões · Compare versions</small></summary>
-<p>Escolha duas versões e leia em voz alta. Qual delas soa melhor?</p>
-<div class="pair versions">{column('A', book['edition'])}{column('B', len(editions) if book['edition'] != len(editions) else 1)}</div>
-<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="{ghfile}/alternatives.md">História das versões ↗</a><a href="{GH}/blob/main/CREDITOS.md">Créditos e modelos ↗</a></div>
-</details>
+<nav aria-labelledby="work-title" class="jump">
+<a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
+{contrast}
 <div id="voto" class="part">
-<h3>Sua leitura</h3>
+<h3 data-en="Your reading">Sua leitura</h3>
 <form id="ballot" hidden>
-<div class="pair marks">{stars('poem', 'Avaliar o poema', 'Rate this poem')}{stars('translation', 'Avaliar a tradução publicada', 'Rate this translation')}</div>
-<label class="favourite">Qual versão você prefere? <small lang="en">Your favourite</small>
-<select name="favourite"><option value="">Sem preferência</option>{opts}</select></label>
+<div class="pair marks">{stars('poem', 'Avaliar o poema', 'Rate the poem')}{stars('translation', 'Avaliar a tradução publicada · V' + str(book['edition']), 'Rate the featured translation · V' + str(book['edition']))}</div>
+<label class="favourite"><span data-en="Which version do you prefer?">Qual versão você prefere?</span>
+<select name="favourite"><option value="" data-en="No preference">Sem preferência</option>{opts}</select></label>
 <div class="fine" id="counts" aria-live="polite"></div>
-<p class="fine" id="local" role="status">As escolhas ficam neste navegador.</p>
-<div class="actions"><button type="submit" disabled>Publicar no GitHub ↗</button><button type="reset" class="clear">Limpar seleção local</button></div>
-<p class="fine">O voto só entra na contagem pública quando você confirma o envio no GitHub com sua conta. Vale a última escolha por item. <a href="{GH}/blob/main/CONTRIBUTING.md">Como funciona</a></p>
+<p class="fine" id="local" role="status" data-en="Your choices stay in this browser.">As escolhas ficam neste navegador.</p>
+<div class="actions"><button type="submit" disabled data-en="Publish on GitHub ↗">Publicar no GitHub ↗</button><button type="reset" class="clear" data-en="Clear local choices">Limpar seleção local</button></div>
+<p class="fine"><span data-en="Your vote counts only after you submit the form on GitHub. The latest vote per item counts.">O voto só entra na contagem pública quando você confirma o envio no GitHub com sua conta. Vale a última escolha por item.</span> <a href="{GH}/blob/main/CONTRIBUTING.md" data-en="How voting works">Como funciona</a></p>
 </form>
 <noscript>Para dar estrelas, ative o JavaScript. Você também pode enviar sua opinião pelo link abaixo.</noscript>
 </div>
-<details class="part" id="explicacao"><summary>Entender o poema <small>{title}</small></summary>
-<div class="prose">{reading}</div>
-<div class="actions"><a href="{issue}">Propor outra leitura ↗</a><a href="{GH}/edit/main/{slug}/explicacao/README.md">Editar explicação ↗</a></div>
+<div id="propostas" class="part">
+<div id="live-proposals"></div>
+{proposal(folder, book)}
+<div id="pr-status" class="fine" role="status"><a href="{GH}/pulls" data-en="View proposals on GitHub ↗">Consultar propostas no GitHub ↗</a></div>
+</div>
+<details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> <small lang="pt-BR">{title}</small></summary>
+<div class="prose" lang="pt-BR">{reading}</div>
+<div class="actions"><a href="{issue}" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="{GH}/edit/main/{slug}/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
 </details>
-<details class="part" id="nota"><summary>{score} <small>O que a tradução preserva</small></summary>
-<div class="prose">{review}</div>
-<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="{ghfile}/commentary.md">Notas da tradução ↗</a><a href="#voz">Experimentar em voz alta ↓</a></div>
+<details class="part" id="nota"><summary><span data-en="Workshop score · {score.split(' · ')[-1]}">{score}</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
+<div class="prose" lang="pt-BR">{review}</div>
+<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="{ghfile}/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
-<details class="part" id="voz"><summary>Declamabilidade <small>Em voz alta · Reading aloud</small></summary>
-<div class="prose">{voice.strip()}</div>
-<p class="fine">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
-<div class="actions"><a href="{issue}&amp;title={quote_plus('Em voz alta · ' + book['title'])}">Contar como soou ↗</a><a href="{GH}/blob/main/AVALIACAO.md#declamabilidade">Como experimentar ↗</a></div>
+<details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
+<div class="prose" lang="pt-BR">{voice.strip()}</div>
+<p class="fine" data-en="This exercise does not affect the score or ratings.">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
+<div class="actions"><a href="{issue}&amp;title={quote_plus('Em voz alta · ' + book['title'])}" data-en="Tell us how it sounded ↗">Contar como soou ↗</a><a href="{GH}/blob/main/AVALIACAO.md#declamabilidade" data-en="How to try it ↗">Como experimentar ↗</a></div>
 </details>
 <div class="part" id="conversar">
-<h3>O que você mudaria?</h3>
-<p>Vale apontar um verso que soou estranho, sugerir uma palavra ou escolher o próximo poema. Os formulários são públicos e aceitam português ou inglês.</p>
-<div class="actions"><a href="{issue}">Criticar ou sugerir um verso ↗</a><a href="{GH}/issues/new?template=poem.yml">Sugerir um poema ↗</a></div>
+<h3 data-en="What would you change?">O que você mudaria?</h3>
+<p data-en="Send a line or a full translation. Give credit and mention any use of AI. You can review your proposal before posting it publicly on GitHub.">Pode ser um verso ou uma tradução inteira. Indique os créditos e conte se usou IA. Antes de publicar a proposta no GitHub, você poderá conferir o texto.</p>
+<div class="actions"><a href="{issue}" data-en="Discuss a line ↗">Comentar um verso ↗</a><a href="{offer}" data-en="Offer a translation ↗">Propor tradução ↗</a><a href="{GH}/issues/new?template=poem.yml" data-en="Suggest a poem ↗">Sugerir um poema ↗</a></div>
 </div>
-<div class="actions end"><a href="../../index.html">‹ Todos os poemas</a><a href="{GH}#readme">Guia do leitor ↗</a><a href="#top">Voltar ao poema ↑</a></div>
+<div class="actions end"><a href="../../index.html" data-en="‹ All poems">‹ Todos os poemas</a><a href="{GH}#readme" data-en="Reader’s guide ↗">Guia do leitor ↗</a><a href="#top" data-en="Back to the poem ↑">Voltar ao poema ↑</a></div>
 </div>
+<script>
+{read(HERE / 'idioma.js')}
+</script>
+<script>
+{read(HERE / 'comparar.js')}
+</script>
 <script>
 {read(HERE / 'leitura.js')}
 </script>'''
@@ -231,7 +239,7 @@ def build(file, tags, credits, slug=None, book=None):
     if book:
         verify_plate(file.parent, html)
         html = section(html, 'caderno', panel(file.parent, slug, book, tags, credits))
-        css += '\n' + read(HERE / 'leitura.css')
+        css += '\n' + read(HERE / 'leitura.css') + '\n' + read(HERE / 'comparar.css')
     else:
         html = section(html, 'estante', shelf(ROOT, BOOKS, tags, GH))
         css += '\n' + read(HERE / 'temas.css')

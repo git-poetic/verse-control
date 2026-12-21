@@ -362,6 +362,84 @@ footer svg{width:5em}
   #workshop .stars b { font-size:33px }
 }
 @media screen and (max-width:365px) { .reader .work-link { display:none } }
+@media screen {
+  /* The book plate of The Builders has its own rules for verse spans. */
+  #workshop span { display:inline; white-space:normal; padding:0; text-indent:0 }
+  #workshop .eyebrow a { text-transform:none; letter-spacing:.015em; font-size:15px }
+  #workshop .selectors, #workshop .pair-header, #workshop .verse-row {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-column-gap:2rem;
+  }
+  #workshop .selectors { margin-bottom:1em }
+  #workshop .selectors label, #workshop .passage { font-size:16px }
+  #workshop .selectors select { margin:.35em 0 .5em; font-size:17px; background:var(--wash) }
+  #workshop .selectors .attribution > summary { font-size:15px; color:var(--muted); margin:0 }
+  #workshop .attribution .credit { margin:.6em 0 0 }
+  #workshop .passage, #workshop .compare-info, #workshop .filters {
+    display:flex; flex-wrap:wrap; align-items:center;
+  }
+  #workshop .passage { justify-content:flex-start; padding:.5em 0; border-block:1px solid var(--ridge) }
+  #workshop .passage select { margin:.28em .8em; padding:.45em; width:auto }
+  #workshop .filters { margin-left:auto }
+  #workshop .filters label { padding:.55em 0; cursor:pointer }
+  #workshop .filters label + label { margin-left:1.1em }
+  #workshop .filters input { margin:0 .3em 0 0; width:16px; height:16px; vertical-align:-.14em; accent-color:var(--muted); cursor:pointer }
+  #workshop .compare-info { color:var(--muted); font-size:16px; justify-content:space-between; padding:.8em 0 .5em }
+  #workshop #share { font-size:15px; padding:.45em .78em }
+  #workshop #manual-copy { color:var(--text); background:var(--wash); width:100%; padding:.6em; font-size:16px; border:1px solid var(--rule) }
+  #workshop #share-message:not(:empty) { margin:.4em 0 .65em }
+  #workshop .pair-header { position:relative; margin:1em 0 .5em; border-bottom:1px solid var(--ridge); padding-bottom:.48em }
+  #workshop .stanza-name, #workshop .head-id, #workshop .version-id, #workshop .verse-number {
+    font-size:14px; letter-spacing:.045em; color:var(--muted)
+  }
+  #workshop .stanza-name { position:absolute; right:0; top:0 }
+  #workshop .verse-row { position:relative; padding:.23em 0; line-height:1.42; font-size:clamp(16px,1.7vw,18px) }
+  #workshop .verse-number { position:absolute; top:.43em; right:calc(100% + 9px); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+  #workshop .version-id { display:none }
+  #workshop .wording { white-space:pre-wrap }
+  #workshop .source { color:var(--muted); grid-column:1/-1; font-style:italic; margin:.35em 0 .25em; font-size:.96em }
+  #workshop .verse-row:hover { background:var(--wash) }
+  #workshop mark {
+    color:inherit; background:#e6a56628; border-bottom:1px solid var(--accent);
+    box-decoration-break:clone; -webkit-box-decoration-break:clone
+  }
+  #workshop .side-1 mark { background:#56b2b42c; border-color:var(--hatch) }
+  #workshop .side-0.head-id, #workshop .side-0 .version-id { color:var(--accent) }
+  #workshop .side-1.head-id, #workshop .side-1 .version-id { color:var(--text) }
+  #workshop #compare .actions { padding-top:.8em; border-top:1px solid var(--ridge) }
+  #workshop #compare + #archive + .references { margin-top:.25em; font-size:15px }
+  #workshop #archive details { margin:1em 0 }
+}
+@media screen and (max-width:990px) {
+  #workshop .filters { margin:0; width:100% }
+}
+@media screen and (max-width:850px) {
+  #workshop .selectors { grid-column-gap:.75em }
+  #workshop .selectors select { font-size:16px; padding:.55em .32em }
+  #workshop .pair-header { display:block }
+  #workshop .stanza-name { position:static }
+  #workshop .head-id { display:none }
+  #workshop .verse-row { display:block; padding:.55em 0; border-bottom:1px solid var(--ridge) }
+  #workshop .verse { display:grid; grid-template-columns:1.65em 1fr; align-items:baseline }
+  #workshop .verse + .verse { margin-top:.5em }
+  #workshop .version-id { display:block; font-size:14px; letter-spacing:0 }
+  #workshop .verse-number { top:.75em; left:0; right:auto }
+  #workshop .source { padding-left:1.75em; margin:0 0 .4em }
+  #workshop .verse-row:not(.with-source) .verse-number { position:static; text-align:left; margin-bottom:.2em }
+  #workshop .compare-info { font-size:15px }
+  #workshop #share { margin:.25em 0 }
+}
+@media screen and (max-width:650px) {
+  #workshop .selectors { display:block }
+  #workshop .selectors > div { position:relative }
+  #workshop .attribution { margin-bottom:.5em }
+  #workshop .selectors .attribution > summary { position:absolute; right:0; top:0 }
+  #workshop .filters { display:grid; grid-template-columns:1fr 1fr; grid-gap:.1em .65em; font-size:15px }
+  #workshop .filters label, #workshop .filters label + label { display:flex; align-items:center; margin:0; line-height:1.23 }
+  #workshop .filters input { flex-shrink:0; margin-right:.45em }
+  #workshop #share { font-size:14px; padding:.55em }
+  #workshop .verse-row { font-size:16.5px }
+  #workshop .compare-info { align-items:baseline }
+}
 /* /oficina */
 </style>
 </head><body>
@@ -414,23 +492,90 @@ footer svg{width:5em}
 <path d="M20 0v23h40V0M23 0v21m4-21v21m4-21v21m4-21v21m3-21v21m4-21v21m3-21v21m4-21v21m4-21v21m4-21v21M17 24h46v3H17zM16 28q-6 4 0 6h48q6-2 0-6zM16 34q6 3-2 6h52q-8-3-2-6M13 41q-10 3-1 8h56q9-5-1-8zM10 44h60M5 50h70v6H5z"/>
 </svg></div></article><footer><svg viewBox="0 0 150 18" aria-hidden="true" stroke="currentColor" fill="none"><path d="M1 9h54m40 0h54M75 1l8 8-8 8-8-8zM57 9l5-3 5 3-5 3zM83 9l5-3 5 3-5 3z"/><path d="M75 5l4 4-4 4-4-4z" fill="currentColor"/></svg></footer></main>
 <!-- caderno -->
-<div id="workshop" role="region" aria-label="Oficina · Workshop" data-folder="henry-wadsworth-longfellow/the-builders" data-edition="2" data-title="The Builders">
-<div class="eyebrow">Oficina de leitura <em>✦</em> Workshop</div>
+<div id="workshop" role="region" aria-labelledby="work-title" data-folder="henry-wadsworth-longfellow/the-builders" data-edition="2" data-title="The Builders">
+<div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
+<em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
 <div class="topics"><a href="../../index.html#tema-aparencias" title="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-arte" title="Art">Arte</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-tempo" title="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-trabalho" title="Work">Trabalho</a></div>
 <div class="credit">Tradução publicada · V2 · ChatGPT · Modelo e build não registrados</div>
-<nav aria-label="Participar" class="jump">
-<a href="#propostas">Propostas</a><a href="#versoes">Versões</a><a href="#voto">Avaliar</a>
-<a href="#explicacao">Entender o poema</a><a href="#voz">Ler em voz alta</a><a href="#conversar">Sugerir</a></nav>
-<div id="propostas" class="part">
-<div id="live-proposals"></div>
-
-<div id="pr-status" class="fine" role="status">Consulte também as <a href="https://github.com/git-poetic/verse-control/pulls">propostas no GitHub ↗</a></div>
+<nav aria-labelledby="work-title" class="jump">
+<a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
+<details id="versoes" class="part" open>
+<summary><span data-en="Compare translations">Comparar traduções</span>
+<small data-en="2 versions · V2 featured">2 versões · V2 em destaque</small></summary>
+<div id="compare" hidden>
+<div class="selectors">
+<div><label><span data-en="First reading">Primeira leitura</span><select class="pick"></select></label></div>
+<div><label><span data-en="Second reading">Segunda leitura</span><select class="pick"></select></label></div>
 </div>
-<details id="versoes" class="part">
-<summary>Comparar traduções <small>2 versões · Compare versions</small></summary>
-<p>Escolha duas versões e leia em voz alta. Qual delas soa melhor?</p>
-<div class="pair versions"><div><label>Leitura A<select class="pick"><option value="1">1 · Primeira tradução</option><option value="2" selected>2 · Edição publicada</option></select></label>
-<div data-version="1" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
+<div class="passage">
+<label for="stanza" data-en="Passage">Trecho</label>
+<select id="stanza"></select>
+<div class="filters">
+<label><input type="checkbox" id="highlight" checked> <span data-en="Highlight changes">Destacar mudanças</span></label>
+<label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
+<label><input type="checkbox" id="show-source"> <span data-en="Show original">Ver original</span></label>
+</div></div>
+<div class="compare-info"><div id="comparison-status" role="status"></div>
+<button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
+<div class="fine" id="share-message" role="status"></div>
+<input id="manual-copy" type="text" readonly aria-label="Link" hidden>
+<div id="parallel"></div>
+<div class="actions">
+<a href="#voto" data-en="Choose a favourite ↓">Escolher favorita ↓</a>
+<a id="discuss" href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders" data-en="Discuss this reading ↗">Comentar a leitura ↗</a>
+<a id="offer" href="https://github.com/git-poetic/verse-control/issues/new?template=translation.yml&amp;poem=The+Builders&amp;title=Tradu%C3%A7%C3%A3o+%C2%B7+The+Builders" data-en="Offer a translation ↗">Propor tradução ↗</a>
+</div>
+</div>
+<div id="archive">
+<div id="source-lines" class="lines" lang="en" hidden>All are architects of Fate,
+Working in these walls of Time;
+Some with massive deeds and great,
+Some with ornaments of rhyme.
+
+Nothing useless is, or low;
+Each thing in its place is best;
+And what seems but idle show
+Strengthens and supports the rest.
+
+For the structure that we raise,
+Time is with materials filled;
+Our to-days and yesterdays
+Are the blocks with which we build.
+
+Truly shape and fashion these;
+Leave no yawning gaps between;
+Think not, because no man sees,
+Such things will remain unseen.
+
+In the elder days of Art,
+Builders wrought with greatest care
+Each minute and unseen part;
+For the Gods see everywhere.
+
+Let us do our work as well,
+Both the unseen and the seen;
+Make the house, where Gods may dwell,
+Beautiful, entire, and clean.
+
+Else our lives are incomplete,
+Standing in these walls of Time,
+Broken stairways, where the feet
+Stumble as they seek to climb.
+
+Build to-day, then, strong and sure,
+With a firm and ample base;
+And ascending and secure
+Shall to-morrow find its place.
+
+Thus alone can we attain
+To those turrets, where the eye
+Sees the world as one vast plain,
+And one boundless reach of sky.</div>
+<details data-version="1">
+<summary>V1 · Primeira tradução</summary><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”.</small></div>
+<div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 A trabalhar nas muralhas do Tempo;
 Uns, com feitos maciços e grandiosos;
 Outros, com os ornamentos da rima.
@@ -473,7 +618,10 @@ Mais alto, bem assente na estrutura.
 Somente assim alcançaremos as torres
 De onde o olhar descortina o mundo:
 Uma única e vasta planície,
-E uma só amplidão de céu sem fim.</div></div><div data-version="2"><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
+E uma só amplidão de céu sem fim.</div></details>
+<details data-version="2">
+<summary>V2 · Edição publicada</summary><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</small></div>
+<div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 E as muralhas do Tempo vamos erguendo:
 Uns, com feitos de vulto; outros, com o fino
 Rendilhado que a rima vai tecendo.
@@ -516,143 +664,335 @@ Sobre ele encontrará o seu lugar.
 Só assim, do alto das torres, se descerra
 Ao nosso olhar, de um a outro confim,
 Uma planície imensa — toda a Terra —
-E uma só amplidão de céu sem fim.</div></div></div><div><label>Leitura B<select class="pick"><option value="1" selected>1 · Primeira tradução</option><option value="2">2 · Edição publicada</option></select></label>
-<div data-version="1"><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
-A trabalhar nas muralhas do Tempo;
-Uns, com feitos maciços e grandiosos;
-Outros, com os ornamentos da rima.
-
-Nada é inútil, nada é de somenos;
-Cada coisa é melhor em seu lugar;
-E o que parece apenas vão ornato
-Fortalece e sustenta tudo o mais.
-
-Para a obra que erguemos, traz o Tempo
-Toda a matéria que lhe dá feição;
-Os nossos dias de hoje e os de ontem
-São os blocos de nossa construção.
-
-Talhai-os bem, dai-lhes a forma justa;
-Não deixeis entre eles vãos abertos;
-Não julgueis que, porque ninguém os vê,
-Tais descuidos ficarão encobertos.
-
-Nos tempos idos da Arte, os construtores
-Lavravam com esmero cada parte,
-Por mais pequena e oculta que ela fosse:
-Pois nada escapa ao olhar dos Deuses.
-
-Façamos nossa obra com igual esmero,
-No que se vê e no que não se vê;
-Façamos bela, inteira e limpa a casa
-Onde os Deuses possam habitar.
-
-Senão, ficam incompletas nossas vidas,
-Erguidas nas muralhas deste Tempo:
-Escadas em ruínas, onde os pés
-Tropeçam quando buscam ascender.
-
-Erguei, pois, hoje, com vigor e aprumo,
-Sobre uma base ampla e segura;
-E o amanhã encontrará o seu lugar,
-Mais alto, bem assente na estrutura.
-
-Somente assim alcançaremos as torres
-De onde o olhar descortina o mundo:
-Uma única e vasta planície,
-E uma só amplidão de céu sem fim.</div></div><div data-version="2" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
-E as muralhas do Tempo vamos erguendo:
-Uns, com feitos de vulto; outros, com o fino
-Rendilhado que a rima vai tecendo.
-
-Nada é vão, nada é de menor valia;
-Cada coisa é melhor em seu lugar.
-O enfeite que supérfluo parecia
-Sustenta o que só vinha embelezar.
-
-O Tempo é nossa pródiga pedreira:
-O dia que passou e o de hoje são
-Os blocos que, fileira por fileira,
-Vão dando corpo à nossa construção.
-
-Talhai-os bem. Disponde-os lado a lado,
-Sem deixar entre os blocos vãos abertos.
-Não julgueis, por ninguém ter reparado,
-Que hão de ficar os erros encobertos.
-
-Com que desvelo a mão do construtor,
-Nos tempos em que florescia a Arte,
-Lavrava o mais oculto pormenor!
-Os Deuses tudo veem em toda parte.
-
-Que o mesmo zelo a nossa mão dedique
-À face oculta e à que o sol revela;
-E que a casa dos Deuses se edifique
-Inteira, limpa e, em cada pedra, bela!
-
-Senão, nos muros deste Tempo, a vida
-É uma escada ainda por concluir:
-Aqui, um vão; ali, pedra partida;
-E os pés tropeçam ao tentar subir.
-
-Assentai hoje, em base ampla e segura,
-O degrau que vos cabe levantar;
-E o dia de amanhã, ganhando altura,
-Sobre ele encontrará o seu lugar.
-
-Só assim, do alto das torres, se descerra
-Ao nosso olhar, de um a outro confim,
-Uma planície imensa — toda a Terra —
-E uma só amplidão de céu sem fim.</div></div></div></div>
-<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/alternatives.md">História das versões ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos e modelos ↗</a></div>
+E uma só amplidão de céu sem fim.</div></details>
+</div>
+<div class="actions references">
+<a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/alternatives.md" data-en="Version history ↗">História das versões ↗</a>
+<a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md" data-en="Credits and models ↗">Créditos e modelos ↗</a>
+</div>
 </details>
 <div id="voto" class="part">
-<h3>Sua leitura</h3>
+<h3 data-en="Your reading">Sua leitura</h3>
 <form id="ballot" hidden>
-<div class="pair marks"><fieldset><legend>Avaliar o poema<small lang="en">Rate this poem</small></legend>
-<div class="stars"><label><input type="radio" name="poem" value="1" aria-label="1 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="2" aria-label="2 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="3" aria-label="3 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="4" aria-label="4 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="5" aria-label="5 de 5"><b aria-hidden="true"></b></label></div><output id="average-poem"></output></fieldset><fieldset><legend>Avaliar a tradução publicada<small lang="en">Rate this translation</small></legend>
+<div class="pair marks"><fieldset><legend data-en="Rate the poem">Avaliar o poema</legend>
+<div class="stars"><label><input type="radio" name="poem" value="1" aria-label="1 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="2" aria-label="2 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="3" aria-label="3 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="4" aria-label="4 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="5" aria-label="5 de 5"><b aria-hidden="true"></b></label></div><output id="average-poem"></output></fieldset><fieldset><legend data-en="Rate the featured translation · V2">Avaliar a tradução publicada · V2</legend>
 <div class="stars"><label><input type="radio" name="translation" value="1" aria-label="1 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="2" aria-label="2 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="3" aria-label="3 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="4" aria-label="4 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="5" aria-label="5 de 5"><b aria-hidden="true"></b></label></div><output id="average-translation"></output></fieldset></div>
-<label class="favourite">Qual versão você prefere? <small lang="en">Your favourite</small>
-<select name="favourite"><option value="">Sem preferência</option><option value="1">1 · Primeira tradução</option><option value="2">2 · Edição publicada</option></select></label>
+<label class="favourite"><span data-en="Which version do you prefer?">Qual versão você prefere?</span>
+<select name="favourite"><option value="" data-en="No preference">Sem preferência</option><option value="1" data-en="V1 · First translation">V1 · Primeira tradução</option><option value="2" data-en="V2 · Published edition">V2 · Edição publicada</option></select></label>
 <div class="fine" id="counts" aria-live="polite"></div>
-<p class="fine" id="local" role="status">As escolhas ficam neste navegador.</p>
-<div class="actions"><button type="submit" disabled>Publicar no GitHub ↗</button><button type="reset" class="clear">Limpar seleção local</button></div>
-<p class="fine">O voto só entra na contagem pública quando você confirma o envio no GitHub com sua conta. Vale a última escolha por item. <a href="https://github.com/git-poetic/verse-control/blob/main/CONTRIBUTING.md">Como funciona</a></p>
+<p class="fine" id="local" role="status" data-en="Your choices stay in this browser.">As escolhas ficam neste navegador.</p>
+<div class="actions"><button type="submit" disabled data-en="Publish on GitHub ↗">Publicar no GitHub ↗</button><button type="reset" class="clear" data-en="Clear local choices">Limpar seleção local</button></div>
+<p class="fine"><span data-en="Your vote counts only after you submit the form on GitHub. The latest vote per item counts.">O voto só entra na contagem pública quando você confirma o envio no GitHub com sua conta. Vale a última escolha por item.</span> <a href="https://github.com/git-poetic/verse-control/blob/main/CONTRIBUTING.md" data-en="How voting works">Como funciona</a></p>
 </form>
 <noscript>Para dar estrelas, ative o JavaScript. Você também pode enviar sua opinião pelo link abaixo.</noscript>
 </div>
-<details class="part" id="explicacao"><summary>Entender o poema <small>O que os pés descobrem</small></summary>
-<div class="prose"><p>Quem vai saber se uma pedra ficou mal assentada, lá onde ninguém olha? A primeira resposta de Longfellow vem do alto. “Os Deuses tudo veem em toda parte.” Duas estrofes depois, vem outra, bem rente ao chão. O pé que tropeça descobre o que escapou aos olhos.</p>
+<div id="propostas" class="part">
+<div id="live-proposals"></div>
+
+<div id="pr-status" class="fine" role="status"><a href="https://github.com/git-poetic/verse-control/pulls" data-en="View proposals on GitHub ↗">Consultar propostas no GitHub ↗</a></div>
+</div>
+<details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> <small lang="pt-BR">O que os pés descobrem</small></summary>
+<div class="prose" lang="pt-BR"><div lang="pt-BR"><p>Quem vai saber se uma pedra ficou mal assentada, lá onde ninguém olha? A primeira resposta de Longfellow vem do alto. “Os Deuses tudo veem em toda parte.” Duas estrofes depois, vem outra, bem rente ao chão. O pé que tropeça descobre o que escapou aos olhos.</p>
 <p>Somos, a um só tempo, os pedreiros e os que hão de subir a escada. Se os blocos são os dias, um cuidado que tivemos ontem pode sustentar hoje o peso do nosso corpo.</p>
 <p>Vale reparar no que acontece ao olhar. Passamos quase todo o poema debruçados sobre a obra, atentos até à face escondida de uma pedra. Quando enfim erguemos a cabeça, do alto da torre, cabe a Terra inteira na vista.</p>
-<h4>In English</h4>
+</div><div lang="en"><h4>In English</h4>
 <p>Who will ever notice a gap in the stonework? Longfellow gives two answers. The gods see everything. Two stanzas later, a foot stumbles. We have to climb the very stairs we build.</p>
-<p>For much of the poem we have been bending over the work, looking closely at the smallest hidden detail. When at last we look up from the turrets, the whole world comes into view.</p></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/henry-wadsworth-longfellow/the-builders/explicacao/README.md">Editar explicação ↗</a></div>
+<p>For much of the poem we have been bending over the work, looking closely at the smallest hidden detail. When at last we look up from the turrets, the whole world comes into view.</p></div></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/henry-wadsworth-longfellow/the-builders/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
 </details>
-<details class="part" id="nota"><summary>Nota da oficina · 8/10 <small>O que a tradução preserva</small></summary>
-<div class="prose"><p><em>Os Construtores</em>, edição de 18 de dezembro de 2026. Autoavaliação com assistência de IA.</p>
+<details class="part" id="nota"><summary><span data-en="Workshop score · 8/10">Nota da oficina · 8/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
+<div class="prose" lang="pt-BR"><p><em>Os Construtores</em>, edição de 18 de dezembro de 2026. Autoavaliação com assistência de IA.</p>
 <p><strong>Forma · 2/2.</strong> Os dois textos têm 36 versos, distribuídos em nove quadras.</p>
 <p><strong>Rimas · 2/2.</strong> A primeira quadra alterna “Destino” com “fino” e “erguendo” com “tecendo”. A última entrelaça “descerra” e “Terra”, “confim” e “fim”. Ambas mantêm ABAB.</p>
 <p><strong>Sentido · 1/2.</strong> No verso 2, trabalhamos dentro das muralhas do Tempo em inglês. Em português, nós as erguemos. Já nos versos 7 e 8, o enfeite conserva a função de sustentar o que embeleza.</p>
 <p><strong>Imagens · 2/2.</strong> A pedra partida e os pés que tropeçam recompõem a escada em ruínas nos versos 26 a 28. Do alto, toda a Terra cabe em uma planície no verso 35.</p>
 <p><strong>Percurso · 1/2.</strong> “Talhai-os” dá a primeira ordem no verso 13, como no original. Na oitava quadra, o inglês faz esperar até o verso 32 por <em>to-morrow</em>. Em português, o “amanhã” chega um verso antes.</p>
 </div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/commentary.md">Notas da tradução ↗</a><a href="#voz">Experimentar em voz alta ↓</a></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
-<details class="part" id="voz"><summary>Declamabilidade <small>Em voz alta · Reading aloud</small></summary>
-<div class="prose"><p>Nos versos 3 e 4, onde tomar fôlego? Se a voz parar em “fino”, ouvimos a rima com “Destino”, mas o adjetivo fica à espera do substantivo. Se a voz correr, a rima pode escapar.</p>
+<details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
+<div class="prose" lang="pt-BR"><p>Nos versos 3 e 4, onde tomar fôlego? Se a voz parar em “fino”, ouvimos a rima com “Destino”, mas o adjetivo fica à espera do substantivo. Se a voz correr, a rima pode escapar.</p>
 <p>Experimente respirar no ponto e vírgula depois de “vulto”. Diga “outros, com o fino / Rendilhado” de um só fôlego, demorando um instante na sílaba “fi”. Ainda se ouve “Destino” em “fino”?</p></div>
-<p class="fine">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders&amp;title=Em+voz+alta+%C2%B7+The+Builders">Contar como soou ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md#declamabilidade">Como experimentar ↗</a></div>
+<p class="fine" data-en="This exercise does not affect the score or ratings.">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders&amp;title=Em+voz+alta+%C2%B7+The+Builders" data-en="Tell us how it sounded ↗">Contar como soou ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md#declamabilidade" data-en="How to try it ↗">Como experimentar ↗</a></div>
 </details>
 <div class="part" id="conversar">
-<h3>O que você mudaria?</h3>
-<p>Vale apontar um verso que soou estranho, sugerir uma palavra ou escolher o próximo poema. Os formulários são públicos e aceitam português ou inglês.</p>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders">Criticar ou sugerir um verso ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml">Sugerir um poema ↗</a></div>
+<h3 data-en="What would you change?">O que você mudaria?</h3>
+<p data-en="Send a line or a full translation. Give credit and mention any use of AI. You can review your proposal before posting it publicly on GitHub.">Pode ser um verso ou uma tradução inteira. Indique os créditos e conte se usou IA. Antes de publicar a proposta no GitHub, você poderá conferir o texto.</p>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders" data-en="Discuss a line ↗">Comentar um verso ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=translation.yml&amp;poem=The+Builders&amp;title=Tradu%C3%A7%C3%A3o+%C2%B7+The+Builders" data-en="Offer a translation ↗">Propor tradução ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml" data-en="Suggest a poem ↗">Sugerir um poema ↗</a></div>
 </div>
-<div class="actions end"><a href="../../index.html">‹ Todos os poemas</a><a href="https://github.com/git-poetic/verse-control#readme">Guia do leitor ↗</a><a href="#top">Voltar ao poema ↑</a></div>
+<div class="actions end"><a href="../../index.html" data-en="‹ All poems">‹ Todos os poemas</a><a href="https://github.com/git-poetic/verse-control#readme" data-en="Reader’s guide ↗">Guia do leitor ↗</a><a href="#top" data-en="Back to the poem ↑">Voltar ao poema ↑</a></div>
 </div>
+<script>
+// Keep both poems intact. Only the workshop interface follows the shelf language.
+(function () {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search).get('lang');
+  const key = 'verse-control:lang';
+  let lang;
+  try { lang = localStorage.getItem(key); } catch (_) {}
+  if (query === 'pt' || query === 'en') {
+    lang = query;
+    try { localStorage.setItem(key, lang); } catch (_) {}
+  }
+  const english = lang === 'en';
+  root.dataset.lang = english ? 'en' : 'pt';
+  const book = document.getElementById('workshop');
+  book.lang = english ? 'en' : 'pt-BR';
+  const change = document.getElementById('change-lang');
+  change.hidden = false;
+  const dest = new URL(location.href);
+  dest.searchParams.set('lang', english ? 'pt' : 'en');
+  function refresh() {
+    dest.hash = location.hash || '#workshop';
+    change.href = dest.href;
+  }
+  refresh();
+  change.addEventListener('click', refresh);
+  if (!english) return;
+
+  book.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
+  book.querySelectorAll('.topics a').forEach(a => { a.textContent = a.title; });
+  const explanation = book.querySelector('#explicacao .prose');
+  const translation = explanation.querySelector('[lang="en"]');
+  if (translation) explanation.prepend(translation);
+  book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
+  book.querySelectorAll('.credit').forEach(el => {
+    el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
+      .replace('Modelo e build não registrados', 'Model and build not recorded')
+      .replace('Tradução humana', 'Human translation')
+      .replace('Modelo:', 'Model:').replace(/Não registrado/g, 'Not recorded');
+    const note = el.querySelector('small');
+    if (note) note.lang = 'pt-BR';
+  });
+  const theme = document.getElementById('theme');
+  const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn'};
+  for (const option of theme.options) option.textContent = names[option.value];
+  theme.title = 'Colour scheme';
+  theme.setAttribute('aria-label', theme.title);
+  const nav = document.querySelector('.reader');
+  nav.querySelector('.work-link').textContent = 'Workshop';
+  nav.querySelector('.work-link').lang = 'en';
+  nav.setAttribute('aria-label', 'Reading');
+})();
+</script>
+<script>
+// Compare the archived poems locally, even when opened as a downloaded file.
+(function () {
+  'use strict';
+  const id = name => document.getElementById(name);
+  const panel = id('compare');
+  if (!panel) return;
+  const en = document.documentElement.dataset.lang === 'en';
+  const t = (pt, eng) => en ? eng : pt;
+  const [left, right] = panel.querySelectorAll('.pick');
+  const stanza = id('stanza'), highlight = id('highlight'), only = id('only-edits'), source = id('show-source');
+  const archive = id('archive'), parallel = id('parallel');
+  const opts = document.querySelector('#ballot select[name=favourite]').options;
+  const { title, edition } = id('workshop').dataset;
+  const offer = new URL(id('offer').href), discuss = new URL(id('discuss').href);
+  const versions = new Map();
+  const lines = el => el.textContent.split('\n\n').map(st => st.split('\n'));
+  const original = lines(id('source-lines'));
+  const language = archive.querySelector('[data-version] .lines').lang;
+  const offsets = [0];
+  let count = original.length;
+  for (const block of archive.querySelectorAll('[data-version]')) {
+    const n = block.dataset.version;
+    const verse = lines(block.querySelector('.lines'));
+    count = Math.max(count, verse.length);
+    versions.set(n, { verse, credit:block.querySelector('.credit') });
+    for (const menu of [left, right]) menu.add(opts[n].cloneNode(true));
+  }
+  const segment = (poem, i) => poem[i] || [];
+  stanza.add(new Option(t('Poema inteiro', 'Whole poem'), '0'));
+  for (let i = 0; i < count; i++) {
+    const length = segment(original, i).length;
+    offsets.push(offsets[i] + length);
+    const range = length ? ' · ' + (offsets[i] + 1) + '–' + offsets[i+1] : '';
+    stanza.add(new Option(t('Estrofe ', 'Stanza ') + (i+1) + range, String(i+1)));
+  }
+  const primary = edition;
+  const secondary = right.options[Number(primary) % versions.size].value;
+  function make(tag, text, cls) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+  // A longest common subsequence of words and punctuation per line.
+  // Keep the original spacing, punctuation and case in the rendered text.
+  function difference(a, b) {
+    const tokens = s => s.match(/[\p{L}\p{M}\p{N}]+(?:[’'][\p{L}\p{M}\p{N}]+)*|[^\s]/gu) || [];
+    const x = tokens(a), y = tokens(b);
+    const keep = [new Set(), new Set()];
+    const dp = Array.from({length:x.length+1}, () => new Uint16Array(y.length+1));
+    for (let i = x.length-1; i >= 0; i--) {
+      for (let j = y.length-1; j >= 0; j--) {
+        dp[i][j] = x[i] === y[j] ? 1 + dp[i+1][j+1] : Math.max(dp[i+1][j], dp[i][j+1]);
+      }
+    }
+    let i = 0, j = 0;
+    while (i < x.length && j < y.length) {
+      if (x[i] === y[j]) {
+        keep[0].add(i++); keep[1].add(j++);
+      } else if (dp[i+1][j] >= dp[i][j+1]) i++;
+      else j++;
+    }
+    return [x, y].map((words, side) => {
+      const raw = side ? b : a;
+      const fragment = document.createDocumentFragment();
+      let pos = 0, start = null;
+      words.forEach((word, k) => {
+        const at = raw.indexOf(word, pos);
+        if (keep[side].has(k)) {
+          if (start !== null) fragment.append(make('mark', raw.slice(start, pos)));
+          start = null;
+          fragment.append(raw.slice(pos, at + word.length));
+        } else if (start === null) {
+          fragment.append(raw.slice(pos, at));
+          start = at;
+        }
+        pos = at + word.length;
+      });
+      if (start !== null) fragment.append(make('mark', raw.slice(start, pos)));
+      fragment.append(raw.slice(pos));
+      return fragment;
+    });
+  }
+
+  const credits = [];
+  for (const pick of [left, right]) {
+    const info = make('details', '', 'attribution');
+    info.append(make('summary', t('Créditos', 'Credits')));
+    pick.parentElement.after(info);
+    credits.push(info);
+  }
+  function render() {
+    const pair = [left.value, right.value];
+    const selected = pair.map(n => versions.get(n));
+    const sides = pair.map(n => 'V' + n);
+    const index = Number(stanza.value);
+    const caption = sides.join(' × ') + (index ? ' · ' + stanza.selectedOptions[0].text : '');
+    parallel.textContent = '';
+    let total = 0, changed = 0;
+    for (let i = 0; i < count; i++) {
+      if (index && i+1 !== index) continue;
+      const [a, b] = selected.map(s => segment(s.verse, i));
+      const base = segment(original, i);
+      const group = make('div', '', 'stanza');
+      const aligned = a.length === b.length && a.length === base.length;
+      if (source.checked && !aligned) {
+        const whole = make('div', base.join('\n'), 'source lines');
+        whole.lang = id('source-lines').lang;
+        group.append(whole);
+      }
+      for (let j = 0; j < Math.max(a.length,b.length); j++) {
+        const row = make('div', '', 'verse-row');
+        const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
+        const values = [a[j] || '', b[j] || ''];
+        const same = values[0] === values[1];
+        total++;
+        if (!same) changed++;
+        if (same && only.checked) continue;
+        if (source.checked && aligned) {
+          row.classList.add('with-source');
+          const text = make('div', base[j], 'source');
+          text.lang = id('source-lines').lang;
+          row.append(text);
+        }
+        row.append(make('div', line, 'verse-number'));
+        const words = !same && highlight.checked ? difference(...values) : values;
+        for (let side = 0; side < 2; side++) {
+          const cell = make('div', '', 'verse side-' + side);
+          const body = make('div', '', 'wording');
+          body.lang = language;
+          body.append(values[side] ? words[side] : '—');
+          cell.append(make('div', sides[side], 'version-id'), body);
+          row.append(cell);
+        }
+        group.append(row);
+      }
+      if (!group.querySelector('.verse-row')) continue;
+      const heading = make('div', '', 'pair-header');
+      heading.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stanza-name'));
+      sides.forEach((version, side) => heading.append(make('div', version + (pair[side] === edition ?
+        t(' · em destaque', ' · featured') : ''), 'head-id side-' + side)));
+      group.prepend(heading);
+      parallel.append(group);
+    }
+    const msg = changed === 0 ? t('Versos idênticos neste trecho.', 'The lines in this passage are identical.')
+      : t(changed + ' de ' + total + ' versos diferentes', changed + ' of ' + total + ' lines differ');
+    id('comparison-status').textContent = sides.join(' × ') + '   ·   ' + msg;
+    if (!parallel.childElementCount) parallel.append(make('p',
+      t('Desmarque “Só versos diferentes” ou escolha outra estrofe.',
+        'Untick “Changed lines only” or choose another stanza.'), 'fine'));
+    credits.forEach((info, side) => {
+      const old = info.querySelector('.credit');
+      if (old) old.remove();
+      info.append(selected[side].credit.cloneNode(true));
+    });
+    offer.searchParams.set('version', caption);
+    discuss.searchParams.set('where', title + ' · ' + caption);
+    id('offer').href = offer.href;
+    id('discuss').href = discuss.href;
+    id('share-message').textContent = '';
+    id('manual-copy').hidden = true;
+  }
+
+  // A link only specifies a reading. It never changes a vote or its saved state.
+  function fromHash() {
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-(s?d?p?))?$/.exec(location.hash);
+    const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
+    left.value = valid ? match[1] : primary;
+    right.value = valid ? match[2] : secondary;
+    stanza.value = valid && Number(match[3]) <= count ? String(Number(match[3])) : '0';
+    const flags = valid && match[4] || '';
+    source.checked = flags.includes('s');
+    only.checked = flags.includes('d');
+    highlight.checked = !flags.includes('p');
+    render();
+  }
+  function address() {
+    const url = new URL(location.href);
+    const flags = (source.checked ? 's' : '') + (only.checked ? 'd' : '') + (highlight.checked ? '' : 'p');
+    url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + (flags ? '-' + flags : '');
+    return url.href;
+  }
+  let previous;
+  function remember() { previous = [left.value, right.value]; }
+  panel.addEventListener('change', event => {
+    if (left.value === right.value) {
+      if (event.target === left) right.value = previous[0];
+      else left.value = previous[1];
+    }
+    remember();
+    render();
+    try { history.replaceState(history.state, '', address()); } catch (_) {}
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#versoes-')) { fromHash(); remember(); }
+  });
+  id('share').addEventListener('click', async () => {
+    const url = address();
+    const input = id('manual-copy');
+    try {
+      await navigator.clipboard.writeText(url);
+      id('share-message').textContent = t('Link da comparação copiado.', 'Comparison link copied.');
+      input.hidden = true;
+    } catch (_) {
+      input.hidden = false;
+      input.value = url;
+      input.select();
+      id('share-message').textContent = t('Copie o endereço selecionado.', 'Copy the selected link.');
+    }
+  });
+  fromHash();
+  remember();
+  archive.hidden = true;
+  panel.hidden = false;
+})();
+</script>
 <script>
 (function () {
   'use strict';
@@ -661,17 +1001,23 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
   const gh = 'https://github.com/git-poetic/verse-control';
   const api = 'https://api.github.com/repos/git-poetic/verse-control/';
   const byId = id => document.getElementById(id);
+  const english = document.documentElement.dataset.lang === 'en';
+  const label = (pt, en) => english ? en : pt;
   const form = byId('ballot');
   const favourite = form.elements.favourite;
   const valid = Array.from(favourite.options).slice(1).map(option => option.value);
   const fields = ['poem', 'translation', 'favourite'];
   const key = 'verse-control:ballot:' + folder + ':' + edition;
+  // The public vote format stays the same in either interface language.
   const voteTitle = 'Voto · ' + title;
   const signature = 'Verse Control · ' + folder;
 
   // Native details stay usable when scripting is disabled.
+  function panelFor(hash) {
+    return byId(hash.startsWith('#versoes-') ? 'versoes' : hash.slice(1));
+  }
   function reveal() {
-    const panel = byId(location.hash.slice(1));
+    const panel = panelFor(location.hash);
     if (panel && book.contains(panel) && panel.tagName === 'DETAILS') {
       panel.open = true;
       panel.scrollIntoView();
@@ -679,18 +1025,9 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
   }
   window.addEventListener('hashchange', reveal);
   book.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
-    const target = byId(a.hash.slice(1));
+    const target = panelFor(a.hash);
     if (target && target.tagName === 'DETAILS') target.open = true;
   }));
-  book.querySelectorAll('.pick').forEach(select => {
-    function display() {
-      select.closest('div').querySelectorAll('[data-version]').forEach(lines => {
-        lines.hidden = lines.dataset.version !== select.value;
-      });
-    }
-    select.addEventListener('change', display);
-    display();
-  });
 
   function getChoices() {
     const result = {};
@@ -713,9 +1050,12 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
     try {
       if (chosen) localStorage.setItem(key, JSON.stringify(values));
       else localStorage.removeItem(key);
-      byId('local').textContent = chosen ? 'Seleção salva neste navegador.' : 'Seleção local apagada.';
+      byId('local').textContent = chosen
+        ? label('Seleção salva neste navegador.', 'Selection saved in this browser.')
+        : label('Seleção local apagada.', 'Local selection cleared.');
     } catch (_) {
-      byId('local').textContent = 'Não foi possível salvar neste aparelho. Você ainda pode publicar o voto.';
+      byId('local').textContent = label('Não foi possível salvar neste aparelho. Você ainda pode publicar o voto.',
+        'Could not save your selection on this device. You can still publish your vote.');
     }
   }
   try {
@@ -771,14 +1111,17 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
     }
     for (const field of ['poem', 'translation']) {
       const set = scores(field);
-      const mean = set.length && (set.reduce((a,b) => a+b, 0) / set.length).toFixed(1).replace('.', ',');
+      const mean = set.length && (set.reduce((a,b) => a+b, 0) / set.length).toFixed(1).replace('.', label(',', '.'));
+      const votes = set.length === 1 ? label('voto público', 'public vote') : label('votos públicos', 'public votes');
       byId('average-' + field).textContent = set.length
-        ? mean + ' de 5 · ' + set.length + (set.length === 1 ? ' voto público' : ' votos públicos')
-        : 'Sem votos públicos';
+        ? mean + label(' de 5 · ', ' out of 5 · ') + set.length + ' ' + votes
+        : label('Sem votos públicos', 'No public votes');
     }
     const choices = scores('favourite');
-    byId('counts').textContent = !choices.length ? 'Ainda não há favoritas na votação pública.'
-      : 'Votos por versão · ' + valid.map(id => 'V' + id + ' — ' + choices.filter(n => n === Number(id)).length).join('   /   ');
+    byId('counts').textContent = !choices.length
+      ? label('Ainda não há favoritas na votação pública.', 'No one has voted for a favourite yet.')
+      : label('Votos por versão · ', 'Votes per version · ') +
+        valid.map(id => 'V' + id + ' — ' + choices.filter(n => n === Number(id)).length).join('   /   ');
   }
 
   // GitHub provides only public data here. Untrusted text never becomes HTML.
@@ -843,13 +1186,16 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
     }
     return body;
   }
+  function proposalLabel(number) {
+    return label('Em discussão · Proposta nº ', 'Under discussion · Proposal #') + number;
+  }
   function showPR(pr, files) {
     const path = '/pull/' + pr.number;
     const card = node('div', '', 'proposal');
-    card.append(node('div', 'Em discussão · Proposta nº ' + pr.number, 'eyebrow'), node('h3', pr.title));
+    card.append(node('div', proposalLabel(pr.number), 'eyebrow'), node('h3', pr.title));
     if (pr.body) card.append(description(pr.body));
     const diff = node('details', '', 'diff');
-    diff.append(node('summary', 'Ver as mudanças · Diff'));
+    diff.append(node('summary', label('Ver as mudanças', 'View changes')));
     for (const file of files) {
       if (!file.filename.endsWith('.md') || !file.patch) continue;
       diff.append(node('h4', file.filename.slice(folder.length + 1)));
@@ -861,9 +1207,9 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
       }
       diff.append(patch);
     }
-    diff.append(link('Todos os arquivos no GitHub ↗', path + '/files'));
+    diff.append(link(label('Todos os arquivos no GitHub ↗', 'All files on GitHub ↗'), path + '/files'));
     const actions = node('div', '', 'actions');
-    actions.append(link('Comentar a proposta ↗', path));
+    actions.append(link(label('Comentar a proposta ↗', 'Comment on this proposal ↗'), path));
     card.append(diff, actions);
     byId('live-proposals').append(card);
   }
@@ -880,7 +1226,7 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
       snap.hidden = !same;
       if (same) {
         count++;
-        byId('snapshot-label').textContent = 'Em discussão · Proposta nº ' + known.number;
+        byId('snapshot-label').textContent = proposalLabel(known.number);
       }
     }
     for (const pr of pulls) {
@@ -892,22 +1238,24 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
         showPR(pr, files);
       }
     }
-    status.textContent = count ? '' : 'Nenhuma revisão em aberto para este poema. ';
-    if (!count) status.append(link('Sugerir uma leitura ↗', '/issues/new?template=verse.yml&where=' + encodeURIComponent(title)));
+    status.textContent = count ? '' : label('Nenhuma revisão em aberto para este poema. ', 'No open proposals for this poem. ');
+    if (!count) status.append(link(label('Sugerir uma leitura ↗', 'Suggest a reading ↗'),
+      '/issues/new?template=verse.yml&where=' + encodeURIComponent(title)));
   }
 
   async function loadVotes() {
     try {
       tally(await list('issues?state=all'));
     } catch (_) {
-      byId('counts').textContent = 'Contagem pública indisponível. Sua seleção continua local.';
+      byId('counts').textContent = label('Contagem pública indisponível. Sua seleção continua local.',
+        'Public results are unavailable. Your selection remains local.');
     }
   }
   if (location.protocol === 'https:' || location.protocol === 'http:') {
     loadVotes();
     proposals().catch(() => {
-      byId('pr-status').textContent = 'Não foi possível atualizar as propostas. ';
-      byId('pr-status').append(link('Consultar o GitHub ↗', '/pulls'));
+      byId('pr-status').textContent = label('Não foi possível atualizar as propostas. ', 'Could not refresh the proposals. ');
+      byId('pr-status').append(link(label('Consultar o GitHub ↗', 'View on GitHub ↗'), '/pulls'));
     });
     window.addEventListener('focus', () => {
       if (form.dataset.refresh) {
@@ -917,7 +1265,8 @@ E uma só amplidão de céu sem fim.</div></div></div></div>
     });
     form.addEventListener('submit', () => { form.dataset.refresh = 'yes'; });
   } else {
-    byId('counts').textContent = 'Abra a edição online para ver a contagem pública.';
+    byId('counts').textContent = label('Abra a edição online para ver a contagem pública.',
+      'Open the online edition to see the public results.');
   }
 })();
 </script>
