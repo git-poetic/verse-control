@@ -62,6 +62,19 @@ BOOKS = {
             'https://www.academia.org.br/sites/default/files/publicacoes/arquivos/revsita-brasileira-59.pdf#page=194',
         ),
     },
+    'raimundo-correia/mal-secreto': {
+        'title': 'Mal Secreto', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('O olhar alheio', 'translation.md'),
+            ('O espelho', 'versoes/02.md'),
+            ('A nossa voz', 'versoes/03.md'),
+        ],
+        'reference': (
+            'Ler no prefácio de Machado de Assis · 1883 · PDF p. 12 ↗',
+            'Read in the preface by Machado de Assis · 1883 · PDF p. 12 ↗',
+            'https://digital.bbm.usp.br/bitstream/bbm/7827/1/45000024962_Output.o.pdf#page=12',
+        ),
+    },
 }
 
 
@@ -182,6 +195,8 @@ def panel(folder, slug, book, tags, credits):
         'A ausência · Verso livre': 'Absence · Free verse',
         'O golpe final': 'The last word', 'A rima inteira': 'Full rhyme',
         'Ao pé da foto': 'Beside the photograph',
+        'O olhar alheio': 'In another’s eyes', 'O espelho': 'The mirror',
+        'A nossa voz': 'Our voice',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _ in editions)

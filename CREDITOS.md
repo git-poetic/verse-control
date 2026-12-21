@@ -1,6 +1,6 @@
 # Quem fez cada tradução
 
-[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes)
+[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes)
 
 As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
 
@@ -21,6 +21,9 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Se acaso uma alma se fotografasse | V1 | ChatGPT | Não registrado | Não registrado | O golpe final. O último verso termina em “the ugliest”. |
 | Se acaso uma alma se fotografasse | V2 | ChatGPT | Não registrado | Não registrado | A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”. |
 | Se acaso uma alma se fotografasse | V3 | ChatGPT | Não registrado | Não registrado | Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”. |
+| Mal Secreto | V1 | ChatGPT | Não registrado | Não registrado | O olhar alheio. Soneto rimado, com “their own” e “another’s sight”. |
+| Mal Secreto | V2 | ChatGPT | Não registrado | Não registrado | O espelho. Versos sem rima que repetem “regard”. |
+| Mal Secreto | V3 | ChatGPT | Não registrado | Não registrado | A nossa voz. Verso livre com a fala final dos “outros”. |
 
 ## Como conferir
 
@@ -29,6 +32,7 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 - *Cisnes* de Júlio Salusse — [soneto](julio-salusse/cisnes/translation.md) e [duas alternativas](julio-salusse/cisnes/alternatives.md). O mantenedor informou o nome do modelo ao entregar o poema. Não há identificador técnico de compilação no registro.
 - *Duas Almas* de Alceu Wamosy — [três finais](alceu-wamosy/duas-almas/alternatives.md) e [notas de tradução](alceu-wamosy/duas-almas/commentary.md). O registro da dupla não inclui o identificador do build.
 - *Se acaso uma alma se fotografasse* de Euclides da Cunha — [três versões](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/alternatives.md) e [fotografia e notas](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md). Não há identificação do modelo e do build para este poema.
+- *Mal Secreto* de Raimundo Correia — [três finais](raimundo-correia/mal-secreto/alternatives.md) e [fontes e notas](raimundo-correia/mal-secreto/commentary.md). Modelo e build sem identificação documentada para este poema.
 
 “Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 
