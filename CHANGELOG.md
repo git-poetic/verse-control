@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Duas Almas
+
+O segundo poema de amor da oficina traz Alceu Wamosy à estante. [Três versões de *Two Souls*](alceu-wamosy/duas-almas/alternatives.md) experimentam três finais para a mesma despedida. *Duas Almas* e *Cisnes* se encontram nos temas Amor e Saudade. O novo tema Solidão começa com a viajante.
+
 ## 21 de dezembro de 2026 · A estante em dois idiomas
 
 O [PR nº 3](https://github.com/git-poetic/verse-control/pull/3) publicou a V1 de *Swans*. A capa ganhou a escolha entre português e inglês e um atalho para comparar traduções. Em cada poema, o leitor pode escolher uma estrofe, ver as palavras que mudam, consultar o original e compartilhar a comparação. O [novo formulário](https://github.com/git-poetic/verse-control/issues/new?template=translation.yml) aceita traduções humanas, assistidas ou geradas por IA, de um verso ao poema inteiro.

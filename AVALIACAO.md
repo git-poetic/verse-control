@@ -34,6 +34,15 @@ Para a rima, compare os sons a partir da última vogal tônica. As letras indica
 | Imagens | A água azul sem ondas nem espuma. | O sol vermelho e quente rompe a névoa da manhã. |
 | Percurso | A certeza da morte no verso 9 dá lugar à incerteza da hora no 10. | Só o último verso exclui a companhia de outro cisne. |
 
+### [Duas Almas](alceu-wamosy/duas-almas/avaliacao.md)
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Rimas | Dois quartetos ABBA ABBA com as mesmas duas rimas. | Dois tercetos CDC EDE, com a rima do verso 10 retomada no 13. |
+| Sentido | Nos versos 3 e 4, a falta de amor e a solidão voltam em ordem inversa. | Os dois ficarão menos sós, cada qual com saudade do outro. |
+| Imagens | A neve embranquece a estrada, a alcova tem o calor de um ninho. | O sol doura a estrada sem fim. |
+| Percurso | O convite do verso 2 volta no 7. | O verso 11 deixa a viajante livre para partir. |
+
 Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).

@@ -42,6 +42,14 @@ BOOKS = {
             ('A intimidade · Verso livre', 'versoes/03.md'),
         ],
     },
+    'alceu-wamosy/duas-almas': {
+        'title': 'Duas Almas', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('A estrada · Rimas', 'translation.md'),
+            ('O espelho · Sem rima', 'versoes/02.md'),
+            ('A ausência · Verso livre', 'versoes/03.md'),
+        ],
+    },
 }
 
 
@@ -155,6 +163,8 @@ def panel(folder, slug, book, tags, credits):
         'Edição publicada': 'Published edition', 'Candidata · Sweep past': 'Proposal · Sweep past',
         'O soneto · Rimas': 'Sonnet · Rhymed', 'A voz · Sem rima': 'Voice · Unrhymed',
         'A intimidade · Verso livre': 'Intimacy · Free verse',
+        'A estrada · Rimas': 'The road · Rhymed', 'O espelho · Sem rima': 'The mirror · Unrhymed',
+        'A ausência · Verso livre': 'Absence · Free verse',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _ in editions)
