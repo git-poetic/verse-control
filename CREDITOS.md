@@ -1,6 +1,6 @@
 # Quem fez cada tradução
 
-[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes) · [Comparar *Sonnet* · Guimarães Passos](https://git-poetic.github.io/verse-control/guimaraes-passos/soneto/bilingual.html#versoes) · [Comparar *The Rebel*](https://git-poetic.github.io/verse-control/lucio-de-mendonca/o-rebelde/bilingual.html#versoes) · [Comparar *Sonnet* · Junqueira Freire](https://git-poetic.github.io/verse-control/junqueira-freire/soneto/bilingual.html#versoes)
+[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes) · [Comparar *Sonnet* · Guimarães Passos](https://git-poetic.github.io/verse-control/guimaraes-passos/soneto/bilingual.html#versoes) · [Comparar *The Rebel*](https://git-poetic.github.io/verse-control/lucio-de-mendonca/o-rebelde/bilingual.html#versoes) · [Comparar *Sonnet* · Junqueira Freire](https://git-poetic.github.io/verse-control/junqueira-freire/soneto/bilingual.html#versoes) · [Comparar *An Old Theme*](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#versoes)
 
 As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
 
@@ -33,12 +33,17 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Soneto · Junqueira Freire | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O nome e o sorriso. A rima de “prize / lies / despise”. |
 | Soneto · Junqueira Freire | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A terra que me abriga. A repetição de “harbour”. |
 | Soneto · Junqueira Freire | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O último passo. “Sweet” prepara o golpe de “feet”. |
+| Velho Tema | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Os frutos de ouro. Três ocorrências de “set”. |
+| Velho Tema | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Onde estamos. Nova leitura em verso sem rima regular. |
+| Velho Tema | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Onde plantamos. Quartetos da V1, novos tercetos com “plant”. |
 
 ## Como conferir
 
-Em **21 de dezembro de 2026**, o mantenedor confirmou **6.3 Astra Pro** para as três leituras de cada um dos sete poemas de *Cisnes* ao *Soneto* de Junqueira Freire. Em *Visão*, o crédito da V4 abrange só o novo quarteto. O modelo dos demais versos da V4 continua sem registro, como na V3.
+Em **21 de dezembro de 2026**, o mantenedor confirmou **6.3 Astra Pro** para as três leituras de cada um dos oito poemas de *Cisnes* a *Velho Tema*. Em *Visão*, o crédito da V4 abrange só o novo quarteto. O modelo dos demais versos da V4 continua sem registro, como na V3.
 
 O **build** continua em aberto. Para preenchê-lo, é preciso um identificador da compilação associado à resposta que produziu os versos. O nome exibido do modelo, por si só, não comprova o build.
+
+- [ ] Quando a exportação de dados do ChatGPT estiver disponível, conferir os metadados das respostas que produziram as traduções. Registrar apenas builds explicitamente identificados por resposta. Manter “Não registrado” nos demais casos. Não publicar a exportação nem as conversas.
 
 - *Visão* de Júlio Salusse — [versões de setembro](julio-salusse/visao/alternatives.md), [edição de dezembro](julio-salusse/visao/commentary.md) e [proposta de revisão](https://github.com/git-poetic/verse-control/pull/1).
 - *The Builders* de Henry Wadsworth Longfellow — [versão de setembro](henry-wadsworth-longfellow/the-builders/alternatives.md) e [edição de dezembro](henry-wadsworth-longfellow/the-builders/commentary.md).
@@ -49,6 +54,7 @@ O **build** continua em aberto. Para preenchê-lo, é preciso um identificador d
 - *Soneto* de Guimarães Passos — [três leituras](guimaraes-passos/soneto/alternatives.md) e [notas de tradução](guimaraes-passos/soneto/commentary.md).
 - *O rebelde* de Lúcio de Mendonça — [três leituras](lucio-de-mendonca/o-rebelde/alternatives.md) e [fontes e notas](lucio-de-mendonca/o-rebelde/commentary.md).
 - *Soneto* de Junqueira Freire — [três leituras](junqueira-freire/soneto/alternatives.md) e [notas e fontes](junqueira-freire/soneto/commentary.md).
+- *Velho Tema* de Vicente de Carvalho — [três leituras](vicente-de-carvalho/velho-tema/alternatives.md) e [notas e fontes](vicente-de-carvalho/velho-tema/commentary.md).
 
 “Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 
