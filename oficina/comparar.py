@@ -8,9 +8,9 @@ def compare(editions, book, original, sources, issue, offer, history, credits_ur
     target = book['lang']
     source = 'pt-BR' if target == 'en' else 'en'
     blocks = []
-    for number, name, poem in editions:
+    for number, name, poem, title in editions:
         credit = credit_line(book, sources, number)
-        blocks.append(f'''<details data-version="{number}">
+        blocks.append(f'''<details data-version="{number}" data-heading="{escape(title)}">
 <summary>V{number} · {escape(name)}</summary>{credit}
 <div class="lines" lang="{target}">{escape(poem)}</div></details>''')
     count = len(editions)
