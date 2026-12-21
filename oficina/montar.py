@@ -83,6 +83,19 @@ BOOKS = {
             ('O lugar de partida', 'versoes/03.md'),
         ],
     },
+    'lucio-de-mendonca/o-rebelde': {
+        'title': 'O rebelde', 'lang': 'en', 'edition': 1,
+        'versions': [
+            ('A onda e o sorriso', 'translation.md'),
+            ('O resmungo', 'versoes/02.md'),
+            ('De cão a cão', 'versoes/03.md'),
+        ],
+        'reference': (
+            'Outra leitura em A Semana · 1886 · p. 36 ↗',
+            'Another reading in A Semana · 1886 · p. 36 ↗',
+            'https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6',
+        ),
+    },
 }
 
 
@@ -210,6 +223,8 @@ def panel(folder, slug, book, tags, credits):
         'A nossa voz': 'Our voice',
         'Longe e perto': 'Far and near', 'Aos olhos': 'To the eyes',
         'O lugar de partida': 'Where I began',
+        'A onda e o sorriso': 'The wave and the smile', 'O resmungo': 'The grumble',
+        'De cão a cão': 'From dog to dog',
     }
     opts = ''.join(f'<option value="{i}" data-en="V{i} · {escape(names.get(name, name))}">'
                    f'V{i} · {escape(name)}</option>' for i, name, _, _ in editions)

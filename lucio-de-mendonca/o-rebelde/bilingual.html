@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="O rebelde, de Lúcio de Mendonça. Leia o soneto e compare três traduções em inglês. The Rebel, a Brazilian sonnet about two rebels in three English versions.">
+<title>O rebelde · The Rebel — Lúcio de Mendonça</title>
+<!-- tema -->
+<script>
+// Read before first paint. Keep the key used by the original two-theme switch.
+(function () {
+  const key = 'verse-control:theme';
+  const root = document.documentElement;
+  const themes = ['dark', 'light', 'tinta', 'aurora'];
+  let menu;
+
+  function apply(value) {
+    const theme = themes.includes(value) ? value : 'dark';
+    root.dataset.theme = theme;
+    if (menu) menu.value = theme;
+  }
+  function restore() {
+    try { apply(localStorage.getItem(key)); }
+    catch (_) { apply(root.dataset.theme); }
+  }
+
+  restore();
+  document.addEventListener('DOMContentLoaded', function () {
+    menu = document.getElementById('theme');
+    if (!menu) return;
+    menu.value = root.dataset.theme;
+    menu.parentElement.hidden = false;
+    menu.addEventListener('change', function () {
+      apply(menu.value);
+      try { localStorage.setItem(key, menu.value); } catch (_) {}
+    });
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) restore();
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key === key || event.key === null) restore();
+  });
+})();
+</script>
+<!-- /tema -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c3035;color:#202d31;font-family:"Times New Roman",Times,serif}
+main{width:min(100vw,141.42vh,1500px);aspect-ratio:297/210;font-size:min(1.805vw,2.552vh,27.075px);background:radial-gradient(ellipse,#fffcf3,#f8f2e3);position:relative;box-shadow:0 1em 4em #0004;display:flex;flex-direction:column;justify-content:center;gap:1.32em}
+main:before,main:after{content:"";position:absolute;top:1em;right:1em;bottom:1em;left:1em;border:1px solid #a6824e;pointer-events:none}
+main:after{top:1.23em;right:1.23em;bottom:1.23em;left:1.23em;border-color:#c9b895}
+header{display:flex;align-items:center;justify-content:center;gap:1.6em;font-size:.78em;letter-spacing:.28em;text-transform:uppercase;color:#724025;padding-left:.28em}
+header:before,header:after{content:"";height:1px;width:7em;background:#baa37c}
+article{position:relative;display:flex;justify-content:space-evenly}
+section{width:40%;padding-left:.7em}
+h1,h2{font-size:2.4em;font-weight:400;letter-spacing:-.035em;font-style:italic;color:#803e30;margin:0 0 .46em;line-height:1}
+p{margin:0;line-height:1.32}
+p+p{margin-top:.88em}
+aside{position:absolute;top:0;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;justify-content:center;gap:1em;color:#a37d44}
+aside:before,aside:after{content:"";width:1px;background:#c9b895;flex:1}
+svg{width:2.5em;display:block}
+footer{color:#986d36;text-align:center;line-height:1;font-size:.85em;letter-spacing:.45em;padding-left:.45em}
+@media screen and (max-width:850px){
+main{width:100%;font-size:4.04vw;aspect-ratio:auto;padding:3em 0;gap:2em}
+article{flex-direction:column;align-items:center;gap:1.7em}
+section{width:86%;padding:0}
+aside{position:static;transform:none;flex-direction:row;width:80%}
+aside:before,aside:after{height:1px;width:auto}
+header:before,header:after{width:2em}
+}
+@page{size:A4 landscape;margin:0}
+@media print{body{display:block;min-height:0;background:white}main{font-size:5.36mm;width:297mm;height:209.8mm;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.reader{display:none}
+@media screen{
+ .reader{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 3.2%;min-height:48px;width:100%;margin:0 auto;max-width:1300px;font:16px/1.3 Georgia,serif;color:#fff9ea}
+ .reader a{display:inline-block;padding:13px 0;text-decoration:none;color:inherit}
+ .reader>a:before{content:"";display:inline-block;width:.47em;height:.47em;border:solid currentColor;border-width:0 0 1px 1px;transform:rotate(45deg);margin-right:.55em}
+ .reader a+a{margin-left:1.15em}
+ .reader a:hover,.reader a:focus-visible{text-decoration:underline;text-underline-offset:.25em;color:#efd196}
+ section,h2{scroll-margin-top:1em}
+}
+@media screen and (max-width:500px){
+ .reader{font-size:14px;padding:0 4%}
+ .reader a+a{margin-left:.65em}
+}
+
+@media screen{
+ body{display:block}
+ main{margin:0 auto 2vw;width:96%;max-width:1300px;font-size:min(1.61vw,21.8px);padding:3.5em 0}
+ section{width:41%}
+aside svg{margin:1em 0}
+}
+@media screen and (max-width:850px){
+ main{width:100%;margin-bottom:0;font-size:clamp(15px,3.8vw,23px);padding:3em 0}
+ section{width:86%;max-width:22em}
+section[lang="en"] p{font-size:.96em}
+@media(max-width:385px){section[lang="en"] p{font-size:.92em}}
+}
+
+/* oficina */
+/* Printing uses the original book plate, never the reader's colours. */
+.palette { display:none }
+@media screen {
+  :root {
+    color-scheme:dark;
+    --outside:#091617; --sheet:#17282a; --wash:#233a3c; --glow:#213539;
+    --text:#f0e8d9; --accent:#f7b797; --muted:#dcba7e; --rule:#978060;
+    --hatch:#8aa8a4; --ridge:#34484a; --sun:#e6c184;
+    --ink:var(--text); --red:var(--accent); --gold:var(--muted);
+    --paper:var(--sheet); --line:var(--rule);
+  }
+  :root[data-theme="light"] {
+    color-scheme:light;
+    --outside:#e4dbc8; --sheet:#fbf6e9; --wash:#f2ead6; --glow:#fffdf7;
+    --text:#193539; --accent:#843929; --muted:#765122; --rule:#927348;
+    --hatch:#244346; --ridge:#f0e5cc; --sun:#f5e6c4;
+  }
+  :root[data-theme="tinta"] {
+    color-scheme:dark;
+    --outside:#090e1b; --sheet:#111a30; --wash:#1d2b48; --glow:#202d49;
+    --text:#eef3ff; --accent:#abcfff; --muted:#c9bbeb; --rule:#827da9;
+    --hatch:#86acd9; --ridge:#314065; --sun:#ddd7fe;
+  }
+  :root[data-theme="aurora"] {
+    color-scheme:light;
+    --outside:#edd6cf; --sheet:#fdf0e9; --wash:#f6e1d9; --glow:#fffcf9;
+    --text:#402538; --accent:#9a3044; --muted:#804459; --rule:#a46861;
+    --hatch:#56364c; --ridge:#efcabc; --sun:#f4af83;
+  }
+
+  body { background:var(--outside); color:var(--text) }
+  main {
+    position:relative; color:var(--text);
+    background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
+    box-shadow:0 16px 45px #0002;
+  }
+  main:before { border-color:var(--rule) }
+  main:after { border-color:var(--rule); opacity:.6 }
+  main header, main header h1, main header p, main aside, main .pillar,
+  main footer, main .n, main .author, .tools { color:var(--muted) }
+  main header:before, main header:after, main aside:before, main aside:after,
+  main aside i:before, main aside i:after { background:var(--rule) }
+  main section h1, main section h2, main h1 i, main h2 em, main .read { color:var(--accent) }
+  main footer a { color:var(--text) }
+
+  /* The cover's engraving is made of ink, hatching and paper. */
+  .land { color:var(--text) }
+  .land #engrave path { stroke:var(--hatch) }
+  .land #shadow path, .land [stroke="#96713a"], .land [stroke="#aa864b"],
+  .land [stroke="#ab905e"] { stroke:var(--rule) }
+  .land #star { fill:var(--muted) }
+  .land #tree, .land [fill="#f5edda"] { fill:var(--ridge) }
+  .land circle[fill] { fill:var(--sun) }
+  .land [fill="#fff9eb"], .land [fill="#f9f3e5"] { fill:var(--sheet) }
+
+  .reader { position:sticky; top:0; z-index:4; background:var(--outside); color:var(--text) }
+  .reader div { margin-left:auto; margin-right:1.35em }
+  .reader a:hover, .reader a:focus-visible { color:var(--accent) }
+  main section, main h2 { scroll-margin-top:62px }
+  .tools { position:absolute; right:3%; top:22px }
+  .palette:not([hidden]) { display:inline-flex; position:relative; vertical-align:middle; flex:none }
+  .palette:before, .palette:after {
+    content:""; position:absolute; top:50%; pointer-events:none;
+  }
+  .palette:before {
+    left:12px; margin-top:-6px; width:12px; height:12px;
+    border-radius:50%; border:1px solid currentColor;
+    background:linear-gradient(120deg,var(--muted) 50%,transparent 50%);
+  }
+  .palette:after {
+    right:13px; margin-top:-5px; width:6px; height:6px;
+    border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg);
+  }
+  .palette select {
+    appearance:none; -webkit-appearance:none; cursor:pointer; height:37px;
+    border:1px solid var(--rule); border-radius:24px; padding:0 29px 0 33px;
+    background:transparent; color:inherit; font:normal 16px Georgia,serif;
+  }
+  .palette select:hover { background:var(--wash) }
+  .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+  .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (max-width:780px) {
+  .tools { top:17px; right:18px }
+  .tools + header { padding-top:32px }
+}
+@media screen and (max-width:540px) {
+  .reader { padding:0 3% }
+  .reader div { margin-right:.75em }
+  .reader .palette:before { display:none }
+  .reader .palette select { padding:0 22px 0 11px }
+  .reader .palette:after { right:10px }
+}
+@media screen and (max-width:410px) {
+  main section[lang="en"] p { letter-spacing:-.012em; font-size:clamp(13.5px,3.62vw,15px) }
+}
+@media screen and (max-width:355px) {
+  .reader { padding:0 2%; font-size:13px }
+  .reader div { margin-right:.5em }
+  .reader .palette select { padding-left:8px }
+}
+/* The original book plate has its own typography. Scope all reader tools here. */
+@media print { #workshop, .reading-switch { display:none } }
+@media screen {
+  .reading-switch {
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    padding:.45rem .6rem .9rem; color:var(--text); background:var(--outside);
+    font:normal 16px/1.2 Georgia,serif;
+  }
+  .reading-switch button {
+    font:inherit; color:inherit; background:transparent; margin:3px;
+    border:1px solid var(--rule); border-radius:2em; padding:.5em 1em; cursor:pointer;
+  }
+  .reading-switch button:hover { border-color:var(--accent); background:var(--wash) }
+  .reading-switch button[aria-pressed=true] {
+    color:var(--sheet); background:var(--muted); border-color:var(--muted)
+  }
+  .reading-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+  .reading-switch output { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+@media screen and (max-width:850px) {
+  .reading-switch {
+    position:sticky; top:48px; z-index:3; padding:.25rem .35rem .5rem
+  }
+  .reading-switch button { font-size:0; padding:0; width:52px; min-height:36px; border-radius:20px }
+  .reading-switch button:after { content:attr(data-short); font:normal 16px/1.2 Georgia,serif }
+  .reading-switch output {
+    position:static; width:100%; height:auto; clip-path:none; text-align:center;
+    font-size:15px; margin-top:.2rem; color:var(--muted)
+  }
+  .reading-switch + main section, .reading-switch + main h2,
+  body #workshop, body #workshop [id] { scroll-margin-top:132px }
+}
+@media screen and (max-width:410px) {
+  /* Leave room for long lines and the alternate indents in The Builders. */
+  .reading-switch + main .pt p { width:89%; font-size:clamp(13.5px,3.74vw,15px) }
+}
+@media screen and (max-width:355px) {
+  .reading-switch + main article > section[lang="en"]:last-of-type { width:90% }
+}
+@media screen {
+  #workshop, #workshop [id] { scroll-margin-top:64px }
+  #workshop {
+    width:96%; max-width:1040px; margin:0 auto 4rem; padding:2rem clamp(20px,5vw,66px) 0;
+    background:var(--sheet); color:var(--text);
+    font:normal 18px/1.55 Georgia, 'Times New Roman', serif; overflow-wrap:anywhere;
+    border-top:1px solid var(--rule); box-shadow:0 16px 45px #0002;
+  }
+  #workshop [hidden] { display:none!important }
+  #workshop :focus-visible { outline:2px solid currentColor; outline-offset:4px }
+  #workshop h3 {
+    margin:0 0 .75em; font:normal clamp(26px,3.4vw,36px)/1.17 Georgia,serif;
+    letter-spacing:-.03em; color:var(--accent);
+  }
+  #workshop h4, #workshop .eyebrow {
+    color:var(--muted); font:normal 13px/1.6 Georgia,serif; text-transform:uppercase;
+    letter-spacing:.13em; margin:0 0 1em;
+  }
+  #workshop > .eyebrow { text-align:center; margin-bottom:.7em }
+  #workshop .eyebrow em { font-style:normal; margin:0 .55em }
+  #workshop .topics { margin:0 auto .7em; text-align:center; font-size:16px }
+  #workshop .topics span { display:inline; padding:0 .32em; margin:0; text-indent:0; color:var(--rule) }
+  #workshop .topics a { display:inline-block; padding:.15em 0 }
+  #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
+  #workshop > .credit { text-align:center; color:var(--text) }
+  #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
+  #workshop .versions .credit small { min-height:2.95em }
+  #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
+  #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
+  #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
+  #workshop .prose { max-width:69ch }
+  #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
+  #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
+  #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
+  #workshop .patch { font:16px/1.55 Georgia,serif; max-height:25em; overflow:auto; margin:0 0 .7em }
+  #workshop .patch div { padding:.2em .7em; border-left:3px solid }
+  #workshop .change0 { background:#e7907620; border-color:#d06b4f }
+  #workshop .change1 { background:#67ba9822; border-color:#4ba17c }
+  #workshop .proposal + .proposal, #workshop #live-proposals:not(:empty) + #snapshot {
+    padding-top:1.6em; margin-top:1.6em; border-top:1px solid var(--rule)
+  }
+  #workshop a {
+    color:var(--accent); text-decoration:underline; text-underline-offset:.22em;
+    text-decoration-thickness:1px; text-decoration-color:var(--rule);
+  }
+  #workshop a:hover { text-decoration-color:currentColor }
+  #workshop .jump, #workshop .actions {
+    display:flex; flex-wrap:wrap; align-items:center; font-size:16px
+  }
+  #workshop .jump a { margin:0 .65em }
+  #workshop .actions > * { margin:.35em 1.3em .35em 0 }
+  #workshop .actions > :last-child { margin-right:0 }
+  #workshop .jump { justify-content:center; padding:0 0 1.6em }
+  #workshop .jump a { color:var(--text) }
+  #workshop .actions { margin:1.3em 0 0 }
+  #workshop .actions a, #workshop .jump a { padding:.4em 0 }
+  #workshop .end {
+    justify-content:space-between; padding:1.25em 0; border-top:1px solid var(--rule); margin:0
+  }
+  #workshop summary {
+    cursor:pointer; display:flex; align-items:baseline; color:var(--accent);
+    list-style:none; font-size:1.25em; line-height:1.3; flex-wrap:wrap;
+  }
+  #workshop summary::-webkit-details-marker { display:none }
+  #workshop summary:before { content:'+'; font-size:1em; width:.65em; margin-right:.55em }
+  #workshop details[open] > summary:before { content:'−' }
+  #workshop details[open] > summary { margin-bottom:1em }
+  #workshop small, #workshop .fine, #workshop output {
+    font:normal 15px/1.5 Georgia,serif; color:var(--muted)
+  }
+  #workshop summary small { margin-left:auto }
+  #workshop .diff { margin:1.2em 0; padding:1em; background:var(--wash); font-size:16px }
+  #workshop .diff summary { font-size:1.05em }
+  #workshop .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-gap:2em; gap:2em }
+  #workshop .pair:not(.marks) { padding:1.15em; margin:1.3em 0; background:var(--wash) }
+  #workshop .pair h4 { margin-bottom:.6em }
+  #workshop label { display:block }
+  #workshop select, #workshop button {
+    color:var(--text); background:var(--sheet); border-radius:6px;
+    border:1px solid var(--rule); font:normal 16px/1.35 Georgia,serif; cursor:pointer; max-width:100%; padding:.65em;
+  }
+  #workshop select { display:block; width:100%; margin:.5em 0 .9em }
+  #workshop button { background:var(--accent); color:var(--sheet); border-color:transparent; padding:.64em 1em }
+  #workshop button.clear { color:var(--text); background:none; border-color:var(--rule) }
+  #workshop button:disabled { opacity:.56; cursor:default }
+  #workshop button:enabled:hover { outline:1px solid var(--accent); outline-offset:2px }
+  #workshop fieldset, #workshop legend { margin:0; padding:0; border:none; min-width:0 }
+  #workshop legend small { display:block }
+  #workshop .stars { display:flex; margin:.3em 0 .1em }
+  #workshop .stars label { position:relative; cursor:pointer; padding:0 }
+  #workshop .stars b {
+    display:block; color:var(--muted); font:normal 32px/1.35 Georgia,serif;
+    text-align:center; width:1.35em;
+  }
+  #workshop .stars b:before { content:'☆' }
+  #workshop .stars label.rated b:before { content:'★' }
+  #workshop .stars input { position:absolute; opacity:0; margin:0; top:0; left:0; width:100%; height:100%; cursor:pointer }
+  #workshop .stars input:focus-visible + b { outline:2px solid var(--accent); outline-offset:2px }
+  #workshop .stars label:hover b { color:var(--accent) }
+  #workshop .favourite { max-width:27em; margin-top:1.5em }
+  #workshop .favourite small { margin-left:.5em }
+  #workshop #local { margin-top:1.25em; color:var(--text) }
+  #workshop #local + .actions { margin-top:.65em }
+}
+@media screen and (max-width:850px) {
+  #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
+  #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
+  #workshop .part { padding:1.3em 0 }
+  #workshop .versions .credit small { min-height:0 }
+  #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
+  #workshop .pair:not(.marks) { padding:.85em }
+  #workshop summary small { flex-basis:100%; padding-left:2em }
+  #workshop .jump a { margin:0 .5em }
+}
+@media screen and (max-width:485px) {
+  .reader div { display:flex }
+  .reader a { white-space:nowrap }
+  .reader a[href="#en"], .reader a[href="#pt"] { font-size:0; padding:13px 0; margin:0 5px }
+  .reader a[href="#en"]:after, .reader a[href="#pt"]:after { font-size:14px }
+  .reader a[href="#en"]:after { content:"EN" }
+  .reader a[href="#pt"]:after { content:"PT" }
+  .reader a.work-link { margin-left:5px }
+  #workshop { width:100%; padding-right:5vw; padding-left:5vw }
+  #workshop .pair:not(.marks) { margin-left:-2.5vw; margin-right:-2.5vw; padding:3vw }
+  #workshop .favourite small { display:block; margin:0 }
+  #workshop .stars b { font-size:33px }
+}
+@media screen and (max-width:365px) { .reader .work-link { display:none } }
+@media screen {
+  /* The book plate of The Builders has its own rules for verse spans. */
+  #workshop span { display:inline; white-space:normal; padding:0; text-indent:0 }
+  #workshop .eyebrow a { text-transform:none; letter-spacing:.015em; font-size:15px }
+  #workshop .selectors, #workshop .pair-header, #workshop .verse-row {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-column-gap:2rem;
+  }
+  #workshop .selectors { margin-bottom:1em }
+  #workshop .selectors label, #workshop .passage { font-size:16px }
+  #workshop .selectors select { margin:.35em 0 .5em; font-size:17px; background:var(--wash) }
+  #workshop .selectors .attribution > summary { font-size:15px; color:var(--muted); margin:0 }
+  #workshop .attribution .credit { margin:.6em 0 0 }
+  #workshop .passage, #workshop .compare-info, #workshop .filters {
+    display:flex; flex-wrap:wrap; align-items:center;
+  }
+  #workshop .passage { justify-content:flex-start; padding:.5em 0; border-block:1px solid var(--ridge) }
+  #workshop .passage select { margin:.28em .8em; padding:.45em; width:auto }
+  #workshop .filters { margin-left:auto }
+  #workshop .filters label { padding:.55em 0; cursor:pointer }
+  #workshop .filters label + label { margin-left:1.1em }
+  #workshop .filters input { margin:0 .3em 0 0; width:16px; height:16px; vertical-align:-.14em; accent-color:var(--muted); cursor:pointer }
+  #workshop .compare-info { color:var(--muted); font-size:16px; justify-content:space-between; padding:.8em 0 .5em }
+  #workshop #share { font-size:15px; padding:.45em .78em }
+  #workshop #manual-copy { color:var(--text); background:var(--wash); width:100%; padding:.6em; font-size:16px; border:1px solid var(--rule) }
+  #workshop #share-message:not(:empty) { margin:.4em 0 .65em }
+  #workshop .pair-header { position:relative; margin:1em 0 .5em; border-bottom:1px solid var(--ridge); padding-bottom:.48em }
+  #workshop .stanza-name, #workshop .head-id, #workshop .version-id, #workshop .verse-number {
+    font-size:14px; letter-spacing:.045em; color:var(--muted)
+  }
+  #workshop .stanza-name { position:absolute; right:0; top:0 }
+  #workshop .verse-row { position:relative; padding:.23em 0; line-height:1.42; font-size:clamp(16px,1.7vw,18px) }
+  #workshop .verse-number { position:absolute; top:.43em; right:calc(100% + 9px); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+  #workshop .version-id { display:none }
+  #workshop .wording { white-space:pre-wrap }
+  #workshop .source { color:var(--muted); grid-column:1/-1; font-style:italic; margin:.35em 0 .25em; font-size:.96em }
+  #workshop .verse-row:hover { background:var(--wash) }
+  #workshop mark {
+    color:inherit; background:#e6a56628; border-bottom:1px solid var(--accent);
+    box-decoration-break:clone; -webkit-box-decoration-break:clone
+  }
+  #workshop .side-1 mark { background:#56b2b42c; border-color:var(--hatch) }
+  #workshop .side-0.head-id, #workshop .side-0 .version-id { color:var(--accent) }
+  #workshop .side-1.head-id, #workshop .side-1 .version-id { color:var(--text) }
+  #workshop #compare .actions { padding-top:.8em; border-top:1px solid var(--ridge) }
+  #workshop #compare + #archive + .references { margin-top:.25em; font-size:15px }
+  #workshop #archive details { margin:1em 0 }
+}
+@media screen and (max-width:990px) {
+  #workshop .filters { margin:0; width:100% }
+}
+@media screen and (max-width:850px) {
+  #workshop .selectors { grid-column-gap:.75em }
+  #workshop .selectors select { font-size:16px; padding:.55em .32em }
+  #workshop .pair-header { display:block }
+  #workshop .stanza-name { position:static }
+  #workshop .head-id { display:none }
+  #workshop .verse-row { display:block; padding:.55em 0; border-bottom:1px solid var(--ridge) }
+  #workshop .verse { display:grid; grid-template-columns:1.65em 1fr; align-items:baseline }
+  #workshop .verse + .verse { margin-top:.5em }
+  #workshop .version-id { display:block; font-size:14px; letter-spacing:0 }
+  #workshop .verse-number { top:.75em; left:0; right:auto }
+  #workshop .source { padding-left:1.75em; margin:0 0 .4em }
+  #workshop .verse-row:not(.with-source) .verse-number { position:static; text-align:left; margin-bottom:.2em }
+  #workshop .compare-info { font-size:15px }
+  #workshop #share { margin:.25em 0 }
+}
+@media screen and (max-width:650px) {
+  #workshop .selectors { display:block }
+  #workshop .selectors > div { position:relative }
+  #workshop .attribution { margin-bottom:.5em }
+  #workshop .selectors .attribution > summary { position:absolute; right:0; top:0 }
+  #workshop .filters { display:grid; grid-template-columns:1fr 1fr; grid-gap:.1em .65em; font-size:15px }
+  #workshop .filters label, #workshop .filters label + label { display:flex; align-items:center; margin:0; line-height:1.23 }
+  #workshop .filters input { flex-shrink:0; margin-right:.45em }
+  #workshop #share { font-size:14px; padding:.55em }
+  #workshop .verse-row { font-size:16.5px }
+  #workshop .compare-info { align-items:baseline }
+}
+/* /oficina */
+main aside svg{width:3em}
+@media screen and (min-width:851px){
+ main{font-size:min(1.53vw,20.7px)}
+ main section{width:42%;padding-left:.13em}
+ main article{padding-left:1%}
+}
+@media screen and (max-width:850px){
+ main section{width:86%;max-width:25em}
+ main aside svg{width:4.5em}
+ main section p,main section[lang=en] p{font-size:min(3.5vw,21px);letter-spacing:-.012em}
+ main section[lang=en] p{font-size:min(3.44vw,21px)}
+}
+@media screen and (max-width:375px){
+ main article > section#en{width:86%}main section p{font-size:14px}
+ main section[lang=en] p{font-size:max(13px,3.5vw);letter-spacing:-.02em}
+}
+@media screen and (max-width:340px){
+ main article > section#en p{margin-right:-2.4%;letter-spacing:-.025em}
+}
+@media print{main section{width:42%;padding-left:.1em}main{font-size:5.03mm}}
+
+</style>
+</head><body>
+<nav class="reader" aria-label="Leitura · Reading"><a href="../../index.html">Verse Control</a><div><a href="#pt">Português</a><a href="#en" lang="en">English</a><a class="work-link" href="#workshop">Oficina</a></div><!-- paleta -->
+<label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
+<option value="dark">Noite</option><option value="light">Papel</option><option value="tinta">Tinta</option><option value="aurora">Aurora</option>
+</select></label>
+<!-- /paleta --></nav>
+<main>
+<header>Lúcio de Mendonça</header>
+<article>
+<section id="pt" aria-label="Original em português">
+<h1>O rebelde</h1>
+<p>É um lobo do mar: numa espelunca<br>
+Mora, à beira do oceano, em rocha alpestre.<br>
+Ira-se a onda e, qual tigre silvestre,<br>
+De mortos vegetais a praia junca,</p>
+<p>E ele, olhando como um velho mestre,<br>
+O revoltoso que não dorme nunca,<br>
+Recurva o dedo, como garra adunca,<br>
+Sobre o cachimbo, único amor terrestre.</p>
+<p>Então, assoma-lhe um sorriso amargo...<br>
+É um rebelde também, cérebro largo,<br>
+Que odeia os reis e os padres excomunga.</p>
+<p>Dorme sem rezas a palhoça torta...<br>
+Enorme cão fiel, guarda-lhe a porta<br>
+O velho mar soturno que resmunga.</p>
+</section>
+<aside aria-hidden="true">
+<svg viewBox="0 0 100 127" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 1L52 9L60 11L52 13L50 22L48 13L40 11L48 9Z" fill="currentColor" stroke="none"/>
+<path d="M11 70V58C11 39 24 25 41 20M89 59V58C89 39 76 25 59 20M17 63V58C17 42 28 31 41 26M83 59V58C83 42 72 31 59 26"/>
+<path d="M39 65L62 43L85 66L78 64V75M46 60V64M55 69V60H62V70M65 54L76 65M75 55V47H79V60"/>
+<path d="M3 86C21 85 20 57 42 68C34 66 31 79 43 79C54 79 69 68 84 83L96 89M4 94C24 94 26 76 29 73C25 89 45 90 59 82C72 75 81 90 95 94M10 100C22 101 31 87 43 93C61 102 68 81 84 98M20 105C40 98 42 111 58 104C69 99 73 102 81 105M30 113H70M40 119H60M47 125H53"/>
+</svg>
+</aside>
+<section id="en" lang="en" aria-label="English translation">
+<h2>The Rebel</h2>
+<p>High on a crag above the heaving deep,<br>
+A sea-wolf makes a wretched hut his lair.<br>
+The wave, a tiger with its white teeth bare,<br>
+Strews the long beach with dead weed, heap on heap.</p>
+<p>He watches, with an old shipmaster’s air,<br>
+That mutineer who never falls asleep,<br>
+And curls one finger in a talon’s sweep<br>
+Around his pipe, sole earthly love and care.</p>
+<p>Then, like a wave, a bitter smile breaks through…<br>
+This man of spacious mind, a rebel too,<br>
+Hates kings and casts the priests out of the fold.</p>
+<p>The crooked hut sleeps prayerless on the shore…<br>
+A great hound, ever faithful, guards his door —<br>
+The sea, still grumbling, sullen, vast and old.</p>
+</section>
+</article>
+<footer aria-hidden="true">· ✦ ·</footer>
+</main>
+<!-- caderno -->
+<div id="workshop" role="region" aria-labelledby="work-title" data-folder="lucio-de-mendonca/o-rebelde" data-edition="1" data-title="O rebelde">
+<div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
+<em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
+<div class="topics"><a href="../../index.html#tema-mar" title="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-rebeldia" title="Rebellion">Rebeldia</a></div>
+<div class="credit">Tradução publicada · V1 · ChatGPT · Modelo e build não registrados</div>
+<nav aria-labelledby="work-title" class="jump">
+<a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
+<a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#voz" data-en="Read aloud">Ler em voz alta</a>
+<a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
+<details id="versoes" class="part" open>
+<summary><span data-en="Compare translations">Comparar traduções</span>
+<small data-en="3 versions · V1 featured">3 versões · V1 em destaque</small></summary>
+<div id="compare" hidden>
+<div class="selectors">
+<div><label><span data-en="First reading">Primeira leitura</span><select class="pick"></select></label></div>
+<div><label><span data-en="Second reading">Segunda leitura</span><select class="pick"></select></label></div>
+</div>
+<div class="passage">
+<label for="stanza" data-en="Passage">Trecho</label>
+<select id="stanza"></select>
+<div class="filters">
+<label><input type="checkbox" id="highlight" checked> <span data-en="Highlight changes">Destacar mudanças</span></label>
+<label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
+<label><input type="checkbox" id="show-source"> <span data-en="Show original">Ver original</span></label>
+</div></div>
+<div class="compare-info"><div id="comparison-status" role="status"></div>
+<button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
+<div class="fine" id="share-message" role="status"></div>
+<input id="manual-copy" type="text" readonly aria-label="Link" hidden>
+<div id="parallel"></div>
+<div class="actions">
+<a href="#voto" data-en="Choose a favourite ↓">Escolher favorita ↓</a>
+<a id="discuss" href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=O+rebelde" data-en="Discuss this reading ↗">Comentar a leitura ↗</a>
+<a id="offer" href="https://github.com/git-poetic/verse-control/issues/new?template=translation.yml&amp;poem=O+rebelde&amp;title=Tradu%C3%A7%C3%A3o+%C2%B7+O+rebelde" data-en="Offer a translation ↗">Propor tradução ↗</a>
+</div>
+</div>
+<div id="archive">
+<div id="source-lines" class="lines" lang="pt-BR" hidden>É um lobo do mar: numa espelunca
+Mora, à beira do oceano, em rocha alpestre.
+Ira-se a onda e, qual tigre silvestre,
+De mortos vegetais a praia junca,
+
+E ele, olhando como um velho mestre,
+O revoltoso que não dorme nunca,
+Recurva o dedo, como garra adunca,
+Sobre o cachimbo, único amor terrestre.
+
+Então, assoma-lhe um sorriso amargo...
+É um rebelde também, cérebro largo,
+Que odeia os reis e os padres excomunga.
+
+Dorme sem rezas a palhoça torta...
+Enorme cão fiel, guarda-lhe a porta
+O velho mar soturno que resmunga.</div>
+<details data-version="1" data-heading="The Rebel">
+<summary>V1 · A onda e o sorriso</summary><div class="credit">ChatGPT · Modelo e build não registrados<small>A onda e o sorriso. Soneto rimado com “fold / old”.</small></div>
+<div class="lines" lang="en">High on a crag above the heaving deep,
+A sea-wolf makes a wretched hut his lair.
+The wave, a tiger with its white teeth bare,
+Strews the long beach with dead weed, heap on heap.
+
+He watches, with an old shipmaster’s air,
+That mutineer who never falls asleep,
+And curls one finger in a talon’s sweep
+Around his pipe, sole earthly love and care.
+
+Then, like a wave, a bitter smile breaks through…
+This man of spacious mind, a rebel too,
+Hates kings and casts the priests out of the fold.
+
+The crooked hut sleeps prayerless on the shore…
+A great hound, ever faithful, guards his door —
+The sea, still grumbling, sullen, vast and old.</div></details>
+<details data-version="2" data-heading="The Rebel">
+<summary>V2 · O resmungo</summary><div class="credit">ChatGPT · Modelo e build não registrados<small>O resmungo. O mar resmunga consigo mesmo.</small></div>
+<div class="lines" lang="en">An old sea wolf. His home, a wretched shack
+high on a crag above the open sea.
+The wave, in a wild tiger’s fury, strews
+the beach with driftwood and with dead seaweed.
+
+And he, with an old master’s eye, surveys
+the mutineer who never sleeps, and hooks
+one finger like a talon round the bowl
+of his old pipe, his only love on earth.
+
+And now a bitter smile comes to his lips…
+He’s a rebel too. That great mind of his
+hates kings and excommunicates the priests.
+
+His crooked hut of thatch sleeps without prayer…
+A faithful hound, enormous, guards his door —
+the sullen old sea, grumbling to itself.</div></details>
+<details data-version="3" data-heading="The Rebel">
+<summary>V3 · De cão a cão</summary><div class="credit">ChatGPT · Modelo e build não registrados<small>De cão a cão. Verso livre com “An old sea dog”.</small></div>
+<div class="lines" lang="en">An old sea dog lives in a shack
+on a cliff at the edge of the sea.
+The wave goes wild. A tiger’s leap —
+and the beach is strewn with dead weed.
+
+He knows a mutineer when he sees one.
+This one never sleeps.
+One finger curls, a great hooked claw,
+round his pipe. The one thing he loves on land.
+
+A bitter smile. It takes a rebel
+to know one. A mind as wide as the sea.
+Kings he hates. Priests he excommunicates.
+
+The crooked hut sleeps. Not a prayer.
+And that great dog, so faithful at the door?
+The old sea, growling low in the dark.</div></details>
+</div>
+<div class="actions references">
+<a href="https://github.com/git-poetic/verse-control/blob/main/lucio-de-mendonca/o-rebelde/alternatives.md" data-en="Version history ↗">História das versões ↗</a>
+<a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md" data-en="Credits and models ↗">Créditos e modelos ↗</a>
+</div>
+</details>
+<div id="voto" class="part">
+<h3 data-en="Your reading">Sua leitura</h3>
+<form id="ballot" hidden>
+<div class="pair marks"><fieldset><legend data-en="Rate the poem">Avaliar o poema</legend>
+<div class="stars"><label><input type="radio" name="poem" value="1" aria-label="1 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="2" aria-label="2 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="3" aria-label="3 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="4" aria-label="4 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="5" aria-label="5 de 5"><b aria-hidden="true"></b></label></div><output id="average-poem"></output></fieldset><fieldset><legend data-en="Rate the featured translation · V1">Avaliar a tradução publicada · V1</legend>
+<div class="stars"><label><input type="radio" name="translation" value="1" aria-label="1 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="2" aria-label="2 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="3" aria-label="3 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="4" aria-label="4 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="5" aria-label="5 de 5"><b aria-hidden="true"></b></label></div><output id="average-translation"></output></fieldset></div>
+<label class="favourite"><span data-en="Which version do you prefer?">Qual versão você prefere?</span>
+<select name="favourite"><option value="" data-en="No preference">Sem preferência</option><option value="1" data-en="V1 · The wave and the smile">V1 · A onda e o sorriso</option><option value="2" data-en="V2 · The grumble">V2 · O resmungo</option><option value="3" data-en="V3 · From dog to dog">V3 · De cão a cão</option></select></label>
+<div class="fine" id="counts" aria-live="polite"></div>
+<p class="fine" id="local" role="status" data-en="Your choices stay in this browser.">As escolhas ficam neste navegador.</p>
+<div class="actions"><button type="submit" disabled data-en="Publish on GitHub ↗">Publicar no GitHub ↗</button><button type="reset" class="clear" data-en="Clear local choices">Limpar seleção local</button></div>
+<p class="fine"><span data-en="Your vote counts only after you submit the form on GitHub. The latest vote per item counts.">O voto só entra na contagem pública quando você confirma o envio no GitHub com sua conta. Vale a última escolha por item.</span> <a href="https://github.com/git-poetic/verse-control/blob/main/CONTRIBUTING.md" data-en="How voting works">Como funciona</a></p>
+</form>
+<noscript>Para dar estrelas, ative o JavaScript. Você também pode enviar sua opinião pelo link abaixo.</noscript>
+</div>
+<div id="propostas" class="part">
+<div id="live-proposals"></div>
+
+<div id="pr-status" class="fine" role="status"><a href="https://github.com/git-poetic/verse-control/pulls" data-en="View proposals on GitHub ↗">Consultar propostas no GitHub ↗</a></div>
+</div>
+<details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> <small lang="pt-BR">Quem guarda quem?</small></summary>
+<div class="prose" lang="pt-BR"><div lang="pt-BR"><p>É fácil dar por certo que o título fala do homem. Mas o primeiro a se revoltar é o mar. O marinheiro, por enquanto, só olha. O poema gasta quatro versos para contar que ele dobra um dedo.</p>
+<p>Repare na mão. A onda se atira à praia como um tigre. Do lado de cá, o dedo se curva como uma garra. A mesma ferocidade que revira a praia serve ao homem para segurar, com que cuidado, a única coisa que ama na terra. Só depois vem o sorriso. Talvez tenha reconhecido o gesto.</p>
+<p>“É um rebelde também.” Quase todo o retrato cabe nesse “também”. O homem chega a tirar dos padres o direito de decidir quem fica de fora. É ele quem os excomunga.</p>
+<p>E quem dorme? A palhoça. O mar, já sabíamos desde o sexto verso, não dorme nunca. Só agora descobrimos o que ele faz com a noite. Guarda a porta do amigo.</p>
+<p><strong>Outra leitura.</strong> Na coluna da direita de <em>A Semana</em>, em 1886, quem dorme sem rezar é o homem, e o cão é “feroz”. Aqui o cão é “fiel”. De que lado da porta você prefere ouvir o resmungo?</p>
+</div><div lang="en"><h4>In English</h4>
+<p>The title seems to promise a portrait of a man. Yet the first to rebel is the sea. All the man does at first is watch. It takes a whole stanza for him to bend one finger.</p>
+<p>Look at that hand. A wave springs at the beach like a tiger. On land, a claw curls round the one thing the sailor loves. Perhaps the bitter smile is a smile of recognition.</p>
+<p>“A rebel too.” The little word “too” gives the sailor his double. He even takes it upon himself to decide who belongs in the Church. Out go the priests.</p>
+<p>And who sleeps? The hut. We have known since line six that the sea never sleeps. Now we know what it does all night.</p>
+<p><strong>Another reading.</strong> In the right-hand column of <em>A Semana</em> in 1886, it is the man who sleeps without praying, and the dog is fierce. Here the dog is faithful. Which side of the door would you rather be on?</p></div><p><a href="https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6" data-en="Another reading in A Semana · 1886 · p. 36 ↗">Outra leitura em A Semana · 1886 · p. 36 ↗</a></p></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=O+rebelde" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/lucio-de-mendonca/o-rebelde/explicacao/README.md" data-en="Edit the commentary ↗">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="nota"><summary><span data-en="Workshop score · 10/10">Nota da oficina · 10/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
+<div class="prose" lang="pt-BR"><p><em>The Rebel</em>, V1. Autoavaliação com assistência de IA, a partir da leitura com “palhoça torta” e “cão fiel”. A nota mede dez correspondências. Não decide, por exemplo, se valeu a pena trocar o verbo “excomungar” por uma imagem.</p>
+<p><strong>Forma · 2/2.</strong> Catorze versos, em dois quartetos e dois tercetos.</p>
+<p><strong>Rimas · 2/2.</strong> <em>Deep / heap / asleep / sweep</em> e <em>lair / bare / air / care</em> trocam de posição nos quartetos, ABBA BAAB. Os tercetos fazem CCD EED com <em>through / too</em>, <em>fold / old</em> e <em>shore / door</em>.</p>
+<p><strong>Sentido · 2/2.</strong> <em>Mutineer</em> e <em>a rebel too</em> aproximam o mar insone e o homem. Ele odeia reis e expulsa os próprios padres do rebanho. O segundo ponto admite essa forma figurada de exclusão da comunidade religiosa. Quem quiser contestá-lo pode comparar o verso 11 com a V2.</p>
+<p><strong>Imagens · 2/2.</strong> A onda é um tigre e o dedo se curva como uma garra. A cabana torta dorme sem rezas e o grande cão fiel guarda a porta. Perde-se a palha da cobertura.</p>
+<p><strong>Percurso · 2/2.</strong> O cachimbo chega no verso 8 como único amor terreno. O cão do verso 13 só se revela mar no 14.</p>
+<p><strong>V2 · 8/10.</strong> Mantém forma, sentidos, imagens e posições. O gesto do dedo especifica até a parte do cachimbo que ele envolve. A cabana recupera a palha. Perde os dois pontos de rima, embora conserve a cadência dos versos.</p>
+<p><strong>V3 · 8/10.</strong> Conserva os catorze versos e a divisão das estrofes, os dois sentidos e os dois pares de imagens. O cachimbo continua no verso 8. O marinheiro é chamado de cão na abertura, mas a identidade do cão que guarda a porta permanece oculta até o verso 14. Abre mão dos dois esquemas de rimas.</p>
+</div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/lucio-de-mendonca/o-rebelde/commentary.md" data-en="Translation notes ↗">Notas da tradução ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+</details>
+<details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
+<div class="prose" lang="pt-BR"><p>Na V1, experimente apoiar a voz nos dois <em>heap</em> do verso 4. Depois leia <em>A great hound, ever faithful, guards his door</em> como se o retrato já estivesse completo. Quanto silêncio cabe antes de <em>The sea</em>?</p>
+<p>Na V2, tente passar de <em>hooks</em> para <em>one finger</em> sem respirar no fim do verso 6. Guarde o fôlego para <em>excommunicates</em> no 11. Na V3, faça uma pequena pausa depois de <em>Kings</em> e outra depois de <em>Priests</em>. Dá para ouvir a troca de autoridade sem ver a página?</p></div>
+<p class="fine" data-en="This exercise does not affect the score or ratings.">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=O+rebelde&amp;title=Em+voz+alta+%C2%B7+O+rebelde" data-en="Tell us how it sounded ↗">Contar como soou ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md#declamabilidade" data-en="How to try it ↗">Como experimentar ↗</a></div>
+</details>
+<div class="part" id="conversar">
+<h3 data-en="What would you change?">O que você mudaria?</h3>
+<p data-en="Send a line or a full translation. Give credit and mention any use of AI. You can review your proposal before posting it publicly on GitHub.">Pode ser um verso ou uma tradução inteira. Indique os créditos e conte se usou IA. Antes de publicar a proposta no GitHub, você poderá conferir o texto.</p>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=O+rebelde" data-en="Discuss a line ↗">Comentar um verso ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=translation.yml&amp;poem=O+rebelde&amp;title=Tradu%C3%A7%C3%A3o+%C2%B7+O+rebelde" data-en="Offer a translation ↗">Propor tradução ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml" data-en="Suggest a poem ↗">Sugerir um poema ↗</a></div>
+</div>
+<div class="actions end"><a href="../../index.html" data-en="‹ All poems">‹ Todos os poemas</a><a href="https://github.com/git-poetic/verse-control#readme" data-en="Reader’s guide ↗">Guia do leitor ↗</a><a href="#top" data-en="Back to the poem ↑">Voltar ao poema ↑</a></div>
+</div>
+<script>
+// Keep both poems intact. Only the workshop interface follows the shelf language.
+(function () {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search).get('lang');
+  const key = 'verse-control:lang';
+  let lang;
+  try { lang = localStorage.getItem(key); } catch (_) {}
+  if (query === 'pt' || query === 'en') {
+    lang = query;
+    try { localStorage.setItem(key, lang); } catch (_) {}
+  }
+  const english = lang === 'en';
+  root.dataset.lang = english ? 'en' : 'pt';
+  const book = document.getElementById('workshop');
+  book.lang = english ? 'en' : 'pt-BR';
+  const change = document.getElementById('change-lang');
+  change.hidden = false;
+  function refresh() {
+    const dest = new URL(location.href);
+    dest.searchParams.set('lang', english ? 'pt' : 'en');
+    dest.hash = location.hash || '#workshop';
+    change.href = dest.href;
+  }
+  refresh();
+  change.addEventListener('click', refresh);
+  if (!english) return;
+
+  book.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
+  book.querySelectorAll('.topics a').forEach(a => { a.textContent = a.title; });
+  const explanation = book.querySelector('#explicacao .prose');
+  const translation = explanation.querySelector('[lang="en"]');
+  if (translation) explanation.prepend(translation);
+  book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
+  book.querySelectorAll('.credit').forEach(el => {
+    el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
+      .replace('Modelo e build não registrados', 'Model and build not recorded')
+      .replace('Tradução humana', 'Human translation')
+      .replace('Modelo:', 'Model:').replace(/Não registrado/g, 'Not recorded');
+    const note = el.querySelector('small');
+    if (note) note.lang = 'pt-BR';
+  });
+  const theme = document.getElementById('theme');
+  const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn'};
+  for (const option of theme.options) option.textContent = names[option.value];
+  theme.title = 'Colour scheme';
+  theme.setAttribute('aria-label', theme.title);
+  const nav = document.querySelector('.reader');
+  nav.querySelector('.work-link').textContent = 'Workshop';
+  nav.querySelector('.work-link').lang = 'en';
+  nav.setAttribute('aria-label', 'Reading');
+})();
+</script>
+<script>
+// Show an archived text on the book plate. This is independent of votes and comparison.
+(function () {
+  const main = document.querySelector('main');
+  const target = main.querySelectorAll('article > section')[1];
+  const editions = Array.from(document.querySelectorAll('#archive [data-version]'));
+  if (!target || editions.length < 2) return;
+
+  const published = document.getElementById('workshop').dataset.edition;
+  const names = document.querySelector('#ballot select[name=favourite]').options;
+  const heading = target.querySelector('h2');
+  const title = heading.textContent;
+  const indented = !!target.querySelector('p > span');
+  const english = document.documentElement.dataset.lang === 'en';
+  const bar = document.createElement('div');
+  bar.className = 'reading-switch';
+  bar.lang = english ? 'en' : 'pt-BR';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', english ? 'Choose a translation' : 'Escolher tradução');
+  const status = document.createElement('output');
+  status.setAttribute('aria-live', 'polite');
+
+  function display(block) {
+    const fragment = document.createDocumentFragment();
+    for (const stanza of block.querySelector('.lines').textContent.split('\n\n')) {
+      const p = document.createElement('p');
+      stanza.split('\n').forEach((line, i) => {
+        if (indented) {
+          const span = document.createElement('span');
+          span.textContent = line;
+          p.append(span);
+        } else {
+          if (i) p.append(document.createElement('br'));
+          p.append(document.createTextNode(line));
+        }
+      });
+      fragment.append(p);
+    }
+    heading.textContent = block.dataset.heading || title;
+    target.querySelectorAll('p').forEach(p => p.remove());
+    target.append(fragment);
+  }
+
+  let current = published;
+  function choose(number, updateURL) {
+    const block = editions.find(el => el.dataset.version === number);
+    if (!block) return;
+    if (current !== number) display(block);
+    current = number;
+    for (const button of bar.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.value === number));
+    }
+    status.textContent = names[number].textContent;
+    if (updateURL) {
+      const url = new URL(location.href);
+      if (number === published) url.searchParams.delete('v');
+      else url.searchParams.set('v', number);
+      try { history.replaceState(history.state, '', url.href); } catch (_) {}
+    }
+  }
+
+  for (const block of editions) {
+    const number = block.dataset.version;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = number;
+    button.textContent = names[number].textContent;
+    button.dataset.short = 'V' + number;
+    button.setAttribute('aria-label', button.textContent);
+    button.addEventListener('click', () => choose(number, true));
+    bar.append(button);
+  }
+  bar.append(status);
+  main.before(bar);
+  const requested = new URLSearchParams(location.search).get('v');
+  choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
+})();
+</script>
+<script>
+// Compare the archived poems locally, even when opened as a downloaded file.
+(function () {
+  'use strict';
+  const id = name => document.getElementById(name);
+  const panel = id('compare');
+  if (!panel) return;
+  const en = document.documentElement.dataset.lang === 'en';
+  const t = (pt, eng) => en ? eng : pt;
+  const [left, right] = panel.querySelectorAll('.pick');
+  const stanza = id('stanza'), highlight = id('highlight'), only = id('only-edits'), source = id('show-source');
+  const archive = id('archive'), parallel = id('parallel');
+  const opts = document.querySelector('#ballot select[name=favourite]').options;
+  const { title, edition } = id('workshop').dataset;
+  const offer = new URL(id('offer').href), discuss = new URL(id('discuss').href);
+  const versions = new Map();
+  const lines = el => el.textContent.split('\n\n').map(st => st.split('\n'));
+  const original = lines(id('source-lines'));
+  const language = archive.querySelector('[data-version] .lines').lang;
+  const offsets = [0];
+  let count = original.length;
+  for (const block of archive.querySelectorAll('[data-version]')) {
+    const n = block.dataset.version;
+    const verse = lines(block.querySelector('.lines'));
+    count = Math.max(count, verse.length);
+    versions.set(n, { verse, credit:block.querySelector('.credit') });
+    for (const menu of [left, right]) menu.add(opts[n].cloneNode(true));
+  }
+  const segment = (poem, i) => poem[i] || [];
+  stanza.add(new Option(t('Poema inteiro', 'Whole poem'), '0'));
+  for (let i = 0; i < count; i++) {
+    const length = segment(original, i).length;
+    offsets.push(offsets[i] + length);
+    const range = length ? ' · ' + (offsets[i] + 1) + '–' + offsets[i+1] : '';
+    stanza.add(new Option(t('Estrofe ', 'Stanza ') + (i+1) + range, String(i+1)));
+  }
+  const primary = edition;
+  const secondary = right.options[Number(primary) % versions.size].value;
+  function make(tag, text, cls) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+  // A longest common subsequence of words and punctuation per line.
+  // Keep the original spacing, punctuation and case in the rendered text.
+  function difference(a, b) {
+    const tokens = s => s.match(/[\p{L}\p{M}\p{N}]+(?:[’'][\p{L}\p{M}\p{N}]+)*|[^\s]/gu) || [];
+    const x = tokens(a), y = tokens(b);
+    const keep = [new Set(), new Set()];
+    const dp = Array.from({length:x.length+1}, () => new Uint16Array(y.length+1));
+    for (let i = x.length-1; i >= 0; i--) {
+      for (let j = y.length-1; j >= 0; j--) {
+        dp[i][j] = x[i] === y[j] ? 1 + dp[i+1][j+1] : Math.max(dp[i+1][j], dp[i][j+1]);
+      }
+    }
+    let i = 0, j = 0;
+    while (i < x.length && j < y.length) {
+      if (x[i] === y[j]) {
+        keep[0].add(i++); keep[1].add(j++);
+      } else if (dp[i+1][j] >= dp[i][j+1]) i++;
+      else j++;
+    }
+    return [x, y].map((words, side) => {
+      const raw = side ? b : a;
+      const fragment = document.createDocumentFragment();
+      let pos = 0, start = null;
+      words.forEach((word, k) => {
+        const at = raw.indexOf(word, pos);
+        if (keep[side].has(k)) {
+          if (start !== null) fragment.append(make('mark', raw.slice(start, pos)));
+          start = null;
+          fragment.append(raw.slice(pos, at + word.length));
+        } else if (start === null) {
+          fragment.append(raw.slice(pos, at));
+          start = at;
+        }
+        pos = at + word.length;
+      });
+      if (start !== null) fragment.append(make('mark', raw.slice(start, pos)));
+      fragment.append(raw.slice(pos));
+      return fragment;
+    });
+  }
+
+  const credits = [];
+  for (const pick of [left, right]) {
+    const info = make('details', '', 'attribution');
+    info.append(make('summary', t('Créditos', 'Credits')));
+    pick.parentElement.after(info);
+    credits.push(info);
+  }
+  function render() {
+    const pair = [left.value, right.value];
+    const selected = pair.map(n => versions.get(n));
+    const sides = pair.map(n => 'V' + n);
+    const index = Number(stanza.value);
+    const caption = sides.join(' × ') + (index ? ' · ' + stanza.selectedOptions[0].text : '');
+    parallel.textContent = '';
+    let total = 0, changed = 0;
+    for (let i = 0; i < count; i++) {
+      if (index && i+1 !== index) continue;
+      const [a, b] = selected.map(s => segment(s.verse, i));
+      const base = segment(original, i);
+      const group = make('div', '', 'stanza');
+      const aligned = a.length === b.length && a.length === base.length;
+      if (source.checked && !aligned) {
+        const whole = make('div', base.join('\n'), 'source lines');
+        whole.lang = id('source-lines').lang;
+        group.append(whole);
+      }
+      for (let j = 0; j < Math.max(a.length,b.length); j++) {
+        const row = make('div', '', 'verse-row');
+        const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
+        const values = [a[j] || '', b[j] || ''];
+        const same = values[0] === values[1];
+        total++;
+        if (!same) changed++;
+        if (same && only.checked) continue;
+        if (source.checked && aligned) {
+          row.classList.add('with-source');
+          const text = make('div', base[j], 'source');
+          text.lang = id('source-lines').lang;
+          row.append(text);
+        }
+        row.append(make('div', line, 'verse-number'));
+        const words = !same && highlight.checked ? difference(...values) : values;
+        for (let side = 0; side < 2; side++) {
+          const cell = make('div', '', 'verse side-' + side);
+          const body = make('div', '', 'wording');
+          body.lang = language;
+          body.append(values[side] ? words[side] : '—');
+          cell.append(make('div', sides[side], 'version-id'), body);
+          row.append(cell);
+        }
+        group.append(row);
+      }
+      if (!group.querySelector('.verse-row')) continue;
+      const heading = make('div', '', 'pair-header');
+      heading.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stanza-name'));
+      sides.forEach((version, side) => heading.append(make('div', version + (pair[side] === edition ?
+        t(' · em destaque', ' · featured') : ''), 'head-id side-' + side)));
+      group.prepend(heading);
+      parallel.append(group);
+    }
+    const msg = changed === 0 ? t('Versos idênticos neste trecho.', 'The lines in this passage are identical.')
+      : t(changed + ' de ' + total + ' versos diferentes', changed + ' of ' + total + ' lines differ');
+    id('comparison-status').textContent = sides.join(' × ') + '   ·   ' + msg;
+    if (!parallel.childElementCount) parallel.append(make('p',
+      t('Desmarque “Só versos diferentes” ou escolha outra estrofe.',
+        'Untick “Changed lines only” or choose another stanza.'), 'fine'));
+    credits.forEach((info, side) => {
+      const old = info.querySelector('.credit');
+      if (old) old.remove();
+      info.append(selected[side].credit.cloneNode(true));
+    });
+    offer.searchParams.set('version', caption);
+    discuss.searchParams.set('where', title + ' · ' + caption);
+    id('offer').href = offer.href;
+    id('discuss').href = discuss.href;
+    id('share-message').textContent = '';
+    id('manual-copy').hidden = true;
+  }
+
+  // A link only specifies a reading. It never changes a vote or its saved state.
+  function fromHash() {
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-(s?d?p?))?$/.exec(location.hash);
+    const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
+    left.value = valid ? match[1] : primary;
+    right.value = valid ? match[2] : secondary;
+    stanza.value = valid && Number(match[3]) <= count ? String(Number(match[3])) : '0';
+    const flags = valid && match[4] || '';
+    source.checked = flags.includes('s');
+    only.checked = flags.includes('d');
+    highlight.checked = !flags.includes('p');
+    render();
+  }
+  function address() {
+    const url = new URL(location.href);
+    const flags = (source.checked ? 's' : '') + (only.checked ? 'd' : '') + (highlight.checked ? '' : 'p');
+    url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + (flags ? '-' + flags : '');
+    return url.href;
+  }
+  let previous;
+  function remember() { previous = [left.value, right.value]; }
+  panel.addEventListener('change', event => {
+    if (left.value === right.value) {
+      if (event.target === left) right.value = previous[0];
+      else left.value = previous[1];
+    }
+    remember();
+    render();
+    try { history.replaceState(history.state, '', address()); } catch (_) {}
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#versoes-')) { fromHash(); remember(); }
+  });
+  id('share').addEventListener('click', async () => {
+    const url = address();
+    const input = id('manual-copy');
+    try {
+      await navigator.clipboard.writeText(url);
+      id('share-message').textContent = t('Link da comparação copiado.', 'Comparison link copied.');
+      input.hidden = true;
+    } catch (_) {
+      input.hidden = false;
+      input.value = url;
+      input.select();
+      id('share-message').textContent = t('Copie o endereço selecionado.', 'Copy the selected link.');
+    }
+  });
+  fromHash();
+  remember();
+  archive.hidden = true;
+  panel.hidden = false;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  const book = document.getElementById('workshop');
+  const { folder, title, edition } = book.dataset;
+  const gh = 'https://github.com/git-poetic/verse-control';
+  const api = 'https://api.github.com/repos/git-poetic/verse-control/';
+  const byId = id => document.getElementById(id);
+  const english = document.documentElement.dataset.lang === 'en';
+  const label = (pt, en) => english ? en : pt;
+  const form = byId('ballot');
+  const favourite = form.elements.favourite;
+  const valid = Array.from(favourite.options).slice(1).map(option => option.value);
+  const fields = ['poem', 'translation', 'favourite'];
+  const key = 'verse-control:ballot:' + folder + ':' + edition;
+  // The public vote format stays the same in either interface language.
+  const voteTitle = 'Voto · ' + title;
+  const signature = 'Verse Control · ' + folder;
+
+  // Native details stay usable when scripting is disabled.
+  function panelFor(hash) {
+    return byId(hash.startsWith('#versoes-') ? 'versoes' : hash.slice(1));
+  }
+  function reveal() {
+    const panel = panelFor(location.hash);
+    if (panel && book.contains(panel) && panel.tagName === 'DETAILS') {
+      panel.open = true;
+      panel.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+  book.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    const target = panelFor(a.hash);
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }));
+
+  function getChoices() {
+    const result = {};
+    for (const name of fields) {
+      const value = form.elements[name].value;
+      if (value) result[name] = value;
+    }
+    return result;
+  }
+
+  function paint(save) {
+    const values = getChoices();
+    const chosen = Object.keys(values).length > 0;
+    form.querySelector('[type=submit]').disabled = !chosen;
+    form.querySelector('[type=reset]').disabled = !chosen;
+    form.querySelectorAll('input').forEach(el => {
+      el.parentElement.classList.toggle('rated', Number(el.value) <= Number(values[el.name]));
+    });
+    if (!save) return;
+    try {
+      if (chosen) localStorage.setItem(key, JSON.stringify(values));
+      else localStorage.removeItem(key);
+      byId('local').textContent = chosen
+        ? label('Seleção salva neste navegador.', 'Selection saved in this browser.')
+        : label('Seleção local apagada.', 'Local selection cleared.');
+    } catch (_) {
+      byId('local').textContent = label('Não foi possível salvar neste aparelho. Você ainda pode publicar o voto.',
+        'Could not save your selection on this device. You can still publish your vote.');
+    }
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved) for (const name of fields) {
+      if (typeof saved[name] === 'string') form.elements[name].value = saved[name];
+    }
+  } catch (_) {}
+  form.addEventListener('change', () => paint(true));
+  form.addEventListener('reset', () => setTimeout(() => paint(true), 0));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = getChoices();
+    const lines = [];
+    if (v.poem) lines.push('Poema: ' + v.poem + '/5');
+    if (v.translation) lines.push('Tradução v' + edition + ': ' + v.translation + '/5');
+    if (v.favourite) lines.push('Favorita: v' + v.favourite);
+    if (!lines.length) return;
+    const link = new URL(gh + '/issues/new');
+    link.searchParams.set('title', voteTitle);
+    link.searchParams.set('body', lines.join('\n\n') + '\n\n' + signature);
+    window.open(link.href, '_blank', 'noopener,noreferrer');
+  });
+  form.hidden = false;
+  paint(false);
+  reveal();
+
+  // Only the final submission on GitHub is public. Never count a local choice.
+  function tally(issues) {
+    const people = new Map();
+    for (const issue of issues) {
+      if (issue.pull_request || issue.title !== voteTitle || !issue.body ||
+          !issue.user || issue.user.type !== 'User' || !Number.isInteger(issue.user.id)) continue;
+      const body = issue.body.replace(/\r/g, '').trim();
+      if (!body.endsWith(signature)) continue;
+      const entries = {
+        poem: /^Poema: ([1-5])\/5$/m,
+        translation: new RegExp('^Tradução v' + edition + ': ([1-5])/5$', 'm'),
+        favourite: /^Favorita: v([1-9]\d*)$/m
+      };
+      const votes = people.get(issue.user.id) || {};
+      for (const field of fields) {
+        const match = body.match(entries[field]);
+        if (!match || (field === 'favourite' && !valid.includes(match[1]))) continue;
+        if (!votes[field] || issue.number > votes[field].number) {
+          votes[field] = { number: issue.number, value: Number(match[1]) };
+        }
+      }
+      people.set(issue.user.id, votes);
+    }
+    function scores(field) {
+      return Array.from(people.values()).filter(p => p[field]).map(p => p[field].value);
+    }
+    for (const field of ['poem', 'translation']) {
+      const set = scores(field);
+      const mean = set.length && (set.reduce((a,b) => a+b, 0) / set.length).toFixed(1).replace('.', label(',', '.'));
+      const votes = set.length === 1 ? label('voto público', 'public vote') : label('votos públicos', 'public votes');
+      byId('average-' + field).textContent = set.length
+        ? mean + label(' de 5 · ', ' out of 5 · ') + set.length + ' ' + votes
+        : label('Sem votos públicos', 'No public votes');
+    }
+    const choices = scores('favourite');
+    byId('counts').textContent = !choices.length
+      ? label('Ainda não há favoritas na votação pública.', 'No one has voted for a favourite yet.')
+      : label('Votos por versão · ', 'Votes per version · ') +
+        valid.map(id => 'V' + id + ' — ' + choices.filter(n => n === Number(id)).length).join('   /   ');
+  }
+
+  // GitHub provides only public data here. Untrusted text never becomes HTML.
+  async function list(path) {
+    const records = [];
+    for (let page = 1; page <= 10; page++) {
+      const url = new URL(api + path);
+      url.searchParams.set('per_page', '100');
+      url.searchParams.set('page', String(page));
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch(url.href, { credentials:'omit', signal:controller.signal });
+        if (!res.ok) throw Error('HTTP ' + res.status);
+        const rows = await res.json();
+        if (!Array.isArray(rows)) throw Error('Formato inesperado');
+        records.push(...rows);
+        if (rows.length < 100 || !/rel="next"/.test(res.headers.get('Link') || '')) return records;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    throw Error('Muitas páginas para contar com segurança');
+  }
+
+  function node(tag, content, cls) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = content;
+    return el;
+  }
+  function link(text, path) {
+    const a = node('a', text);
+    a.href = gh + path;
+    return a;
+  }
+  // Read the workshop's two-column template without executing user markup.
+  function description(text) {
+    const body = node('div', '', 'description');
+    const paragraphs = text.replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').trim().split(/\n\s*\n/);
+    for (const paragraph of paragraphs) {
+      const rows = paragraph.split('\n');
+      if (rows.length > 2 && rows.every(line => /^\|[^|]*\|[^|]*\|$/.test(line.trim()))
+          && /^\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|$/.test(rows[1].trim())) {
+        const pair = node('div', '', 'pair');
+        for (const side of [1, 2]) {
+          const col = node('div', '');
+          col.append(node('h4', rows[0].split('|')[side].trim()));
+          col.append(node('div', rows.slice(2).map(r => r.split('|')[side].trim()).join('\n'), 'lines'));
+          pair.append(col);
+        }
+        body.append(pair);
+      } else {
+        const p = node('p', '');
+        for (const bit of paragraph.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)) {
+          if (/^\*\*[^*]+\*\*$/.test(bit)) p.append(node('strong', bit.slice(2,-2)));
+          else if (/^\*[^*]+\*$/.test(bit)) p.append(node('em', bit.slice(1,-1)));
+          else p.append(bit);
+        }
+        body.append(p);
+      }
+    }
+    return body;
+  }
+  function proposalLabel(number) {
+    return label('Em discussão · Proposta nº ', 'Under discussion · Proposal #') + number;
+  }
+  function showPR(pr, files) {
+    const path = '/pull/' + pr.number;
+    const card = node('div', '', 'proposal');
+    card.append(node('div', proposalLabel(pr.number), 'eyebrow'), node('h3', pr.title));
+    if (pr.body) card.append(description(pr.body));
+    const diff = node('details', '', 'diff');
+    diff.append(node('summary', label('Ver as mudanças', 'View changes')));
+    for (const file of files) {
+      if (!file.filename.endsWith('.md') || !file.patch) continue;
+      diff.append(node('h4', file.filename.slice(folder.length + 1)));
+      const patch = node('div', '', 'patch');
+      for (const line of file.patch.split('\n')) {
+        if (line.startsWith('-') || line.startsWith('+')) {
+          patch.append(node('div', line, line.startsWith('-') ? 'change0' : 'change1'));
+        }
+      }
+      diff.append(patch);
+    }
+    diff.append(link(label('Todos os arquivos no GitHub ↗', 'All files on GitHub ↗'), path + '/files'));
+    const actions = node('div', '', 'actions');
+    actions.append(link(label('Comentar a proposta ↗', 'Comment on this proposal ↗'), path));
+    card.append(diff, actions);
+    byId('live-proposals').append(card);
+  }
+
+  async function proposals() {
+    const snap = byId('snapshot');
+    const pulls = await list('pulls?state=open&base=main');
+    const status = byId('pr-status');
+    let count = 0;
+    if (snap) {
+      const known = pulls.find(pr => String(pr.number) === snap.dataset.number);
+      const same = known && known.head.sha === snap.dataset.sha &&
+        (known.body || '').trim().replace(/\r/g, '') === snap.dataset.body.trim().replace(/\r/g, '');
+      snap.hidden = !same;
+      if (same) {
+        count++;
+        byId('snapshot-label').textContent = proposalLabel(known.number);
+      }
+    }
+    for (const pr of pulls) {
+      if (snap && !snap.hidden && Number(snap.dataset.number) === pr.number) continue;
+      const files = (await list('pulls/' + pr.number + '/files')).filter(file =>
+        file.filename.startsWith(folder + '/') || (file.previous_filename || '').startsWith(folder + '/'));
+      if (files.length) {
+        count++;
+        showPR(pr, files);
+      }
+    }
+    status.textContent = count ? '' : label('Nenhuma revisão em aberto para este poema. ', 'No open proposals for this poem. ');
+    if (!count) status.append(link(label('Sugerir uma leitura ↗', 'Suggest a reading ↗'),
+      '/issues/new?template=verse.yml&where=' + encodeURIComponent(title)));
+  }
+
+  async function loadVotes() {
+    try {
+      tally(await list('issues?state=all'));
+    } catch (_) {
+      byId('counts').textContent = label('Contagem pública indisponível. Sua seleção continua local.',
+        'Public results are unavailable. Your selection remains local.');
+    }
+  }
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    loadVotes();
+    proposals().catch(() => {
+      byId('pr-status').textContent = label('Não foi possível atualizar as propostas. ', 'Could not refresh the proposals. ');
+      byId('pr-status').append(link(label('Consultar o GitHub ↗', 'View on GitHub ↗'), '/pulls'));
+    });
+    window.addEventListener('focus', () => {
+      if (form.dataset.refresh) {
+        delete form.dataset.refresh;
+        loadVotes();
+      }
+    });
+    form.addEventListener('submit', () => { form.dataset.refresh = 'yes'; });
+  } else {
+    byId('counts').textContent = label('Abra a edição online para ver a contagem pública.',
+      'Open the online edition to see the public results.');
+  }
+})();
+</script>
+<!-- /caderno -->
+</body></html>

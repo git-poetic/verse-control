@@ -13,7 +13,8 @@ Um tema é uma pista de leitura. Em *Visão*, o Tempo leva algo embora. Em *Os C
 | Compaixão | Compassion | mal-secreto | Se víssemos a dor de quem invejamos, o que sentiríamos? | If we could see the pain of those we envy, what would we feel? |
 | Desilusão | Disillusionment | visao, mal-secreto | Salusse vê no rosto a ilusão perdida. Em Correia, a dor destrói cada ilusão ao nascer. O que o rosto deixa ver? | Salusse sees lost illusions in a face. In Correia, grief kills each dream at birth. How much does the face reveal? |
 | Idealização | Idealisation | visao, soneto | Salusse chama de deusa uma mulher que mal entrevê. Passos vê a amada numa nuvem de ouro. E quando os dois olham de novo? | Salusse calls a woman he barely glimpses a goddess. Passos sees his beloved in a cloud of gold. What happens when they look again? |
-| Rebeldia | Rebellion | — | Contra o que se insurge a voz do poema? | What is the speaker rebelling against? |
+| Mar | Sea | cisnes, o-rebelde | Salusse opõe o mar fremente ao lago dos amantes. Em Mendonça, como pode o mar revolto trazer sossego? | Salusse sets a turbulent sea against the lovers’ lake. In Mendonça, how can a raging sea bring peace? |
+| Rebeldia | Rebellion | o-rebelde | Quem se revolta primeiro, o homem ou o mar? | Who rebels first, the man or the sea? |
 | Saudade | Longing | cisnes, duas-almas | Como se sente falta de alguém que ainda está ao nosso lado? | How can we miss someone who is still beside us? |
 | Solidão | Solitude | duas-almas | Se a estrada continua deserta, o que faz a viajante partir menos só? | If the road is still empty, why will the traveller feel less alone? |
 | Tempo | Time | visao, the-builders | Um cavaleiro que passa, uma pedreira que nos dá os dias. O que o Tempo leva e o que nos deixa construir? | A passing horseman, a quarry that yields our days. What does Time take away, and what does it let us build? |

@@ -1,6 +1,6 @@
 # Quem fez cada tradução
 
-[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes) · [Comparar *Sonnet*](https://git-poetic.github.io/verse-control/guimaraes-passos/soneto/bilingual.html#versoes)
+[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes) · [Comparar *Sonnet*](https://git-poetic.github.io/verse-control/guimaraes-passos/soneto/bilingual.html#versoes) · [Comparar *The Rebel*](https://git-poetic.github.io/verse-control/lucio-de-mendonca/o-rebelde/bilingual.html#versoes)
 
 As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
 
@@ -27,6 +27,9 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Soneto | V1 | ChatGPT | Não registrado | Não registrado | Longe e perto. A rima aproxima “clear” e “near”. |
 | Soneto | V2 | ChatGPT | Não registrado | Não registrado | Aos olhos. Os tercetos se dirigem aos olhos do amante. |
 | Soneto | V3 | ChatGPT | Não registrado | Não registrado | O lugar de partida. Sem rima, com a volta de “I rose”. |
+| O rebelde | V1 | ChatGPT | Não registrado | Não registrado | A onda e o sorriso. Soneto rimado com “fold / old”. |
+| O rebelde | V2 | ChatGPT | Não registrado | Não registrado | O resmungo. O mar resmunga consigo mesmo. |
+| O rebelde | V3 | ChatGPT | Não registrado | Não registrado | De cão a cão. Verso livre com “An old sea dog”. |
 
 ## Como conferir
 
@@ -37,6 +40,7 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 - *Se acaso uma alma se fotografasse* de Euclides da Cunha — [três versões](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/alternatives.md) e [fotografia e notas](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md). Não há identificação do modelo e do build para este poema.
 - *Mal Secreto* de Raimundo Correia — [três finais](raimundo-correia/mal-secreto/alternatives.md) e [fontes e notas](raimundo-correia/mal-secreto/commentary.md). Modelo e build sem identificação documentada para este poema.
 - *Soneto* de Guimarães Passos — [três leituras](guimaraes-passos/soneto/alternatives.md) e [notas de tradução](guimaraes-passos/soneto/commentary.md). Modelo e build sem identificação documentada para este poema.
+- *O rebelde* de Lúcio de Mendonça — [três leituras](lucio-de-mendonca/o-rebelde/alternatives.md) e [fontes e notas](lucio-de-mendonca/o-rebelde/commentary.md). Modelo e build sem identificação documentada para este poema.
 
 “Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 
