@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visão · Vision — Júlio Salusse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c3035;color:#202d31;font-family:"Times New Roman",Times,serif}
+main{width:min(100vw,141.42vh,1500px);aspect-ratio:297/210;font-size:min(1.805vw,2.552vh,27.075px);background:radial-gradient(ellipse,#fffcf3,#f8f2e3);position:relative;box-shadow:0 1em 4em #0004;display:flex;flex-direction:column;justify-content:center;gap:1.32em}
+main:before,main:after{content:"";position:absolute;inset:1em;border:1px solid #a6824e;pointer-events:none}
+main:after{inset:1.23em;border-color:#c9b895}
+header{display:flex;align-items:center;justify-content:center;gap:1.6em;font-size:.78em;letter-spacing:.28em;text-transform:uppercase;color:#724025;padding-left:.28em}
+header:before,header:after{content:"";height:1px;width:7em;background:#baa37c}
+article{position:relative;display:flex;justify-content:space-evenly}
+section{width:40%;padding-left:.7em}
+h1,h2{font-size:2.4em;font-weight:400;letter-spacing:-.035em;font-style:italic;color:#803e30;margin:0 0 .46em;line-height:1}
+p{margin:0;line-height:1.32}
+p+p{margin-top:.88em}
+aside{position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;justify-content:center;gap:1em;color:#a37d44}
+aside:before,aside:after{content:"";width:1px;background:#c9b895;flex:1}
+svg{width:2.5em;display:block}
+footer{color:#986d36;text-align:center;line-height:1;font-size:.85em;letter-spacing:.45em;padding-left:.45em}
+@media screen and (max-aspect-ratio:1/1) and (max-width:800px){
+main{width:100%;font-size:4.04vw;aspect-ratio:auto;padding:3em 0;gap:2em}
+article{flex-direction:column;align-items:center;gap:1.7em}
+section{width:86%;padding:0}
+aside{position:static;transform:none;flex-direction:row;width:80%}
+aside:before,aside:after{height:1px;width:auto}
+header:before,header:after{width:2em}
+}
+@page{size:A4 landscape;margin:0}
+@media print{body{display:block;min-height:0;background:white}main{font-size:5.36mm;width:297mm;height:209.8mm;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<main>
+<header>Júlio Salusse</header>
+<article>
+<section aria-label="Original em português">
+<h1>Visão</h1>
+<p>Vi passar num corcel a toda a brida,<br>
+nuvens de poeira erguendo pela estrada,<br>
+um gigante, impassível como o nada,<br>
+indiferente a tudo — à morte e à vida!</p>
+<p>Tão bela, como a Bela Adormecida,<br>
+tinha nos braços uma loura fada:<br>
+lindos cabelos de ilusão dourada,<br>
+pálidas faces de ilusão perdida.</p>
+<p>Assombrado, gritei para o gigante:<br>
+Quem és tu? Essa deusa é tua amante?<br>
+E o Cavaleiro, o Tempo, respondeu:</p>
+<p>Eu sou tudo e sou nada nos espaços,<br>
+e esta Mulher que levo nos meus braços<br>
+é a tua Mocidade que morreu!</p>
+</section>
+<aside aria-hidden="true">
+<svg viewBox="0 0 60 94" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5">
+<path d="M30 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM30 79l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/>
+<path d="M10 20H50V24H10zM10 70H50V74H10zM13 25V69M47 25V69M17 24C17 41 28 41 28 47S17 53 17 70M43 24C43 41 32 41 32 47S43 53 43 70"/>
+<path fill="currentColor" stroke="none" d="M22 33H38Q37 37 30 43Q23 37 22 33M20 67Q22 63 30 59Q38 63 40 67Z"/>
+<path d="M30 46V58" stroke-dasharray="1 2"/>
+</svg>
+</aside>
+<section lang="en" aria-label="English translation">
+<h2>Vision</h2>
+<p>I saw, astride a steed that raced my way,<br>
+While down the road the dust in billows rolled,<br>
+A giant, like the void, impassive, cold,<br>
+Whom nothing — neither death nor life — could sway!</p>
+<p>Within his arms a fair-haired fairy lay,<br>
+As fair as Sleeping Beauty to behold:<br>
+Her lovely hair, illusion spun to gold;<br>
+Her pallid cheeks, illusion swept away.</p>
+<p>Aghast, I cried to him who loomed above:<br>
+“Who are you? Is that goddess, then, your love?”<br>
+And Time, the Horseman, as he passed me, said:</p>
+<p>“I am all things and nothing, everywhere.<br>
+And this, the Woman whom you see me bear<br>
+Within my arms, is your own Youth, now dead!”</p>
+</section>
+</article>
+<footer aria-hidden="true">· ✦ ·</footer>
+</main>
+</html>

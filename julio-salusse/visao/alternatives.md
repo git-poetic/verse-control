@@ -1,0 +1,51 @@
+# Vision · Leituras anteriores
+
+[Texto em vigor](translation.md) · [Original](original.md) · [Notas](commentary.md) · [Índice](../../README.md)
+
+As versões anteriores à abertura do repositório foram recolhidas da oficina. A ordem indica a sequência das leituras, não a data de criação dos commits.
+
+## Primeira tradução · setembro de 2026
+
+I saw a giant on a headlong steed,  
+Raising vast clouds of dust along the road;  
+Impassive as the void, no care he showed—  
+To life and death alike he paid no heed.
+
+As fair as Sleeping Beauty, in his arms  
+A fairy crowned with golden tresses lay:  
+Her lovely hair shone bright with dreams of gold;  
+Her pallid cheeks spoke of dreams swept away.
+
+Aghast, I hailed the giant high above:  
+“Who are you? Is this goddess here your love?”  
+And Time, the Horseman, answered me and said:
+
+“I am all things and nothing in all space,  
+And this, the Woman in my arms’ embrace,  
+Is your own Youth, now numbered with the dead!”
+
+## Outra leitura de setembro · registro de trabalho
+
+Transcrição recuperada de uma etapa intermediária, ainda sem cotejo com um exemplar independente.
+
+I saw a giant on a racing steed,  
+Raising great clouds of dust along the road;  
+Impassive as the void, no care he showed—  
+To all—to death and life—he paid no heed.
+
+As fair as Sleeping Beauty, in his arms  
+A fairy crowned with golden tresses lay:  
+Her lovely hair, illusion spun in gold;  
+Her pallid cheeks, illusion swept away.
+
+Aghast, I shouted: ‘Giant, who are you?  
+Is she your lover, this fair goddess here?’  
+And then the Horseman, Time himself, replied:
+
+‘I am all things and nothing throughout space;  
+This Woman whom I bear in my embrace—  
+She is your very Youth—and she has died!’
+
+## Edição bilíngue · dezembro de 2026
+
+O [texto de dezembro](translation.md) retarda a aparição do gigante até o terceiro verso. Os sons de *way / rolled / cold / sway* retornam em *lay / behold / gold / away*.
