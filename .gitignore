@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.bundle
+*.zip
+*.pem
+*.key
+*.swp
+/private/
+*.local
