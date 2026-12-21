@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172f32">
+<meta name="description" content="Leia Visão, de Júlio Salusse, e The Builders, de Henry Wadsworth Longfellow, em português e inglês, lado a lado. An open poetry translation workshop.">
+<title>Verse Control · Poesia em tradução</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193539;--red:#843929;--gold:#a3824e;--line:#cfbd9c;--paper:#fbf7eb}
+body{margin:0;background:#172f32;color:var(--ink);font:18px/1.45 Georgia,'Times New Roman',serif;padding:clamp(14px,3.8vw,56px) 0}
+main{width:94%;max-width:1000px;margin:auto;background:var(--paper);background:radial-gradient(ellipse at top,#fffdf6 10%,#f9f3e4);border:1px solid var(--line);outline:1px solid var(--gold);outline-offset:-10px;box-shadow:0 22px 50px #071d1e80;padding:clamp(32px,5vw,64px) 8% 36px;padding-inline:min(8%,78px)}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:.22em}
+a:hover,a:focus-visible{color:var(--red);text-decoration:underline}
+a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+header,footer{text-align:center}
+header p,.author,footer{font-family:Georgia,'Times New Roman',serif;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem}
+header p{margin:0;color:#71542e}
+h1{font-size:clamp(3rem,8vw,5.85rem);font-weight:400;line-height:1.08;letter-spacing:-.055em;margin:.1em 0 .17em}
+h1 i{font-weight:400;color:var(--red)}
+.land{display:block;width:100%;height:auto;margin:0 auto;color:var(--ink)}
+article{padding:1.5em .1em;display:grid;grid-template-columns:3em 1fr auto;align-items:center;border-bottom:1px solid var(--line)}
+.n{font-size:1.12em;letter-spacing:.07em;color:#8a6230}
+.author{margin:0 0 .32rem;color:#695134}
+h2{font-size:clamp(1.6rem,3.65vw,2.38rem);line-height:1.18;font-weight:normal;margin:0}
+h2 em{color:var(--red)}
+h2 a{text-decoration:none}
+.sep{font-size:.7em;color:var(--gold);padding:0 .23em;vertical-align:10%}
+.read{font-size:.97rem;color:#773521;white-space:nowrap;text-decoration:none;padding:.7rem 0 .7rem .5rem}
+.read span{display:inline-block;margin-left:.38em;font-size:1.25em}
+footer{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;margin:2.3em auto 0;letter-spacing:.1em}
+footer a{text-decoration:none;padding:.45rem .8rem}
+footer i{color:var(--gold)}
+@media(max-width:720px){
+ main{padding:36px 7% 27px}
+ header p,.author,footer{font-size:.6rem;letter-spacing:.11em}
+ h1{margin:.15em 0 .26em}
+ article{grid-template-columns:1.7em 1fr;padding:1.15em 0;align-items:start}
+ .n{font-size:.82em}
+ .author{line-height:1.6}
+ .read{grid-column:2;padding:.36em 0 0;font-size:.9rem;justify-self:start}
+ h2 em{display:block}.sep{display:none}
+ footer{flex-direction:column}footer i{display:none}footer a{padding:.75em 0}
+}
+@media(prefers-reduced-motion:no-preference){.read span{transition:transform .18s}article:hover .read span{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>Poesia em tradução <span aria-hidden="true">·</span> <span lang="en">Poetry in translation</span></p>
+<h1 lang="en">Verse <i>Control</i></h1>
+<svg class="land" viewBox="0 0 860 116" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+<defs>
+ <pattern id="engrave" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V5" stroke="#1e4346" stroke-width="1.3"/></pattern>
+ <pattern id="shadow" width="3.5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M0 0V4" stroke="#96713a" stroke-width="1.2"/></pattern>
+ <path id="star" fill="#a3854f" stroke="none" d="M0-7L1.3-1.4 6 0 1.3 1.4 0 7 -1.3 1.4 -6 0 -1.3-1.4Z"/>
+ <g id="tree" fill="#244346" stroke-width=".8"><path d="M0 0V-42M0-40L-4-25 -2-26 -6-18 -3-19 -8-9 -3-11 -9-4 0-6 9-4 4-10 8-9 3-18 6-17 2-26 4-25Z"/></g>
+</defs>
+<g stroke="#aa864b" stroke-width="1">
+ <circle cx="430" cy="77" r="44" fill="#f5e6c4"/><circle cx="430" cy="77" r="49"/>
+ <path d="M430 1V22M410 4l6 20M392 11l10 18M375 23l15 15M363 38l19 11M355 57l21 5M450 4l-6 20M468 11l-10 18M485 23l-15 15M497 38l-19 11M505 57l-21 5"/>
+ <path d="M304 61H440M358 55h64m25-3h93M510 46h69M291 39h63M312 32h22M103 56h127M45 48h99M614 31h59M760 52h49"/>
+ <use href="#star" x="259" y="36"/><use href="#star" x="72" y="29"/><use href="#star" x="547" y="24"/><use href="#star" x="793" y="20"/>
+</g>
+<path d="M0 95Q55 72 122 81L166 76 213 78 241 70 290 81 373 67 397 71 457 62 520 76 573 63 625 71 690 61 776 79 860 67V112H0Z" fill="#f5edda" stroke="#ab905e"/>
+<path d="M0 84Q95 65 181 69T380 88L414 79 483 87 540 73 568 74 629 59 680 67 730 69 777 80 860 77V114H0Z" fill="url(#shadow)" stroke="#96713a"/>
+<g stroke-width="1.4" fill="#fff9eb">
+ <path d="M647 81V50l-3-5V39h5v3h5v-3h5v3h4v-3h5v6l-3 5v31M665 52h21V33h-3v-6h5v3h4v-3h5v3h4v-3h5v6h-3v48h-38ZM703 51h19V37l8-16 9 16v41h-36Z"/>
+ <path fill="url(#engrave)" d="M656 47h9v32h-9zM695 35h8v43h-8zM731 37h8v39h-8z"/>
+ <path d="M646 46h21M686 35h17M721 37h19M651 53v6m40-18v7m35-5v6M669 57h13m24-1h11M675 61v7m36-8v9M730 21V7l13 5-13 3" />
+</g>
+<path fill="#f9f3e5" d="M0 92Q95 56 202 82T383 95Q492 100 596 82T753 73L860 86V113H0Z"/>
+<g><use href="#tree" x="46" y="92"/><use href="#tree" transform="translate(61 89) scale(.8)"/><use href="#tree" transform="translate(116 84) scale(1.45)"/><use href="#tree" transform="translate(137 85) scale(.95)"/><use href="#tree" transform="translate(156 86) scale(.62)"/><use href="#tree" transform="translate(813 92) scale(1.1)"/><use href="#tree" transform="translate(797 89) scale(.68)"/></g>
+<path d="M0 97Q115 62 225 91T480 96Q576 88 650 79T860 84V113H0Z" fill="url(#engrave)"/>
+<path stroke-width="1.7" d="M0 107Q92 80 254 104M179 94Q289 109 375 108M461 106Q659 68 860 96M608 92Q753 79 860 103"/>
+<path d="M0 113H860M290 70q5-1 9 3 3-6 9-6m224-8q5-1 9 3 3-6 9-6m-33 0q3-1 5 1 2-4 5-4"/>
+</svg>
+</header>
+<article lang="pt-BR">
+<span class="n" aria-hidden="true">I</span>
+<div><p class="author">Júlio Salusse</p>
+<h2><a href="julio-salusse/visao/bilingual.html">Visão <span class="sep">·</span> <em lang="en">Vision</em></a></h2></div>
+<a class="read" href="julio-salusse/visao/bilingual.html" aria-label="Ler Visão · Read Vision">Ler · <i lang="en">Read</i> <span aria-hidden="true">→</span></a>
+</article>
+<article>
+<span class="n" aria-hidden="true">II</span>
+<div><p class="author">Henry Wadsworth Longfellow</p>
+<h2><a href="henry-wadsworth-longfellow/the-builders/bilingual.html"><span lang="en">The Builders</span> <span class="sep">·</span> <em>Os Construtores</em></a></h2></div>
+<a class="read" href="henry-wadsworth-longfellow/the-builders/bilingual.html" aria-label="Ler Os Construtores · Read The Builders">Ler · <i lang="en">Read</i> <span aria-hidden="true">→</span></a>
+</article>
+<footer><a href="https://github.com/git-poetic/verse-control">Oficina · GitHub</a><i aria-hidden="true">✦</i><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml">Sugerir um verso · <span lang="en">Suggest a line</span></a></footer>
+</main>
+</body>
+</html>

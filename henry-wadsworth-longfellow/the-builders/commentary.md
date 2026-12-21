@@ -1,6 +1,6 @@
 # The Builders · Notas de leitura
 
-[Original](original.md) · [Português](translation.md) · [Edição bilíngue](bilingual.html) · [Versão anterior](alternatives.md) · [Índice](../../README.md)
+[Original](original.md) · [Português](translation.md) · [Edição bilíngue](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html) · [Versão anterior](alternatives.md) · [Índice](../../README.md)
 
 **Texto de partida.** Henry Wadsworth Longfellow, *The Builders*, de *The Seaside and the Fireside*. A transcrição usada na oficina conserva as grafias *to-days*, *to-day* e *to-morrow*. Referência de leitura: [Maine Historical Society · Henry Wadsworth Longfellow](https://www.hwlongfellow.org/poems_poem.php?pid=118).
 

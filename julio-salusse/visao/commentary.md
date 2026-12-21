@@ -1,6 +1,6 @@
 # Visão · Notas de leitura
 
-[Original](original.md) · [English](translation.md) · [Edição bilíngue](bilingual.html) · [Variantes](alternatives.md) · [Índice](../../README.md)
+[Original](original.md) · [English](translation.md) · [Edição bilíngue](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html) · [Variantes](alternatives.md) · [Índice](../../README.md)
 
 **Texto de partida.** Júlio Salusse. A transcrição recebida pela oficina mantém “a toda a brida” e “a Bela Adormecida”. A edição em duas línguas usa travessão no quarto verso. A [antologia de Antonio Miranda](https://www.antoniomiranda.com.br/poesia_brasis/rio_de_janeiro/julio_salusse.html), sob o título “Soneto”, permite conferir essa família de leituras.
 

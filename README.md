@@ -8,16 +8,12 @@ Leia os poemas em português e em inglês. Cada tradução guarda a memória das
 
 [Como participar · How to contribute](CONTRIBUTING.md) · [Licenças · Licences](LICENSE.md)
 
-## Estante · Bookshelf
+## [Ler as edições bilíngues · Read the bilingual editions ↗](https://git-poetic.github.io/verse-control/)
 
-| Poema · Poem | Original | Tradução · Translation | Oficina · Workshop | HTML |
+| Poema · Poem | Original | Tradução · Translation | Oficina · Workshop | Leitura · Read |
 |---|---|---|---|---|
-| **Visão** · Júlio Salusse | [Português](julio-salusse/visao/original.md) | [Vision · EN](julio-salusse/visao/translation.md) | [Notas](julio-salusse/visao/commentary.md) · [Variantes](julio-salusse/visao/alternatives.md) | [Bilíngue](julio-salusse/visao/bilingual.html) |
-| **The Builders** · Henry Wadsworth Longfellow | [English](henry-wadsworth-longfellow/the-builders/original.md) | [Os Construtores · PT-BR](henry-wadsworth-longfellow/the-builders/translation.md) | [Notas](henry-wadsworth-longfellow/the-builders/commentary.md) · [Variantes](henry-wadsworth-longfellow/the-builders/alternatives.md) | [Bilíngue](henry-wadsworth-longfellow/the-builders/bilingual.html) |
-
-Para ler os poemas lado a lado, abra o link **Bilíngue** e baixe o arquivo pelo botão de download do GitHub. Abra o HTML no navegador, mesmo sem internet. Para ler aqui mesmo, escolha um dos idiomas.
-
-*For the side-by-side edition, download the HTML and open it in your browser. Both editions work offline. To read on GitHub, choose a language.*
+| **Visão** · Júlio Salusse | [Português](julio-salusse/visao/original.md) | [Vision · EN](julio-salusse/visao/translation.md) | [Notas](julio-salusse/visao/commentary.md) · [Variantes](julio-salusse/visao/alternatives.md) | [Bilíngue](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html) |
+| **The Builders** · Henry Wadsworth Longfellow | [English](henry-wadsworth-longfellow/the-builders/original.md) | [Os Construtores · PT-BR](henry-wadsworth-longfellow/the-builders/translation.md) | [Notas](henry-wadsworth-longfellow/the-builders/commentary.md) · [Variantes](henry-wadsworth-longfellow/the-builders/alternatives.md) | [Bilíngue](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html) |
 
 ## A oficina · The workshop
 
@@ -29,6 +25,6 @@ O texto em vigor está em `translation.md`. Em `commentary.md` estão as razões
 
 ### Em discussão · Open question
 
-[**Visão, I · Como traduzir “Vi passar”?**](julio-salusse/visao/alternatives.md#um-cavaleiro-que-passa) A solução mais veloz anuncia o gigante mais cedo. Qual das duas surpresas vale mais?
+[**Visão, I · Como traduzir “Vi passar”?**](julio-salusse/visao/alternatives.md#um-cavaleiro-que-passa) [Comparar as duas aberturas no GitHub](https://github.com/git-poetic/verse-control/pull/1). A solução mais veloz anuncia o gigante mais cedo. Qual das duas surpresas vale mais?
 
 *How would you translate the opening of Visão? The faster reading gives the giant away earlier. Which surprise would you keep?*
