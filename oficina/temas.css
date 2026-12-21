@@ -1,0 +1,28 @@
+/* Subject index and reading paths on the cover. */
+[hidden] { display:none!important }
+#temas { text-align:center; padding:1em 0 .75em; border-bottom:1px solid var(--line) }
+.topic-title { color:var(--gold); font-size:.73rem; text-transform:uppercase; letter-spacing:.17em; margin:0 0 .48rem }
+.topic-title i { font-style:normal }
+.choices a { display:inline-block; text-decoration:none; padding:.35em .74em; margin:.12em .03em; border:1px solid transparent; border-radius:1.5em; font-size:1rem }
+.choices a[aria-current], .choices a:hover { border-color:var(--line); background:var(--wash); color:var(--red) }
+#clues div { font-size:.96rem; margin:1em auto .25em; max-width:36em; color:var(--gold) }
+#clues p { font-size:1.04rem; color:var(--ink); margin:.28em auto 0 }
+article { padding:1.15em .1em }
+.topics { font-size:.96rem; color:var(--gold); margin-top:.42em; line-height:1.55 }
+.topics a { display:inline-block; text-decoration:none; padding:.12em 0 }
+.topics a:hover { text-decoration:underline }
+.topics span { margin:0 .23em }
+.reserve { text-align:center; font-size:1rem; margin:1.45em 0 .65em }
+.reserve a { color:var(--red) }
+.reserve ~ footer { margin-top:1.4em }
+@media (max-width:720px) {
+  .choices a { padding:.35em .55em; font-size:.95rem }
+  .topics { font-size:.91rem }
+  #temas { padding:.9em 0 .75em }
+  .reserve { font-size:.95rem }
+  article { padding:.9em 0 }
+}
+@media print {
+  #temas, .reserve { display:none }
+  article[hidden] { display:grid!important }
+}

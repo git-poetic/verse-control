@@ -11,3 +11,9 @@
 **Imagens · 2/2.** A pedra partida e os pés que tropeçam recompõem a escada em ruínas nos versos 26 a 28. Do alto, toda a Terra cabe em uma planície no verso 35.
 
 **Percurso · 1/2.** “Talhai-os” dá a primeira ordem no verso 13, como no original. Na oitava quadra, o inglês faz esperar até o verso 32 por *to-morrow*. Em português, o “amanhã” chega um verso antes.
+
+## Declamabilidade
+
+Nos versos 3 e 4, onde tomar fôlego? Se a voz parar em “fino”, ouvimos a rima com “Destino”, mas o adjetivo fica à espera do substantivo. Se a voz correr, a rima pode escapar.
+
+Experimente respirar no ponto e vírgula depois de “vulto”. Diga “outros, com o fino / Rendilhado” de um só fôlego, demorando um instante na sílaba “fi”. Ainda se ouve “Destino” em “fino”?

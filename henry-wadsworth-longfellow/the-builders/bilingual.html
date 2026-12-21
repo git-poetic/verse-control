@@ -254,6 +254,13 @@ footer svg{width:5em}
   }
   #workshop > .eyebrow { text-align:center; margin-bottom:.7em }
   #workshop .eyebrow em { font-style:normal; margin:0 .55em }
+  #workshop .topics { margin:0 auto .7em; text-align:center; font-size:16px }
+  #workshop .topics span { display:inline; padding:0 .32em; margin:0; text-indent:0; color:var(--rule) }
+  #workshop .topics a { display:inline-block; padding:.15em 0 }
+  #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
+  #workshop > .credit { text-align:center; color:var(--text) }
+  #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
+  #workshop .versions .credit small { min-height:2.95em }
   #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
@@ -335,6 +342,7 @@ footer svg{width:5em}
   #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
   #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
   #workshop .part { padding:1.3em 0 }
+  #workshop .versions .credit small { min-height:0 }
   #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
   #workshop .pair:not(.marks) { padding:.85em }
   #workshop summary small { flex-basis:100%; padding-left:2em }
@@ -408,9 +416,11 @@ footer svg{width:5em}
 <!-- caderno -->
 <div id="workshop" role="region" aria-label="Oficina · Workshop" data-folder="henry-wadsworth-longfellow/the-builders" data-edition="2" data-title="The Builders">
 <div class="eyebrow">Oficina de leitura <em>✦</em> Workshop</div>
+<div class="topics"><a href="../../index.html#tema-aparencias" title="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-arte" title="Art">Arte</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-tempo" title="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-trabalho" title="Work">Trabalho</a></div>
+<div class="credit">Tradução publicada · V2 · ChatGPT · Modelo e build não registrados</div>
 <nav aria-label="Participar" class="jump">
 <a href="#propostas">Propostas</a><a href="#versoes">Versões</a><a href="#voto">Avaliar</a>
-<a href="#explicacao">Entender o poema</a><a href="#conversar">Sugerir</a></nav>
+<a href="#explicacao">Entender o poema</a><a href="#voz">Ler em voz alta</a><a href="#conversar">Sugerir</a></nav>
 <div id="propostas" class="part">
 <div id="live-proposals"></div>
 
@@ -420,7 +430,7 @@ footer svg{width:5em}
 <summary>Comparar traduções <small>2 versões · Compare versions</small></summary>
 <p>Escolha duas versões e leia em voz alta. Qual delas soa melhor?</p>
 <div class="pair versions"><div><label>Leitura A<select class="pick"><option value="1">1 · Primeira tradução</option><option value="2" selected>2 · Edição publicada</option></select></label>
-<div class="lines" data-version="1" lang="pt-BR" hidden>Somos todos arquitetos do Destino,
+<div data-version="1" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 A trabalhar nas muralhas do Tempo;
 Uns, com feitos maciços e grandiosos;
 Outros, com os ornamentos da rima.
@@ -463,7 +473,7 @@ Mais alto, bem assente na estrutura.
 Somente assim alcançaremos as torres
 De onde o olhar descortina o mundo:
 Uma única e vasta planície,
-E uma só amplidão de céu sem fim.</div><div class="lines" data-version="2" lang="pt-BR">Somos todos arquitetos do Destino,
+E uma só amplidão de céu sem fim.</div></div><div data-version="2"><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 E as muralhas do Tempo vamos erguendo:
 Uns, com feitos de vulto; outros, com o fino
 Rendilhado que a rima vai tecendo.
@@ -506,8 +516,8 @@ Sobre ele encontrará o seu lugar.
 Só assim, do alto das torres, se descerra
 Ao nosso olhar, de um a outro confim,
 Uma planície imensa — toda a Terra —
-E uma só amplidão de céu sem fim.</div></div><div><label>Leitura B<select class="pick"><option value="1" selected>1 · Primeira tradução</option><option value="2">2 · Edição publicada</option></select></label>
-<div class="lines" data-version="1" lang="pt-BR">Somos todos arquitetos do Destino,
+E uma só amplidão de céu sem fim.</div></div></div><div><label>Leitura B<select class="pick"><option value="1" selected>1 · Primeira tradução</option><option value="2">2 · Edição publicada</option></select></label>
+<div data-version="1"><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 A trabalhar nas muralhas do Tempo;
 Uns, com feitos maciços e grandiosos;
 Outros, com os ornamentos da rima.
@@ -550,7 +560,7 @@ Mais alto, bem assente na estrutura.
 Somente assim alcançaremos as torres
 De onde o olhar descortina o mundo:
 Uma única e vasta planície,
-E uma só amplidão de céu sem fim.</div><div class="lines" data-version="2" lang="pt-BR" hidden>Somos todos arquitetos do Destino,
+E uma só amplidão de céu sem fim.</div></div><div data-version="2" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</small></div><div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 E as muralhas do Tempo vamos erguendo:
 Uns, com feitos de vulto; outros, com o fino
 Rendilhado que a rima vai tecendo.
@@ -593,8 +603,8 @@ Sobre ele encontrará o seu lugar.
 Só assim, do alto das torres, se descerra
 Ao nosso olhar, de um a outro confim,
 Uma planície imensa — toda a Terra —
-E uma só amplidão de céu sem fim.</div></div></div>
-<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/alternatives.md">História das versões ↗</a></div>
+E uma só amplidão de céu sem fim.</div></div></div></div>
+<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/alternatives.md">História das versões ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos e modelos ↗</a></div>
 </details>
 <div id="voto" class="part">
 <h3>Sua leitura</h3>
@@ -626,8 +636,15 @@ E uma só amplidão de céu sem fim.</div></div></div>
 <p><strong>Rimas · 2/2.</strong> A primeira quadra alterna “Destino” com “fino” e “erguendo” com “tecendo”. A última entrelaça “descerra” e “Terra”, “confim” e “fim”. Ambas mantêm ABAB.</p>
 <p><strong>Sentido · 1/2.</strong> No verso 2, trabalhamos dentro das muralhas do Tempo em inglês. Em português, nós as erguemos. Já nos versos 7 e 8, o enfeite conserva a função de sustentar o que embeleza.</p>
 <p><strong>Imagens · 2/2.</strong> A pedra partida e os pés que tropeçam recompõem a escada em ruínas nos versos 26 a 28. Do alto, toda a Terra cabe em uma planície no verso 35.</p>
-<p><strong>Percurso · 1/2.</strong> “Talhai-os” dá a primeira ordem no verso 13, como no original. Na oitava quadra, o inglês faz esperar até o verso 32 por <em>to-morrow</em>. Em português, o “amanhã” chega um verso antes.</p></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/commentary.md">Notas da tradução ↗</a></div>
+<p><strong>Percurso · 1/2.</strong> “Talhai-os” dá a primeira ordem no verso 13, como no original. Na oitava quadra, o inglês faz esperar até o verso 32 por <em>to-morrow</em>. Em português, o “amanhã” chega um verso antes.</p>
+</div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/henry-wadsworth-longfellow/the-builders/commentary.md">Notas da tradução ↗</a><a href="#voz">Experimentar em voz alta ↓</a></div>
+</details>
+<details class="part" id="voz"><summary>Declamabilidade <small>Em voz alta · Reading aloud</small></summary>
+<div class="prose"><p>Nos versos 3 e 4, onde tomar fôlego? Se a voz parar em “fino”, ouvimos a rima com “Destino”, mas o adjetivo fica à espera do substantivo. Se a voz correr, a rima pode escapar.</p>
+<p>Experimente respirar no ponto e vírgula depois de “vulto”. Diga “outros, com o fino / Rendilhado” de um só fôlego, demorando um instante na sílaba “fi”. Ainda se ouve “Destino” em “fino”?</p></div>
+<p class="fine">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=The+Builders&amp;title=Em+voz+alta+%C2%B7+The+Builders">Contar como soou ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md#declamabilidade">Como experimentar ↗</a></div>
 </details>
 <div class="part" id="conversar">
 <h3>O que você mudaria?</h3>

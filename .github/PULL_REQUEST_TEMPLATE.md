@@ -13,6 +13,12 @@ One decision at a time. Remove any fields that do not apply. -->
 
 **Fontes, créditos e assistência de IA · Sources, credits and AI assistance**
 
+<!-- Para cada tradução, inclua a versão em CREDITOS.md, modelo e build quando documentados. Indique a fonte. Record each version and its documented model/build. -->
+
+**Declamabilidade · Reading aloud**
+
+<!-- Indique uma quebra de verso. O que se ouve de primeira? Distinguir sugestão de teste realizado. Note a line break and distinguish a reading suggestion from a performed test. -->
+
 **O que foi conferido · Checks performed**
 
 - [ ] Posso contribuir sob as licenças do projeto. / I can contribute under the project licences.

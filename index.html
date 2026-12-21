@@ -186,6 +186,34 @@ footer i{color:var(--gold)}
   .reader div { margin-right:.5em }
   .reader .palette select { padding-left:8px }
 }
+/* Subject index and reading paths on the cover. */
+[hidden] { display:none!important }
+#temas { text-align:center; padding:1em 0 .75em; border-bottom:1px solid var(--line) }
+.topic-title { color:var(--gold); font-size:.73rem; text-transform:uppercase; letter-spacing:.17em; margin:0 0 .48rem }
+.topic-title i { font-style:normal }
+.choices a { display:inline-block; text-decoration:none; padding:.35em .74em; margin:.12em .03em; border:1px solid transparent; border-radius:1.5em; font-size:1rem }
+.choices a[aria-current], .choices a:hover { border-color:var(--line); background:var(--wash); color:var(--red) }
+#clues div { font-size:.96rem; margin:1em auto .25em; max-width:36em; color:var(--gold) }
+#clues p { font-size:1.04rem; color:var(--ink); margin:.28em auto 0 }
+article { padding:1.15em .1em }
+.topics { font-size:.96rem; color:var(--gold); margin-top:.42em; line-height:1.55 }
+.topics a { display:inline-block; text-decoration:none; padding:.12em 0 }
+.topics a:hover { text-decoration:underline }
+.topics span { margin:0 .23em }
+.reserve { text-align:center; font-size:1rem; margin:1.45em 0 .65em }
+.reserve a { color:var(--red) }
+.reserve ~ footer { margin-top:1.4em }
+@media (max-width:720px) {
+  .choices a { padding:.35em .55em; font-size:.95rem }
+  .topics { font-size:.91rem }
+  #temas { padding:.9em 0 .75em }
+  .reserve { font-size:.95rem }
+  article { padding:.9em 0 }
+}
+@media print {
+  #temas, .reserve { display:none }
+  article[hidden] { display:grid!important }
+}
 /* /oficina */
 </style>
 </head>
@@ -226,18 +254,52 @@ footer i{color:var(--gold)}
 <path d="M0 113H860M290 70q5-1 9 3 3-6 9-6m224-8q5-1 9 3 3-6 9-6m-33 0q3-1 5 1 2-4 5-4"/>
 </svg>
 </header>
-<article lang="pt-BR">
+<!-- estante -->
+<nav id="temas" aria-label="Explorar por tema · Browse by theme">
+<div class="topic-title">Temas <i lang="en">· Themes</i></div>
+<div class="choices"><a href="#temas" aria-current="true">Todos</a> <a href="#tema-aparencias" title="Appearances">Aparências</a> <a href="#tema-arte" title="Art">Arte</a> <a href="#tema-desilusao" title="Disillusionment">Desilusão</a> <a href="#tema-idealizacao" title="Idealisation">Idealização</a> <a href="#tema-tempo" title="Time">Tempo</a> <a href="#tema-trabalho" title="Work">Trabalho</a></div>
+<noscript>Os temas estão junto aos títulos. Ative o JavaScript para filtrar a estante.</noscript>
+<div id="clues" aria-live="polite"><div data-topic="aparencias" hidden><strong>Aparências</strong> · <i lang="en">Appearances</i><p>Uma fada que parece dormir, um enfeite que parece inútil. O que escapa ao primeiro olhar?</p></div><div data-topic="arte" hidden><strong>Arte</strong> · <i lang="en">Art</i><p>O que uma rima e uma pedra bem lavrada têm em comum?</p></div><div data-topic="desilusao" hidden><strong>Desilusão</strong> · <i lang="en">Disillusionment</i><p>Entre a ilusão dourada e a ilusão perdida, o olhar desce dos cabelos ao rosto.</p></div><div data-topic="idealizacao" hidden><strong>Idealização</strong> · <i lang="en">Idealisation</i><p>Por que chamar de deusa uma mulher que se entrevê por um instante?</p></div><div data-topic="tempo" hidden><strong>Tempo</strong> · <i lang="en">Time</i><p>Um cavaleiro que passa, uma pedreira que nos dá os dias. O que o Tempo leva e o que nos deixa construir?</p></div><div data-topic="trabalho" hidden><strong>Trabalho</strong> · <i lang="en">Work</i><p>Quem percebe o cuidado posto na parte da obra que ninguém vê?</p></div></div>
+</nav>
+<article data-topics="aparencias desilusao idealizacao tempo">
 <span class="n" aria-hidden="true">I</span>
 <div><p class="author">Júlio Salusse</p>
-<h2><a href="julio-salusse/visao/bilingual.html">Visão <span class="sep">·</span> <em lang="en">Vision</em></a></h2></div>
+<h2><a href="julio-salusse/visao/bilingual.html"><span lang="pt-BR">Visão</span> <span class="sep">·</span> <em lang="en">Vision</em></a></h2>
+<div class="topics"><a href="#tema-aparencias" title="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" title="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" title="Idealisation">Idealização</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" title="Time">Tempo</a></div></div>
 <a class="read" href="julio-salusse/visao/bilingual.html" aria-label="Ler Visão · Read Vision">Ler · <i lang="en">Read</i> <span aria-hidden="true">→</span></a>
 </article>
-<article>
+<article data-topics="aparencias arte tempo trabalho">
 <span class="n" aria-hidden="true">II</span>
 <div><p class="author">Henry Wadsworth Longfellow</p>
-<h2><a href="henry-wadsworth-longfellow/the-builders/bilingual.html"><span lang="en">The Builders</span> <span class="sep">·</span> <em>Os Construtores</em></a></h2></div>
-<a class="read" href="henry-wadsworth-longfellow/the-builders/bilingual.html" aria-label="Ler Os Construtores · Read The Builders">Ler · <i lang="en">Read</i> <span aria-hidden="true">→</span></a>
+<h2><a href="henry-wadsworth-longfellow/the-builders/bilingual.html"><span lang="en">The Builders</span> <span class="sep">·</span> <em lang="pt-BR">Os Construtores</em></a></h2>
+<div class="topics"><a href="#tema-aparencias" title="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-arte" title="Art">Arte</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" title="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="#tema-trabalho" title="Work">Trabalho</a></div></div>
+<a class="read" href="henry-wadsworth-longfellow/the-builders/bilingual.html" aria-label="Ler The Builders · Read Os Construtores">Ler · <i lang="en">Read</i> <span aria-hidden="true">→</span></a>
 </article>
+<p class="reserve">Sugira um poema sobre <a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml&amp;topic=Amor" title="Love">Amor</a> ou <a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml&amp;topic=Rebeldia" title="Rebellion">Rebeldia</a>.</p>
+<script>
+(function () {
+  const topics = document.getElementById('temas');
+  const choices = topics.querySelectorAll('.choices a');
+  const cards = document.querySelectorAll('article[data-topics]');
+  const clues = document.querySelectorAll('#clues [data-topic]');
+  function update() {
+    const selected = Array.from(choices).find(a => a.hash === location.hash) || choices[0];
+    const topic = selected === choices[0] ? '' : selected.hash.slice('#tema-'.length);
+    choices.forEach(a => {
+      if (a === selected) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    cards.forEach(card => {
+      card.hidden = !!topic && !card.dataset.topics.split(' ').includes(topic);
+    });
+    clues.forEach(clue => { clue.hidden = clue.dataset.topic !== topic; });
+  }
+  window.addEventListener('hashchange', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
+<!-- /estante -->
 <footer><a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml">Sugerir poema · <span lang="en">Suggest a poem</span></a><i aria-hidden="true">✦</i><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml">Sugerir um verso · <span lang="en">Suggest a line</span></a><i aria-hidden="true">✦</i><a href="https://github.com/git-poetic/verse-control#readme">Guia · GitHub</a></footer>
 </main>
 </body>

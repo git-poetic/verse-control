@@ -11,3 +11,9 @@
 **Imagens · 2/2.** A Bela Adormecida reaparece no verso 6. O ouro dos cabelos contrasta com a palidez do rosto nos versos 7 e 8.
 
 **Percurso · 1/2.** O gigante só se revela no verso 3. Mas *raced my way* o traz na direção de quem fala. O “passar” que abre o soneto só se completa em *as he passed me*, no verso 11.
+
+## Declamabilidade
+
+No último terceto, experimente dizer *bear / Within my arms* de um só fôlego. Dê a *bear* tempo suficiente para que se ouça o eco de *everywhere*, mas guarde a pausa para a vírgula depois de *arms*.
+
+E se a voz baixar em *now dead*? Veja se ainda se ouve, na última palavra, a rima com *said*, lá no fim do terceto anterior.

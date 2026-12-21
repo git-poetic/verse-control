@@ -29,4 +29,16 @@ Para um poema novo, escolha os traços a partir do original, antes de pontuar a 
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).
 
+## Declamabilidade
+
+Uma rima pode estar no papel e se perder na voz. Por isso, cada ficha reserva um espaço para a leitura em voz alta, **sem somar ou descontar pontos**.
+
+Leia uma estrofe de primeira, em voz natural. Onde faltou fôlego? Que som deu prazer repetir? Se alguém puder ouvir sem ver a página, pergunte o que entendeu e que palavras ouviu rimar.
+
+Leia de novo, desta vez escolhendo onde respirar. Quando a frase atravessa o fim do verso, esse *enjambement* pode dar impulso à fala ou exigir um cuidado especial. Experimente sustentar a última sílaba tônica sem interromper a frase. A rima aparece? O sentido continua claro?
+
+Na ficha, indique os versos e o que a voz pode experimentar. Se houve leitura em voz alta, conte o que saiu naturalmente e o que só funcionou depois de ensaiar. Distinga sempre uma sugestão de leitura de uma experiência realizada.
+
 *Workshop score.* Each point records a specific feature of the source that survives in the translation. Compare readings of the same poem against the same ten checks. Reader ratings are independent.
+
+*Reading aloud.* Can a listener follow the sentence and hear the rhyme on a first reading? Note where a breath or a change of emphasis helps. These observations carry no points.

@@ -1,0 +1,21 @@
+# Diário da oficina
+
+[Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
+
+## 21 de dezembro de 2026 · Temas, voz e créditos
+
+**Acervo** — Dois poemas, seis versões de tradução. *Visão* tem duas leituras de setembro, a edição de dezembro e uma candidata. *The Builders* tem a primeira tradução e a edição revista.
+
+**Nesta atualização**
+
+- A capa ganhou [oito temas](TEMAS.md). Seis já levam a poemas. Amor e Rebeldia convidam a sugerir obras. Ao escolher um tema, o leitor encontra uma pergunta ou imagem para orientar a leitura.
+- A [declamabilidade](AVALIACAO.md#declamabilidade) entrou nas fichas como ensaio de voz. O leitor pode experimentar a passagem de um verso ao outro e contar como soou. Permanecem as notas da oficina de 9/10 para *Vision* e 8/10 para *Os Construtores*.
+- As seis versões ganharam [créditos individuais](CREDITOS.md). Os registros identificam o ChatGPT, sem indicar o nome exato do modelo ou o build. A ficha de cada nova versão deve guardar esses dados quando disponíveis.
+
+**Já em funcionamento**
+
+- Leitura bilíngue, navegação por idioma, impressão em A4 e quatro paletas. Noite é a inicial.
+- Explicações editáveis em português e inglês, histórico das escolhas, comparação de duas versões e propostas abertas com as diferenças nos versos.
+- Estrelas separadas para poema e tradução publicada, escolha de favorita e votação pública opcional pelo GitHub. As sugestões de versos, críticas e novos poemas têm formulários próprios.
+
+**Em discussão** — [PR nº 1](https://github.com/git-poetic/verse-control/pull/1), sobre o primeiro quarteto de *Vision*. A tradução publicada continua sendo a V3. A decisão editorial cabe ao mantenedor humano.

@@ -1,0 +1,29 @@
+# Quem fez cada tradução
+
+[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes)
+
+As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
+
+| Poema | Versão | Participação | Modelo | Build | Registro |
+|---|---|---|---|---|---|
+| Visão | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “a headlong steed”. |
+| Visão | V2 | ChatGPT | Não registrado | Não registrado | Transcrição intermediária de setembro de 2026, com “a racing steed”. |
+| Visão | V3 | ChatGPT | Não registrado | Não registrado | Edição bilíngue de 18 de dezembro de 2026, com “astride a steed”. |
+| Visão | V4 | ChatGPT | Não registrado | Não registrado | Proposta nº 1. Revisão dos versos 1 a 4 da V3, com “Sweep past”. |
+| The Builders | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”. |
+| The Builders | V2 | ChatGPT | Não registrado | Não registrado | Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”. |
+
+## Como conferir
+
+- *Visão* de Júlio Salusse — [versões de setembro](julio-salusse/visao/alternatives.md), [edição de dezembro](julio-salusse/visao/commentary.md) e [proposta de revisão](https://github.com/git-poetic/verse-control/pull/1).
+- *The Builders* de Henry Wadsworth Longfellow — [versão de setembro](henry-wadsworth-longfellow/the-builders/alternatives.md) e [edição de dezembro](henry-wadsworth-longfellow/the-builders/commentary.md).
+
+“Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
+
+## Para a próxima tradução
+
+Inclua uma linha para cada versão, mesmo que provisória. Registre a participação humana ou de IA, o nome exato do modelo tal como exibido e, se disponível, o identificador do build. Em **Registro**, indique a fonte e, nas revisões, a versão de partida e os versos alterados. Quando houver mais de um modelo, especifique nas notas quem fez o quê.
+
+Se apenas o nome estiver documentado, preencha **Modelo** e deixe **Build** como “Não registrado”. Para tradução inteiramente humana, use “Não se aplica” nos dois campos. Não publique conversas privadas. Para corrigir uma atribuição, [indique o poema, a versão e a fonte](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).
+
+*Credits.* Each row belongs to one translation. “Não registrado” means the original record does not establish this detail. Please distinguish the product, the model name and the exact build.

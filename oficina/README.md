@@ -6,7 +6,7 @@ O GitHub Pages publica a raiz de `main`. Não há servidor próprio, senhas no c
 
 ## Antes de publicar
 
-1. Edite os textos ou os arquivos da oficina na sua cópia de trabalho. Para acrescentar um poema, inclua a pasta em `BOOKS` em [montar.py](montar.py), em [index.html](../index.html) e no [índice de leitura](../README.md).
+1. Edite os textos ou os arquivos da oficina na sua cópia de trabalho. Para acrescentar um poema, inclua a pasta em `BOOKS` em [montar.py](montar.py) e atualize [temas](../TEMAS.md), [créditos](../CREDITOS.md) e [índice de leitura](../README.md). A lista de poemas da capa é gerada automaticamente.
 2. Na raiz do projeto, com Python 3.9 ou superior, sem instalar pacotes, rode os dois comandos abaixo. O primeiro recompõe os blocos da oficina nos HTML. O segundo acusa páginas desatualizadas. Ambos comparam cada poema e tradução em Markdown com os versos do corpo da edição.
 3. Confira a página no computador e no celular, a impressão e os links. Inclua o HTML atualizado na proposta. Para uma mudança editorial, mostre ao mantenedor o texto, os motivos e a revisão exata que ele decidirá se aceita.
 
@@ -15,11 +15,18 @@ python3 oficina/montar.py
 python3 oficina/montar.py --check
 ```
 
-O corpo de cada poema, o desenho da capa e as licenças das fontes são mantidos nos próprios HTML. Os trechos delimitados por `tema`, `paleta`, `oficina` e `caderno` são gerados. As fontes comuns ficam em [tema.css](tema.css), [tema.js](tema.js), [leitura.css](leitura.css) e [leitura.js](leitura.js). Edite esses arquivos uma vez e gere as três páginas. A impressão usa as regras claras da edição original.
+O corpo de cada poema, o desenho da capa e as licenças das fontes são mantidos nos próprios HTML. Os trechos delimitados por `tema`, `paleta`, `oficina`, `estante` e `caderno` são gerados. As fontes comuns ficam em [tema.css](tema.css), [tema.js](tema.js), [leitura.css](leitura.css) e [leitura.js](leitura.js). A impressão usa as regras claras da edição original.
+
+## Uma estante por tema
+
+[catalogo.py](catalogo.py) lê duas tabelas em Markdown. Em [TEMAS.md](../TEMAS.md), cada linha gera um filtro e uma pista de leitura. Um tema reservado, sem poemas, oferece o formulário de sugestão. [temas.js](temas.js) e [temas.css](temas.css) cuidam da seleção e da aparência. O endereço pode ser compartilhado, por exemplo [#tema-aparencias](https://git-poetic.github.io/verse-control/#tema-aparencias). Para preservar os links, mantenha o nome do tema estável.
+
+Em [CREDITOS.md](../CREDITOS.md), use o título do original e o número permanente da tradução. A montagem confere se há exatamente um registro por versão. Anote a participação humana ou da ferramenta, o modelo, o build e o registro disponível. Se faltar documentação, não deduza o modelo. Não use barras verticais dentro das células das duas tabelas.
 
 ## Cada leitura no seu lugar
 
 - A pasta `explicacao/` de cada poema contém um `README.md` para editar. A nota em `avaliacao.md` segue a [rubrica](../AVALIACAO.md). Use um título com #, parágrafos separados por linhas em branco e, se necessário, *itálico*, **negrito** e subtítulos com ##.
+- Termine cada ficha de avaliação com o título `## Declamabilidade` e uma sugestão concreta de leitura. A página mostra essa parte em `#voz`, separada da nota. Registre uma experiência real de declamação apenas se tiver sido feita e identificada como tal.
 - As versões completas são numeradas em ordem de registro. A primeira linha de uma leitura arquivada aponta para ela em `alternatives.md`. Para duas versões com a mesma abertura, dê a cada uma seu próprio arquivo em `versoes/`. O registro intermediário de *Vision* é uma transcrição de trabalho. Sua procedência está descrita nas [variantes](../julio-salusse/visao/alternatives.md).
 - A [quarta leitura](../julio-salusse/visao/versoes/04.md) e a [descrição da proposta](../julio-salusse/visao/versoes/pr-1.md) reproduzem o [PR nº 1 nessa revisão](https://github.com/git-poetic/verse-control/pull/1/changes/dcb69e058f77d41062a11adea4151b6388c07c508d32a35b6bfe5bbafed4de66). O HTML compara as aberturas mesmo offline. A API pública do GitHub permite substituir o recorte por uma atualização quando a proposta muda, ou retirá-lo se ela for encerrada. A quarta versão continua no arquivo.
 - Para outra proposta aberta contra `main`, a página consulta os arquivos alterados e só mostra propostas referentes àquela pasta. A descrição aceita texto, ênfases simples e tabelas de duas colunas. O trecho de diff traz inclusões e exclusões de Markdown. O link para o GitHub dá acesso aos demais arquivos e ao contexto completo.

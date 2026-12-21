@@ -10,6 +10,8 @@ Pode escrever em português ou inglês. Abra um dos formulários acima, entre no
 
 Gosto pessoal também vale. Se quiser propor uma leitura de todo o poema, indique “explicação” no campo do verso. Se encontrou um erro de transcrição, cite a fonte. Para indicar um poema novo, bastam título e autor. Um link para a obra ajuda.
 
+Se leu em voz alta, conte em que palavra respirou e se a rima chegou a quem ouviu. Uma quebra de verso pode dar impulso à frase ou pedir ensaio. Os dois casos interessam. Para sugerir um [tema](TEMAS.md), aponte um verso que ajude a enxergá-lo.
+
 ## Como o voto entra na conta
 
 Escolha as estrelas ou a versão favorita na página do poema. Para participar da contagem pública, use **Publicar no GitHub** e confirme a criação da *issue* sem mudar os campos preenchidos. Seu nome de usuário e seu voto ficarão visíveis.
@@ -37,6 +39,9 @@ Abra uma proposta por decisão. Exemplo de título: `visao: recuperar o moviment
 | A tradução em vigor | Preserve a versão anterior em `alternatives.md`. Atualize `translation.md` e `bilingual.html` juntos. Explique a escolha em `commentary.md` e reveja `avaliacao.md`. |
 | A explicação do poema | Edite `explicacao/README.md`. Mostre ao leitor o verso em que sua interpretação se apoia. |
 | A nota da oficina | Indique o critério e os versos em `avaliacao.md`. Para mudar a regra, proponha uma revisão de [AVALIACAO.md](AVALIACAO.md). |
+| A leitura em voz alta | Em `avaliacao.md`, separe a sugestão de declamação do relato de quem fez a experiência. Não muda a nota. |
+| Um tema | Na tabela de [TEMAS.md](TEMAS.md), associe o poema ao tema e proponha uma pista de leitura. |
+| Os créditos | Acrescente cada nova versão em [CREDITOS.md](CREDITOS.md). Registre modelo e build quando documentados, com a respectiva fonte. |
 
 Para atualizar as páginas depois de editar a explicação, a nota ou os arquivos de apresentação, rode `python3 oficina/montar.py` e depois `python3 oficina/montar.py --check` na raiz do projeto. Consulte o [guia técnico](oficina/README.md).
 

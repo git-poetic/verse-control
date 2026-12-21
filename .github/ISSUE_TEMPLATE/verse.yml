@@ -20,7 +20,7 @@ body:
     id: ear
     attributes:
       label: "O que muda na leitura? · What changes when read aloud?"
-      description: "Vale dizer só o que lhe soou melhor. A personal preference is a good place to start."
+      description: "Onde você respirou? A rima se ouviu de primeira? Vale dizer o que soou bem ou fez tropeçar. Where did you pause? Did you hear the rhyme on the first reading?"
   - type: markdown
     attributes:
       value: "Ao propor versos, use material que possa compartilhar sob CC BY 4.0 e mencione eventual uso de IA. Please offer only text you can share under CC BY 4.0 and mention any AI assistance."

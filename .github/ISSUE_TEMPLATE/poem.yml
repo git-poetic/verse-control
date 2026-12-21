@@ -11,6 +11,12 @@ body:
     validations:
       required: true
   - type: input
+    id: topic
+    attributes:
+      label: "Tema · Theme"
+      placeholder: "Rebeldia · Rebellion"
+      description: "Opcional. Pode sugerir um tema novo. New themes are welcome."
+  - type: input
     id: source
     attributes:
       label: "Onde encontrar o poema? · Where can we find it?"

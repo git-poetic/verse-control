@@ -222,6 +222,13 @@ section[lang="en"] p{font-size:.96em}
   }
   #workshop > .eyebrow { text-align:center; margin-bottom:.7em }
   #workshop .eyebrow em { font-style:normal; margin:0 .55em }
+  #workshop .topics { margin:0 auto .7em; text-align:center; font-size:16px }
+  #workshop .topics span { display:inline; padding:0 .32em; margin:0; text-indent:0; color:var(--rule) }
+  #workshop .topics a { display:inline-block; padding:.15em 0 }
+  #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
+  #workshop > .credit { text-align:center; color:var(--text) }
+  #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
+  #workshop .versions .credit small { min-height:2.95em }
   #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
@@ -303,6 +310,7 @@ section[lang="en"] p{font-size:.96em}
   #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
   #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
   #workshop .part { padding:1.3em 0 }
+  #workshop .versions .credit small { min-height:0 }
   #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
   #workshop .pair:not(.marks) { padding:.85em }
   #workshop summary small { flex-basis:100%; padding-left:2em }
@@ -381,9 +389,11 @@ Within my arms, is your own Youth, now dead!”</p>
 <!-- caderno -->
 <div id="workshop" role="region" aria-label="Oficina · Workshop" data-folder="julio-salusse/visao" data-edition="3" data-title="Visão">
 <div class="eyebrow">Oficina de leitura <em>✦</em> Workshop</div>
+<div class="topics"><a href="../../index.html#tema-aparencias" title="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-desilusao" title="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-idealizacao" title="Idealisation">Idealização</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-tempo" title="Time">Tempo</a></div>
+<div class="credit">Tradução publicada · V3 · ChatGPT · Modelo e build não registrados</div>
 <nav aria-label="Participar" class="jump">
 <a href="#propostas">Propostas</a><a href="#versoes">Versões</a><a href="#voto">Avaliar</a>
-<a href="#explicacao">Entender o poema</a><a href="#conversar">Sugerir</a></nav>
+<a href="#explicacao">Entender o poema</a><a href="#voz">Ler em voz alta</a><a href="#conversar">Sugerir</a></nav>
 <div id="propostas" class="part">
 <div id="live-proposals"></div>
 <div id="snapshot" data-number="1" data-sha="dcb69e058f77d41062a11adea4151b6388c07c508d32a35b6bfe5bbafed4de66" data-body="Ao ler em voz alta, onde o cavaleiro passa por nós?
@@ -429,7 +439,7 @@ To death and life alike he paid no heed!</div></div></div>
 <summary>Comparar traduções <small>4 versões · Compare versions</small></summary>
 <p>Escolha duas versões e leia em voz alta. Qual delas soa melhor?</p>
 <div class="pair versions"><div><label>Leitura A<select class="pick"><option value="1">1 · Primeira tradução</option><option value="2">2 · Registro intermediário</option><option value="3" selected>3 · Edição publicada</option><option value="4">4 · Candidata · Sweep past</option></select></label>
-<div class="lines" data-version="1" lang="en" hidden>I saw a giant on a headlong steed,
+<div data-version="1" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “a headlong steed”.</small></div><div class="lines" lang="en">I saw a giant on a headlong steed,
 Raising vast clouds of dust along the road;
 Impassive as the void, no care he showed—
 To life and death alike he paid no heed.
@@ -445,7 +455,7 @@ And Time, the Horseman, answered me and said:
 
 “I am all things and nothing in all space,
 And this, the Woman in my arms’ embrace,
-Is your own Youth, now numbered with the dead!”</div><div class="lines" data-version="2" lang="en" hidden>I saw a giant on a racing steed,
+Is your own Youth, now numbered with the dead!”</div></div><div data-version="2" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Transcrição intermediária de setembro de 2026, com “a racing steed”.</small></div><div class="lines" lang="en">I saw a giant on a racing steed,
 Raising great clouds of dust along the road;
 Impassive as the void, no care he showed—
 To all—to death and life—he paid no heed.
@@ -461,7 +471,7 @@ And then the Horseman, Time himself, replied:
 
 ‘I am all things and nothing throughout space;
 This Woman whom I bear in my embrace—
-She is your very Youth—and she has died!’</div><div class="lines" data-version="3" lang="en">I saw, astride a steed that raced my way,
+She is your very Youth—and she has died!’</div></div><div data-version="3"><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “astride a steed”.</small></div><div class="lines" lang="en">I saw, astride a steed that raced my way,
 While down the road the dust in billows rolled,
 A giant, like the void, impassive, cold,
 Whom nothing — neither death nor life — could sway!
@@ -477,7 +487,7 @@ And Time, the Horseman, as he passed me, said:
 
 “I am all things and nothing, everywhere.
 And this, the Woman whom you see me bear
-Within my arms, is your own Youth, now dead!”</div><div class="lines" data-version="4" lang="en" hidden>I saw a giant on a headlong steed
+Within my arms, is your own Youth, now dead!”</div></div><div data-version="4" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Proposta nº 1. Revisão dos versos 1 a 4 da V3, com “Sweep past”.</small></div><div class="lines" lang="en">I saw a giant on a headlong steed
 Sweep past in clouds of dust along the road;
 Impassive as the void, no care he showed—
 To death and life alike he paid no heed!
@@ -493,8 +503,8 @@ And Time, the Horseman, as he passed me, said:
 
 “I am all things and nothing, everywhere.
 And this, the Woman whom you see me bear
-Within my arms, is your own Youth, now dead!”</div></div><div><label>Leitura B<select class="pick"><option value="1">1 · Primeira tradução</option><option value="2">2 · Registro intermediário</option><option value="3">3 · Edição publicada</option><option value="4" selected>4 · Candidata · Sweep past</option></select></label>
-<div class="lines" data-version="1" lang="en" hidden>I saw a giant on a headlong steed,
+Within my arms, is your own Youth, now dead!”</div></div></div><div><label>Leitura B<select class="pick"><option value="1">1 · Primeira tradução</option><option value="2">2 · Registro intermediário</option><option value="3">3 · Edição publicada</option><option value="4" selected>4 · Candidata · Sweep past</option></select></label>
+<div data-version="1" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “a headlong steed”.</small></div><div class="lines" lang="en">I saw a giant on a headlong steed,
 Raising vast clouds of dust along the road;
 Impassive as the void, no care he showed—
 To life and death alike he paid no heed.
@@ -510,7 +520,7 @@ And Time, the Horseman, answered me and said:
 
 “I am all things and nothing in all space,
 And this, the Woman in my arms’ embrace,
-Is your own Youth, now numbered with the dead!”</div><div class="lines" data-version="2" lang="en" hidden>I saw a giant on a racing steed,
+Is your own Youth, now numbered with the dead!”</div></div><div data-version="2" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Transcrição intermediária de setembro de 2026, com “a racing steed”.</small></div><div class="lines" lang="en">I saw a giant on a racing steed,
 Raising great clouds of dust along the road;
 Impassive as the void, no care he showed—
 To all—to death and life—he paid no heed.
@@ -526,7 +536,7 @@ And then the Horseman, Time himself, replied:
 
 ‘I am all things and nothing throughout space;
 This Woman whom I bear in my embrace—
-She is your very Youth—and she has died!’</div><div class="lines" data-version="3" lang="en" hidden>I saw, astride a steed that raced my way,
+She is your very Youth—and she has died!’</div></div><div data-version="3" hidden><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “astride a steed”.</small></div><div class="lines" lang="en">I saw, astride a steed that raced my way,
 While down the road the dust in billows rolled,
 A giant, like the void, impassive, cold,
 Whom nothing — neither death nor life — could sway!
@@ -542,7 +552,7 @@ And Time, the Horseman, as he passed me, said:
 
 “I am all things and nothing, everywhere.
 And this, the Woman whom you see me bear
-Within my arms, is your own Youth, now dead!”</div><div class="lines" data-version="4" lang="en">I saw a giant on a headlong steed
+Within my arms, is your own Youth, now dead!”</div></div><div data-version="4"><div class="credit">ChatGPT · Modelo e build não registrados<small>Proposta nº 1. Revisão dos versos 1 a 4 da V3, com “Sweep past”.</small></div><div class="lines" lang="en">I saw a giant on a headlong steed
 Sweep past in clouds of dust along the road;
 Impassive as the void, no care he showed—
 To death and life alike he paid no heed!
@@ -558,8 +568,8 @@ And Time, the Horseman, as he passed me, said:
 
 “I am all things and nothing, everywhere.
 And this, the Woman whom you see me bear
-Within my arms, is your own Youth, now dead!”</div></div></div>
-<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/alternatives.md">História das versões ↗</a></div>
+Within my arms, is your own Youth, now dead!”</div></div></div></div>
+<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/alternatives.md">História das versões ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos e modelos ↗</a></div>
 </details>
 <div id="voto" class="part">
 <h3>Sua leitura</h3>
@@ -591,8 +601,15 @@ Within my arms, is your own Youth, now dead!”</div></div></div>
 <p><strong>Rimas · 2/2.</strong> <em>Way</em> volta em <em>lay</em>, e <em>rolled</em> em <em>gold</em>. Os quartetos conservam ABBA ABBA. Nos tercetos, <em>said</em> espera por <em>dead</em> até o fim, fechando CCD EED.</p>
 <p><strong>Sentido · 2/2.</strong> Nem a morte nem a vida movem o gigante, no verso 4. No verso 14, <em>your own Youth, now dead</em> devolve a quem pergunta a sua própria Mocidade morta.</p>
 <p><strong>Imagens · 2/2.</strong> A Bela Adormecida reaparece no verso 6. O ouro dos cabelos contrasta com a palidez do rosto nos versos 7 e 8.</p>
-<p><strong>Percurso · 1/2.</strong> O gigante só se revela no verso 3. Mas <em>raced my way</em> o traz na direção de quem fala. O “passar” que abre o soneto só se completa em <em>as he passed me</em>, no verso 11.</p></div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/commentary.md">Notas da tradução ↗</a></div>
+<p><strong>Percurso · 1/2.</strong> O gigante só se revela no verso 3. Mas <em>raced my way</em> o traz na direção de quem fala. O “passar” que abre o soneto só se completa em <em>as he passed me</em>, no verso 11.</p>
+</div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/commentary.md">Notas da tradução ↗</a><a href="#voz">Experimentar em voz alta ↓</a></div>
+</details>
+<details class="part" id="voz"><summary>Declamabilidade <small>Em voz alta · Reading aloud</small></summary>
+<div class="prose"><p>No último terceto, experimente dizer <em>bear / Within my arms</em> de um só fôlego. Dê a <em>bear</em> tempo suficiente para que se ouça o eco de <em>everywhere</em>, mas guarde a pausa para a vírgula depois de <em>arms</em>.</p>
+<p>E se a voz baixar em <em>now dead</em>? Veja se ainda se ouve, na última palavra, a rima com <em>said</em>, lá no fim do terceto anterior.</p></div>
+<p class="fine">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o&amp;title=Em+voz+alta+%C2%B7+Vis%C3%A3o">Contar como soou ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md#declamabilidade">Como experimentar ↗</a></div>
 </details>
 <div class="part" id="conversar">
 <h3>O que você mudaria?</h3>

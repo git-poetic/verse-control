@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import quote_plus
+from catalogo import by_topic, catalog, credit_line, shelf
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -130,9 +131,12 @@ def proposal(folder, book):
 </div>'''
 
 
-def panel(folder, slug, book):
+def panel(folder, slug, book, tags, credits):
     title, reading = note(folder, 'explicacao/README.md')
     score, review = note(folder, 'avaliacao.md')
+    review, separator, voice = review.partition('<h4>Declamabilidade</h4>')
+    if not separator or not voice.strip():
+        raise ValueError(f'{slug}/avaliacao.md: falta a seção ## Declamabilidade')
     editions = list(versions(folder, book))
     opts = ''.join(f'<option value="{i}">{i} · {escape(name)}</option>' for i, name, _ in editions)
 
@@ -141,7 +145,8 @@ def panel(folder, slug, book):
         blocks = []
         for i, name, verse in editions:
             hidden = '' if i == initial else ' hidden'
-            blocks.append(f'<div class="lines" data-version="{i}" lang="{book["lang"]}"{hidden}>{escape(verse)}</div>')
+            blocks.append(f'<div data-version="{i}"{hidden}>{credit_line(book, credits, i)}'
+                          f'<div class="lines" lang="{book["lang"]}">{escape(verse)}</div></div>')
         return f'''<div><label>Leitura {side}<select class="pick">{picked}</select></label>
 {''.join(blocks)}</div>'''
 
@@ -156,9 +161,11 @@ def panel(folder, slug, book):
     issue = f'{GH}/issues/new?template=verse.yml&amp;where={quote_plus(book["title"])}'
     return f'''<div id="workshop" role="region" aria-label="Oficina · Workshop" data-folder="{slug}" data-edition="{book['edition']}" data-title="{escape(book['title'])}">
 <div class="eyebrow">Oficina de leitura <em>✦</em> Workshop</div>
+{by_topic(tags, slug, '../../index.html')}
+{credit_line(book, credits, book['edition'], current=True)}
 <nav aria-label="Participar" class="jump">
 <a href="#propostas">Propostas</a><a href="#versoes">Versões</a><a href="#voto">Avaliar</a>
-<a href="#explicacao">Entender o poema</a><a href="#conversar">Sugerir</a></nav>
+<a href="#explicacao">Entender o poema</a><a href="#voz">Ler em voz alta</a><a href="#conversar">Sugerir</a></nav>
 <div id="propostas" class="part">
 <div id="live-proposals"></div>
 {proposal(folder, book)}
@@ -168,7 +175,7 @@ def panel(folder, slug, book):
 <summary>Comparar traduções <small>{len(editions)} versões · Compare versions</small></summary>
 <p>Escolha duas versões e leia em voz alta. Qual delas soa melhor?</p>
 <div class="pair versions">{column('A', book['edition'])}{column('B', len(editions) if book['edition'] != len(editions) else 1)}</div>
-<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="{ghfile}/alternatives.md">História das versões ↗</a></div>
+<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="{ghfile}/alternatives.md">História das versões ↗</a><a href="{GH}/blob/main/CREDITOS.md">Créditos e modelos ↗</a></div>
 </details>
 <div id="voto" class="part">
 <h3>Sua leitura</h3>
@@ -189,7 +196,12 @@ def panel(folder, slug, book):
 </details>
 <details class="part" id="nota"><summary>{score} <small>O que a tradução preserva</small></summary>
 <div class="prose">{review}</div>
-<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="{ghfile}/commentary.md">Notas da tradução ↗</a></div>
+<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="{ghfile}/commentary.md">Notas da tradução ↗</a><a href="#voz">Experimentar em voz alta ↓</a></div>
+</details>
+<details class="part" id="voz"><summary>Declamabilidade <small>Em voz alta · Reading aloud</small></summary>
+<div class="prose">{voice.strip()}</div>
+<p class="fine">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
+<div class="actions"><a href="{issue}&amp;title={quote_plus('Em voz alta · ' + book['title'])}">Contar como soou ↗</a><a href="{GH}/blob/main/AVALIACAO.md#declamabilidade">Como experimentar ↗</a></div>
 </details>
 <div class="part" id="conversar">
 <h3>O que você mudaria?</h3>
@@ -203,15 +215,18 @@ def panel(folder, slug, book):
 </script>'''
 
 
-def build(file, slug=None, book=None):
+def build(file, tags, credits, slug=None, book=None):
     original = file.read_text(encoding='utf-8')
     css = read(HERE / 'tema.css')
     html = section(original, 'tema', '<script>\n' + read(HERE / 'tema.js') + '\n</script>')
     html = section(html, 'paleta', PALETTE)
     if book:
         verify_plate(file.parent, html)
-        html = section(html, 'caderno', panel(file.parent, slug, book))
+        html = section(html, 'caderno', panel(file.parent, slug, book, tags, credits))
         css += '\n' + read(HERE / 'leitura.css')
+    else:
+        html = section(html, 'estante', shelf(ROOT, BOOKS, tags, GH))
+        css += '\n' + read(HERE / 'temas.css')
     return section(html, 'oficina', css, css=True)
 
 
@@ -219,10 +234,11 @@ def main():
     flags = argparse.ArgumentParser(description=__doc__)
     flags.add_argument('--check', action='store_true')
     check = flags.parse_args().check
-    pages = {ROOT / 'index.html': build(ROOT / 'index.html')}
+    tags, credits = catalog(ROOT, BOOKS)
+    pages = {ROOT / 'index.html': build(ROOT / 'index.html', tags, credits)}
     for slug, book in BOOKS.items():
         file = ROOT / slug / 'bilingual.html'
-        pages[file] = build(file, slug, book)
+        pages[file] = build(file, tags, credits, slug, book)
     stale = False
     for file, output in pages.items():
         if file.read_text(encoding='utf-8') != output:

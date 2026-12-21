@@ -20,6 +20,13 @@
   }
   #workshop > .eyebrow { text-align:center; margin-bottom:.7em }
   #workshop .eyebrow em { font-style:normal; margin:0 .55em }
+  #workshop .topics { margin:0 auto .7em; text-align:center; font-size:16px }
+  #workshop .topics span { display:inline; padding:0 .32em; margin:0; text-indent:0; color:var(--rule) }
+  #workshop .topics a { display:inline-block; padding:.15em 0 }
+  #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
+  #workshop > .credit { text-align:center; color:var(--text) }
+  #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
+  #workshop .versions .credit small { min-height:2.95em }
   #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
@@ -101,6 +108,7 @@
   #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
   #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
   #workshop .part { padding:1.3em 0 }
+  #workshop .versions .credit small { min-height:0 }
   #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
   #workshop .pair:not(.marks) { padding:.85em }
   #workshop summary small { flex-basis:100%; padding-left:2em }
