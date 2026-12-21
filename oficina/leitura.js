@@ -1,0 +1,266 @@
+(function () {
+  'use strict';
+  const book = document.getElementById('workshop');
+  const { folder, title, edition } = book.dataset;
+  const gh = 'https://github.com/git-poetic/verse-control';
+  const api = 'https://api.github.com/repos/git-poetic/verse-control/';
+  const byId = id => document.getElementById(id);
+  const form = byId('ballot');
+  const favourite = form.elements.favourite;
+  const valid = Array.from(favourite.options).slice(1).map(option => option.value);
+  const fields = ['poem', 'translation', 'favourite'];
+  const key = 'verse-control:ballot:' + folder + ':' + edition;
+  const voteTitle = 'Voto · ' + title;
+  const signature = 'Verse Control · ' + folder;
+
+  // Native details stay usable when scripting is disabled.
+  function reveal() {
+    const panel = byId(location.hash.slice(1));
+    if (panel && book.contains(panel) && panel.tagName === 'DETAILS') {
+      panel.open = true;
+      panel.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+  book.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    const target = byId(a.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }));
+  book.querySelectorAll('.pick').forEach(select => {
+    function display() {
+      select.closest('div').querySelectorAll('[data-version]').forEach(lines => {
+        lines.hidden = lines.dataset.version !== select.value;
+      });
+    }
+    select.addEventListener('change', display);
+    display();
+  });
+
+  function getChoices() {
+    const result = {};
+    for (const name of fields) {
+      const value = form.elements[name].value;
+      if (value) result[name] = value;
+    }
+    return result;
+  }
+
+  function paint(save) {
+    const values = getChoices();
+    const chosen = Object.keys(values).length > 0;
+    form.querySelector('[type=submit]').disabled = !chosen;
+    form.querySelector('[type=reset]').disabled = !chosen;
+    form.querySelectorAll('input').forEach(el => {
+      el.parentElement.classList.toggle('rated', Number(el.value) <= Number(values[el.name]));
+    });
+    if (!save) return;
+    try {
+      if (chosen) localStorage.setItem(key, JSON.stringify(values));
+      else localStorage.removeItem(key);
+      byId('local').textContent = chosen ? 'Seleção salva neste navegador.' : 'Seleção local apagada.';
+    } catch (_) {
+      byId('local').textContent = 'Não foi possível salvar neste aparelho. Você ainda pode publicar o voto.';
+    }
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved) for (const name of fields) {
+      if (typeof saved[name] === 'string') form.elements[name].value = saved[name];
+    }
+  } catch (_) {}
+  form.addEventListener('change', () => paint(true));
+  form.addEventListener('reset', () => setTimeout(() => paint(true), 0));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = getChoices();
+    const lines = [];
+    if (v.poem) lines.push('Poema: ' + v.poem + '/5');
+    if (v.translation) lines.push('Tradução v' + edition + ': ' + v.translation + '/5');
+    if (v.favourite) lines.push('Favorita: v' + v.favourite);
+    if (!lines.length) return;
+    const link = new URL(gh + '/issues/new');
+    link.searchParams.set('title', voteTitle);
+    link.searchParams.set('body', lines.join('\n\n') + '\n\n' + signature);
+    window.open(link.href, '_blank', 'noopener,noreferrer');
+  });
+  form.hidden = false;
+  paint(false);
+  reveal();
+
+  // Only the final submission on GitHub is public. Never count a local choice.
+  function tally(issues) {
+    const people = new Map();
+    for (const issue of issues) {
+      if (issue.pull_request || issue.title !== voteTitle || !issue.body ||
+          !issue.user || issue.user.type !== 'User' || !Number.isInteger(issue.user.id)) continue;
+      const body = issue.body.replace(/\r/g, '').trim();
+      if (!body.endsWith(signature)) continue;
+      const entries = {
+        poem: /^Poema: ([1-5])\/5$/m,
+        translation: new RegExp('^Tradução v' + edition + ': ([1-5])/5$', 'm'),
+        favourite: /^Favorita: v([1-9]\d*)$/m
+      };
+      const votes = people.get(issue.user.id) || {};
+      for (const field of fields) {
+        const match = body.match(entries[field]);
+        if (!match || (field === 'favourite' && !valid.includes(match[1]))) continue;
+        if (!votes[field] || issue.number > votes[field].number) {
+          votes[field] = { number: issue.number, value: Number(match[1]) };
+        }
+      }
+      people.set(issue.user.id, votes);
+    }
+    function scores(field) {
+      return Array.from(people.values()).filter(p => p[field]).map(p => p[field].value);
+    }
+    for (const field of ['poem', 'translation']) {
+      const set = scores(field);
+      const mean = set.length && (set.reduce((a,b) => a+b, 0) / set.length).toFixed(1).replace('.', ',');
+      byId('average-' + field).textContent = set.length
+        ? mean + ' de 5 · ' + set.length + (set.length === 1 ? ' voto público' : ' votos públicos')
+        : 'Sem votos públicos';
+    }
+    const choices = scores('favourite');
+    byId('counts').textContent = !choices.length ? 'Ainda não há favoritas na votação pública.'
+      : 'Votos por versão · ' + valid.map(id => 'V' + id + ' — ' + choices.filter(n => n === Number(id)).length).join('   /   ');
+  }
+
+  // GitHub provides only public data here. Untrusted text never becomes HTML.
+  async function list(path) {
+    const records = [];
+    for (let page = 1; page <= 10; page++) {
+      const url = new URL(api + path);
+      url.searchParams.set('per_page', '100');
+      url.searchParams.set('page', String(page));
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch(url.href, { credentials:'omit', signal:controller.signal });
+        if (!res.ok) throw Error('HTTP ' + res.status);
+        const rows = await res.json();
+        if (!Array.isArray(rows)) throw Error('Formato inesperado');
+        records.push(...rows);
+        if (rows.length < 100 || !/rel="next"/.test(res.headers.get('Link') || '')) return records;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    throw Error('Muitas páginas para contar com segurança');
+  }
+
+  function node(tag, content, cls) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = content;
+    return el;
+  }
+  function link(text, path) {
+    const a = node('a', text);
+    a.href = gh + path;
+    return a;
+  }
+  // Read the workshop's two-column template without executing user markup.
+  function description(text) {
+    const body = node('div', '', 'description');
+    const paragraphs = text.replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').trim().split(/\n\s*\n/);
+    for (const paragraph of paragraphs) {
+      const rows = paragraph.split('\n');
+      if (rows.length > 2 && rows.every(line => /^\|[^|]*\|[^|]*\|$/.test(line.trim()))
+          && /^\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|$/.test(rows[1].trim())) {
+        const pair = node('div', '', 'pair');
+        for (const side of [1, 2]) {
+          const col = node('div', '');
+          col.append(node('h4', rows[0].split('|')[side].trim()));
+          col.append(node('div', rows.slice(2).map(r => r.split('|')[side].trim()).join('\n'), 'lines'));
+          pair.append(col);
+        }
+        body.append(pair);
+      } else {
+        const p = node('p', '');
+        for (const bit of paragraph.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)) {
+          if (/^\*\*[^*]+\*\*$/.test(bit)) p.append(node('strong', bit.slice(2,-2)));
+          else if (/^\*[^*]+\*$/.test(bit)) p.append(node('em', bit.slice(1,-1)));
+          else p.append(bit);
+        }
+        body.append(p);
+      }
+    }
+    return body;
+  }
+  function showPR(pr, files) {
+    const path = '/pull/' + pr.number;
+    const card = node('div', '', 'proposal');
+    card.append(node('div', 'Em discussão · Proposta nº ' + pr.number, 'eyebrow'), node('h3', pr.title));
+    if (pr.body) card.append(description(pr.body));
+    const diff = node('details', '', 'diff');
+    diff.append(node('summary', 'Ver as mudanças · Diff'));
+    for (const file of files) {
+      if (!file.filename.endsWith('.md') || !file.patch) continue;
+      diff.append(node('h4', file.filename.slice(folder.length + 1)));
+      const patch = node('div', '', 'patch');
+      for (const line of file.patch.split('\n')) {
+        if (line.startsWith('-') || line.startsWith('+')) {
+          patch.append(node('div', line, line.startsWith('-') ? 'change0' : 'change1'));
+        }
+      }
+      diff.append(patch);
+    }
+    diff.append(link('Todos os arquivos no GitHub ↗', path + '/files'));
+    const actions = node('div', '', 'actions');
+    actions.append(link('Comentar a proposta ↗', path));
+    card.append(diff, actions);
+    byId('live-proposals').append(card);
+  }
+
+  async function proposals() {
+    const snap = byId('snapshot');
+    const pulls = await list('pulls?state=open&base=main');
+    const status = byId('pr-status');
+    let count = 0;
+    if (snap) {
+      const known = pulls.find(pr => String(pr.number) === snap.dataset.number);
+      const same = known && known.head.sha === snap.dataset.sha &&
+        (known.body || '').trim().replace(/\r/g, '') === snap.dataset.body.trim().replace(/\r/g, '');
+      snap.hidden = !same;
+      if (same) {
+        count++;
+        byId('snapshot-label').textContent = 'Em discussão · Proposta nº ' + known.number;
+      }
+    }
+    for (const pr of pulls) {
+      if (snap && !snap.hidden && Number(snap.dataset.number) === pr.number) continue;
+      const files = (await list('pulls/' + pr.number + '/files')).filter(file =>
+        file.filename.startsWith(folder + '/') || (file.previous_filename || '').startsWith(folder + '/'));
+      if (files.length) {
+        count++;
+        showPR(pr, files);
+      }
+    }
+    status.textContent = count ? '' : 'Nenhuma revisão em aberto para este poema. ';
+    if (!count) status.append(link('Sugerir uma leitura ↗', '/issues/new?template=verse.yml&where=' + encodeURIComponent(title)));
+  }
+
+  async function loadVotes() {
+    try {
+      tally(await list('issues?state=all'));
+    } catch (_) {
+      byId('counts').textContent = 'Contagem pública indisponível. Sua seleção continua local.';
+    }
+  }
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    loadVotes();
+    proposals().catch(() => {
+      byId('pr-status').textContent = 'Não foi possível atualizar as propostas. ';
+      byId('pr-status').append(link('Consultar o GitHub ↗', '/pulls'));
+    });
+    window.addEventListener('focus', () => {
+      if (form.dataset.refresh) {
+        delete form.dataset.refresh;
+        loadVotes();
+      }
+    });
+    form.addEventListener('submit', () => { form.dataset.refresh = 'yes'; });
+  } else {
+    byId('counts').textContent = 'Abra a edição online para ver a contagem pública.';
+  }
+})();

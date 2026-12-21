@@ -1,0 +1,101 @@
+/* Printing uses the original book plate, never the reader's colours. */
+.palette { display:none }
+@media screen {
+  :root {
+    color-scheme:dark;
+    --outside:#091617; --sheet:#17282a; --wash:#233a3c; --glow:#213539;
+    --text:#f0e8d9; --accent:#f7b797; --muted:#dcba7e; --rule:#978060;
+    --hatch:#8aa8a4; --ridge:#34484a; --sun:#e6c184;
+    --ink:var(--text); --red:var(--accent); --gold:var(--muted);
+    --paper:var(--sheet); --line:var(--rule);
+  }
+  :root[data-theme="light"] {
+    color-scheme:light;
+    --outside:#e4dbc8; --sheet:#fbf6e9; --wash:#f2ead6; --glow:#fffdf7;
+    --text:#193539; --accent:#843929; --muted:#765122; --rule:#927348;
+    --hatch:#244346; --ridge:#f0e5cc; --sun:#f5e6c4;
+  }
+  :root[data-theme="tinta"] {
+    color-scheme:dark;
+    --outside:#090e1b; --sheet:#111a30; --wash:#1d2b48; --glow:#202d49;
+    --text:#eef3ff; --accent:#abcfff; --muted:#c9bbeb; --rule:#827da9;
+    --hatch:#86acd9; --ridge:#314065; --sun:#ddd7fe;
+  }
+  :root[data-theme="aurora"] {
+    color-scheme:light;
+    --outside:#edd6cf; --sheet:#fdf0e9; --wash:#f6e1d9; --glow:#fffcf9;
+    --text:#402538; --accent:#9a3044; --muted:#804459; --rule:#a46861;
+    --hatch:#56364c; --ridge:#efcabc; --sun:#f4af83;
+  }
+
+  body { background:var(--outside); color:var(--text) }
+  main {
+    position:relative; color:var(--text);
+    background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
+    box-shadow:0 16px 45px #0002;
+  }
+  main:before { border-color:var(--rule) }
+  main:after { border-color:var(--rule); opacity:.6 }
+  main header, main header h1, main header p, main aside, main .pillar,
+  main footer, main .n, main .author, .tools { color:var(--muted) }
+  main header:before, main header:after, main aside:before, main aside:after,
+  main aside i:before, main aside i:after { background:var(--rule) }
+  main section h1, main section h2, main h1 i, main h2 em, main .read { color:var(--accent) }
+  main footer a { color:var(--text) }
+
+  /* The cover's engraving is made of ink, hatching and paper. */
+  .land { color:var(--text) }
+  .land #engrave path { stroke:var(--hatch) }
+  .land #shadow path, .land [stroke="#96713a"], .land [stroke="#aa864b"],
+  .land [stroke="#ab905e"] { stroke:var(--rule) }
+  .land #star { fill:var(--muted) }
+  .land #tree, .land [fill="#f5edda"] { fill:var(--ridge) }
+  .land circle[fill] { fill:var(--sun) }
+  .land [fill="#fff9eb"], .land [fill="#f9f3e5"] { fill:var(--sheet) }
+
+  .reader { position:sticky; top:0; z-index:4; background:var(--outside); color:var(--text) }
+  .reader div { margin-left:auto; margin-right:1.35em }
+  .reader a:hover, .reader a:focus-visible { color:var(--accent) }
+  main section, main h2 { scroll-margin-top:62px }
+  .tools { position:absolute; right:3%; top:22px }
+  .palette:not([hidden]) { display:inline-flex; position:relative; vertical-align:middle; flex:none }
+  .palette:before, .palette:after {
+    content:""; position:absolute; top:50%; pointer-events:none;
+  }
+  .palette:before {
+    left:12px; margin-top:-6px; width:12px; height:12px;
+    border-radius:50%; border:1px solid currentColor;
+    background:linear-gradient(120deg,var(--muted) 50%,transparent 50%);
+  }
+  .palette:after {
+    right:13px; margin-top:-5px; width:6px; height:6px;
+    border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg);
+  }
+  .palette select {
+    appearance:none; -webkit-appearance:none; cursor:pointer; height:37px;
+    border:1px solid var(--rule); border-radius:24px; padding:0 29px 0 33px;
+    background:transparent; color:inherit; font:normal 16px Georgia,serif;
+  }
+  .palette select:hover { background:var(--wash) }
+  .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+  .palette option { background:var(--sheet); color:var(--text) }
+}
+@media screen and (max-width:780px) {
+  .tools { top:17px; right:18px }
+  .tools + header { padding-top:32px }
+}
+@media screen and (max-width:540px) {
+  .reader { padding:0 3% }
+  .reader div { margin-right:.75em }
+  .reader .palette:before { display:none }
+  .reader .palette select { padding:0 22px 0 11px }
+  .reader .palette:after { right:10px }
+}
+@media screen and (max-width:410px) {
+  main section[lang="en"] p { letter-spacing:-.012em; font-size:clamp(13.5px,3.62vw,15px) }
+}
+@media screen and (max-width:355px) {
+  .reader { padding:0 2%; font-size:13px }
+  .reader div { margin-right:.5em }
+  .reader .palette select { padding-left:8px }
+}

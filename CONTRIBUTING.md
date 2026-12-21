@@ -1,22 +1,49 @@
 # Como participar · How to contribute
 
-Uma boa contribuição pode ser uma única palavra. Uma pessoa pode abrir uma **Issue** sem conhecer Git. Quem quiser propor a alteração já no texto pode enviar um **pull request**.
+[Voltar aos poemas](https://git-poetic.github.io/verse-control/) · [Sugerir um verso ou uma crítica](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml) · [Sugerir outro poema](https://github.com/git-poetic/verse-control/issues/new?template=poem.yml)
 
-1. Identifique poema, estrofe e verso. Transcreva a leitura atual e a proposta.
-2. Leia a estrofe em voz alta. Diga o que muda no ouvido, no sentido ou na imagem. O que se perde? Gosto pessoal também vale, se identificado como tal.
-3. Para uma variante em discussão, edite apenas `alternatives.md`. Para uma revisão da edição, proponha a mudança em `translation.md` e `bilingual.html` no mesmo commit, com a razão em `commentary.md`. A edição só muda quando a revisão é aceita.
-4. Uma diferença entre fontes vai primeiro para as notas, com referência. Para novos poemas, informe a procedência e a possibilidade de redistribuição do texto e da tradução. Se necessário, traga só um link e uma proposta de leitura.
+## Basta uma palavra
 
-**Exemplo** · *Visão*, I, v. 1. Trocar “raced my way” por uma construção com “past” devolve a passagem do cavaleiro. Como manter a rima com “sway” sem inventar um destino para ele?
+Pode escrever em português ou inglês. Abra um dos formulários acima, entre no GitHub, dê um título à sugestão e escreva o que percebeu. Ao confirmar o envio, você abre uma **issue**, uma conversa pública. Não precisa editar arquivos nem trazer uma solução.
 
-Use uma alteração por decisão. Exemplo de título: `visao: recuperar o movimento de “passar”`. No corpo, explique a escolha e a alternativa descartada. Para agentes, veja [AGENTS.md](AGENTS.md).
+> *Visão*, verso 1. Em “raced my way”, o cavaleiro vem em minha direção. E se usássemos “past” para que ele passasse por mim? O que aconteceria com a rima de “sway”?
 
-Ao enviar material, indique como deseja receber crédito, mencione eventual assistência de IA e confirme que pode contribuir nos termos das [licenças](LICENSE.md). Não publique conversas privadas ou dados de outras pessoas.
+Gosto pessoal também vale. Se quiser propor uma leitura de todo o poema, indique “explicação” no campo do verso. Se encontrou um erro de transcrição, cite a fonte. Para indicar um poema novo, bastam título e autor. Um link para a obra ajuda.
+
+## Como o voto entra na conta
+
+Escolha as estrelas ou a versão favorita na página do poema. Para participar da contagem pública, use **Publicar no GitHub** e confirme a criação da *issue* sem mudar os campos preenchidos. Seu nome de usuário e seu voto ficarão visíveis.
+
+Mudou de ideia? Envie outro voto. Vale o último voto válido por conta em cada item. Encerrar a conversa não apaga o voto. A [avaliação da oficina](AVALIACAO.md) segue critérios próprios e pode ser questionada pelo mesmo formulário de crítica.
+
+## Quem decide o que será publicado?
+
+Um leitor ou agente prepara a mudança em uma cópia de trabalho. Ao pedir que ela seja incorporada à edição, abre uma **proposta de revisão**, chamada *pull request* ou **PR**. Na oficina, leia os trechos comparados, o que se ganha e o que se perde. O *diff* mostra exatamente o que saiu e o que entrou.
+
+Para publicar um novo poema, uma tradução, uma interpretação, uma revisão de texto ou uma mudança de critério, a decisão é do **mantenedor humano**. Basta uma ação:
+
+- incorporar pessoalmente a proposta no GitHub, pelo botão **Merge**; ou
+- responder ao agente com `aprovo #N em SHA`, usando o número da proposta e o identificador da versão que o agente apresentar.
+
+O agente confere se a versão ainda é a mesma antes de incorporar a mudança. Se ela mudou, mostra a diferença e pede nova decisão. Votos e comentários são recomendações. Usar a conta do mantenedor não autoriza um agente a aprovar a própria proposta. Ajustes técnicos de site já delegados podem seguir sem essa etapa, desde que não mudem a edição.
+
+## Para quem quer editar os arquivos
+
+Abra uma proposta por decisão. Exemplo de título: `visao: recuperar o movimento de “passar”`. Mostre o trecho atual e a alternativa. Leia em voz alta, se puder. Explique o efeito no som, no sentido ou na imagem.
+
+| Quero mudar… | Onde trabalhar na pasta do poema |
+|---|---|
+| Uma variante para discussão | Registre-a em `alternatives.md` sem alterar a edição publicada. |
+| A tradução em vigor | Preserve a versão anterior em `alternatives.md`. Atualize `translation.md` e `bilingual.html` juntos. Explique a escolha em `commentary.md` e reveja `avaliacao.md`. |
+| A explicação do poema | Edite `explicacao/README.md`. Mostre ao leitor o verso em que sua interpretação se apoia. |
+| A nota da oficina | Indique o critério e os versos em `avaliacao.md`. Para mudar a regra, proponha uma revisão de [AVALIACAO.md](AVALIACAO.md). |
+
+Para atualizar as páginas depois de editar a explicação, a nota ou os arquivos de apresentação, rode `python3 oficina/montar.py` e depois `python3 oficina/montar.py --check` na raiz do projeto. Consulte o [guia técnico](oficina/README.md).
+
+Indique os créditos desejados e eventual assistência de IA. Confirme que pode compartilhar seu material sob as [licenças do projeto](LICENSE.md). Para incluir uma nova obra, documente a fonte e a permissão de uso ou o domínio público. Mantenha conversas privadas e dados de terceiros fora do repositório. [Instruções para agentes](AGENTS.md).
 
 ## English
 
-Open an **Issue** for a single word or send a **pull request**. Name the poem, stanza and line. Quote the existing reading, propose another and explain what it gains and costs when read aloud. Personal taste is welcome; distinguish it from a textual finding.
+Use either form above to comment on a line or suggest a poem. You can rate the original and translation separately and pick a favourite version on the reading page. Confirm the pre-filled GitHub issue to make your vote public. Only the latest valid vote per account and item counts, including votes in closed issues.
 
-Use `alternatives.md` for candidates. An edition change should update the translation and bilingual HTML together, with a reason in the commentary. Keep different source readings separate and cite your source. For a new work, document permission or public-domain status before including it.
-
-Please credit contributors, disclose AI assistance and submit only material you can share under the [project licences](LICENSE.md). Agents follow the same editorial process as human readers.
+For edits, open one pull request per decision. Preserve the old reading, show what changes and explain the trade-off. Cite sources, give credit and disclose AI assistance. Submit only material you can share under the [project licences](LICENSE.md). The human maintainer decides whether to publish editorial changes.

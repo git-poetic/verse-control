@@ -1,0 +1,122 @@
+/* The original book plate has its own typography. Scope all reader tools here. */
+@media print { #workshop { display:none } }
+@media screen {
+  #workshop, #workshop [id] { scroll-margin-top:64px }
+  #workshop {
+    width:96%; max-width:1040px; margin:0 auto 4rem; padding:2rem clamp(20px,5vw,66px) 0;
+    background:var(--sheet); color:var(--text);
+    font:normal 18px/1.55 Georgia, 'Times New Roman', serif; overflow-wrap:anywhere;
+    border-top:1px solid var(--rule); box-shadow:0 16px 45px #0002;
+  }
+  #workshop [hidden] { display:none!important }
+  #workshop :focus-visible { outline:2px solid currentColor; outline-offset:4px }
+  #workshop h3 {
+    margin:0 0 .75em; font:normal clamp(26px,3.4vw,36px)/1.17 Georgia,serif;
+    letter-spacing:-.03em; color:var(--accent);
+  }
+  #workshop h4, #workshop .eyebrow {
+    color:var(--muted); font:normal 13px/1.6 Georgia,serif; text-transform:uppercase;
+    letter-spacing:.13em; margin:0 0 1em;
+  }
+  #workshop > .eyebrow { text-align:center; margin-bottom:.7em }
+  #workshop .eyebrow em { font-style:normal; margin:0 .55em }
+  #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
+  #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
+  #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
+  #workshop .prose { max-width:69ch }
+  #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
+  #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
+  #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
+  #workshop .patch { font:16px/1.55 Georgia,serif; max-height:25em; overflow:auto; margin:0 0 .7em }
+  #workshop .patch div { padding:.2em .7em; border-left:3px solid }
+  #workshop .change0 { background:#e7907620; border-color:#d06b4f }
+  #workshop .change1 { background:#67ba9822; border-color:#4ba17c }
+  #workshop .proposal + .proposal, #workshop #live-proposals:not(:empty) + #snapshot {
+    padding-top:1.6em; margin-top:1.6em; border-top:1px solid var(--rule)
+  }
+  #workshop a {
+    color:var(--accent); text-decoration:underline; text-underline-offset:.22em;
+    text-decoration-thickness:1px; text-decoration-color:var(--rule);
+  }
+  #workshop a:hover { text-decoration-color:currentColor }
+  #workshop .jump, #workshop .actions {
+    display:flex; flex-wrap:wrap; align-items:center; font-size:16px
+  }
+  #workshop .jump a { margin:0 .65em }
+  #workshop .actions > * { margin:.35em 1.3em .35em 0 }
+  #workshop .actions > :last-child { margin-right:0 }
+  #workshop .jump { justify-content:center; padding:0 0 1.6em }
+  #workshop .jump a { color:var(--text) }
+  #workshop .actions { margin:1.3em 0 0 }
+  #workshop .actions a, #workshop .jump a { padding:.4em 0 }
+  #workshop .end {
+    justify-content:space-between; padding:1.25em 0; border-top:1px solid var(--rule); margin:0
+  }
+  #workshop summary {
+    cursor:pointer; display:flex; align-items:baseline; color:var(--accent);
+    list-style:none; font-size:1.25em; line-height:1.3; flex-wrap:wrap;
+  }
+  #workshop summary::-webkit-details-marker { display:none }
+  #workshop summary:before { content:'+'; font-size:1em; width:.65em; margin-right:.55em }
+  #workshop details[open] > summary:before { content:'−' }
+  #workshop details[open] > summary { margin-bottom:1em }
+  #workshop small, #workshop .fine, #workshop output {
+    font:normal 15px/1.5 Georgia,serif; color:var(--muted)
+  }
+  #workshop summary small { margin-left:auto }
+  #workshop .diff { margin:1.2em 0; padding:1em; background:var(--wash); font-size:16px }
+  #workshop .diff summary { font-size:1.05em }
+  #workshop .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-gap:2em; gap:2em }
+  #workshop .pair:not(.marks) { padding:1.15em; margin:1.3em 0; background:var(--wash) }
+  #workshop .pair h4 { margin-bottom:.6em }
+  #workshop label { display:block }
+  #workshop select, #workshop button {
+    color:var(--text); background:var(--sheet); border-radius:6px;
+    border:1px solid var(--rule); font:normal 16px/1.35 Georgia,serif; cursor:pointer; max-width:100%; padding:.65em;
+  }
+  #workshop select { display:block; width:100%; margin:.5em 0 .9em }
+  #workshop button { background:var(--accent); color:var(--sheet); border-color:transparent; padding:.64em 1em }
+  #workshop button.clear { color:var(--text); background:none; border-color:var(--rule) }
+  #workshop button:disabled { opacity:.56; cursor:default }
+  #workshop button:enabled:hover { outline:1px solid var(--accent); outline-offset:2px }
+  #workshop fieldset, #workshop legend { margin:0; padding:0; border:none; min-width:0 }
+  #workshop legend small { display:block }
+  #workshop .stars { display:flex; margin:.3em 0 .1em }
+  #workshop .stars label { position:relative; cursor:pointer; padding:0 }
+  #workshop .stars b {
+    display:block; color:var(--muted); font:normal 32px/1.35 Georgia,serif;
+    text-align:center; width:1.35em;
+  }
+  #workshop .stars b:before { content:'☆' }
+  #workshop .stars label.rated b:before { content:'★' }
+  #workshop .stars input { position:absolute; opacity:0; margin:0; top:0; left:0; width:100%; height:100%; cursor:pointer }
+  #workshop .stars input:focus-visible + b { outline:2px solid var(--accent); outline-offset:2px }
+  #workshop .stars label:hover b { color:var(--accent) }
+  #workshop .favourite { max-width:27em; margin-top:1.5em }
+  #workshop .favourite small { margin-left:.5em }
+  #workshop #local { margin-top:1.25em; color:var(--text) }
+  #workshop #local + .actions { margin-top:.65em }
+}
+@media screen and (max-width:850px) {
+  #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
+  #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
+  #workshop .part { padding:1.3em 0 }
+  #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
+  #workshop .pair:not(.marks) { padding:.85em }
+  #workshop summary small { flex-basis:100%; padding-left:2em }
+  #workshop .jump a { margin:0 .5em }
+}
+@media screen and (max-width:485px) {
+  .reader div { display:flex }
+  .reader a { white-space:nowrap }
+  .reader a[href="#en"], .reader a[href="#pt"] { font-size:0; padding:13px 0; margin:0 5px }
+  .reader a[href="#en"]:after, .reader a[href="#pt"]:after { font-size:14px }
+  .reader a[href="#en"]:after { content:"EN" }
+  .reader a[href="#pt"]:after { content:"PT" }
+  .reader a.work-link { margin-left:5px }
+  #workshop { width:100%; padding-right:5vw; padding-left:5vw }
+  #workshop .pair:not(.marks) { margin-left:-2.5vw; margin-right:-2.5vw; padding:3vw }
+  #workshop .favourite small { display:block; margin:0 }
+  #workshop .stars b { font-size:33px }
+}
+@media screen and (max-width:365px) { .reader .work-link { display:none } }

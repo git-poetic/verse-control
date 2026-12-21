@@ -1,46 +1,48 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visão · Vision — Júlio Salusse</title>
+<!-- tema -->
 <script>
+// Read before first paint. Keep the key used by the original two-theme switch.
 (function () {
+  const key = 'verse-control:theme';
   const root = document.documentElement;
-  const storageKey = 'verse-control:theme';
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  let choice;
-  try { choice = localStorage.getItem(storageKey); } catch (_) {}
-  function render() {
-    const dark = choice === 'dark' || (choice !== 'light' && system.matches);
-    root.dataset.theme = dark ? 'dark' : 'light';
-    const button = document.getElementById('theme');
-    if (!button) return;
-    button.hidden = false;
-    button.setAttribute('aria-pressed', String(dark));
-    button.title = dark ? 'Modo claro · Light mode' : 'Modo escuro · Dark mode';
-    button.querySelector('span').textContent = dark ? 'Claro' : 'Escuro';
+  const themes = ['dark', 'light', 'tinta', 'aurora'];
+  let menu;
+
+  function apply(value) {
+    const theme = themes.includes(value) ? value : 'dark';
+    root.dataset.theme = theme;
+    if (menu) menu.value = theme;
   }
-  render();
+  function restore() {
+    try { apply(localStorage.getItem(key)); }
+    catch (_) { apply(root.dataset.theme); }
+  }
+
+  restore();
   document.addEventListener('DOMContentLoaded', function () {
-    render();
-    document.getElementById('theme').addEventListener('click', function () {
-      choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(storageKey, choice); } catch (_) {}
-      render();
+    menu = document.getElementById('theme');
+    if (!menu) return;
+    menu.value = root.dataset.theme;
+    menu.parentElement.hidden = false;
+    menu.addEventListener('change', function () {
+      apply(menu.value);
+      try { localStorage.setItem(key, menu.value); } catch (_) {}
     });
   });
-  if (system.addEventListener) system.addEventListener('change', render);
-  else if (system.addListener) system.addListener(render);
-  window.addEventListener('pageshow', function () {
-    try { choice = localStorage.getItem(storageKey) || choice; } catch (_) {}
-    render();
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) restore();
   });
   window.addEventListener('storage', function (event) {
-    if (event.key === storageKey) { choice = event.newValue; render(); }
+    if (event.key === key || event.key === null) restore();
   });
 })();
 </script>
+<!-- /tema -->
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c3035;color:#202d31;font-family:"Times New Roman",Times,serif}
@@ -96,50 +98,238 @@ section[lang="en"] p{font-size:.96em}
 @media(max-width:385px){section[lang="en"] p{font-size:.92em}}
 }
 
-#theme{display:none}
-@media screen{
- #theme:not([hidden]){display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;background:none;border:1px solid currentColor;border-radius:24px;padding:0 13px;height:36px;font:normal 15px Georgia,serif}
- #theme svg{width:18px;height:18px}
- #theme span{display:inline;margin-left:7px;text-indent:0;padding:0}
- #theme:hover,#theme:focus-visible{outline:2px solid currentColor;outline-offset:3px}
- .sun,[data-theme=dark] .moon{display:none}
- [data-theme=dark] .sun{display:inline}
- [data-theme=dark]{color-scheme:dark;--ink:#f0e8d9;--red:#f7b797;--line:#78654c;--gold:#c7a66b;--paper:#17282a}
- [data-theme=dark] body{background:#091617;color:#f0e8d9}
- [data-theme=dark] main{color:#f0e8d9;background:radial-gradient(ellipse at top,#213539,#142325 85%);box-shadow:0 18px 45px #0005}
- [data-theme=dark] main:before{border-color:#a78958}
- [data-theme=dark] main:after{border-color:#5d5442}
- [data-theme=dark] header,[data-theme=dark] aside,[data-theme=dark] footer,[data-theme=dark] .pillar{color:#dcba7e}
-}
+/* oficina */
+/* Printing uses the original book plate, never the reader's colours. */
+.palette { display:none }
+@media screen {
+  :root {
+    color-scheme:dark;
+    --outside:#091617; --sheet:#17282a; --wash:#233a3c; --glow:#213539;
+    --text:#f0e8d9; --accent:#f7b797; --muted:#dcba7e; --rule:#978060;
+    --hatch:#8aa8a4; --ridge:#34484a; --sun:#e6c184;
+    --ink:var(--text); --red:var(--accent); --gold:var(--muted);
+    --paper:var(--sheet); --line:var(--rule);
+  }
+  :root[data-theme="light"] {
+    color-scheme:light;
+    --outside:#e4dbc8; --sheet:#fbf6e9; --wash:#f2ead6; --glow:#fffdf7;
+    --text:#193539; --accent:#843929; --muted:#765122; --rule:#927348;
+    --hatch:#244346; --ridge:#f0e5cc; --sun:#f5e6c4;
+  }
+  :root[data-theme="tinta"] {
+    color-scheme:dark;
+    --outside:#090e1b; --sheet:#111a30; --wash:#1d2b48; --glow:#202d49;
+    --text:#eef3ff; --accent:#abcfff; --muted:#c9bbeb; --rule:#827da9;
+    --hatch:#86acd9; --ridge:#314065; --sun:#ddd7fe;
+  }
+  :root[data-theme="aurora"] {
+    color-scheme:light;
+    --outside:#edd6cf; --sheet:#fdf0e9; --wash:#f6e1d9; --glow:#fffcf9;
+    --text:#402538; --accent:#9a3044; --muted:#804459; --rule:#a46861;
+    --hatch:#56364c; --ridge:#efcabc; --sun:#f4af83;
+  }
 
-@media screen{
- .reader{position:sticky;top:0;z-index:4;background:#192f33}
- .reader div{margin-left:auto;margin-right:1.5em}
- section,h2{scroll-margin-top:62px}
- [data-theme=dark] .reader{background:#091617}
- [data-theme=dark] h1,[data-theme=dark] h2{color:#f7b797}
- [data-theme=dark] header h1{color:#dcba7e}
-}
-@media screen and (max-width:540px){
- .reader div{margin-right:.8em}
- #theme:not([hidden]){border:0;padding:0;width:36px}
- #theme span{display:none}
-}
-@media screen and (max-width:340px){
- .reader{font-size:13px;padding:0 2%}
- .reader div{margin-right:.4em}
-}
+  body { background:var(--outside); color:var(--text) }
+  main {
+    position:relative; color:var(--text);
+    background:radial-gradient(ellipse at top,var(--glow),var(--sheet) 85%);
+    box-shadow:0 16px 45px #0002;
+  }
+  main:before { border-color:var(--rule) }
+  main:after { border-color:var(--rule); opacity:.6 }
+  main header, main header h1, main header p, main aside, main .pillar,
+  main footer, main .n, main .author, .tools { color:var(--muted) }
+  main header:before, main header:after, main aside:before, main aside:after,
+  main aside i:before, main aside i:after { background:var(--rule) }
+  main section h1, main section h2, main h1 i, main h2 em, main .read { color:var(--accent) }
+  main footer a { color:var(--text) }
 
-@media screen and (max-width:410px){
- section[lang="en"] p{letter-spacing:-.012em;font-size:clamp(13.5px,3.62vw,15px)}
+  /* The cover's engraving is made of ink, hatching and paper. */
+  .land { color:var(--text) }
+  .land #engrave path { stroke:var(--hatch) }
+  .land #shadow path, .land [stroke="#96713a"], .land [stroke="#aa864b"],
+  .land [stroke="#ab905e"] { stroke:var(--rule) }
+  .land #star { fill:var(--muted) }
+  .land #tree, .land [fill="#f5edda"] { fill:var(--ridge) }
+  .land circle[fill] { fill:var(--sun) }
+  .land [fill="#fff9eb"], .land [fill="#f9f3e5"] { fill:var(--sheet) }
+
+  .reader { position:sticky; top:0; z-index:4; background:var(--outside); color:var(--text) }
+  .reader div { margin-left:auto; margin-right:1.35em }
+  .reader a:hover, .reader a:focus-visible { color:var(--accent) }
+  main section, main h2 { scroll-margin-top:62px }
+  .tools { position:absolute; right:3%; top:22px }
+  .palette:not([hidden]) { display:inline-flex; position:relative; vertical-align:middle; flex:none }
+  .palette:before, .palette:after {
+    content:""; position:absolute; top:50%; pointer-events:none;
+  }
+  .palette:before {
+    left:12px; margin-top:-6px; width:12px; height:12px;
+    border-radius:50%; border:1px solid currentColor;
+    background:linear-gradient(120deg,var(--muted) 50%,transparent 50%);
+  }
+  .palette:after {
+    right:13px; margin-top:-5px; width:6px; height:6px;
+    border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg);
+  }
+  .palette select {
+    appearance:none; -webkit-appearance:none; cursor:pointer; height:37px;
+    border:1px solid var(--rule); border-radius:24px; padding:0 29px 0 33px;
+    background:transparent; color:inherit; font:normal 16px Georgia,serif;
+  }
+  .palette select:hover { background:var(--wash) }
+  .palette select:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+  .palette option { background:var(--sheet); color:var(--text) }
 }
+@media screen and (max-width:780px) {
+  .tools { top:17px; right:18px }
+  .tools + header { padding-top:32px }
+}
+@media screen and (max-width:540px) {
+  .reader { padding:0 3% }
+  .reader div { margin-right:.75em }
+  .reader .palette:before { display:none }
+  .reader .palette select { padding:0 22px 0 11px }
+  .reader .palette:after { right:10px }
+}
+@media screen and (max-width:410px) {
+  main section[lang="en"] p { letter-spacing:-.012em; font-size:clamp(13.5px,3.62vw,15px) }
+}
+@media screen and (max-width:355px) {
+  .reader { padding:0 2%; font-size:13px }
+  .reader div { margin-right:.5em }
+  .reader .palette select { padding-left:8px }
+}
+/* The original book plate has its own typography. Scope all reader tools here. */
+@media print { #workshop { display:none } }
+@media screen {
+  #workshop, #workshop [id] { scroll-margin-top:64px }
+  #workshop {
+    width:96%; max-width:1040px; margin:0 auto 4rem; padding:2rem clamp(20px,5vw,66px) 0;
+    background:var(--sheet); color:var(--text);
+    font:normal 18px/1.55 Georgia, 'Times New Roman', serif; overflow-wrap:anywhere;
+    border-top:1px solid var(--rule); box-shadow:0 16px 45px #0002;
+  }
+  #workshop [hidden] { display:none!important }
+  #workshop :focus-visible { outline:2px solid currentColor; outline-offset:4px }
+  #workshop h3 {
+    margin:0 0 .75em; font:normal clamp(26px,3.4vw,36px)/1.17 Georgia,serif;
+    letter-spacing:-.03em; color:var(--accent);
+  }
+  #workshop h4, #workshop .eyebrow {
+    color:var(--muted); font:normal 13px/1.6 Georgia,serif; text-transform:uppercase;
+    letter-spacing:.13em; margin:0 0 1em;
+  }
+  #workshop > .eyebrow { text-align:center; margin-bottom:.7em }
+  #workshop .eyebrow em { font-style:normal; margin:0 .55em }
+  #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
+  #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
+  #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
+  #workshop .prose { max-width:69ch }
+  #workshop .description, #workshop .patch, #workshop .lines { white-space:pre-wrap }
+  #workshop .lines { line-height:1.5; font-size:clamp(16px,1.75vw,18.5px) }
+  #workshop .description { font-size:.96em; max-height:24em; overflow:auto }
+  #workshop .patch { font:16px/1.55 Georgia,serif; max-height:25em; overflow:auto; margin:0 0 .7em }
+  #workshop .patch div { padding:.2em .7em; border-left:3px solid }
+  #workshop .change0 { background:#e7907620; border-color:#d06b4f }
+  #workshop .change1 { background:#67ba9822; border-color:#4ba17c }
+  #workshop .proposal + .proposal, #workshop #live-proposals:not(:empty) + #snapshot {
+    padding-top:1.6em; margin-top:1.6em; border-top:1px solid var(--rule)
+  }
+  #workshop a {
+    color:var(--accent); text-decoration:underline; text-underline-offset:.22em;
+    text-decoration-thickness:1px; text-decoration-color:var(--rule);
+  }
+  #workshop a:hover { text-decoration-color:currentColor }
+  #workshop .jump, #workshop .actions {
+    display:flex; flex-wrap:wrap; align-items:center; font-size:16px
+  }
+  #workshop .jump a { margin:0 .65em }
+  #workshop .actions > * { margin:.35em 1.3em .35em 0 }
+  #workshop .actions > :last-child { margin-right:0 }
+  #workshop .jump { justify-content:center; padding:0 0 1.6em }
+  #workshop .jump a { color:var(--text) }
+  #workshop .actions { margin:1.3em 0 0 }
+  #workshop .actions a, #workshop .jump a { padding:.4em 0 }
+  #workshop .end {
+    justify-content:space-between; padding:1.25em 0; border-top:1px solid var(--rule); margin:0
+  }
+  #workshop summary {
+    cursor:pointer; display:flex; align-items:baseline; color:var(--accent);
+    list-style:none; font-size:1.25em; line-height:1.3; flex-wrap:wrap;
+  }
+  #workshop summary::-webkit-details-marker { display:none }
+  #workshop summary:before { content:'+'; font-size:1em; width:.65em; margin-right:.55em }
+  #workshop details[open] > summary:before { content:'−' }
+  #workshop details[open] > summary { margin-bottom:1em }
+  #workshop small, #workshop .fine, #workshop output {
+    font:normal 15px/1.5 Georgia,serif; color:var(--muted)
+  }
+  #workshop summary small { margin-left:auto }
+  #workshop .diff { margin:1.2em 0; padding:1em; background:var(--wash); font-size:16px }
+  #workshop .diff summary { font-size:1.05em }
+  #workshop .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-gap:2em; gap:2em }
+  #workshop .pair:not(.marks) { padding:1.15em; margin:1.3em 0; background:var(--wash) }
+  #workshop .pair h4 { margin-bottom:.6em }
+  #workshop label { display:block }
+  #workshop select, #workshop button {
+    color:var(--text); background:var(--sheet); border-radius:6px;
+    border:1px solid var(--rule); font:normal 16px/1.35 Georgia,serif; cursor:pointer; max-width:100%; padding:.65em;
+  }
+  #workshop select { display:block; width:100%; margin:.5em 0 .9em }
+  #workshop button { background:var(--accent); color:var(--sheet); border-color:transparent; padding:.64em 1em }
+  #workshop button.clear { color:var(--text); background:none; border-color:var(--rule) }
+  #workshop button:disabled { opacity:.56; cursor:default }
+  #workshop button:enabled:hover { outline:1px solid var(--accent); outline-offset:2px }
+  #workshop fieldset, #workshop legend { margin:0; padding:0; border:none; min-width:0 }
+  #workshop legend small { display:block }
+  #workshop .stars { display:flex; margin:.3em 0 .1em }
+  #workshop .stars label { position:relative; cursor:pointer; padding:0 }
+  #workshop .stars b {
+    display:block; color:var(--muted); font:normal 32px/1.35 Georgia,serif;
+    text-align:center; width:1.35em;
+  }
+  #workshop .stars b:before { content:'☆' }
+  #workshop .stars label.rated b:before { content:'★' }
+  #workshop .stars input { position:absolute; opacity:0; margin:0; top:0; left:0; width:100%; height:100%; cursor:pointer }
+  #workshop .stars input:focus-visible + b { outline:2px solid var(--accent); outline-offset:2px }
+  #workshop .stars label:hover b { color:var(--accent) }
+  #workshop .favourite { max-width:27em; margin-top:1.5em }
+  #workshop .favourite small { margin-left:.5em }
+  #workshop #local { margin-top:1.25em; color:var(--text) }
+  #workshop #local + .actions { margin-top:.65em }
+}
+@media screen and (max-width:850px) {
+  #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
+  #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
+  #workshop .part { padding:1.3em 0 }
+  #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
+  #workshop .pair:not(.marks) { padding:.85em }
+  #workshop summary small { flex-basis:100%; padding-left:2em }
+  #workshop .jump a { margin:0 .5em }
+}
+@media screen and (max-width:485px) {
+  .reader div { display:flex }
+  .reader a { white-space:nowrap }
+  .reader a[href="#en"], .reader a[href="#pt"] { font-size:0; padding:13px 0; margin:0 5px }
+  .reader a[href="#en"]:after, .reader a[href="#pt"]:after { font-size:14px }
+  .reader a[href="#en"]:after { content:"EN" }
+  .reader a[href="#pt"]:after { content:"PT" }
+  .reader a.work-link { margin-left:5px }
+  #workshop { width:100%; padding-right:5vw; padding-left:5vw }
+  #workshop .pair:not(.marks) { margin-left:-2.5vw; margin-right:-2.5vw; padding:3vw }
+  #workshop .favourite small { display:block; margin:0 }
+  #workshop .stars b { font-size:33px }
+}
+@media screen and (max-width:365px) { .reader .work-link { display:none } }
+/* /oficina */
 </style>
 </head><body>
-<nav class="reader" aria-label="Leitura · Reading"><a href="../../index.html">Verse Control</a><div><a href="#pt">Português</a><a href="#en" lang="en">English</a></div><button type="button" id="theme" aria-label="Modo escuro · Dark mode" aria-pressed="false" hidden>
-<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
-<g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-</svg><span>Escuro</span></button></nav>
+<nav class="reader" aria-label="Leitura · Reading"><a href="../../index.html">Verse Control</a><div><a href="#pt">Português</a><a href="#en" lang="en">English</a><a class="work-link" href="#workshop">Oficina</a></div><!-- paleta -->
+<label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
+<option value="dark">Noite</option><option value="light">Papel</option><option value="tinta">Tinta</option><option value="aurora">Aurora</option>
+</select></label>
+<!-- /paleta --></nav>
 <main>
 <header>Júlio Salusse</header>
 <article>
@@ -188,4 +378,496 @@ Within my arms, is your own Youth, now dead!”</p>
 </article>
 <footer aria-hidden="true">· ✦ ·</footer>
 </main>
+<!-- caderno -->
+<div id="workshop" role="region" aria-label="Oficina · Workshop" data-folder="julio-salusse/visao" data-edition="3" data-title="Visão">
+<div class="eyebrow">Oficina de leitura <em>✦</em> Workshop</div>
+<nav aria-label="Participar" class="jump">
+<a href="#propostas">Propostas</a><a href="#versoes">Versões</a><a href="#voto">Avaliar</a>
+<a href="#explicacao">Entender o poema</a><a href="#conversar">Sugerir</a></nav>
+<div id="propostas" class="part">
+<div id="live-proposals"></div>
+<div id="snapshot" data-number="1" data-sha="dcb69e058f77d41062a11adea4151b6388c07c508d32a35b6bfe5bbafed4de66" data-body="Ao ler em voz alta, onde o cavaleiro passa por nós?
+
+| Edição de 18 de dezembro | Proposta |
+|---|---|
+| I saw, astride a steed that raced my way, | I saw a giant on a headlong steed |
+| While down the road the dust in billows rolled, | Sweep past in clouds of dust along the road; |
+| A giant, like the void, impassive, cold, | Impassive as the void, no care he showed— |
+| Whom nothing — neither death nor life — could sway! | To death and life alike he paid no heed! |
+
+**O que se ganha.** A frase atravessa a quebra do primeiro verso. *Sweep past* antecipa *illusion swept away*. Volta a comparação direta com o nada.
+
+**O que se perde.** O gigante aparece dois versos antes. Mantêm-se as rimas abraçadas, mas a oitava passa de ABBA ABBA a ABBA CDDC.
+
+**Para quem lê.** Qual abertura funciona melhor ao ouvido? Há outro caminho para preservar a passagem, a surpresa e as rimas?
+
+*Which opening sounds better to you? Can we keep the motion, the delayed appearance of the giant and the shared rhymes of the octave?*
+
+Proposta de oficina com assistência do ChatGPT, sob as licenças do projeto. Conferi a correspondência entre Markdown e HTML e a prova de impressão em uma folha A4. Só mudam os versos 1–4 em inglês. O texto anterior permanece nas variantes.">
+<div class="eyebrow" id="snapshot-label">Proposta nº 1 · cópia da oficina</div>
+<h3>Ao ler em voz alta, onde o cavaleiro passa por nós?</h3>
+<div class="pair"><div><h4>Edição de 18 de dezembro</h4><div class="lines" lang="en">I saw, astride a steed that raced my way,
+While down the road the dust in billows rolled,
+A giant, like the void, impassive, cold,
+Whom nothing — neither death nor life — could sway!</div></div><div><h4>Proposta</h4><div class="lines" lang="en">I saw a giant on a headlong steed
+Sweep past in clouds of dust along the road;
+Impassive as the void, no care he showed—
+To death and life alike he paid no heed!</div></div></div>
+<div class="prose"><p><strong>O que se ganha.</strong> A frase atravessa a quebra do primeiro verso. <em>Sweep past</em> antecipa <em>illusion swept away</em>. Volta a comparação direta com o nada.</p>
+<p><strong>O que se perde.</strong> O gigante aparece dois versos antes. Mantêm-se as rimas abraçadas, mas a oitava passa de ABBA ABBA a ABBA CDDC.</p>
+<p><strong>Para quem lê.</strong> Qual abertura funciona melhor ao ouvido? Há outro caminho para preservar a passagem, a surpresa e as rimas?</p>
+<p><em>Which opening sounds better to you? Can we keep the motion, the delayed appearance of the giant and the shared rhymes of the octave?</em></p>
+<p>Proposta de oficina com assistência do ChatGPT, sob as licenças do projeto. Conferi a correspondência entre Markdown e HTML e a prova de impressão em uma folha A4. Só mudam os versos 1–4 em inglês. O texto anterior permanece nas variantes.</p></div>
+<details class="diff"><summary>Ver as mudanças verso a verso · Diff</summary>
+<div class="patch" lang="en"><div class="change0">− I saw, astride a steed that raced my way,</div><div class="change0">− While down the road the dust in billows rolled,</div><div class="change0">− A giant, like the void, impassive, cold,</div><div class="change0">− Whom nothing — neither death nor life — could sway!</div><div class="change1">+ I saw a giant on a headlong steed</div><div class="change1">+ Sweep past in clouds of dust along the road;</div><div class="change1">+ Impassive as the void, no care he showed—</div><div class="change1">+ To death and life alike he paid no heed!</div></div>
+<a href="https://github.com/git-poetic/verse-control/pull/1/changes/dcb69e058f77d41062a11adea4151b6388c07c508d32a35b6bfe5bbafed4de66">Ver todos os arquivos desta revisão no GitHub ↗</a></details>
+<div class="actions"><a href="#versoes">Ler as versões completas ↓</a><a href="#voto">Votar na favorita ↓</a><a href="https://github.com/git-poetic/verse-control/pull/1">Comentar a proposta nº 1 ↗</a></div>
+</div>
+<div id="pr-status" class="fine" role="status">Consulte também as <a href="https://github.com/git-poetic/verse-control/pulls">propostas no GitHub ↗</a></div>
+</div>
+<details id="versoes" class="part">
+<summary>Comparar traduções <small>4 versões · Compare versions</small></summary>
+<p>Escolha duas versões e leia em voz alta. Qual delas soa melhor?</p>
+<div class="pair versions"><div><label>Leitura A<select class="pick"><option value="1">1 · Primeira tradução</option><option value="2">2 · Registro intermediário</option><option value="3" selected>3 · Edição publicada</option><option value="4">4 · Candidata · Sweep past</option></select></label>
+<div class="lines" data-version="1" lang="en" hidden>I saw a giant on a headlong steed,
+Raising vast clouds of dust along the road;
+Impassive as the void, no care he showed—
+To life and death alike he paid no heed.
+
+As fair as Sleeping Beauty, in his arms
+A fairy crowned with golden tresses lay:
+Her lovely hair shone bright with dreams of gold;
+Her pallid cheeks spoke of dreams swept away.
+
+Aghast, I hailed the giant high above:
+“Who are you? Is this goddess here your love?”
+And Time, the Horseman, answered me and said:
+
+“I am all things and nothing in all space,
+And this, the Woman in my arms’ embrace,
+Is your own Youth, now numbered with the dead!”</div><div class="lines" data-version="2" lang="en" hidden>I saw a giant on a racing steed,
+Raising great clouds of dust along the road;
+Impassive as the void, no care he showed—
+To all—to death and life—he paid no heed.
+
+As fair as Sleeping Beauty, in his arms
+A fairy crowned with golden tresses lay:
+Her lovely hair, illusion spun in gold;
+Her pallid cheeks, illusion swept away.
+
+Aghast, I shouted: ‘Giant, who are you?
+Is she your lover, this fair goddess here?’
+And then the Horseman, Time himself, replied:
+
+‘I am all things and nothing throughout space;
+This Woman whom I bear in my embrace—
+She is your very Youth—and she has died!’</div><div class="lines" data-version="3" lang="en">I saw, astride a steed that raced my way,
+While down the road the dust in billows rolled,
+A giant, like the void, impassive, cold,
+Whom nothing — neither death nor life — could sway!
+
+Within his arms a fair-haired fairy lay,
+As fair as Sleeping Beauty to behold:
+Her lovely hair, illusion spun to gold;
+Her pallid cheeks, illusion swept away.
+
+Aghast, I cried to him who loomed above:
+“Who are you? Is that goddess, then, your love?”
+And Time, the Horseman, as he passed me, said:
+
+“I am all things and nothing, everywhere.
+And this, the Woman whom you see me bear
+Within my arms, is your own Youth, now dead!”</div><div class="lines" data-version="4" lang="en" hidden>I saw a giant on a headlong steed
+Sweep past in clouds of dust along the road;
+Impassive as the void, no care he showed—
+To death and life alike he paid no heed!
+
+Within his arms a fair-haired fairy lay,
+As fair as Sleeping Beauty to behold:
+Her lovely hair, illusion spun to gold;
+Her pallid cheeks, illusion swept away.
+
+Aghast, I cried to him who loomed above:
+“Who are you? Is that goddess, then, your love?”
+And Time, the Horseman, as he passed me, said:
+
+“I am all things and nothing, everywhere.
+And this, the Woman whom you see me bear
+Within my arms, is your own Youth, now dead!”</div></div><div><label>Leitura B<select class="pick"><option value="1">1 · Primeira tradução</option><option value="2">2 · Registro intermediário</option><option value="3">3 · Edição publicada</option><option value="4" selected>4 · Candidata · Sweep past</option></select></label>
+<div class="lines" data-version="1" lang="en" hidden>I saw a giant on a headlong steed,
+Raising vast clouds of dust along the road;
+Impassive as the void, no care he showed—
+To life and death alike he paid no heed.
+
+As fair as Sleeping Beauty, in his arms
+A fairy crowned with golden tresses lay:
+Her lovely hair shone bright with dreams of gold;
+Her pallid cheeks spoke of dreams swept away.
+
+Aghast, I hailed the giant high above:
+“Who are you? Is this goddess here your love?”
+And Time, the Horseman, answered me and said:
+
+“I am all things and nothing in all space,
+And this, the Woman in my arms’ embrace,
+Is your own Youth, now numbered with the dead!”</div><div class="lines" data-version="2" lang="en" hidden>I saw a giant on a racing steed,
+Raising great clouds of dust along the road;
+Impassive as the void, no care he showed—
+To all—to death and life—he paid no heed.
+
+As fair as Sleeping Beauty, in his arms
+A fairy crowned with golden tresses lay:
+Her lovely hair, illusion spun in gold;
+Her pallid cheeks, illusion swept away.
+
+Aghast, I shouted: ‘Giant, who are you?
+Is she your lover, this fair goddess here?’
+And then the Horseman, Time himself, replied:
+
+‘I am all things and nothing throughout space;
+This Woman whom I bear in my embrace—
+She is your very Youth—and she has died!’</div><div class="lines" data-version="3" lang="en" hidden>I saw, astride a steed that raced my way,
+While down the road the dust in billows rolled,
+A giant, like the void, impassive, cold,
+Whom nothing — neither death nor life — could sway!
+
+Within his arms a fair-haired fairy lay,
+As fair as Sleeping Beauty to behold:
+Her lovely hair, illusion spun to gold;
+Her pallid cheeks, illusion swept away.
+
+Aghast, I cried to him who loomed above:
+“Who are you? Is that goddess, then, your love?”
+And Time, the Horseman, as he passed me, said:
+
+“I am all things and nothing, everywhere.
+And this, the Woman whom you see me bear
+Within my arms, is your own Youth, now dead!”</div><div class="lines" data-version="4" lang="en">I saw a giant on a headlong steed
+Sweep past in clouds of dust along the road;
+Impassive as the void, no care he showed—
+To death and life alike he paid no heed!
+
+Within his arms a fair-haired fairy lay,
+As fair as Sleeping Beauty to behold:
+Her lovely hair, illusion spun to gold;
+Her pallid cheeks, illusion swept away.
+
+Aghast, I cried to him who loomed above:
+“Who are you? Is that goddess, then, your love?”
+And Time, the Horseman, as he passed me, said:
+
+“I am all things and nothing, everywhere.
+And this, the Woman whom you see me bear
+Within my arms, is your own Youth, now dead!”</div></div></div>
+<div class="actions"><a href="#voto">Escolher minha favorita ↓</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/alternatives.md">História das versões ↗</a></div>
+</details>
+<div id="voto" class="part">
+<h3>Sua leitura</h3>
+<form id="ballot" hidden>
+<div class="pair marks"><fieldset><legend>Avaliar o poema<small lang="en">Rate this poem</small></legend>
+<div class="stars"><label><input type="radio" name="poem" value="1" aria-label="1 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="2" aria-label="2 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="3" aria-label="3 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="4" aria-label="4 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="poem" value="5" aria-label="5 de 5"><b aria-hidden="true"></b></label></div><output id="average-poem"></output></fieldset><fieldset><legend>Avaliar a tradução publicada<small lang="en">Rate this translation</small></legend>
+<div class="stars"><label><input type="radio" name="translation" value="1" aria-label="1 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="2" aria-label="2 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="3" aria-label="3 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="4" aria-label="4 de 5"><b aria-hidden="true"></b></label><label><input type="radio" name="translation" value="5" aria-label="5 de 5"><b aria-hidden="true"></b></label></div><output id="average-translation"></output></fieldset></div>
+<label class="favourite">Qual versão você prefere? <small lang="en">Your favourite</small>
+<select name="favourite"><option value="">Sem preferência</option><option value="1">1 · Primeira tradução</option><option value="2">2 · Registro intermediário</option><option value="3">3 · Edição publicada</option><option value="4">4 · Candidata · Sweep past</option></select></label>
+<div class="fine" id="counts" aria-live="polite"></div>
+<p class="fine" id="local" role="status">As escolhas ficam neste navegador.</p>
+<div class="actions"><button type="submit" disabled>Publicar no GitHub ↗</button><button type="reset" class="clear">Limpar seleção local</button></div>
+<p class="fine">O voto só entra na contagem pública quando você confirma o envio no GitHub com sua conta. Vale a última escolha por item. <a href="https://github.com/git-poetic/verse-control/blob/main/CONTRIBUTING.md">Como funciona</a></p>
+</form>
+<noscript>Para dar estrelas, ative o JavaScript. Você também pode enviar sua opinião pelo link abaixo.</noscript>
+</div>
+<details class="part" id="explicacao"><summary>Entender o poema <small>Duas vezes “tua”</small></summary>
+<div class="prose"><p>“Essa deusa é tua amante?” Quem vê o cavaleiro passar imagina ter surpreendido uma história de amor alheia. A pergunta é quase indiscreta. Como poderia adivinhar que a história é a sua?</p>
+<p>Há, no entanto, um aviso no rosto da moça. Dos cabelos às faces, basta ao olhar descer um pouco para que a “ilusão dourada” se torne “ilusão perdida”. Ainda podemos acreditar, por causa da Bela Adormecida, que a palidez seja a de quem dorme.</p>
+<p>Na resposta, o Tempo devolve ao homem uma palavra da pergunta. Em “tua amante”, <em>tua</em> apontava para o cavaleiro. Em “tua Mocidade”, aponta para quem ficou na estrada. E a última palavra do soneto desfaz a promessa do conto de fadas. A moça não vai acordar.</p>
+<h4>In English</h4>
+<p>“Is that goddess, then, your love?” The speaker thinks he has caught a glimpse of someone else’s love story. Time turns a single word back on him. The <em>your</em> in “your love” points to the rider. The <em>your</em> in “your own Youth” points to the man left standing in the road.</p>
+<p>Until the very last word, Sleeping Beauty gives us reason to hope that the pale young woman might wake.</p></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/julio-salusse/visao/explicacao/README.md">Editar explicação ↗</a></div>
+</details>
+<details class="part" id="nota"><summary>Nota da oficina · 9/10 <small>O que a tradução preserva</small></summary>
+<div class="prose"><p><em>Vision</em>, edição de 18 de dezembro de 2026. Autoavaliação com assistência de IA.</p>
+<p><strong>Forma · 2/2.</strong> Os dois sonetos têm 14 versos, com pausas de estrofe depois dos versos 4, 8 e 11.</p>
+<p><strong>Rimas · 2/2.</strong> <em>Way</em> volta em <em>lay</em>, e <em>rolled</em> em <em>gold</em>. Os quartetos conservam ABBA ABBA. Nos tercetos, <em>said</em> espera por <em>dead</em> até o fim, fechando CCD EED.</p>
+<p><strong>Sentido · 2/2.</strong> Nem a morte nem a vida movem o gigante, no verso 4. No verso 14, <em>your own Youth, now dead</em> devolve a quem pergunta a sua própria Mocidade morta.</p>
+<p><strong>Imagens · 2/2.</strong> A Bela Adormecida reaparece no verso 6. O ouro dos cabelos contrasta com a palidez do rosto nos versos 7 e 8.</p>
+<p><strong>Percurso · 1/2.</strong> O gigante só se revela no verso 3. Mas <em>raced my way</em> o traz na direção de quem fala. O “passar” que abre o soneto só se completa em <em>as he passed me</em>, no verso 11.</p></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/commentary.md">Notas da tradução ↗</a></div>
+</details>
+<div class="part" id="conversar">
+<h3>O que você mudaria?</h3>
+<p>Vale apontar um verso que soou estranho, sugerir uma palavra ou escolher o próximo poema. Os formulários são públicos e aceitam português ou inglês.</p>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o">Criticar ou sugerir um verso ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml">Sugerir um poema ↗</a></div>
+</div>
+<div class="actions end"><a href="../../index.html">‹ Todos os poemas</a><a href="https://github.com/git-poetic/verse-control#readme">Guia do leitor ↗</a><a href="#top">Voltar ao poema ↑</a></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  const book = document.getElementById('workshop');
+  const { folder, title, edition } = book.dataset;
+  const gh = 'https://github.com/git-poetic/verse-control';
+  const api = 'https://api.github.com/repos/git-poetic/verse-control/';
+  const byId = id => document.getElementById(id);
+  const form = byId('ballot');
+  const favourite = form.elements.favourite;
+  const valid = Array.from(favourite.options).slice(1).map(option => option.value);
+  const fields = ['poem', 'translation', 'favourite'];
+  const key = 'verse-control:ballot:' + folder + ':' + edition;
+  const voteTitle = 'Voto · ' + title;
+  const signature = 'Verse Control · ' + folder;
+
+  // Native details stay usable when scripting is disabled.
+  function reveal() {
+    const panel = byId(location.hash.slice(1));
+    if (panel && book.contains(panel) && panel.tagName === 'DETAILS') {
+      panel.open = true;
+      panel.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+  book.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    const target = byId(a.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }));
+  book.querySelectorAll('.pick').forEach(select => {
+    function display() {
+      select.closest('div').querySelectorAll('[data-version]').forEach(lines => {
+        lines.hidden = lines.dataset.version !== select.value;
+      });
+    }
+    select.addEventListener('change', display);
+    display();
+  });
+
+  function getChoices() {
+    const result = {};
+    for (const name of fields) {
+      const value = form.elements[name].value;
+      if (value) result[name] = value;
+    }
+    return result;
+  }
+
+  function paint(save) {
+    const values = getChoices();
+    const chosen = Object.keys(values).length > 0;
+    form.querySelector('[type=submit]').disabled = !chosen;
+    form.querySelector('[type=reset]').disabled = !chosen;
+    form.querySelectorAll('input').forEach(el => {
+      el.parentElement.classList.toggle('rated', Number(el.value) <= Number(values[el.name]));
+    });
+    if (!save) return;
+    try {
+      if (chosen) localStorage.setItem(key, JSON.stringify(values));
+      else localStorage.removeItem(key);
+      byId('local').textContent = chosen ? 'Seleção salva neste navegador.' : 'Seleção local apagada.';
+    } catch (_) {
+      byId('local').textContent = 'Não foi possível salvar neste aparelho. Você ainda pode publicar o voto.';
+    }
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved) for (const name of fields) {
+      if (typeof saved[name] === 'string') form.elements[name].value = saved[name];
+    }
+  } catch (_) {}
+  form.addEventListener('change', () => paint(true));
+  form.addEventListener('reset', () => setTimeout(() => paint(true), 0));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = getChoices();
+    const lines = [];
+    if (v.poem) lines.push('Poema: ' + v.poem + '/5');
+    if (v.translation) lines.push('Tradução v' + edition + ': ' + v.translation + '/5');
+    if (v.favourite) lines.push('Favorita: v' + v.favourite);
+    if (!lines.length) return;
+    const link = new URL(gh + '/issues/new');
+    link.searchParams.set('title', voteTitle);
+    link.searchParams.set('body', lines.join('\n\n') + '\n\n' + signature);
+    window.open(link.href, '_blank', 'noopener,noreferrer');
+  });
+  form.hidden = false;
+  paint(false);
+  reveal();
+
+  // Only the final submission on GitHub is public. Never count a local choice.
+  function tally(issues) {
+    const people = new Map();
+    for (const issue of issues) {
+      if (issue.pull_request || issue.title !== voteTitle || !issue.body ||
+          !issue.user || issue.user.type !== 'User' || !Number.isInteger(issue.user.id)) continue;
+      const body = issue.body.replace(/\r/g, '').trim();
+      if (!body.endsWith(signature)) continue;
+      const entries = {
+        poem: /^Poema: ([1-5])\/5$/m,
+        translation: new RegExp('^Tradução v' + edition + ': ([1-5])/5$', 'm'),
+        favourite: /^Favorita: v([1-9]\d*)$/m
+      };
+      const votes = people.get(issue.user.id) || {};
+      for (const field of fields) {
+        const match = body.match(entries[field]);
+        if (!match || (field === 'favourite' && !valid.includes(match[1]))) continue;
+        if (!votes[field] || issue.number > votes[field].number) {
+          votes[field] = { number: issue.number, value: Number(match[1]) };
+        }
+      }
+      people.set(issue.user.id, votes);
+    }
+    function scores(field) {
+      return Array.from(people.values()).filter(p => p[field]).map(p => p[field].value);
+    }
+    for (const field of ['poem', 'translation']) {
+      const set = scores(field);
+      const mean = set.length && (set.reduce((a,b) => a+b, 0) / set.length).toFixed(1).replace('.', ',');
+      byId('average-' + field).textContent = set.length
+        ? mean + ' de 5 · ' + set.length + (set.length === 1 ? ' voto público' : ' votos públicos')
+        : 'Sem votos públicos';
+    }
+    const choices = scores('favourite');
+    byId('counts').textContent = !choices.length ? 'Ainda não há favoritas na votação pública.'
+      : 'Votos por versão · ' + valid.map(id => 'V' + id + ' — ' + choices.filter(n => n === Number(id)).length).join('   /   ');
+  }
+
+  // GitHub provides only public data here. Untrusted text never becomes HTML.
+  async function list(path) {
+    const records = [];
+    for (let page = 1; page <= 10; page++) {
+      const url = new URL(api + path);
+      url.searchParams.set('per_page', '100');
+      url.searchParams.set('page', String(page));
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch(url.href, { credentials:'omit', signal:controller.signal });
+        if (!res.ok) throw Error('HTTP ' + res.status);
+        const rows = await res.json();
+        if (!Array.isArray(rows)) throw Error('Formato inesperado');
+        records.push(...rows);
+        if (rows.length < 100 || !/rel="next"/.test(res.headers.get('Link') || '')) return records;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    throw Error('Muitas páginas para contar com segurança');
+  }
+
+  function node(tag, content, cls) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = content;
+    return el;
+  }
+  function link(text, path) {
+    const a = node('a', text);
+    a.href = gh + path;
+    return a;
+  }
+  // Read the workshop's two-column template without executing user markup.
+  function description(text) {
+    const body = node('div', '', 'description');
+    const paragraphs = text.replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').trim().split(/\n\s*\n/);
+    for (const paragraph of paragraphs) {
+      const rows = paragraph.split('\n');
+      if (rows.length > 2 && rows.every(line => /^\|[^|]*\|[^|]*\|$/.test(line.trim()))
+          && /^\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|$/.test(rows[1].trim())) {
+        const pair = node('div', '', 'pair');
+        for (const side of [1, 2]) {
+          const col = node('div', '');
+          col.append(node('h4', rows[0].split('|')[side].trim()));
+          col.append(node('div', rows.slice(2).map(r => r.split('|')[side].trim()).join('\n'), 'lines'));
+          pair.append(col);
+        }
+        body.append(pair);
+      } else {
+        const p = node('p', '');
+        for (const bit of paragraph.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)) {
+          if (/^\*\*[^*]+\*\*$/.test(bit)) p.append(node('strong', bit.slice(2,-2)));
+          else if (/^\*[^*]+\*$/.test(bit)) p.append(node('em', bit.slice(1,-1)));
+          else p.append(bit);
+        }
+        body.append(p);
+      }
+    }
+    return body;
+  }
+  function showPR(pr, files) {
+    const path = '/pull/' + pr.number;
+    const card = node('div', '', 'proposal');
+    card.append(node('div', 'Em discussão · Proposta nº ' + pr.number, 'eyebrow'), node('h3', pr.title));
+    if (pr.body) card.append(description(pr.body));
+    const diff = node('details', '', 'diff');
+    diff.append(node('summary', 'Ver as mudanças · Diff'));
+    for (const file of files) {
+      if (!file.filename.endsWith('.md') || !file.patch) continue;
+      diff.append(node('h4', file.filename.slice(folder.length + 1)));
+      const patch = node('div', '', 'patch');
+      for (const line of file.patch.split('\n')) {
+        if (line.startsWith('-') || line.startsWith('+')) {
+          patch.append(node('div', line, line.startsWith('-') ? 'change0' : 'change1'));
+        }
+      }
+      diff.append(patch);
+    }
+    diff.append(link('Todos os arquivos no GitHub ↗', path + '/files'));
+    const actions = node('div', '', 'actions');
+    actions.append(link('Comentar a proposta ↗', path));
+    card.append(diff, actions);
+    byId('live-proposals').append(card);
+  }
+
+  async function proposals() {
+    const snap = byId('snapshot');
+    const pulls = await list('pulls?state=open&base=main');
+    const status = byId('pr-status');
+    let count = 0;
+    if (snap) {
+      const known = pulls.find(pr => String(pr.number) === snap.dataset.number);
+      const same = known && known.head.sha === snap.dataset.sha &&
+        (known.body || '').trim().replace(/\r/g, '') === snap.dataset.body.trim().replace(/\r/g, '');
+      snap.hidden = !same;
+      if (same) {
+        count++;
+        byId('snapshot-label').textContent = 'Em discussão · Proposta nº ' + known.number;
+      }
+    }
+    for (const pr of pulls) {
+      if (snap && !snap.hidden && Number(snap.dataset.number) === pr.number) continue;
+      const files = (await list('pulls/' + pr.number + '/files')).filter(file =>
+        file.filename.startsWith(folder + '/') || (file.previous_filename || '').startsWith(folder + '/'));
+      if (files.length) {
+        count++;
+        showPR(pr, files);
+      }
+    }
+    status.textContent = count ? '' : 'Nenhuma revisão em aberto para este poema. ';
+    if (!count) status.append(link('Sugerir uma leitura ↗', '/issues/new?template=verse.yml&where=' + encodeURIComponent(title)));
+  }
+
+  async function loadVotes() {
+    try {
+      tally(await list('issues?state=all'));
+    } catch (_) {
+      byId('counts').textContent = 'Contagem pública indisponível. Sua seleção continua local.';
+    }
+  }
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    loadVotes();
+    proposals().catch(() => {
+      byId('pr-status').textContent = 'Não foi possível atualizar as propostas. ';
+      byId('pr-status').append(link('Consultar o GitHub ↗', '/pulls'));
+    });
+    window.addEventListener('focus', () => {
+      if (form.dataset.refresh) {
+        delete form.dataset.refresh;
+        loadVotes();
+      }
+    });
+    form.addEventListener('submit', () => { form.dataset.refresh = 'yes'; });
+  } else {
+    byId('counts').textContent = 'Abra a edição online para ver a contagem pública.';
+  }
+})();
+</script>
+<!-- /caderno -->
 </body></html>

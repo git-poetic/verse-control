@@ -1,0 +1,25 @@
+name: "Novo poema · New poem"
+description: "Que poema você gostaria de ler em outra língua? Which poem should we translate next?"
+title: "Novo poema · "
+body:
+  - type: input
+    id: poem
+    attributes:
+      label: "Título e autor · Title and poet"
+      placeholder: "Visão, Júlio Salusse"
+      description: "Se não souber o título, indique o primeiro verso. If the title is unknown, give the first line."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Onde encontrar o poema? · Where can we find it?"
+      description: "Basta um link ou o nome do livro. A link or book title is enough."
+  - type: textarea
+    id: reason
+    attributes:
+      label: "O que lhe chamou a atenção? · What caught your ear?"
+      description: "Pode indicar a língua desejada ou uma dificuldade da tradução. You can suggest a language or a challenge for the translator."
+  - type: markdown
+    attributes:
+      value: "A sugestão é pública. Não é preciso colar o poema. This suggestion is public. There is no need to paste the poem."

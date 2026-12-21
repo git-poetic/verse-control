@@ -1,10 +1,22 @@
-**Poema, estrofe e verso · Poem, stanza and line**
+<!-- Uma decisão por proposta. Apague o que não se aplica.
+One decision at a time. Remove any fields that do not apply. -->
 
-**Leitura atual → proposta · Current reading → proposal**
+**Poema e pergunta para quem lê · Poem and question for the reader**
 
-**O que se ganha e o que se perde? · What do we gain and lose?**
+| Edição publicada · Current edition | Proposta · Proposal |
+|---|---|
+| | |
 
-**Fonte, créditos e eventual assistência de IA · Source, credits and any AI assistance**
+**O que se ganha · What we gain**
+
+**O que se perde · What we lose**
+
+**Fontes, créditos e assistência de IA · Sources, credits and AI assistance**
+
+**O que foi conferido · Checks performed**
 
 - [ ] Posso contribuir sob as licenças do projeto. / I can contribute under the project licences.
-- [ ] Proposta em aberto ou edição sincronizada e conferida. / Open proposal or checked, synchronised edition.
+- [ ] Preservei a leitura anterior e conferi os arquivos afetados. / I preserved the previous reading and checked the affected files.
+
+<!-- Decisão editorial reservada ao mantenedor humano. Não marque a própria proposta como aprovada.
+Editorial decisions belong to the human maintainer. Do not approve your own proposal. -->

@@ -1,0 +1,38 @@
+# Como manter as páginas
+
+[Quero simplesmente ler](https://git-poetic.github.io/verse-control/) · [Guia de contribuição](../CONTRIBUTING.md)
+
+O GitHub Pages publica a raiz de `main`. Não há servidor próprio, senhas no código ou serviço de votação contratado. As páginas guardam os poemas, as leituras alternativas, as explicações e o estilo para uso offline. A atualização das propostas e das médias públicas precisa de internet.
+
+## Antes de publicar
+
+1. Edite os textos ou os arquivos da oficina na sua cópia de trabalho. Para acrescentar um poema, inclua a pasta em `BOOKS` em [montar.py](montar.py), em [index.html](../index.html) e no [índice de leitura](../README.md).
+2. Na raiz do projeto, com Python 3.9 ou superior, sem instalar pacotes, rode os dois comandos abaixo. O primeiro recompõe os blocos da oficina nos HTML. O segundo acusa páginas desatualizadas. Ambos comparam cada poema e tradução em Markdown com os versos do corpo da edição.
+3. Confira a página no computador e no celular, a impressão e os links. Inclua o HTML atualizado na proposta. Para uma mudança editorial, mostre ao mantenedor o texto, os motivos e a revisão exata que ele decidirá se aceita.
+
+```sh
+python3 oficina/montar.py
+python3 oficina/montar.py --check
+```
+
+O corpo de cada poema, o desenho da capa e as licenças das fontes são mantidos nos próprios HTML. Os trechos delimitados por `tema`, `paleta`, `oficina` e `caderno` são gerados. As fontes comuns ficam em [tema.css](tema.css), [tema.js](tema.js), [leitura.css](leitura.css) e [leitura.js](leitura.js). Edite esses arquivos uma vez e gere as três páginas. A impressão usa as regras claras da edição original.
+
+## Cada leitura no seu lugar
+
+- A pasta `explicacao/` de cada poema contém um `README.md` para editar. A nota em `avaliacao.md` segue a [rubrica](../AVALIACAO.md). Use um título com #, parágrafos separados por linhas em branco e, se necessário, *itálico*, **negrito** e subtítulos com ##.
+- As versões completas são numeradas em ordem de registro. A primeira linha de uma leitura arquivada aponta para ela em `alternatives.md`. Para duas versões com a mesma abertura, dê a cada uma seu próprio arquivo em `versoes/`. O registro intermediário de *Vision* é uma transcrição de trabalho. Sua procedência está descrita nas [variantes](../julio-salusse/visao/alternatives.md).
+- A [quarta leitura](../julio-salusse/visao/versoes/04.md) e a [descrição da proposta](../julio-salusse/visao/versoes/pr-1.md) reproduzem o [PR nº 1 nessa revisão](https://github.com/git-poetic/verse-control/pull/1/changes/dcb69e058f77d41062a11adea4151b6388c07c508d32a35b6bfe5bbafed4de66). O HTML compara as aberturas mesmo offline. A API pública do GitHub permite substituir o recorte por uma atualização quando a proposta muda, ou retirá-lo se ela for encerrada. A quarta versão continua no arquivo.
+- Para outra proposta aberta contra `main`, a página consulta os arquivos alterados e só mostra propostas referentes àquela pasta. A descrição aceita texto, ênfases simples e tabelas de duas colunas. O trecho de diff traz inclusões e exclusões de Markdown. O link para o GitHub dá acesso aos demais arquivos e ao contexto completo.
+- Na aceitação de outra tradução, preserve a edição anterior em arquivo, sem trocar o número dela. Atualize a entrada publicada e o campo `edition` em `BOOKS`. Atualize a nota, o histórico e o HTML. Retire a configuração `snapshot` da proposta resolvida. Confira o resultado antes de incorporar. Nunca reaproveite o número de uma versão para um texto diferente.
+
+## Como são contados os votos
+
+O formulário abre uma *issue* preenchida. Não envia dados em segundo plano. O leitor confere e publica pelo GitHub. O navegador guarda cada seleção local por poema e edição. O botão de limpar só apaga a seleção nesse navegador.
+
+Para conferir uma média, abra as [conversas públicas](https://github.com/git-poetic/verse-control/issues?q=is%3Aissue). O título segue “Voto · Visão” ou “Voto · The Builders”. A última linha identifica a pasta do poema. Os campos válidos são “Poema: 1/5” a “Poema: 5/5”, “Tradução vN: 1/5” a “Tradução vN: 5/5” e “Favorita: vN”, com um número de versão conhecido. É possível preencher só um item.
+
+Para cada item, conta a *issue* válida de maior número por conta de usuário, aberta ou encerrada. A média do original acompanha o poema. A média da tradução se refere à edição publicada. A preferência compara as versões arquivadas. A contagem pública não identifica uma pessoa por trás de várias contas e não é vinculante.
+
+O site lê as [issues](https://docs.github.com/en/rest/issues/issues#list-repository-issues) e as [propostas](https://docs.github.com/en/rest/pulls/pulls) públicas sem credenciais. O link de votação usa os [campos de URL do GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query). Pode haver demora de atualização. Se faltar rede, a API limitar o acesso ou uma listagem passar de dez páginas de cem resultados, a oficina avisa em vez de apresentar totais parciais. Se o acervo crescer além disso, reveja a apuração antes de elevar os limites.
+
+Montagem, explicações e fichas iniciais preparadas com assistência de IA. A interpretação e a nota são propostas de leitura abertas à crítica.

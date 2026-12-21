@@ -1,30 +1,33 @@
-# Verse Control
+# [Verse Control](https://git-poetic.github.io/verse-control/)
 
-**Oficina aberta de tradução poética · Open poetry translation workshop**
+Leia o original e a tradução lado a lado. **Basta abrir o título.** Não é preciso baixar arquivos, criar conta ou conhecer o GitHub.
 
-Leia os poemas em português e em inglês. Cada tradução guarda a memória das escolhas que a fizeram chegar até aqui.
+| Poema · Poem | Autor | Depois da leitura |
+|---|---|---|
+| [**Visão · Vision**](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html) | Júlio Salusse | [Comparar versões](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#voto) |
+| [**The Builders · Os Construtores**](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html) | Henry Wadsworth Longfellow | [Comparar versões](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#voto) |
 
-*Read the poems in English and Portuguese. Each translation comes with a record of the choices behind it.*
+A página abre em **Noite**. No alto, você pode escolher **Papel**, **Tinta** ou **Aurora**. O navegador guarda a escolha.
 
-[Como participar · How to contribute](CONTRIBUTING.md) · [Licenças · Licences](LICENSE.md)
+## De leitor a colaborador
 
-## [Ler as edições bilíngues · Read the bilingual editions ↗](https://git-poetic.github.io/verse-control/)
+Abaixo de cada poema fica a oficina. Lá você pode explorar uma interpretação, ler as outras versões e ver o que alguém propôs mudar. Experimente [ouvir a diferença entre duas aberturas de *Visão*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#propostas). Quanto tempo o cavaleiro leva para passar por nós?
 
-| Poema · Poem | Original | Tradução · Translation | Oficina · Workshop | Leitura · Read |
-|---|---|---|---|---|
-| **Visão** · Júlio Salusse | [Português](julio-salusse/visao/original.md) | [Vision · EN](julio-salusse/visao/translation.md) | [Notas](julio-salusse/visao/commentary.md) · [Variantes](julio-salusse/visao/alternatives.md) | [Bilíngue](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html) |
-| **The Builders** · Henry Wadsworth Longfellow | [English](henry-wadsworth-longfellow/the-builders/original.md) | [Os Construtores · PT-BR](henry-wadsworth-longfellow/the-builders/translation.md) | [Notas](henry-wadsworth-longfellow/the-builders/commentary.md) · [Variantes](henry-wadsworth-longfellow/the-builders/alternatives.md) | [Bilíngue](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html) |
+- **Avaliar.** Dê de uma a cinco estrelas ao poema e à tradução publicada, separadamente. Também pode escolher sua versão favorita. As escolhas ficam neste navegador.
+- **Votar em público.** Clique em **Publicar no GitHub**, entre na sua conta e confirme o formulário já preenchido em **Create** ou **Submit new issue**. Só então o voto fica público com seu nome de usuário. Conta o último voto válido de cada conta em cada item.
+- **Conversar.** [Comente, critique ou sugira um verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml). Para [sugerir um novo poema](https://github.com/git-poetic/verse-control/issues/new?template=poem.yml), bastam o título e o autor. Esses formulários também são públicos.
 
-## A oficina · The workshop
+Os votos orientam a conversa. A decisão de mudar a edição cabe ao responsável humano pela oficina. A [nota da oficina](AVALIACAO.md) mostra quais traços do original a tradução preserva e é independente das estrelas.
 
-O texto em vigor está em `translation.md`. Em `commentary.md` estão as razões das escolhas. Em `alternatives.md` ficam as versões anteriores e as propostas em aberto. As primeiras traduções nasceram de uma conversa entre um leitor e o ChatGPT. Os registros anteriores à abertura do repositório são transcrições, não commits retroativos.
+*Read the [bilingual editions](https://git-poetic.github.io/verse-control/) without signing in. Compare drafts, rate the poem and its translation separately, or pick a favourite. Only votes submitted on GitHub are public. Comments and new poem suggestions are welcome in English or Portuguese.*
 
-*Start with the translation, follow the notes or compare earlier drafts. The first translations grew out of a conversation between a reader and ChatGPT. Earlier drafts are transcribed as such, without backdating the Git history.*
+## Caderno da oficina
 
-[Guia para agentes · Agent guide](AGENTS.md)
+| Texto | Ler em um idioma | Entender o poema | Acompanhar a tradução |
+|---|---|---|---|
+| *Visão* | [Português](julio-salusse/visao/original.md) · [English](julio-salusse/visao/translation.md) | [Duas vezes “tua”](julio-salusse/visao/explicacao/README.md) | [Notas](julio-salusse/visao/commentary.md) · [Variantes](julio-salusse/visao/alternatives.md) · [Avaliação](julio-salusse/visao/avaliacao.md) |
+| *The Builders* | [English](henry-wadsworth-longfellow/the-builders/original.md) · [Português](henry-wadsworth-longfellow/the-builders/translation.md) | [O que os pés descobrem](henry-wadsworth-longfellow/the-builders/explicacao/README.md) | [Notas](henry-wadsworth-longfellow/the-builders/commentary.md) · [Variantes](henry-wadsworth-longfellow/the-builders/alternatives.md) · [Avaliação](henry-wadsworth-longfellow/the-builders/avaliacao.md) |
 
-### Em discussão · Open question
+As primeiras traduções nasceram de uma conversa entre um leitor e o ChatGPT. As versões anteriores ao repositório foram transcritas. A [primeira proposta de revisão](https://github.com/git-poetic/verse-control/pull/1) retoma a pergunta de [como traduzir “Vi passar”](julio-salusse/visao/alternatives.md#um-cavaleiro-que-passa).
 
-[**Visão, I · Como traduzir “Vi passar”?**](julio-salusse/visao/alternatives.md#um-cavaleiro-que-passa) [Comparar as duas aberturas no GitHub](https://github.com/git-poetic/verse-control/pull/1). A solução mais veloz anuncia o gigante mais cedo. Qual das duas surpresas vale mais?
-
-*How would you translate the opening of Visão? The faster reading gives the giant away earlier. Which surprise would you keep?*
+[Como participar · How to contribute](CONTRIBUTING.md) · [Guia técnico](oficina/README.md) · [Guia para agentes](AGENTS.md) · [Licenças · Licences](LICENSE.md)

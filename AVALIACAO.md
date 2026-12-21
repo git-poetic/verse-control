@@ -1,0 +1,32 @@
+# Nota da oficina
+
+O que a tradução conserva do original? Escolhemos dez traços que qualquer leitor pode conferir nos versos. Cada traço preservado vale um ponto. As estrelas dos leitores são uma avaliação à parte.
+
+## Como refazer a conta
+
+Abra o original e a tradução lado a lado. Numere os versos a partir de 1, sem contar o título, o nome do autor ou as linhas em branco.
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Forma | Mesmo número de versos. | Mesmas quebras de estrofe. |
+| Rimas | Mesmas ligações sonoras na abertura. | Mesmas ligações sonoras no fecho. |
+| Sentido | Preserva a primeira relação indicada abaixo. | Preserva a segunda relação. |
+| Imagens | Reconhece-se a primeira imagem. | Reconhece-se a segunda imagem. |
+| Percurso | A primeira pista surge no lugar indicado. | A segunda também. |
+
+Para a rima, compare os sons a partir da última vogal tônica. As letras indicam quais versos rimam entre si, sem exigir os mesmos sons nas duas línguas. Para sentido e imagens, admita outras palavras. Para percurso, a posição importa. Um efeito recuperado mais tarde pode merecer elogio mesmo quando não rende o ponto.
+
+## O que procurar em cada poema
+
+| Critério | [Visão](julio-salusse/visao/avaliacao.md) | [The Builders](henry-wadsworth-longfellow/the-builders/avaliacao.md) |
+|---|---|---|
+| Rimas | Dois quartetos ABBA ABBA, com as mesmas duas rimas; dois tercetos CCD EED. | Primeira e última quadras, cada uma em ABAB. |
+| Sentido | A morte e a vida deixam o gigante indiferente; a Mocidade morta pertence a quem o interroga. | Trabalhamos dentro das muralhas do Tempo; o ornamento ajuda a sustentar o conjunto. |
+| Imagens | A Bela Adormecida; o contraste entre o ouro dos cabelos e a palidez do rosto. | A escada danificada em que os pés tropeçam; o mundo visto como uma só planície. |
+| Percurso | O cavaleiro passa já no primeiro quarteto; o gigante só é nomeado no verso 3. | A primeira ordem direta vem no verso 13; o amanhã só é nomeado no verso 32. |
+
+Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
+
+Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).
+
+*Workshop score.* Each point records a specific feature of the source that survives in the translation. Compare readings of the same poem against the same ten checks. Reader ratings are independent.
