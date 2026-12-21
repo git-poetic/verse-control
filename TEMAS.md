@@ -6,13 +6,14 @@ Um tema é uma pista de leitura. Em *Visão*, o Tempo leva algo embora. Em *Os C
 
 | Tema | English | Poemas | Pista de leitura | Reading prompt |
 |---|---|---|---|---|
-| Amor | Love | cisnes | “Nem sozinho nade” parece um desejo de companhia. O que muda quando ouvimos o verso seguinte? | “Nor ever swim alone” sounds like a wish for companionship. What changes when we hear the next line? |
+| Amor | Love | cisnes, duas-almas | Um cisne não deve voltar a nadar. Uma viajante pode retomar a estrada. O que cada voz pede a quem ama? | A swan must never swim again. A traveller is free to go. What does each speaker ask of the beloved? |
 | Aparências | Appearances | visao, the-builders | Uma fada que parece dormir, um enfeite que parece inútil. O que escapa ao primeiro olhar? | A fairy who seems asleep, an ornament that seems useless. What do we miss at first glance? |
 | Arte | Art | the-builders | O que uma rima e uma pedra bem lavrada têm em comum? | What do a rhyme and a finely dressed stone have in common? |
 | Desilusão | Disillusionment | visao | Entre a ilusão dourada e a ilusão perdida, o olhar desce dos cabelos ao rosto. | Between golden illusion and illusion lost, the eye travels from the hair to the face. |
 | Idealização | Idealisation | visao | Por que chamar de deusa uma mulher que se entrevê por um instante? | Why call a woman glimpsed for an instant a goddess? |
 | Rebeldia | Rebellion | — | Contra o que se insurge a voz do poema? | What is the speaker rebelling against? |
-| Saudade | Longing | cisnes | Como se sente falta de alguém que ainda está ao nosso lado? | How can we miss someone who is still beside us? |
+| Saudade | Longing | cisnes, duas-almas | Como se sente falta de alguém que ainda está ao nosso lado? | How can we miss someone who is still beside us? |
+| Solidão | Solitude | duas-almas | Se a estrada continua deserta, o que faz a viajante partir menos só? | If the road is still empty, why will the traveller feel less alone? |
 | Tempo | Time | visao, the-builders | Um cavaleiro que passa, uma pedreira que nos dá os dias. O que o Tempo leva e o que nos deixa construir? | A passing horseman, a quarry that yields our days. What does Time take away, and what does it let us build? |
 | Trabalho | Work | the-builders | Quem percebe o cuidado posto na parte da obra que ninguém vê? | Who notices the care that goes into the part of the work no one sees? |
 

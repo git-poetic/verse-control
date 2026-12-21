@@ -1,6 +1,6 @@
 # Quem fez cada tradução
 
-[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes)
+[Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes)
 
 As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
 
@@ -15,12 +15,16 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Cisnes | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava. |
 | Cisnes | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Versos sem rima, com “feather touching feather”. |
 | Cisnes | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Verso livre, com “saudade” em português. |
+| Duas Almas | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A estrada. “A tender ache for you”. |
+| Duas Almas | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. O espelho. “The ache of missing you”. |
+| Duas Almas | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A ausência. “I’ll have your absence for company”. |
 
 ## Como conferir
 
 - *Visão* de Júlio Salusse — [versões de setembro](julio-salusse/visao/alternatives.md), [edição de dezembro](julio-salusse/visao/commentary.md) e [proposta de revisão](https://github.com/git-poetic/verse-control/pull/1).
 - *The Builders* de Henry Wadsworth Longfellow — [versão de setembro](henry-wadsworth-longfellow/the-builders/alternatives.md) e [edição de dezembro](henry-wadsworth-longfellow/the-builders/commentary.md).
 - *Cisnes* de Júlio Salusse — [soneto](julio-salusse/cisnes/translation.md) e [duas alternativas](julio-salusse/cisnes/alternatives.md). O mantenedor informou o nome do modelo ao entregar o poema. Não há identificador técnico de compilação no registro.
+- *Duas Almas* de Alceu Wamosy — [três finais](alceu-wamosy/duas-almas/alternatives.md) e [notas de tradução](alceu-wamosy/duas-almas/commentary.md). O registro da dupla não inclui o identificador do build.
 
 “Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 
