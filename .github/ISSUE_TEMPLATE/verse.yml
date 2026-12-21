@@ -1,0 +1,26 @@
+name: "Um verso · One line"
+description: "Sugira uma leitura ou faça uma pergunta. Offer a reading or ask a question."
+body:
+  - type: input
+    id: where
+    attributes:
+      label: "Poema e verso · Poem and line"
+      placeholder: "Visão, I, 1"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Proposta ou pergunta · Suggestion or question"
+      description: "Pode ser uma única palavra. A single word is welcome."
+      placeholder: "Vi passar → I saw … sweep past"
+    validations:
+      required: true
+  - type: textarea
+    id: ear
+    attributes:
+      label: "O que muda na leitura? · What changes when read aloud?"
+      description: "Vale dizer só o que lhe soou melhor. A personal preference is a good place to start."
+  - type: markdown
+    attributes:
+      value: "Ao propor versos, use material que possa compartilhar sob CC BY 4.0 e mencione eventual uso de IA. Please offer only text you can share under CC BY 4.0 and mention any AI assistance."
