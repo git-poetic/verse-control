@@ -26,3 +26,9 @@ O texto em vigor está em `translation.md`. Em `commentary.md` estão as razões
 *Start with the translation, follow the notes or compare earlier drafts. The first translations grew out of a conversation between a reader and ChatGPT. Earlier drafts are transcribed as such, without backdating the Git history.*
 
 [Guia para agentes · Agent guide](AGENTS.md)
+
+### Em discussão · Open question
+
+[**Visão, I · Como traduzir “Vi passar”?**](julio-salusse/visao/alternatives.md#um-cavaleiro-que-passa) A solução mais veloz anuncia o gigante mais cedo. Qual das duas surpresas vale mais?
+
+*How would you translate the opening of Visão? The faster reading gives the giant away earlier. Which surprise would you keep?*

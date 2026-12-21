@@ -49,3 +49,23 @@ She is your very Youth—and she has died!’
 ## Edição bilíngue · dezembro de 2026
 
 O [texto de dezembro](translation.md) retarda a aparição do gigante até o terceiro verso. Os sons de *way / rolled / cold / sway* retornam em *lay / behold / gold / away*.
+
+## Um cavaleiro que passa
+
+**Em discussão.** Nenhuma mudança foi feita no texto da edição. Esta é a proposta que motivou a primeira comparação em aberto:
+
+> I saw a giant on a headlong steed  
+> Sweep past in clouds of dust along the road;  
+> Impassive as the void, no care he showed—  
+> To death and life alike he paid no heed!
+
+| Escolha | O que se ouve | O que muda |
+|---|---|---|
+| *headlong steed / Sweep past* | O movimento atravessa a quebra de verso. | A passagem volta à abertura, mas o gigante já está no verso 1. |
+| *Impassive as the void* | A comparação permanece inteira. | Sai *cold*, adjetivo acrescentado pela edição de dezembro. |
+| *death and life* | A vida fica por último, como no original. | Corrige a ordem da primeira tradução. |
+| *steed / road / showed / heed* | O quarteto conserva as rimas abraçadas. | A oitava passa de ABBA ABBA a ABBA CDDC. |
+
+**Pergunta aberta.** É possível devolver ao primeiro verso a ideia de “passar” sem perder a aparição do gigante no terceiro nem comprometer as rimas da oitava?
+
+*Open question.* Can we recover the opening sense of passing, hold the giant back until line three and still keep the same two rhymes throughout the octave?
