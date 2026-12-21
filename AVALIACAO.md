@@ -52,6 +52,15 @@ Para a rima, compare os sons a partir da última vogal tônica. As letras indica
 | Imagens | O retrato incluiria os ideais e os sonhos mais guardados. | A emoção nascente deixaria na chapa um traço que mal se vê ou já se desfaz. |
 | Percurso | A voz chama o amigo no verso 9 e aponta o centro do grupo no 11. | A beleza, a força e o ardor precedem a inversão, que só chega no verso 14. |
 
+### [Mal Secreto](raimundo-correia/mal-secreto/avaliacao.md)
+
+| Critério | Primeiro ponto | Segundo ponto |
+|---|---|---|
+| Rimas | Quartetos ABAB ABAB, com as mesmas duas rimas. | Tercetos CCD EED. |
+| Sentido | Se víssemos a dor alheia, a inveja poderia dar lugar à piedade. | A única felicidade de quem ri pode estar em parecer feliz aos outros. |
+| Imagens | O rosto é a máscara por trás da qual o espírito chora. | Um inimigo oculto é comparado a uma chaga cancerosa que ninguém vê. |
+| Percurso | A mesma expressão de quantidade abre os versos 7, 9 e 12, com o riso nas duas últimas entradas. | O verso 13 nomeia a felicidade e o 14 devolve a mesma raiz no que os outros veem. |
+
 Para um poema novo, escolha os traços a partir do original, antes de pontuar a tradução. Registre a soma e as evidências em `avaliacao.md` na pasta do poema. Cada ponto perdido exige apontar o que mudou. Em caso de dúvida, deixe a ficha em revisão. Para comparar versões, mantenha as mesmas perguntas. Se uma pergunta mudar, explique o motivo e refaça as contas.
 
 Esta é uma amostra, não uma nota de beleza, fluência ou mérito absoluto. O leitor pode preferir a tradução que marca menos pontos. Para contestar uma nota, basta [indicar o poema, o critério e o verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).

@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 21 de dezembro de 2026 · Mal Secreto
+
+Raimundo Correia chega à estante com [três leituras em inglês](raimundo-correia/mal-secreto/alternatives.md). A primeira conserva as rimas do soneto. A segunda espelha a troca da inveja pela piedade. A terceira entrega o último verso a quem lê. As [notas](raimundo-correia/mal-secreto/commentary.md) permitem conferir “ventura” nas duas ocorrências do poema no livro de 1883. A edição reúne os temas Aparências, Compaixão e Desilusão.
+
 ## 21 de dezembro de 2026 · Se acaso uma alma se fotografasse
 
 Euclides da Cunha entra na estante em **Aparências** e **Autorretrato**. As [duas primeiras traduções](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/alternatives.md) divergem só nos quatro últimos versos. A terceira ensaia uma fala mais próxima da conversa. A [nota de leitura](euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/commentary.md) leva à fotografia do Alto Purus.
