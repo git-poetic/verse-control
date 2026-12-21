@@ -1,4 +1,5 @@
 """Read the two small, human-editable tables that accompany the poems."""
+from collections import Counter
 from html import escape
 import re
 from unicodedata import normalize
@@ -16,16 +17,21 @@ def rows(path, width):
 
 def catalog(root, books):
     tags, credits = {}, {}
-    folders = {slug.split('/')[-1]: slug for slug in books}
-    if len(folders) != len(books):
-        raise ValueError('Escolha nomes de pasta distintos para os poemas')
+    # A short folder name works only while it identifies one poem.
+    short = {slug: slug.rsplit('/', 1)[-1] for slug in books}
+    counts = Counter(short.values())
+    folders = {slug: slug for slug in books}
+    folders.update({name: slug for slug, name in short.items() if counts[name] == 1})
+    if len({book['title'] for book in books.values()}) != len(books):
+        raise ValueError('Distinga títulos repetidos pelo autor em BOOKS e CREDITOS.md')
     for pt, en, names, hint, prompt in rows(root / 'TEMAS.md', 5):
         token = normalize('NFKD', pt).encode('ascii', 'ignore').decode().lower()
         key = re.sub('[^a-z0-9]+', '-', token).strip('-')
         names = [] if names == '—' else [name.strip() for name in names.split(',')]
-        if not key or key in tags or not set(names) <= folders.keys() or len(set(names)) != len(names):
+        paths = [folders.get(name) for name in names]
+        if not key or key in tags or None in paths or len(set(paths)) != len(paths):
             raise ValueError(f'TEMAS.md: confira o tema e as pastas de {pt}')
-        tags[key] = (pt, en, (hint, prompt), [folders[name] for name in names])
+        tags[key] = (pt, en, (hint, prompt), paths)
 
     for poem, version, credit, model, build, source in rows(root / 'CREDITOS.md', 6):
         key = poem, version
@@ -87,13 +93,15 @@ def shelf(root, books, tags, gh):
     for i, (slug, book) in enumerate(books.items(), 1):
         folder = root / slug
         original = (folder / 'original.md').read_text(encoding='utf-8').splitlines()
-        title = escape(book['title'])
-        if original[0] != '# ' + book['title']:
+        # Credits and ballot titles may include the author. Keep the printed title.
+        heading = original[0].removeprefix('# ')
+        poet = original[2].strip('*')
+        if not original[0].startswith('# ') or book['title'] not in (heading, f'{heading} · {poet}'):
             raise ValueError(f'Confira o título de {slug}')
-        author = escape(original[2].strip('*'))
+        title, author = escape(heading), escape(poet)
         translation = (folder / 'translation.md').read_text(encoding='utf-8').splitlines()[0]
         translated = escape(translation.removeprefix('# '))
-        layout = ' class="long-title"' if len(book['title']) + len(translation.removeprefix('# ')) > 48 else ''
+        layout = ' class="long-title"' if len(heading) + len(translation.removeprefix('# ')) > 48 else ''
         source_lang = 'pt-BR' if book['lang'] == 'en' else 'en'
         path = f'{slug}/bilingual.html'
         count = len(book['versions'])
