@@ -8,6 +8,7 @@
   const t = (pt, eng) => en ? eng : pt;
   const [left, right] = panel.querySelectorAll('.pick');
   const stanza = id('stanza'), highlight = id('highlight'), only = id('only-edits'), source = id('show-source');
+  const all = id('all-versions'), selectors = panel.querySelector('.selectors');
   const archive = id('archive'), parallel = id('parallel');
   const opts = document.querySelector('#ballot select[name=favourite]').options;
   const { title, edition } = id('workshop').dataset;
@@ -82,20 +83,45 @@
     });
   }
 
-  const credits = [];
-  for (const pick of [left, right]) {
+  function attribution() {
     const info = make('details', '', 'attribution');
     info.append(make('summary', t('Créditos', 'Credits')));
-    pick.parentElement.after(info);
-    credits.push(info);
+    return info;
   }
-  function render() {
-    const pair = [left.value, right.value];
+  const credits = [left, right].map(pick => {
+    const info = attribution();
+    pick.parentElement.after(info);
+    return info;
+  });
+
+  // Stack complete readings in archive order, without aligning dissimilar stanzas.
+  function renderStack(index, caption) {
+    function appendReading(number, verse, lang, label, credit) {
+      const block = make('div', '', 'reading-block');
+      block.dataset.reading = number;
+      const header = make('div', '', 'reading-header');
+      header.append(make('h4', label));
+      if (credit) {
+        const info = attribution();
+        info.append(credit.cloneNode(true));
+        header.append(info);
+      }
+      const passage = index ? segment(verse, index-1).join('\n') : verse.map(st => st.join('\n')).join('\n\n');
+      const body = make('div', passage || '—', 'lines');
+      body.lang = lang;
+      block.append(header, body);
+      parallel.append(block);
+    }
+    if (source.checked) appendReading('original', original, id('source-lines').lang, 'Original');
+    for (const [n, reading] of versions) {
+      const label = opts[n].textContent + (n === edition ? t(' · em destaque', ' · featured') : '');
+      appendReading(n, reading.verse, language, label, reading.credit);
+    }
+    id('comparison-status').textContent = caption;
+  }
+  function renderPair(pair, index) {
     const selected = pair.map(n => versions.get(n));
     const sides = pair.map(n => 'V' + n);
-    const index = Number(stanza.value);
-    const caption = sides.join(' × ') + (index ? ' · ' + stanza.selectedOptions[0].text : '');
-    parallel.textContent = '';
     let total = 0, changed = 0;
     for (let i = 0; i < count; i++) {
       if (index && i+1 !== index) continue;
@@ -153,6 +179,22 @@
       if (old) old.remove();
       info.append(selected[side].credit.cloneNode(true));
     });
+  }
+
+  function render() {
+    const pair = [left.value, right.value];
+    const index = Number(stanza.value);
+    const label = all.checked ? t('Todas as versões', 'All versions') : pair.map(n => 'V' + n).join(' × ');
+    const caption = label + (index ? ' · ' + stanza.selectedOptions[0].text : '');
+    parallel.textContent = '';
+    selectors.hidden = all.checked;
+    // Differences apply to the selected pair. Restore both choices on return.
+    for (const filter of [highlight, only]) {
+      filter.disabled = all.checked;
+      filter.parentElement.hidden = all.checked;
+    }
+    if (all.checked) renderStack(index, caption);
+    else renderPair(pair, index);
     offer.searchParams.set('version', caption);
     discuss.searchParams.set('where', title + ' · ' + caption);
     id('offer').href = offer.href;
@@ -163,21 +205,23 @@
 
   // A link only specifies a reading. It never changes a vote or its saved state.
   function fromHash() {
-    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-(s?d?p?))?$/.exec(location.hash);
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?))?$/.exec(location.hash);
     const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
     left.value = valid ? match[1] : primary;
     right.value = valid ? match[2] : secondary;
     stanza.value = valid && Number(match[3]) <= count ? String(Number(match[3])) : '0';
     const flags = valid && match[4] || '';
-    source.checked = flags.includes('s');
+    source.checked = !flags.includes('n');
+    all.checked = flags.includes('a');
     only.checked = flags.includes('d');
     highlight.checked = !flags.includes('p');
     render();
   }
   function address() {
     const url = new URL(location.href);
-    const flags = (source.checked ? 's' : '') + (only.checked ? 'd' : '') + (highlight.checked ? '' : 'p');
-    url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + (flags ? '-' + flags : '');
+    const flags = (source.checked ? 's' : 'n') + (only.checked ? 'd' : '') +
+      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '');
+    url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + '-' + flags;
     return url.href;
   }
   let previous;
