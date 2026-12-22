@@ -1,4 +1,26 @@
 /* Subject index and reading paths on the cover. */
+@media screen {
+  header .land {
+    -webkit-mask-image:radial-gradient(ellipse closest-side, #000 53%, transparent 100%);
+    mask-image:radial-gradient(ellipse closest-side, #000 53%, transparent 100%);
+    mix-blend-mode:multiply;
+  }
+  :root[data-theme="dark"] .land, :root[data-theme="tinta"] .land, :root[data-theme="poente"] .land {
+    mix-blend-mode:normal; opacity:.81; filter:saturate(.74);
+  }
+  .tools + header { padding-top:.75em }
+  .author { line-height:1.75 }
+  article h2 { overflow-wrap:anywhere }
+  .choices a:focus-visible, article a:focus-visible { outline-offset:3px }
+}
+@media screen and (max-width:780px) {
+  .tools + header { padding-top:2.05em }
+}
+@media screen and (max-width:380px) {
+  .tools #language button { min-width:36px; padding:0 .35em }
+  .author a { font-size:.8rem }
+  .tools .palette select { font-size:13px; padding-left:7px }
+}
 [hidden] { display:none!important }
 .tools { display:flex; align-items:center; justify-content:space-between; left:3%; pointer-events:none }
 .tools > * { pointer-events:auto }
@@ -34,7 +56,8 @@ h2.long-title em { display:block }
   .tools { left:18px }
 }
 @media (max-width:720px) {
-  .choices a { padding:.35em .55em; font-size:.95rem }
+  .choices a { padding:.35em .47em; font-size:.95rem }
+  article .author a.witness { border:0; margin:0; padding:0 .3em 0 0; display:block; width:fit-content }
   .topics { font-size:.91rem }
   #temas { padding:.9em 0 .75em }
   .reserve { font-size:.95rem }

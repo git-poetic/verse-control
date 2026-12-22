@@ -10,8 +10,14 @@
 (function () {
   const key = 'verse-control:theme';
   const root = document.documentElement;
-  const themes = ['dark', 'light', 'tinta', 'aurora'];
-  let menu;
+  const themes = ['dark', 'light', 'tinta', 'aurora', 'poente-claro', 'poente'];
+  const sleepKey = 'verse-control:sleep';
+  let menu, moon;
+
+  function sleep(on) {
+    root.classList.toggle('sleep', on);
+    if (moon) moon.setAttribute('aria-pressed', String(on));
+  }
 
   function apply(value) {
     const theme = themes.includes(value) ? value : 'dark';
@@ -19,7 +25,10 @@
     if (menu) menu.value = theme;
   }
   function restore() {
-    try { apply(localStorage.getItem(key)); }
+    try {
+      apply(localStorage.getItem(key));
+      sleep(localStorage.getItem(sleepKey) === 'on');
+    }
     catch (_) { apply(root.dataset.theme); }
   }
 
@@ -27,6 +36,14 @@
   document.addEventListener('DOMContentLoaded', function () {
     menu = document.getElementById('theme');
     if (!menu) return;
+    moon = document.getElementById('sleep');
+    moon.hidden = false;
+    sleep(root.classList.contains('sleep'));
+    moon.addEventListener('click', function () {
+      const on = !root.classList.contains('sleep');
+      sleep(on);
+      try { localStorage.setItem(sleepKey, on ? 'on' : 'off'); } catch (_) {}
+    });
     menu.value = root.dataset.theme;
     menu.parentElement.hidden = false;
     menu.addEventListener('change', function () {
@@ -38,7 +55,7 @@
     if (event.persisted) restore();
   });
   window.addEventListener('storage', function (event) {
-    if (event.key === key || event.key === null) restore();
+    if (event.key === key || event.key === sleepKey || event.key === null) restore();
   });
 })();
 </script>
@@ -105,31 +122,43 @@ section[lang="en"] p{font-size:.96em}
 @media screen {
   :root {
     color-scheme:dark;
-    --outside:#091617; --sheet:#17282a; --wash:#233a3c; --glow:#213539;
-    --text:#f0e8d9; --accent:#f7b797; --muted:#dcba7e; --rule:#978060;
-    --hatch:#8aa8a4; --ridge:#34484a; --sun:#e6c184;
+    --outside:#101c1e; --sheet:#192d2e; --wash:#233a3c; --glow:#263d3e;
+    --text:#f0e8d9; --accent:#f0b89c; --muted:#dec298; --rule:#86775f;
+    --hatch:#8aa8a4; --ridge:#34484a;
     --ink:var(--text); --red:var(--accent); --gold:var(--muted);
     --paper:var(--sheet); --line:var(--rule);
   }
   :root[data-theme="light"] {
     color-scheme:light;
-    --outside:#e4dbc8; --sheet:#fbf6e9; --wash:#f2ead6; --glow:#fffdf7;
-    --text:#193539; --accent:#843929; --muted:#765122; --rule:#927348;
-    --hatch:#244346; --ridge:#f0e5cc; --sun:#f5e6c4;
+    --outside:#e5dece; --sheet:#faf6e9; --wash:#f2ead6; --glow:#fffdf7;
+    --text:#193539; --accent:#873f30; --muted:#74512c; --rule:#927348;
+    --hatch:#244346; --ridge:#f0e5cc;
   }
   :root[data-theme="tinta"] {
     color-scheme:dark;
-    --outside:#090e1b; --sheet:#111a30; --wash:#1d2b48; --glow:#202d49;
-    --text:#eef3ff; --accent:#abcfff; --muted:#c9bbeb; --rule:#827da9;
-    --hatch:#86acd9; --ridge:#314065; --sun:#ddd7fe;
+    --outside:#101420; --sheet:#181e30; --wash:#1d2b48; --glow:#27324b;
+    --text:#eef3ff; --accent:#b4cfeb; --muted:#d4c6ef; --rule:#827da9;
+    --hatch:#86acd9; --ridge:#314065;
   }
   :root[data-theme="aurora"] {
     color-scheme:light;
-    --outside:#edd6cf; --sheet:#fdf0e9; --wash:#f6e1d9; --glow:#fffcf9;
-    --text:#402538; --accent:#9a3044; --muted:#804459; --rule:#a46861;
-    --hatch:#56364c; --ridge:#efcabc; --sun:#f4af83;
+    --outside:#e6d7d1; --sheet:#fcf1e9; --wash:#f6e1d9; --glow:#fffcf9;
+    --text:#402538; --accent:#903b4c; --muted:#794658; --rule:#a46861;
+    --hatch:#56364c; --ridge:#efcabc;
   }
 
+  :root[data-theme="poente"] {
+    color-scheme:dark;
+    --outside:#1d1924; --sheet:#2c2536; --wash:#43374a; --glow:#3a3042;
+    --text:#f6ebe1; --accent:#f1b38c; --muted:#d7c0dc; --rule:#967f92;
+    --hatch:#c4a3bd; --ridge:#513f53;
+  }
+  :root[data-theme="poente-claro"] {
+    color-scheme:light;
+    --outside:#e0d6d4; --sheet:#faf2e9; --wash:#f1e3dd; --glow:#fff9f3;
+    --text:#382d40; --accent:#904420; --muted:#715371; --rule:#a68a87;
+    --hatch:#715371; --ridge:#e4d3ce;
+  }
   body { background:var(--outside); color:var(--text) }
   #site-build {
     display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
@@ -152,21 +181,35 @@ section[lang="en"] p{font-size:.96em}
   main section h1, main section h2, main h1 i, main h2 em, main .read { color:var(--accent) }
   main footer a { color:var(--text) }
 
-  /* The cover's engraving is made of ink, hatching and paper. */
-  .land { color:var(--text) }
-  .land #engrave path { stroke:var(--hatch) }
-  .land #shadow path, .land [stroke="#96713a"], .land [stroke="#aa864b"],
-  .land [stroke="#ab905e"] { stroke:var(--rule) }
-  .land #star { fill:var(--muted) }
-  .land #tree, .land [fill="#f5edda"] { fill:var(--ridge) }
-  .land circle[fill] { fill:var(--sun) }
-  .land [fill="#fff9eb"], .land [fill="#f9f3e5"] { fill:var(--sheet) }
-
   .reader { position:sticky; top:0; z-index:4; background:var(--outside); color:var(--text) }
   .reader div { margin-left:auto; margin-right:1.35em }
   .reader a:hover, .reader a:focus-visible { color:var(--accent) }
   main section, main h2 { scroll-margin-top:62px }
   .tools { position:absolute; right:3%; top:22px }
+  .display-options { display:inline-flex; flex:none; align-items:center }
+  #sleep:not([hidden]) {
+    display:inline-grid; place-items:center; margin-left:7px; width:38px; height:38px;
+    padding:0; cursor:pointer; background:transparent; color:inherit;
+    border:1px solid var(--rule); border-radius:50%;
+  }
+  #sleep:hover { background:var(--wash); border-color:currentColor }
+  #sleep:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+  #sleep[aria-pressed="true"] { background:var(--text); color:var(--sheet) }
+  #sleep[aria-pressed="true"] svg { fill:currentColor }
+  /* Keep the low-luminance labels legible through the red filter. */
+  :root.sleep { background:var(--outside); --text:#fff6ef; --muted:#f8dee6; --accent:#ffd5b9; --veil:#fa7c6a }
+  :root.sleep[data-theme="light"], :root.sleep[data-theme="aurora"], :root.sleep[data-theme="poente-claro"] {
+    --text:#210f18; --muted:#371823; --accent:#401710; --veil:#da6b5e;
+    --outside:#f3e9e6; --wash:#ffefea;
+  }
+  /* A viewport filter leaves sticky controls, focus and pointer events intact. */
+  :root.sleep body::after {
+    content:""; position:fixed; inset:0; top:0; right:0; bottom:0; left:0;
+    z-index:2147483646; pointer-events:none; background:rgba(144,25,12,.25);
+  }
+  @supports (mix-blend-mode:multiply) {
+    :root.sleep body::after { mix-blend-mode:multiply; background:var(--veil) }
+  }
   .palette:not([hidden]) { display:inline-flex; position:relative; vertical-align:middle; flex:none }
   .palette:before, .palette:after {
     content:""; position:absolute; top:50%; pointer-events:none;
@@ -211,6 +254,23 @@ section[lang="en"] p{font-size:.96em}
   .reader div { margin-right:.5em }
   .reader .palette select { padding-left:8px }
 }
+@media screen and (max-width:620px) {
+  .display-options .palette:before { display:none }
+  .display-options .palette select { padding:0 23px 0 10px; font-size:14px }
+  .display-options .palette:after { right:10px }
+}
+@media screen and (max-width:680px) {
+  .reader .palette { width:38px; height:38px }
+  .reader .palette select option { color:var(--text) }
+  .reader .palette:before { display:block; left:12px; z-index:1 }
+  .reader .palette:after { display:none }
+  .reader .palette select { width:100%; height:100%; padding:0; color:transparent }
+}
+@media (forced-colors:active) {
+  :root.sleep body::after { display:none }
+  #sleep[aria-pressed="true"] { outline:2px solid ButtonText }
+}
+@media print { .display-options { display:none } }
 /* The original book plate has its own typography. Scope all reader tools here. */
 @media print { #workshop, .reading-switch { display:none } }
 @media screen {
@@ -473,9 +533,14 @@ section[lang="en"] p{font-size:.96em}
 </style>
 </head><body>
 <nav class="reader" aria-label="Leitura · Reading"><a href="../../index.html">Verse Control</a><div><a href="#pt">Português</a><a href="#en" lang="en">English</a><a class="work-link" href="#workshop">Oficina</a></div><!-- paleta -->
-<label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
+<span class="display-options"><label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
 <option value="dark">Noite</option><option value="light">Papel</option><option value="tinta">Tinta</option><option value="aurora">Aurora</option>
+<option value="poente-claro">Poente · claro</option><option value="poente">Poente · escuro</option>
 </select></label>
+<button type="button" id="sleep" aria-pressed="false" aria-label="Modo sono" title="Modo sono" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+<path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></svg>
+</button></span>
 <!-- /paleta --></nav>
 <main>
 <header>Júlio Salusse</header>
@@ -788,7 +853,19 @@ To death and life alike he paid no heed!</div></div></div>
   }
   refresh();
   change.addEventListener('click', refresh);
+  document.querySelectorAll('a[href^="../../index.html"]').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set('lang', english ? 'en' : 'pt');
+    link.href = url.href;
+  });
   if (!english) return;
+  const moon = document.getElementById('sleep');
+  moon.title = 'Sleep mode';
+  moon.setAttribute('aria-label', moon.title);
+  book.querySelectorAll('a[href$="#readme"], a[href$="/CONTRIBUTING.md"]').forEach(link => {
+    link.href = link.href.replace('#readme', '/blob/main/README.en.md')
+      .replace('/CONTRIBUTING.md', '/CONTRIBUTING.en.md');
+  });
 
   book.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
   book.querySelectorAll('.topics a').forEach(a => { a.textContent = a.title; });
@@ -808,7 +885,8 @@ To death and life alike he paid no heed!</div></div></div>
     if (note) note.lang = 'pt-BR';
   });
   const theme = document.getElementById('theme');
-  const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn'};
+  const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn',
+    poente:'Dusk · dark', 'poente-claro':'Dusk · light'};
   for (const option of theme.options) option.textContent = names[option.value];
   theme.title = 'Colour scheme';
   theme.setAttribute('aria-label', theme.title);
