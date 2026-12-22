@@ -1,0 +1,42 @@
+/* Keep the type and line breaks of the printed edition. */
+@media print {
+  .ipa-line, .ipa-guide { display:none!important }
+}
+@media screen {
+  .reading-switch #read-ipa {
+    color:var(--muted); border:1px dashed var(--rule);
+    letter-spacing:.045em; margin-left:14px
+  }
+  .reading-switch #read-ipa[aria-pressed=true] {
+    color:var(--sheet); background:var(--accent); border-color:var(--accent);
+    border-style:solid
+  }
+  .ipa-guide {
+    color:var(--muted); padding:.65em 1em .15em;
+    font:normal .925rem/1.5 Georgia,serif; text-align:center
+  }
+  .reading-switch .ipa-guide { width:100% }
+  .reading-switch .ipa-guide[hidden] { display:none }
+  main.with-ipa { aspect-ratio:auto }
+  main.with-ipa article section p { height:auto; white-space:normal }
+  main.with-ipa article section p > span { white-space:normal }
+  main.with-ipa article section p > br { display:none }
+  main .ipa-line, #workshop .ipa-line {
+    display:block; color:var(--muted); text-indent:0; text-align:left;
+    font:normal clamp(.85rem,.81em,1.1rem)/1.48 "Charis SIL","Gentium Plus","Noto Sans","DejaVu Sans",Arial,sans-serif;
+    font-variant:normal; text-transform:none; letter-spacing:normal; white-space:normal;
+    overflow-wrap:anywhere; padding:.08em 0 .58em; margin:0
+  }
+  #workshop .ipa-line { padding-bottom:.16em }
+  #workshop .ipa-guide { padding:.65em 0 0; text-align:left }
+}
+@media screen and (max-width:850px) {
+  .reading-switch #read-ipa { margin-left:8px }
+  .reading-switch .ipa-guide { padding:.25em .4em 0; font-size:.85rem; line-height:1.25 }
+  .reading-switch.ipa-on { position:static }
+  main.with-ipa section { scroll-margin-top:55px }
+}
+@media screen and (max-width:360px) {
+  .reading-switch button { width:46px; min-height:40px }
+  .reading-switch #read-ipa { width:48px }
+}

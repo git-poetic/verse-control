@@ -16,6 +16,10 @@
   const versions = new Map();
   const lines = el => el.textContent.split('\n\n').map(st => st.split('\n'));
   const original = lines(id('source-lines'));
+  const phonetics = id('show-ipa');
+  const originalIPA = ipaStanzas(id('source-lines'));
+  const guide = ipaGuide(en);
+  panel.querySelector('.passage').after(guide);
   const language = archive.querySelector('[data-version] .lines').lang;
   const offsets = [0];
   let count = original.length;
@@ -23,7 +27,7 @@
     const n = block.dataset.version;
     const verse = lines(block.querySelector('.lines'));
     count = Math.max(count, verse.length);
-    versions.set(n, { verse, credit:block.querySelector('.credit') });
+    versions.set(n, { verse, ipa:ipaStanzas(block.querySelector('.lines')), credit:block.querySelector('.credit') });
     for (const menu of [left, right]) menu.add(opts[n].cloneNode(true));
   }
   const segment = (poem, i) => poem[i] || [];
@@ -94,21 +98,34 @@
     return info;
   });
 
-  function verseCell(label, text, side) {
+  function addText(body, text, phones) {
+    if (phonetics.checked && Array.isArray(phones) && phones.length) {
+      const whole = text.split('\n');
+      phones.forEach((sound, i) => body.append(whole[i], ipaLine(sound, body.lang)));
+    } else {
+      body.append(text || '—');
+      if (phonetics.checked && typeof phones === 'string' && phones) body.append(ipaLine(phones, body.lang));
+    }
+  }
+  function verseCell(label, text, phones, side) {
     const cell = make('div', '', 'verse' + (side === undefined ? '' : ' side-' + side));
     const body = make('div', '', 'wording');
     body.lang = language;
-    body.append(text || '—');
+    addText(body, text, phones);
     cell.append(make('div', label, 'version-id'), body);
     return cell;
   }
-  function verseRow(line, sourceText) {
+  function sourceCell(value, phones, whole = false) {
+    const text = make('div', '', whole ? 'source lines' : 'source');
+    text.lang = id('source-lines').lang;
+    addText(text, value, phones);
+    return text;
+  }
+  function verseRow(line, sourceText, phones) {
     const row = make('div', '', 'verse-row');
     if (source.checked && sourceText !== undefined) {
       row.classList.add('with-source');
-      const text = make('div', sourceText, 'source');
-      text.lang = id('source-lines').lang;
-      row.append(text);
+      row.append(sourceCell(sourceText, phones));
     }
     row.append(make('div', line, 'verse-number'));
     return row;
@@ -127,12 +144,12 @@
       const group = make('div', '', 'stanza');
       group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
       const base = segment(original, i);
-      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i)]);
+      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i), segment(v.ipa, i)]);
       const aligned = readings.every(([, lines]) => lines.length === base.length);
       if (aligned) {
         for (let j = 0; j < base.length; j++) {
-          const row = verseRow(String(offsets[i] + j+1), base[j]);
-          for (const [label, lines] of readings) row.append(verseCell(label, lines[j]));
+          const row = verseRow(String(offsets[i] + j+1), base[j], originalIPA[i][j]);
+          for (const [label, lines, ipa] of readings) row.append(verseCell(label, lines[j], ipa[j]));
           group.append(row);
         }
       } else {
@@ -140,11 +157,9 @@
         group.append(make('p', t('Número de versos diferente. Compare a estrofe inteira.',
           'Line counts differ. Compare the whole stanza.'), 'fine'));
         if (source.checked) {
-          const block = make('div', base.join('\n') || '—', 'source lines');
-          block.lang = id('source-lines').lang;
-          group.append(block);
+          group.append(sourceCell(base.join('\n'), originalIPA[i], true));
         }
-        for (const [label, lines] of readings) group.append(verseCell(label, lines.join('\n')));
+        for (const [label, lines, ipa] of readings) group.append(verseCell(label, lines.join('\n'), ipa));
       }
       parallel.append(group);
     }
@@ -161,9 +176,7 @@
       const group = make('div', '', 'stanza');
       const aligned = a.length === b.length && a.length === base.length;
       if (source.checked && !aligned) {
-        const whole = make('div', base.join('\n'), 'source lines');
-        whole.lang = id('source-lines').lang;
-        group.append(whole);
+        group.append(sourceCell(base.join('\n'), originalIPA[i], true));
       }
       for (let j = 0; j < Math.max(a.length,b.length); j++) {
         const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
@@ -172,9 +185,12 @@
         total++;
         if (!same) changed++;
         if (same && only.checked) continue;
-        const row = verseRow(line, aligned ? base[j] : undefined);
+        const row = verseRow(line, aligned ? base[j] : undefined, aligned ? originalIPA[i][j] : undefined);
         const words = !same && highlight.checked ? difference(...values) : values;
-        sides.forEach((label, side) => row.append(verseCell(label, values[side] && words[side], side)));
+        sides.forEach((label, side) => {
+          const phones = segment(selected[side].ipa, i)[j];
+          row.append(verseCell(label, values[side] && words[side], phones, side));
+        });
         group.append(row);
       }
       if (!group.querySelector('.verse-row')) continue;
@@ -206,6 +222,7 @@
     parallel.textContent = '';
     parallel.className = all.checked ? 'stacked' : 'paired';
     selectors.hidden = all.checked;
+    guide.hidden = !phonetics.checked;
     // Differences apply to the selected pair. Restore both choices on return.
     for (const filter of [highlight, only]) {
       filter.disabled = all.checked;
@@ -223,7 +240,7 @@
 
   // A link only specifies a reading. It never changes a vote or its saved state.
   function fromHash() {
-    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?))?$/.exec(location.hash);
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?i?))?$/.exec(location.hash);
     const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
     left.value = valid ? match[1] : primary;
     right.value = valid ? match[2] : secondary;
@@ -231,6 +248,7 @@
     const flags = valid && match[4] || '';
     source.checked = !flags.includes('n');
     all.checked = flags.includes('a');
+    phonetics.checked = flags.includes('i');
     only.checked = flags.includes('d');
     highlight.checked = !flags.includes('p');
     render();
@@ -238,7 +256,7 @@
   function address() {
     const url = new URL(location.href);
     const flags = (source.checked ? 's' : 'n') + (only.checked ? 'd' : '') +
-      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '');
+      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '') + (phonetics.checked ? 'i' : '');
     url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + '-' + flags;
     return url.href;
   }

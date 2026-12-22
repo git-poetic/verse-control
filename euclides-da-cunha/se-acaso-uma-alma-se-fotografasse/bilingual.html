@@ -552,6 +552,48 @@ section[lang="en"] p{font-size:.96em}
   #workshop .verse-row { font-size:16.5px }
   #workshop .compare-info { align-items:baseline }
 }
+/* Keep the type and line breaks of the printed edition. */
+@media print {
+  .ipa-line, .ipa-guide { display:none!important }
+}
+@media screen {
+  .reading-switch #read-ipa {
+    color:var(--muted); border:1px dashed var(--rule);
+    letter-spacing:.045em; margin-left:14px
+  }
+  .reading-switch #read-ipa[aria-pressed=true] {
+    color:var(--sheet); background:var(--accent); border-color:var(--accent);
+    border-style:solid
+  }
+  .ipa-guide {
+    color:var(--muted); padding:.65em 1em .15em;
+    font:normal .925rem/1.5 Georgia,serif; text-align:center
+  }
+  .reading-switch .ipa-guide { width:100% }
+  .reading-switch .ipa-guide[hidden] { display:none }
+  main.with-ipa { aspect-ratio:auto }
+  main.with-ipa article section p { height:auto; white-space:normal }
+  main.with-ipa article section p > span { white-space:normal }
+  main.with-ipa article section p > br { display:none }
+  main .ipa-line, #workshop .ipa-line {
+    display:block; color:var(--muted); text-indent:0; text-align:left;
+    font:normal clamp(.85rem,.81em,1.1rem)/1.48 "Charis SIL","Gentium Plus","Noto Sans","DejaVu Sans",Arial,sans-serif;
+    font-variant:normal; text-transform:none; letter-spacing:normal; white-space:normal;
+    overflow-wrap:anywhere; padding:.08em 0 .58em; margin:0
+  }
+  #workshop .ipa-line { padding-bottom:.16em }
+  #workshop .ipa-guide { padding:.65em 0 0; text-align:left }
+}
+@media screen and (max-width:850px) {
+  .reading-switch #read-ipa { margin-left:8px }
+  .reading-switch .ipa-guide { padding:.25em .4em 0; font-size:.85rem; line-height:1.25 }
+  .reading-switch.ipa-on { position:static }
+  main.with-ipa section { scroll-margin-top:55px }
+}
+@media screen and (max-width:360px) {
+  .reading-switch button { width:46px; min-height:40px }
+  .reading-switch #read-ipa { width:48px }
+}
 /* /oficina */
 main aside svg{width:3em}
 main h1,main h2{font-size:1.72em;margin-bottom:.8em;letter-spacing:-.03em;line-height:1.12}
@@ -666,6 +708,7 @@ The saddest, the palest, the ugliest.</p>
 <label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
 <label><input type="checkbox" id="show-source" checked> <span data-en="Show original">Ver original</span></label>
 <label><input type="checkbox" id="all-versions" aria-controls="parallel"> <span data-en="All versions">Todas as versões</span></label>
+<label><input type="checkbox" id="show-ipa" aria-controls="parallel"> <span data-en="Pronunciation (IPA)">Pronúncia (IPA)</span></label>
 </div></div>
 <div class="compare-info"><div id="comparison-status" role="status"></div>
 <button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
@@ -680,7 +723,7 @@ The saddest, the palest, the ugliest.</p>
 </div>
 <div id="archive">
 <details open><summary>Original</summary>
-<div id="source-lines" class="lines" lang="pt-BR">Se acaso uma alma se fotografasse
+<div id="source-lines" class="lines" lang="pt-BR" data-ipa="si aˈkazu ˈũmɐ ˈawmɐ si fotoɡɾaˈfasi&#10;dʒi ˈsɔɾtʃi ki nuz ˈmezmuz neɡaˈtʃivus&#10;a ˈmezmɐ lus puˈzɛsi ẽj̃ ˈtɾasuz ˈvivus&#10;u ˈnɔsu koɾaˈsɐ̃w̃ i a ˈnɔsɐ ˈfasi&#10;&#10;i uz ˈnɔsuz ideˈajs i uz majs kaˈtʃivus&#10;dʒi ˈnɔsus ˈsõɲus si a emoˈsɐ̃w̃ ki ˈnasi&#10;ẽj̃ nɔs tɐ̃ˈbẽj̃ nas ˈʃapɐs si ɡɾaˈvasi&#10;ˈmezmu ẽj̃ liˈʒejɾus ˈtɾasus fuʒiˈtʃivus&#10;&#10;aˈmiɡu tu teˈɾiɐs kõ seɾˈtezɐ&#10;a majs kõˈplɛtɐ i ĩˈsɔlitɐ suɾˈpɾezɐ&#10;noˈtɐ̃du ˈdestʃi ˈɡɾupu bẽj̃ nu ˈmeju&#10;&#10;ki u majz ˈbɛlu u majs ˈfɔɾtʃi u majz aɾˈdẽtʃi&#10;ˈdestʃis suˈʒejtuz ɛ pɾesizaˈmẽtʃi&#10;u majs ˈtɾistʃi u majs ˈpalidu u majs ˈfeju">Se acaso uma alma se fotografasse
 De sorte que nos mesmos negativos
 A mesma luz pusesse em traços vivos
 O nosso coração e a nossa face,
@@ -699,7 +742,7 @@ Destes sujeitos é precisamente
 O mais triste, o mais pálido, o mais feio.</div></details>
 <details data-version="1" data-heading="If One Could Photograph a Soul">
 <summary>V1 · O golpe final</summary><div class="credit">Se acaso uma alma se fotografasse · V1<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. O golpe final. O último verso termina em “the ugliest”.</span></dd></dl></div>
-<div class="lines" lang="en">If one could photograph a soul, and place
+<div class="lines" lang="en" data-ipa="ɪf wʌn kəd ˈfəʊtəɡrɑːf ə səʊl ənd pleɪs&#10;əˈpɒn ðə ˈselfseɪm ˈneɡətɪvz ɪn braɪt&#10;ənd ˈlɪvɪŋ laɪnz drɔːn baɪ ðə ˈselfseɪm laɪt&#10;ðə ˈfiːtʃəz əv aʊə hɑːt ənd əv aʊə feɪs&#10;&#10;ənd aʊər aɪˈdɪəlz aʊə driːmz kept aʊt əv saɪt&#10;ɪf ˈevri ˈfiːlɪŋ bɔːn ɪn ʌs kəd treɪs&#10;əˈpɒn ðə pleɪt ɪn laɪnz ðæt hɑːf ɪˈfeɪs&#10;ðəmˈselvz ðə ˈveri ˈɪnstənt əv ɪts flaɪt&#10;&#10;maɪ frend juːd ˈskeəsli ˈkredɪt jɔːr əʊn aɪz&#10;wɒt ən ɪkˈstrɔːdənəri səˈpraɪz&#10;tə faɪnd raɪt ɪn ðə ˈmɪdəl əv ðɪs ɡruːp&#10;&#10;ðæt ðə ˈfeərɪst ðə ˈstrɒŋɡɪst ðə məʊst ˈɑːdənt&#10;əv ɔːl ðiːz ˈfeləʊz ɪz tə biː prɪˈsaɪs&#10;ðə ˈsædɪst ðə ˈpeɪlɪst ði ˈʌɡliəst">If one could photograph a soul, and place
 Upon the selfsame negatives, in bright
 And living lines drawn by the selfsame light,
 The features of our heart and of our face,
@@ -718,7 +761,7 @@ Of all these fellows is, to be precise,
 The saddest, the palest, the ugliest.</div></details>
 <details data-version="2" data-heading="If One Could Photograph a Soul">
 <summary>V2 · A rima inteira</summary><div class="credit">Se acaso uma alma se fotografasse · V2<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”.</span></dd></dl></div>
-<div class="lines" lang="en">If one could photograph a soul, and place
+<div class="lines" lang="en" data-ipa="ɪf wʌn kəd ˈfəʊtəɡrɑːf ə səʊl ənd pleɪs&#10;əˈpɒn ðə ˈselfseɪm ˈneɡətɪvz ɪn braɪt&#10;ənd ˈlɪvɪŋ laɪnz drɔːn baɪ ðə ˈselfseɪm laɪt&#10;ðə ˈfiːtʃəz əv aʊə hɑːt ənd əv aʊə feɪs&#10;&#10;ənd aʊər aɪˈdɪəlz aʊə driːmz kept aʊt əv saɪt&#10;ɪf ˈevri ˈfiːlɪŋ bɔːn ɪn ʌs kəd treɪs&#10;əˈpɒn ðə pleɪt ɪn laɪnz ðæt hɑːf ɪˈfeɪs&#10;ðəmˈselvz ðə ˈveri ˈɪnstənt əv ɪts flaɪt&#10;&#10;maɪ frend juːd ˈskeəsli ˈkredɪt jɔːr əʊn aɪz&#10;wɒt ən ɪkˈstrɔːdənəri səˈpraɪz&#10;tə faɪnd ded ˈsentər ɪn ðɪs ˈveri ʃɒt&#10;&#10;ðæt hiː ɪn huːm məʊst ˈɑːdə laɪz kənˈsiːld&#10;ðə ˈfeərɪst ənd ðə ˈstrɒŋɡɪst stændz rɪˈviːld&#10;əz ðə ˈsædɪst ˈpeɪlɪst ˈʌɡliəst əv ðə lɒt">If one could photograph a soul, and place
 Upon the selfsame negatives, in bright
 And living lines drawn by the selfsame light,
 The features of our heart and of our face,
@@ -737,7 +780,7 @@ The fairest and the strongest, stands revealed
 As the saddest, palest, ugliest of the lot.</div></details>
 <details data-version="3" data-heading="If a Soul Came Out in Photographs">
 <summary>V3 · Ao pé da foto</summary><div class="credit">Se acaso uma alma se fotografasse · V3<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”.</span></dd></dl></div>
-<div class="lines" lang="en">If by some chance a soul came out in photographs,
+<div class="lines" lang="en" data-ipa="ɪf baɪ sʌm tʃɑːns ə səʊl keɪm aʊt ɪn ˈfəʊtəɡrɑːfs&#10;ɪf ðə ˈveri seɪm laɪt ɒn ðə ˈveri seɪm ˈneɡətɪvz&#10;kəd drɔː ɪn ˈlɪvɪŋ laɪnz&#10;ðə ˈfiːtʃəz əv aʊə hɑːts ənd əv aʊə ˈfeɪsɪz&#10;&#10;ənd aʊər aɪˈdɪəlz ənd ðə driːmz wiː kiːp&#10;məʊst ˈkləʊsli ˈkæptɪv ɪf ə ˈfiːlɪŋ əz ɪt stɜːz&#10;ɪn ʌs kəd liːv əˈpɒn ðə pleɪt&#10;ˈiːvən ðə ˈfeɪntɪst ˈfliːtɪst treɪs&#10;&#10;maɪ frend ˈnʌθɪŋ kəd prɪˈpeə juː&#10;fə ðə səˈpraɪz əv ˈsiːɪŋ&#10;raɪt hɪə ɪn ðə ˈmɪdəl əv ðɪs ɡruːp&#10;&#10;ðæt ðə ˈhænsəmɪst ðə ˈstrɒŋɡɪst ðə məʊst ˈɑːdənt&#10;əv ɔːl ðiːz ˈfeləʊz ɪz prɪˈsaɪsli&#10;ðə ˈsædɪst ðə ˈpeɪlɪst ði ˈʌɡliəst">If by some chance a soul came out in photographs,
 if the very same light, on the very same negatives,
 could draw in living lines
 the features of our hearts and of our faces,
@@ -894,6 +937,28 @@ the saddest, the palest, the ugliest.</div></details>
 })();
 </script>
 <script>
+(function () {
+'use strict';
+// Both views use the same stanza and line boundaries as the text in the archive.
+function ipaStanzas(el) {
+  return el.dataset.ipa.split('\n\n').map(stanza => stanza.split('\n'));
+}
+function ipaLine(phones, lang) {
+  const small = document.createElement('small');
+  small.className = 'ipa-line';
+  small.lang = lang === 'en' ? 'en-GB-fonipa' : 'pt-BR-fonipa';
+  small.textContent = '/' + phones + '/';
+  return small;
+}
+function ipaGuide(english) {
+  const note = document.createElement('div');
+  note.className = 'ipa-guide';
+  note.lang = english ? 'en' : 'pt-BR';
+  note.textContent = english
+    ? 'Broad IPA · Brazilian Portuguese and British English. ˈ marks the stressed syllable.'
+    : 'IPA amplo · Português brasileiro e inglês britânico. ˈ marca a sílaba tônica.';
+  return note;
+}
 // Show an archived text on the book plate. This is independent of votes and comparison.
 (function () {
   const main = document.querySelector('main');
@@ -936,13 +1001,58 @@ the saddest, the palest, the ugliest.</div></details>
     target.append(fragment);
   }
 
+  const ipa = document.createElement('button');
+  ipa.id = 'read-ipa';
+  ipa.type = 'button';
+  ipa.textContent = ipa.dataset.short = 'IPA';
+  ipa.title = english ? 'Pronunciation · International Phonetic Alphabet' : 'Pronúncia · Alfabeto Fonético Internacional';
+  ipa.setAttribute('aria-label', ipa.title);
+  const guide = ipaGuide(english);
+  const versionButtons = [];
   let current = published;
+  let enabled = new URLSearchParams(location.search).get('ipa') === '1';
+
+  function showIPA(on) {
+    enabled = on;
+    ipa.setAttribute('aria-pressed', String(on));
+    guide.hidden = !on;
+    bar.classList.toggle('ipa-on', on);
+    main.classList.toggle('with-ipa', on);
+    main.querySelectorAll('.ipa-line').forEach(el => el.remove());
+    if (!on) return;
+    const original = document.getElementById('source-lines');
+    const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
+    main.querySelectorAll('article > section').forEach((section, side) => {
+      const block = side ? translation : original;
+      const stanzas = ipaStanzas(block);
+      section.querySelectorAll('p').forEach((p, i) => {
+        const spans = p.querySelectorAll('span');
+        const breaks = p.querySelectorAll('br');
+        stanzas[i].forEach((phones, j) => {
+          const sub = ipaLine(phones, block.lang);
+          if (spans.length) spans[j].append(sub);
+          else if (breaks[j]) breaks[j].before(sub);
+          else p.append(sub);
+        });
+      });
+    });
+  }
+  ipa.addEventListener('click', () => {
+    const on = guide.hidden;
+    showIPA(on);
+    const url = new URL(location.href);
+    if (on) url.searchParams.set('ipa', '1');
+    else url.searchParams.delete('ipa');
+    try { history.replaceState(history.state, '', url.href); } catch (_) {}
+  });
+
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
     if (current !== number) display(block);
     current = number;
-    for (const button of bar.querySelectorAll('button')) {
+    showIPA(enabled);
+    for (const button of versionButtons) {
       button.setAttribute('aria-pressed', String(button.value === number));
     }
     status.textContent = names[number].textContent;
@@ -963,15 +1073,14 @@ the saddest, the palest, the ugliest.</div></details>
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
     button.addEventListener('click', () => choose(number, true));
+    versionButtons.push(button);
     bar.append(button);
   }
-  bar.append(status);
+  bar.append(ipa, status, guide);
   main.before(bar);
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
 })();
-</script>
-<script>
 // Compare the archived poems locally, even when opened as a downloaded file.
 (function () {
   'use strict';
@@ -990,6 +1099,10 @@ the saddest, the palest, the ugliest.</div></details>
   const versions = new Map();
   const lines = el => el.textContent.split('\n\n').map(st => st.split('\n'));
   const original = lines(id('source-lines'));
+  const phonetics = id('show-ipa');
+  const originalIPA = ipaStanzas(id('source-lines'));
+  const guide = ipaGuide(en);
+  panel.querySelector('.passage').after(guide);
   const language = archive.querySelector('[data-version] .lines').lang;
   const offsets = [0];
   let count = original.length;
@@ -997,7 +1110,7 @@ the saddest, the palest, the ugliest.</div></details>
     const n = block.dataset.version;
     const verse = lines(block.querySelector('.lines'));
     count = Math.max(count, verse.length);
-    versions.set(n, { verse, credit:block.querySelector('.credit') });
+    versions.set(n, { verse, ipa:ipaStanzas(block.querySelector('.lines')), credit:block.querySelector('.credit') });
     for (const menu of [left, right]) menu.add(opts[n].cloneNode(true));
   }
   const segment = (poem, i) => poem[i] || [];
@@ -1068,21 +1181,34 @@ the saddest, the palest, the ugliest.</div></details>
     return info;
   });
 
-  function verseCell(label, text, side) {
+  function addText(body, text, phones) {
+    if (phonetics.checked && Array.isArray(phones) && phones.length) {
+      const whole = text.split('\n');
+      phones.forEach((sound, i) => body.append(whole[i], ipaLine(sound, body.lang)));
+    } else {
+      body.append(text || '—');
+      if (phonetics.checked && typeof phones === 'string' && phones) body.append(ipaLine(phones, body.lang));
+    }
+  }
+  function verseCell(label, text, phones, side) {
     const cell = make('div', '', 'verse' + (side === undefined ? '' : ' side-' + side));
     const body = make('div', '', 'wording');
     body.lang = language;
-    body.append(text || '—');
+    addText(body, text, phones);
     cell.append(make('div', label, 'version-id'), body);
     return cell;
   }
-  function verseRow(line, sourceText) {
+  function sourceCell(value, phones, whole = false) {
+    const text = make('div', '', whole ? 'source lines' : 'source');
+    text.lang = id('source-lines').lang;
+    addText(text, value, phones);
+    return text;
+  }
+  function verseRow(line, sourceText, phones) {
     const row = make('div', '', 'verse-row');
     if (source.checked && sourceText !== undefined) {
       row.classList.add('with-source');
-      const text = make('div', sourceText, 'source');
-      text.lang = id('source-lines').lang;
-      row.append(text);
+      row.append(sourceCell(sourceText, phones));
     }
     row.append(make('div', line, 'verse-number'));
     return row;
@@ -1101,12 +1227,12 @@ the saddest, the palest, the ugliest.</div></details>
       const group = make('div', '', 'stanza');
       group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
       const base = segment(original, i);
-      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i)]);
+      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i), segment(v.ipa, i)]);
       const aligned = readings.every(([, lines]) => lines.length === base.length);
       if (aligned) {
         for (let j = 0; j < base.length; j++) {
-          const row = verseRow(String(offsets[i] + j+1), base[j]);
-          for (const [label, lines] of readings) row.append(verseCell(label, lines[j]));
+          const row = verseRow(String(offsets[i] + j+1), base[j], originalIPA[i][j]);
+          for (const [label, lines, ipa] of readings) row.append(verseCell(label, lines[j], ipa[j]));
           group.append(row);
         }
       } else {
@@ -1114,11 +1240,9 @@ the saddest, the palest, the ugliest.</div></details>
         group.append(make('p', t('Número de versos diferente. Compare a estrofe inteira.',
           'Line counts differ. Compare the whole stanza.'), 'fine'));
         if (source.checked) {
-          const block = make('div', base.join('\n') || '—', 'source lines');
-          block.lang = id('source-lines').lang;
-          group.append(block);
+          group.append(sourceCell(base.join('\n'), originalIPA[i], true));
         }
-        for (const [label, lines] of readings) group.append(verseCell(label, lines.join('\n')));
+        for (const [label, lines, ipa] of readings) group.append(verseCell(label, lines.join('\n'), ipa));
       }
       parallel.append(group);
     }
@@ -1135,9 +1259,7 @@ the saddest, the palest, the ugliest.</div></details>
       const group = make('div', '', 'stanza');
       const aligned = a.length === b.length && a.length === base.length;
       if (source.checked && !aligned) {
-        const whole = make('div', base.join('\n'), 'source lines');
-        whole.lang = id('source-lines').lang;
-        group.append(whole);
+        group.append(sourceCell(base.join('\n'), originalIPA[i], true));
       }
       for (let j = 0; j < Math.max(a.length,b.length); j++) {
         const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
@@ -1146,9 +1268,12 @@ the saddest, the palest, the ugliest.</div></details>
         total++;
         if (!same) changed++;
         if (same && only.checked) continue;
-        const row = verseRow(line, aligned ? base[j] : undefined);
+        const row = verseRow(line, aligned ? base[j] : undefined, aligned ? originalIPA[i][j] : undefined);
         const words = !same && highlight.checked ? difference(...values) : values;
-        sides.forEach((label, side) => row.append(verseCell(label, values[side] && words[side], side)));
+        sides.forEach((label, side) => {
+          const phones = segment(selected[side].ipa, i)[j];
+          row.append(verseCell(label, values[side] && words[side], phones, side));
+        });
         group.append(row);
       }
       if (!group.querySelector('.verse-row')) continue;
@@ -1180,6 +1305,7 @@ the saddest, the palest, the ugliest.</div></details>
     parallel.textContent = '';
     parallel.className = all.checked ? 'stacked' : 'paired';
     selectors.hidden = all.checked;
+    guide.hidden = !phonetics.checked;
     // Differences apply to the selected pair. Restore both choices on return.
     for (const filter of [highlight, only]) {
       filter.disabled = all.checked;
@@ -1197,7 +1323,7 @@ the saddest, the palest, the ugliest.</div></details>
 
   // A link only specifies a reading. It never changes a vote or its saved state.
   function fromHash() {
-    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?))?$/.exec(location.hash);
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?i?))?$/.exec(location.hash);
     const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
     left.value = valid ? match[1] : primary;
     right.value = valid ? match[2] : secondary;
@@ -1205,6 +1331,7 @@ the saddest, the palest, the ugliest.</div></details>
     const flags = valid && match[4] || '';
     source.checked = !flags.includes('n');
     all.checked = flags.includes('a');
+    phonetics.checked = flags.includes('i');
     only.checked = flags.includes('d');
     highlight.checked = !flags.includes('p');
     render();
@@ -1212,7 +1339,7 @@ the saddest, the palest, the ugliest.</div></details>
   function address() {
     const url = new URL(location.href);
     const flags = (source.checked ? 's' : 'n') + (only.checked ? 'd' : '') +
-      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '');
+      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '') + (phonetics.checked ? 'i' : '');
     url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + '-' + flags;
     return url.href;
   }
@@ -1248,6 +1375,7 @@ the saddest, the palest, the ugliest.</div></details>
   remember();
   archive.hidden = true;
   panel.hidden = false;
+})();
 })();
 </script>
 <script>

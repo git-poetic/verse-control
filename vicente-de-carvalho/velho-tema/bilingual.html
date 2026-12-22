@@ -552,6 +552,48 @@ section[lang="en"] p{font-size:.96em}
   #workshop .verse-row { font-size:16.5px }
   #workshop .compare-info { align-items:baseline }
 }
+/* Keep the type and line breaks of the printed edition. */
+@media print {
+  .ipa-line, .ipa-guide { display:none!important }
+}
+@media screen {
+  .reading-switch #read-ipa {
+    color:var(--muted); border:1px dashed var(--rule);
+    letter-spacing:.045em; margin-left:14px
+  }
+  .reading-switch #read-ipa[aria-pressed=true] {
+    color:var(--sheet); background:var(--accent); border-color:var(--accent);
+    border-style:solid
+  }
+  .ipa-guide {
+    color:var(--muted); padding:.65em 1em .15em;
+    font:normal .925rem/1.5 Georgia,serif; text-align:center
+  }
+  .reading-switch .ipa-guide { width:100% }
+  .reading-switch .ipa-guide[hidden] { display:none }
+  main.with-ipa { aspect-ratio:auto }
+  main.with-ipa article section p { height:auto; white-space:normal }
+  main.with-ipa article section p > span { white-space:normal }
+  main.with-ipa article section p > br { display:none }
+  main .ipa-line, #workshop .ipa-line {
+    display:block; color:var(--muted); text-indent:0; text-align:left;
+    font:normal clamp(.85rem,.81em,1.1rem)/1.48 "Charis SIL","Gentium Plus","Noto Sans","DejaVu Sans",Arial,sans-serif;
+    font-variant:normal; text-transform:none; letter-spacing:normal; white-space:normal;
+    overflow-wrap:anywhere; padding:.08em 0 .58em; margin:0
+  }
+  #workshop .ipa-line { padding-bottom:.16em }
+  #workshop .ipa-guide { padding:.65em 0 0; text-align:left }
+}
+@media screen and (max-width:850px) {
+  .reading-switch #read-ipa { margin-left:8px }
+  .reading-switch .ipa-guide { padding:.25em .4em 0; font-size:.85rem; line-height:1.25 }
+  .reading-switch.ipa-on { position:static }
+  main.with-ipa section { scroll-margin-top:55px }
+}
+@media screen and (max-width:360px) {
+  .reading-switch button { width:46px; min-height:40px }
+  .reading-switch #read-ipa { width:48px }
+}
 /* /oficina */
 main aside svg{width:3em}
 @media screen and (min-width:851px){
@@ -678,6 +720,7 @@ And never do we set it where we stand.</p>
 <label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
 <label><input type="checkbox" id="show-source" checked> <span data-en="Show original">Ver original</span></label>
 <label><input type="checkbox" id="all-versions" aria-controls="parallel"> <span data-en="All versions">Todas as versões</span></label>
+<label><input type="checkbox" id="show-ipa" aria-controls="parallel"> <span data-en="Pronunciation (IPA)">Pronúncia (IPA)</span></label>
 </div></div>
 <div class="compare-info"><div id="comparison-status" role="status"></div>
 <button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
@@ -692,7 +735,7 @@ And never do we set it where we stand.</p>
 </div>
 <div id="archive">
 <details open><summary>Original</summary>
-<div id="source-lines" class="lines" lang="pt-BR">Só a leve esperança, em toda a vida,
+<div id="source-lines" class="lines" lang="pt-BR" data-ipa="sɔ a ˈlɛvi ispeˈɾɐ̃sɐ ẽj̃ ˈtodɐ a ˈvidɐ&#10;dʒisˈfaɾsɐ a ˈpẽnɐ dʒi viˈveɾ majz ˈnadɐ&#10;nẽj̃ ɛ majz a ezisˈtẽsjɐ ʁezuˈmidɐ&#10;ki ˈũmɐ ˈɡɾɐ̃dʒi ispeˈɾɐ̃sɐ maloˈɡɾadɐ&#10;&#10;u eˈtɛɾnu ˈsõɲu da ˈawmɐ desteˈʁadɐ&#10;ˈsõɲu ki a tɾaz ɐ̃siˈɔzɐ i ẽbeveˈsidɐ&#10;ɛ ˈũmɐ ˈɔɾɐ feˈlis ˈsẽpɾi adʒiˈadɐ&#10;i ki nɐ̃w̃ ˈʃeɡɐ ˈnũkɐ ẽj̃ ˈtodɐ a ˈvidɐ&#10;&#10;ˈɛsɐ felisiˈdadʒi ki suˈpõmus&#10;ˈaɾvoɾi milaˈɡɾɔzɐ ki sõˈɲɐ̃mus&#10;ˈtodɐ aʁeˈadɐ dʒi dowˈɾadus ˈpõmus&#10;&#10;eˈzistʃi sĩ maz nɔz nɐ̃w̃ a awkɐ̃ˈsɐ̃mus&#10;poɾˈke isˈta ˈsẽpɾi aˈpẽnɐz ˈõdʒi a ˈpõmus&#10;i ˈnũkɐ a ˈpõmuz ˈõdʒi nɔz isˈtɐ̃mus">Só a leve esperança, em toda a vida,
 Disfarça a pena de viver, mais nada;
 Nem é mais a existência, resumida,
 Que uma grande esperança malograda.
@@ -711,7 +754,7 @@ Porque está sempre apenas onde a pomos,
 E nunca a pomos onde nós estamos.</div></details>
 <details data-version="1" data-heading="An Old Theme">
 <summary>V1 · Os frutos de ouro</summary><div class="credit">Velho Tema · V1<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. Os frutos de ouro. Três ocorrências de “set”.</span></dd></dl></div>
-<div class="lines" lang="en">A slender hope alone, through all our days,
+<div class="lines" lang="en" data-ipa="ə ˈslendə həʊp əˈləʊn θruː ɔːl aʊə deɪz&#10;kən veɪl ði eɪk əv ˈlɪvɪŋ ˈnʌθɪŋ mɔː&#10;ənd laɪf ɪtˈself tə pʊt ɪt ɪn ə freɪz&#10;ɪz wʌn ɡreɪt həʊp ðæt ˈfaʊndəz ʃɔːt əv ʃɔː&#10;&#10;ðə driːm ðə səʊl ɪn ˈeksaɪl ˈhʌŋɡəz fɔː&#10;ðə driːm ðæt həʊldz hɜː ˈjɜːnɪŋ ˈspelbaʊnd ɡeɪz&#10;ɪz wʌn ɡlæd aʊə pʊt ɒf wʌns mɔː wʌns mɔː&#10;ən aʊə ðæt ˈnevə kʌmz ɪn ɔːl aʊə deɪz&#10;&#10;ðæt ˈhæpinəs wiː ˈfæʃən aʊt əv eə&#10;ðæt triː əv ˈwʌndəz ɪn ə ˈdriːməz lænd&#10;set θɪk wɪð ˈɡəʊldən ˈæpəlz ˈevriweə&#10;&#10;ɪɡˈzɪsts jes bət bɪˈjɒnd aʊər ˌaʊtˈstretʃt hænd&#10;ɪt ɡrəʊz weə wiː hæv set ɪt ˈəʊnli ðeə&#10;ənd ˈnevə duː wiː set ɪt weə wiː stænd">A slender hope alone, through all our days,
 Can veil the ache of living. Nothing more.
 And life itself, to put it in a phrase,
 Is one great hope that founders short of shore.
@@ -730,7 +773,7 @@ It grows where we have set it, only there,
 And never do we set it where we stand.</div></details>
 <details data-version="2" data-heading="An Old Theme">
 <summary>V2 · Onde estamos</summary><div class="credit">Velho Tema · V2<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. Onde estamos. Nova leitura em verso sem rima regular.</span></dd></dl></div>
-<div class="lines" lang="en">Only a little hope, our whole life long,
+<div class="lines" lang="en" data-ipa="ˈəʊnli ə ˈlɪtəl həʊp aʊə həʊl laɪf lɒŋ&#10;kən mɑːsk ðə peɪn əv ˈlɪvɪŋ ˈnʌθɪŋ els&#10;ənd laɪf ɪtˈself wen ɔːl ɪz sed ənd dʌn&#10;ɪz wʌn ɡreɪt həʊp ðæt kʌmz tə ˈnʌθɪŋ&#10;&#10;ði ˈeksaɪld səʊlz wʌn ˌevəˈlɑːstɪŋ driːm&#10;ðə driːm ðæt həʊldz ɪt ræpt ənd fʊl əv ˈlɒŋɪŋ&#10;ɪz wʌn ɡlæd aʊə fər ˈevə jet tə kʌm&#10;ðæt ˈnevə kʌmz nɒt wʌns aʊə həʊl laɪf lɒŋ&#10;&#10;ðɪs ˈhæpinəs wiː ˈpɪktʃə tu aʊəˈselvz&#10;ðɪs triː əv ˈmɪrəkəlz wiː siː ɪn driːmz&#10;hʌŋ θɪk wɪð ˈɡəʊldən fruːt ɒn ˈevri baʊ&#10;&#10;ɪz rɪəl ɪt ɪz jet wiː kən ˈnevə riːtʃ ɪt&#10;fər ɪt ɪz ˈəʊnli ˈevə weə wiː pʊt ɪt&#10;ənd wiː ˈnevə pʊt ɪt weə wiː ɑː">Only a little hope, our whole life long,
 can mask the pain of living. Nothing else.
 And life itself, when all is said and done,
 is one great hope that comes to nothing.
@@ -749,7 +792,7 @@ for it is only ever where we put it,
 and we never put it where we are.</div></details>
 <details data-version="3" data-heading="An Old Theme">
 <summary>V3 · Onde plantamos</summary><div class="credit">Velho Tema · V3<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. Onde plantamos. Quartetos da V1, novos tercetos com “plant”.</span></dd></dl></div>
-<div class="lines" lang="en">A slender hope alone, through all our days,
+<div class="lines" lang="en" data-ipa="ə ˈslendə həʊp əˈləʊn θruː ɔːl aʊə deɪz&#10;kən veɪl ði eɪk əv ˈlɪvɪŋ ˈnʌθɪŋ mɔː&#10;ənd laɪf ɪtˈself tə pʊt ɪt ɪn ə freɪz&#10;ɪz wʌn ɡreɪt həʊp ðæt ˈfaʊndəz ʃɔːt əv ʃɔː&#10;&#10;ðə driːm ðə səʊl ɪn ˈeksaɪl ˈhʌŋɡəz fɔː&#10;ðə driːm ðæt həʊldz hɜː ˈjɜːnɪŋ ˈspelbaʊnd ɡeɪz&#10;ɪz wʌn ɡlæd aʊə pʊt ɒf wʌns mɔː wʌns mɔː&#10;ən aʊə ðæt ˈnevə kʌmz ɪn ɔːl aʊə deɪz&#10;&#10;ðə ˈhæpinəs wiː ˈpɪktʃə wen wiː kləʊz&#10;aʊər aɪz ðæt ˈwʌndrəs triː wiː siː əˈfɑː&#10;huːz ˈevri baʊ wɪð ˈɡəʊldən ˈæpəlz ɡləʊz&#10;&#10;ɪɡˈzɪsts ɪnˈdiːd wiː ˈkænɒt riːtʃ səʊ fɑː&#10;fə weə wiː plɑːnt ɪt ðeər əˈləʊn ɪt ɡrəʊz&#10;ənd jet wiː ˈnevə plɑːnt ɪt weə wiː ɑː">A slender hope alone, through all our days,
 Can veil the ache of living. Nothing more.
 And life itself, to put it in a phrase,
 Is one great hope that founders short of shore.
@@ -906,6 +949,28 @@ And yet we never plant it where we are.</div></details>
 })();
 </script>
 <script>
+(function () {
+'use strict';
+// Both views use the same stanza and line boundaries as the text in the archive.
+function ipaStanzas(el) {
+  return el.dataset.ipa.split('\n\n').map(stanza => stanza.split('\n'));
+}
+function ipaLine(phones, lang) {
+  const small = document.createElement('small');
+  small.className = 'ipa-line';
+  small.lang = lang === 'en' ? 'en-GB-fonipa' : 'pt-BR-fonipa';
+  small.textContent = '/' + phones + '/';
+  return small;
+}
+function ipaGuide(english) {
+  const note = document.createElement('div');
+  note.className = 'ipa-guide';
+  note.lang = english ? 'en' : 'pt-BR';
+  note.textContent = english
+    ? 'Broad IPA · Brazilian Portuguese and British English. ˈ marks the stressed syllable.'
+    : 'IPA amplo · Português brasileiro e inglês britânico. ˈ marca a sílaba tônica.';
+  return note;
+}
 // Show an archived text on the book plate. This is independent of votes and comparison.
 (function () {
   const main = document.querySelector('main');
@@ -948,13 +1013,58 @@ And yet we never plant it where we are.</div></details>
     target.append(fragment);
   }
 
+  const ipa = document.createElement('button');
+  ipa.id = 'read-ipa';
+  ipa.type = 'button';
+  ipa.textContent = ipa.dataset.short = 'IPA';
+  ipa.title = english ? 'Pronunciation · International Phonetic Alphabet' : 'Pronúncia · Alfabeto Fonético Internacional';
+  ipa.setAttribute('aria-label', ipa.title);
+  const guide = ipaGuide(english);
+  const versionButtons = [];
   let current = published;
+  let enabled = new URLSearchParams(location.search).get('ipa') === '1';
+
+  function showIPA(on) {
+    enabled = on;
+    ipa.setAttribute('aria-pressed', String(on));
+    guide.hidden = !on;
+    bar.classList.toggle('ipa-on', on);
+    main.classList.toggle('with-ipa', on);
+    main.querySelectorAll('.ipa-line').forEach(el => el.remove());
+    if (!on) return;
+    const original = document.getElementById('source-lines');
+    const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
+    main.querySelectorAll('article > section').forEach((section, side) => {
+      const block = side ? translation : original;
+      const stanzas = ipaStanzas(block);
+      section.querySelectorAll('p').forEach((p, i) => {
+        const spans = p.querySelectorAll('span');
+        const breaks = p.querySelectorAll('br');
+        stanzas[i].forEach((phones, j) => {
+          const sub = ipaLine(phones, block.lang);
+          if (spans.length) spans[j].append(sub);
+          else if (breaks[j]) breaks[j].before(sub);
+          else p.append(sub);
+        });
+      });
+    });
+  }
+  ipa.addEventListener('click', () => {
+    const on = guide.hidden;
+    showIPA(on);
+    const url = new URL(location.href);
+    if (on) url.searchParams.set('ipa', '1');
+    else url.searchParams.delete('ipa');
+    try { history.replaceState(history.state, '', url.href); } catch (_) {}
+  });
+
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
     if (current !== number) display(block);
     current = number;
-    for (const button of bar.querySelectorAll('button')) {
+    showIPA(enabled);
+    for (const button of versionButtons) {
       button.setAttribute('aria-pressed', String(button.value === number));
     }
     status.textContent = names[number].textContent;
@@ -975,15 +1085,14 @@ And yet we never plant it where we are.</div></details>
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
     button.addEventListener('click', () => choose(number, true));
+    versionButtons.push(button);
     bar.append(button);
   }
-  bar.append(status);
+  bar.append(ipa, status, guide);
   main.before(bar);
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
 })();
-</script>
-<script>
 // Compare the archived poems locally, even when opened as a downloaded file.
 (function () {
   'use strict';
@@ -1002,6 +1111,10 @@ And yet we never plant it where we are.</div></details>
   const versions = new Map();
   const lines = el => el.textContent.split('\n\n').map(st => st.split('\n'));
   const original = lines(id('source-lines'));
+  const phonetics = id('show-ipa');
+  const originalIPA = ipaStanzas(id('source-lines'));
+  const guide = ipaGuide(en);
+  panel.querySelector('.passage').after(guide);
   const language = archive.querySelector('[data-version] .lines').lang;
   const offsets = [0];
   let count = original.length;
@@ -1009,7 +1122,7 @@ And yet we never plant it where we are.</div></details>
     const n = block.dataset.version;
     const verse = lines(block.querySelector('.lines'));
     count = Math.max(count, verse.length);
-    versions.set(n, { verse, credit:block.querySelector('.credit') });
+    versions.set(n, { verse, ipa:ipaStanzas(block.querySelector('.lines')), credit:block.querySelector('.credit') });
     for (const menu of [left, right]) menu.add(opts[n].cloneNode(true));
   }
   const segment = (poem, i) => poem[i] || [];
@@ -1080,21 +1193,34 @@ And yet we never plant it where we are.</div></details>
     return info;
   });
 
-  function verseCell(label, text, side) {
+  function addText(body, text, phones) {
+    if (phonetics.checked && Array.isArray(phones) && phones.length) {
+      const whole = text.split('\n');
+      phones.forEach((sound, i) => body.append(whole[i], ipaLine(sound, body.lang)));
+    } else {
+      body.append(text || '—');
+      if (phonetics.checked && typeof phones === 'string' && phones) body.append(ipaLine(phones, body.lang));
+    }
+  }
+  function verseCell(label, text, phones, side) {
     const cell = make('div', '', 'verse' + (side === undefined ? '' : ' side-' + side));
     const body = make('div', '', 'wording');
     body.lang = language;
-    body.append(text || '—');
+    addText(body, text, phones);
     cell.append(make('div', label, 'version-id'), body);
     return cell;
   }
-  function verseRow(line, sourceText) {
+  function sourceCell(value, phones, whole = false) {
+    const text = make('div', '', whole ? 'source lines' : 'source');
+    text.lang = id('source-lines').lang;
+    addText(text, value, phones);
+    return text;
+  }
+  function verseRow(line, sourceText, phones) {
     const row = make('div', '', 'verse-row');
     if (source.checked && sourceText !== undefined) {
       row.classList.add('with-source');
-      const text = make('div', sourceText, 'source');
-      text.lang = id('source-lines').lang;
-      row.append(text);
+      row.append(sourceCell(sourceText, phones));
     }
     row.append(make('div', line, 'verse-number'));
     return row;
@@ -1113,12 +1239,12 @@ And yet we never plant it where we are.</div></details>
       const group = make('div', '', 'stanza');
       group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
       const base = segment(original, i);
-      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i)]);
+      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i), segment(v.ipa, i)]);
       const aligned = readings.every(([, lines]) => lines.length === base.length);
       if (aligned) {
         for (let j = 0; j < base.length; j++) {
-          const row = verseRow(String(offsets[i] + j+1), base[j]);
-          for (const [label, lines] of readings) row.append(verseCell(label, lines[j]));
+          const row = verseRow(String(offsets[i] + j+1), base[j], originalIPA[i][j]);
+          for (const [label, lines, ipa] of readings) row.append(verseCell(label, lines[j], ipa[j]));
           group.append(row);
         }
       } else {
@@ -1126,11 +1252,9 @@ And yet we never plant it where we are.</div></details>
         group.append(make('p', t('Número de versos diferente. Compare a estrofe inteira.',
           'Line counts differ. Compare the whole stanza.'), 'fine'));
         if (source.checked) {
-          const block = make('div', base.join('\n') || '—', 'source lines');
-          block.lang = id('source-lines').lang;
-          group.append(block);
+          group.append(sourceCell(base.join('\n'), originalIPA[i], true));
         }
-        for (const [label, lines] of readings) group.append(verseCell(label, lines.join('\n')));
+        for (const [label, lines, ipa] of readings) group.append(verseCell(label, lines.join('\n'), ipa));
       }
       parallel.append(group);
     }
@@ -1147,9 +1271,7 @@ And yet we never plant it where we are.</div></details>
       const group = make('div', '', 'stanza');
       const aligned = a.length === b.length && a.length === base.length;
       if (source.checked && !aligned) {
-        const whole = make('div', base.join('\n'), 'source lines');
-        whole.lang = id('source-lines').lang;
-        group.append(whole);
+        group.append(sourceCell(base.join('\n'), originalIPA[i], true));
       }
       for (let j = 0; j < Math.max(a.length,b.length); j++) {
         const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
@@ -1158,9 +1280,12 @@ And yet we never plant it where we are.</div></details>
         total++;
         if (!same) changed++;
         if (same && only.checked) continue;
-        const row = verseRow(line, aligned ? base[j] : undefined);
+        const row = verseRow(line, aligned ? base[j] : undefined, aligned ? originalIPA[i][j] : undefined);
         const words = !same && highlight.checked ? difference(...values) : values;
-        sides.forEach((label, side) => row.append(verseCell(label, values[side] && words[side], side)));
+        sides.forEach((label, side) => {
+          const phones = segment(selected[side].ipa, i)[j];
+          row.append(verseCell(label, values[side] && words[side], phones, side));
+        });
         group.append(row);
       }
       if (!group.querySelector('.verse-row')) continue;
@@ -1192,6 +1317,7 @@ And yet we never plant it where we are.</div></details>
     parallel.textContent = '';
     parallel.className = all.checked ? 'stacked' : 'paired';
     selectors.hidden = all.checked;
+    guide.hidden = !phonetics.checked;
     // Differences apply to the selected pair. Restore both choices on return.
     for (const filter of [highlight, only]) {
       filter.disabled = all.checked;
@@ -1209,7 +1335,7 @@ And yet we never plant it where we are.</div></details>
 
   // A link only specifies a reading. It never changes a vote or its saved state.
   function fromHash() {
-    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?))?$/.exec(location.hash);
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?i?))?$/.exec(location.hash);
     const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
     left.value = valid ? match[1] : primary;
     right.value = valid ? match[2] : secondary;
@@ -1217,6 +1343,7 @@ And yet we never plant it where we are.</div></details>
     const flags = valid && match[4] || '';
     source.checked = !flags.includes('n');
     all.checked = flags.includes('a');
+    phonetics.checked = flags.includes('i');
     only.checked = flags.includes('d');
     highlight.checked = !flags.includes('p');
     render();
@@ -1224,7 +1351,7 @@ And yet we never plant it where we are.</div></details>
   function address() {
     const url = new URL(location.href);
     const flags = (source.checked ? 's' : 'n') + (only.checked ? 'd' : '') +
-      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '');
+      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '') + (phonetics.checked ? 'i' : '');
     url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + '-' + flags;
     return url.href;
   }
@@ -1260,6 +1387,7 @@ And yet we never plant it where we are.</div></details>
   remember();
   archive.hidden = true;
   panel.hidden = false;
+})();
 })();
 </script>
 <script>

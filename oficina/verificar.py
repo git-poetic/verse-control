@@ -9,7 +9,7 @@ from montar import BOOKS, ROOT, poem, read, versions
 
 SITE = 'https://git-poetic.github.io/verse-control/'
 INDEX = ROOT / 'index.html'
-PAIR = re.compile(r'versoes-(\d+)-(\d+)-(\d+)(?:-[sn]?d?p?a?)?')
+PAIR = re.compile(r'versoes-(\d+)-(\d+)-(\d+)(?:-[sn]?d?p?a?i?)?')
 
 
 class Page(HTMLParser):

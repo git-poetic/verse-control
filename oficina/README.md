@@ -63,6 +63,12 @@ Em **Todas as versões**, cada verso do original é seguido de V1, V2 e das dema
 - Para as demais propostas abertas contra `main`, a página procura alterações no original, tradução, alternativas, comentário, avaliação, explicação ou versões em Markdown do próprio poema. Regenerar `bilingual.html` não põe a proposta no painel do leitor. O título e as mudanças editoriais ficam visíveis. A descrição completa fica no GitHub. Para destacar uma nota de leitura na página, delimite apenas essa parte do texto do PR com `<!-- leitura -->` e `<!-- /leitura -->`. Ela aceita texto, ênfases simples e tabelas de duas colunas. Essa marcação é opcional e não protege informação privada.
 - Na aceitação de outra tradução, preserve a edição anterior em arquivo, sem trocar o número dela. Atualize a entrada publicada e o campo `edition` em `BOOKS`. Atualize a nota, o histórico e o HTML. Retire a configuração `snapshot` da proposta resolvida. Confira o resultado antes de incorporar. Nunca reaproveite o número de uma versão para um texto diferente.
 
+## Pronúncia em IPA
+
+Os [léxicos e convenções](pronuncia/README.md) são comuns a todas as leituras. Ao incluir um vocábulo, confira o contexto, os homógrafos, a posição da tônica e a língua. Em `pt.tsv` ou `en.tsv`, use uma palavra minúscula, uma tabulação e a transcrição sem barras. Preserve o apóstrofo simples nos verbetes. A montagem recusa entradas ausentes ou repetidas e mantém a separação em estrofes e versos. [fonetica.py](fonetica.py) aplica as variantes de contexto e [comparar.py](comparar.py) incorpora o resultado ao arquivo de cada leitura em `data-ipa`.
+
+[ipa.js](ipa.js) e [ipa.css](ipa.css) atendem às duas vistas. A leitura usa `?ipa=1` e o comparador usa a letra final `i` nas opções do fragmento. As duas escolhas são independentes. A impressão mantém só os versos. Ao verificar, inclua *The Builders*, que tem recuos alternados e inverte a direção da tradução.
+
 ## Como são contados os votos
 
 O formulário abre uma *issue* preenchida. Não envia dados em segundo plano. O leitor confere e publica pelo GitHub. O navegador guarda cada seleção local por poema e edição. O botão de limpar só apaga a seleção nesse navegador.
