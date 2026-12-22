@@ -16,6 +16,7 @@ Na raiz do projeto, use Bash, Python 3.9 ou superior e Node.js 22 ou superior. N
     node --check "$script"
   done
   python3 -B oficina/verificar.py
+  if [ -f oficina/propostas.test.cjs ]; then node --test oficina/propostas.test.cjs; fi
 )
 ```
 

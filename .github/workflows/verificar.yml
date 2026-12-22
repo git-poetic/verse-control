@@ -30,3 +30,6 @@ jobs:
           done
       - name: Conferir versões, links e controles
         run: python3 -B oficina/verificar.py
+      - name: Testar o painel de propostas quando disponível
+        if: hashFiles('oficina/propostas.test.cjs') != ''
+        run: node --test oficina/propostas.test.cjs
