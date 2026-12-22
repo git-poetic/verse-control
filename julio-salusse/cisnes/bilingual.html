@@ -342,7 +342,12 @@ aside svg{width:3em}
   #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
   #workshop > .credit { text-align:center; color:var(--text) }
   #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
-  #workshop .versions .credit small { min-height:2.95em }
+  #workshop .credit dl { text-align:left; margin:.6em auto; max-width:34em; padding:.8em 1em;
+    border-left:2px solid var(--ridge); background:var(--wash); overflow-wrap:anywhere }
+  #workshop .credit dt { font-size:.9em; margin-top:.6em; font-weight:bold }
+  #workshop .credit dt:first-child { margin-top:0 }
+  #workshop .credit dd { color:var(--text); margin:0 }
+  #workshop .credit summary { justify-content:center; font-size:15px; margin:.3em 0 }
   #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
@@ -437,7 +442,6 @@ aside svg{width:3em}
   #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
   #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
   #workshop .part { padding:1.3em 0 }
-  #workshop .versions .credit small { min-height:0 }
   #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
   #workshop .pair:not(.marks) { padding:.85em }
   #workshop summary small { flex-basis:100%; padding-left:2em }
@@ -623,7 +627,7 @@ Nor ever swim beside another swan…</p>
 <div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
 <em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
 <div class="topics"><a href="../../index.html#tema-amor" title="Love">Amor</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-mar" title="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-saudade" title="Longing">Saudade</a></div>
-<div class="credit">Tradução publicada · V1 · ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado</div>
+<div class="credit"><span data-en="Featured translation">Tradução publicada</span> · V1 · ChatGPT<details><summary><span data-en="Provenance record">Ficha de proveniência</span></summary><dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava.</span></dd></dl></details></div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
 <a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
@@ -677,7 +681,7 @@ Que o cisne vivo, cheio de saudade,
 Nunca mais cante, nem sozinho nade,
 Nem nade nunca ao lado de outro cisne...</div></details>
 <details data-version="1" data-heading="Swans">
-<summary>V1 · O soneto · Rimas</summary><div class="credit">ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado<small>Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava.</small></div>
+<summary>V1 · O soneto · Rimas</summary><div class="credit">Cisnes · V1<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava.</span></dd></dl></div>
 <div class="lines" lang="en">Life, a still lake of deep, unbroken blue
 At times, at times a sea of wind and spray,
 Has been for us, day after quiet day,
@@ -696,7 +700,7 @@ May the lone swan, still longing for its own,
 Sing nevermore, nor ever swim alone,
 Nor ever swim beside another swan…</div></details>
 <details data-version="2" data-heading="Swans">
-<summary>V2 · A voz · Sem rima</summary><div class="credit">ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado<small>Identificação informada pelo mantenedor. Versos sem rima, com “feather touching feather”.</small></div>
+<summary>V2 · A voz · Sem rima</summary><div class="credit">Cisnes · V2<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Identificação informada pelo mantenedor. Versos sem rima, com “feather touching feather”.</span></dd></dl></div>
 <div class="lines" lang="en">At times, life is a lake of quiet blue.
 At times, a sea that shudders to its depths.
 For us it has always been a blue lake
@@ -715,7 +719,7 @@ May the swan left alive, aching for the other,
 Never sing again, nor swim alone,
 Nor swim, ever, beside another swan…</div></details>
 <details data-version="3" data-heading="Swans">
-<summary>V3 · A intimidade · Verso livre</summary><div class="credit">ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado<small>Identificação informada pelo mantenedor. Verso livre, com “saudade” em português.</small></div>
+<summary>V3 · A intimidade · Verso livre</summary><div class="credit">Cisnes · V3<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Identificação informada pelo mantenedor. Verso livre, com “saudade” em português.</span></dd></dl></div>
 <div class="lines" lang="en">Life is sometimes a quiet lake,
 sometimes a sea beside itself.
 For us, always the lake. Always the blue.
@@ -857,14 +861,6 @@ Never swim beside another swan…</div></details>
   const englishNote = notes.querySelector('.english-note');
   if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
-  book.querySelectorAll('.credit').forEach(el => {
-    el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
-      .replace('Modelo e build não registrados', 'Model and build not recorded')
-      .replace('Tradução humana', 'Human translation')
-      .replace('Modelo:', 'Model:').replace(/Não registrado/g, 'Not recorded');
-    const note = el.querySelector('small');
-    if (note) note.lang = 'pt-BR';
-  });
   const theme = document.getElementById('theme');
   const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn',
     poente:'Dusk · dark', 'poente-claro':'Dusk · light'};
@@ -1043,7 +1039,7 @@ Never swim beside another swan…</div></details>
 
   function attribution() {
     const info = make('details', '', 'attribution');
-    info.append(make('summary', t('Créditos', 'Credits')));
+    info.append(make('summary', t('Créditos e proveniência', 'Credits and provenance')));
     return info;
   }
   const credits = [left, right].map(pick => {

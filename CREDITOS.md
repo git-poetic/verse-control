@@ -2,9 +2,9 @@
 
 [Comparar *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes) · [Comparar *Os Construtores*](https://git-poetic.github.io/verse-control/henry-wadsworth-longfellow/the-builders/bilingual.html#versoes) · [Comparar *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes) · [Comparar *Two Souls*](https://git-poetic.github.io/verse-control/alceu-wamosy/duas-almas/bilingual.html#versoes) · [Comparar *If One Could Photograph a Soul*](https://git-poetic.github.io/verse-control/euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes) · [Comparar *The Secret Ill*](https://git-poetic.github.io/verse-control/raimundo-correia/mal-secreto/bilingual.html#versoes) · [Comparar *Sonnet* · Guimarães Passos](https://git-poetic.github.io/verse-control/guimaraes-passos/soneto/bilingual.html#versoes) · [Comparar *The Rebel*](https://git-poetic.github.io/verse-control/lucio-de-mendonca/o-rebelde/bilingual.html#versoes) · [Comparar *Sonnet* · Junqueira Freire](https://git-poetic.github.io/verse-control/junqueira-freire/soneto/bilingual.html#versoes) · [Comparar *An Old Theme*](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#versoes) · [Comparar *Contrast*](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#versoes)
 
-As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo** é o nome que acompanhou a resposta, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
+As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** identifica a ferramenta. O **modelo informado** é o nome exibido, registrado pelo colaborador, e o **build** identifica a compilação específica, quando disponível. Um número de versão da tradução ou de commit identifica o texto, não o modelo que o escreveu.
 
-| Poema | Versão | Participação | Modelo | Build | Registro |
+| Poema | Versão | Participação | Modelo informado | Build | Registro |
 |---|---|---|---|---|---|
 | Visão | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “a headlong steed”. |
 | Visão | V2 | ChatGPT | Não registrado | Não registrado | Transcrição intermediária de setembro de 2026, com “a racing steed”. |
@@ -40,13 +40,27 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 | Contraste | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Sem pressa de rimar. Tradução integral em verso livre. |
 | Contraste | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A cada dia. A V1 com novo verso 14 para fechar a rima. |
 
+## Proveniência digital · respostas cotejadas
+
+Em 22 de dezembro de 2026, o mantenedor comunicou o resultado de dois exames locais da exportação de novembro. A tabela registra o campo `message.metadata.model_slug` de cada resposta e a data da própria mensagem em UTC. Não é a data de publicação. A busca ignorou diferenças de caixa, acentuação, espaços e pontuação. Uma sequência integral também pode ser uma citação. O cotejo documenta onde o texto aparece, sem provar sozinho a autoria.
+
+| Poema | Versão | Modelo da resposta (model_slug) | Data UTC | Versos na sequência |
+|---|---|---|---|---|
+| The Builders | V1 | gpt-6-astra-wm | 2026-09-08 14:30:57 | 36/36 |
+| Visão | V1 | gpt-6-astra-wm | 2026-09-09 13:41:51 | 14/14 |
+| Visão | V2 | gpt-6-astra-wm | 2026-09-09 20:44:29 | 14/14 |
+
+O nome exibido e o identificador técnico são dados independentes. O padrão da conversa (`default_model_slug`) não identifica cada resposta. Nenhum dos três resultados identificou a compilação exata. Não deduzimos o nível de raciocínio nem o significado de sufixos.
+
+*Digital provenance.* The maintainer matched each sequence against an exported assistant reply. Times are in UTC. The model identifier belongs to that reply, not necessarily the first occurrence of the translation. It does not establish the exact build.
+
 ## Como conferir
 
 Em **21 de dezembro de 2026**, o mantenedor confirmou **6.3 Astra Pro** para as três leituras de cada um dos nove poemas de *Cisnes* a *Contraste*. Em *Visão*, o crédito da V4 abrange só o novo quarteto. O modelo dos demais versos da V4 continua sem registro, como na V3.
 
 O **build** continua em aberto. Para preenchê-lo, é preciso um identificador da compilação associado à resposta que produziu os versos. O nome exibido do modelo, por si só, não comprova o build.
 
-- [ ] Quando a exportação de dados do ChatGPT estiver disponível, conferir os metadados das respostas que produziram as traduções. Registrar apenas builds explicitamente identificados por resposta. Manter “Não registrado” nos demais casos. Não publicar a exportação nem as conversas.
+A próxima exportação poderá complementar os registros de dezembro. A conferência é opcional e não condiciona a publicação.
 
 - *Visão* de Júlio Salusse — [versões de setembro](julio-salusse/visao/alternatives.md), [edição de dezembro](julio-salusse/visao/commentary.md) e [proposta de revisão](https://github.com/git-poetic/verse-control/pull/1).
 - *The Builders* de Henry Wadsworth Longfellow — [versão de setembro](henry-wadsworth-longfellow/the-builders/alternatives.md) e [edição de dezembro](henry-wadsworth-longfellow/the-builders/commentary.md).
@@ -64,7 +78,9 @@ O **build** continua em aberto. Para preenchê-lo, é preciso um identificador d
 
 ## Para a próxima tradução
 
-Inclua uma linha para cada versão, mesmo que provisória. Registre a participação humana ou de IA, o nome exato do modelo tal como exibido e, se disponível, o identificador do build. Em **Registro**, indique a fonte e, nas revisões, a versão de partida e os versos alterados. Quando houver mais de um modelo, especifique nas notas quem fez o quê.
+Inclua uma linha na primeira tabela para cada versão, mesmo que provisória. Basta o relato do colaborador para registrar o nome exibido. Não é preciso exportar a conta a cada poema. Registre a participação humana ou de IA, o nome exato do modelo tal como exibido e, se disponível, o identificador do build. Em **Registro**, indique a fonte e, nas revisões, a versão de partida e os versos alterados. Quando houver mais de um modelo, especifique nas notas quem fez o quê.
+
+Se houver uma conferência posterior, acrescente a correspondência à segunda tabela, preservando o relato inicial. Verifique se a resposta é uma tradução, revisão ou citação. Documente divergências e cotejos parciais em **Registro**. Não publique IDs privados, capturas ou arquivos da conta.
 
 Se apenas o nome estiver documentado, preencha **Modelo** e deixe **Build** como “Não registrado”. Para tradução inteiramente humana, use “Não se aplica” nos dois campos. Não publique conversas privadas. Para corrigir uma atribuição, [indique o poema, a versão e a fonte](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).
 

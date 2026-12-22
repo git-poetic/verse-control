@@ -368,7 +368,12 @@ footer svg{width:5em}
   #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
   #workshop > .credit { text-align:center; color:var(--text) }
   #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
-  #workshop .versions .credit small { min-height:2.95em }
+  #workshop .credit dl { text-align:left; margin:.6em auto; max-width:34em; padding:.8em 1em;
+    border-left:2px solid var(--ridge); background:var(--wash); overflow-wrap:anywhere }
+  #workshop .credit dt { font-size:.9em; margin-top:.6em; font-weight:bold }
+  #workshop .credit dt:first-child { margin-top:0 }
+  #workshop .credit dd { color:var(--text); margin:0 }
+  #workshop .credit summary { justify-content:center; font-size:15px; margin:.3em 0 }
   #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
@@ -463,7 +468,6 @@ footer svg{width:5em}
   #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
   #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
   #workshop .part { padding:1.3em 0 }
-  #workshop .versions .credit small { min-height:0 }
   #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
   #workshop .pair:not(.marks) { padding:.85em }
   #workshop summary small { flex-basis:100%; padding-left:2em }
@@ -640,7 +644,7 @@ footer svg{width:5em}
 <div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
 <em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
 <div class="topics"><a href="../../index.html#tema-aparencias" title="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-arte" title="Art">Arte</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-tempo" title="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-trabalho" title="Work">Trabalho</a></div>
-<div class="credit">Tradução publicada · V2 · ChatGPT · Modelo e build não registrados</div>
+<div class="credit"><span data-en="Featured translation">Tradução publicada</span> · V2 · ChatGPT<details><summary><span data-en="Provenance record">Ficha de proveniência</span></summary><dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</span></dd></dl></details></div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
 <a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
@@ -721,7 +725,7 @@ To those turrets, where the eye
 Sees the world as one vast plain,
 And one boundless reach of sky.</div></details>
 <details data-version="1" data-heading="">
-<summary>V1 · Primeira tradução</summary><div class="credit">ChatGPT · Modelo e build não registrados<small>Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”.</small></div>
+<summary>V1 · Primeira tradução</summary><div class="credit">The Builders · V1<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Reply model">Modelo da resposta</span></dt><dd><code>gpt-6-astra-wm</code></dd><dt><span data-en="Reply time">Data da resposta</span></dt><dd>2026-09-08 14:30:57 UTC</dd><dt><span data-en="Export comparison">Cotejo na exportação</span></dt><dd><span data-en="36/36 consecutive lines after normalisation. Checked locally by the maintainer.">36/36 versos em sequência após normalização. Conferência local pelo mantenedor.</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”.</span></dd></dl></div>
 <div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 A trabalhar nas muralhas do Tempo;
 Uns, com feitos maciços e grandiosos;
@@ -767,7 +771,7 @@ De onde o olhar descortina o mundo:
 Uma única e vasta planície,
 E uma só amplidão de céu sem fim.</div></details>
 <details data-version="2" data-heading="Os Construtores">
-<summary>V2 · Edição publicada</summary><div class="credit">ChatGPT · Modelo e build não registrados<small>Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</small></div>
+<summary>V2 · Edição publicada</summary><div class="credit">The Builders · V2<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”.</span></dd></dl></div>
 <div class="lines" lang="pt-BR">Somos todos arquitetos do Destino,
 E as muralhas do Tempo vamos erguendo:
 Uns, com feitos de vulto; outros, com o fino
@@ -930,14 +934,6 @@ E uma só amplidão de céu sem fim.</div></details>
   const englishNote = notes.querySelector('.english-note');
   if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
-  book.querySelectorAll('.credit').forEach(el => {
-    el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
-      .replace('Modelo e build não registrados', 'Model and build not recorded')
-      .replace('Tradução humana', 'Human translation')
-      .replace('Modelo:', 'Model:').replace(/Não registrado/g, 'Not recorded');
-    const note = el.querySelector('small');
-    if (note) note.lang = 'pt-BR';
-  });
   const theme = document.getElementById('theme');
   const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn',
     poente:'Dusk · dark', 'poente-claro':'Dusk · light'};
@@ -1116,7 +1112,7 @@ E uma só amplidão de céu sem fim.</div></details>
 
   function attribution() {
     const info = make('details', '', 'attribution');
-    info.append(make('summary', t('Créditos', 'Credits')));
+    info.append(make('summary', t('Créditos e proveniência', 'Credits and provenance')));
     return info;
   }
   const credits = [left, right].map(pick => {

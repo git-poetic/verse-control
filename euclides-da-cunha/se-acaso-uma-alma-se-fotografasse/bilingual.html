@@ -337,7 +337,12 @@ section[lang="en"] p{font-size:.96em}
   #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
   #workshop > .credit { text-align:center; color:var(--text) }
   #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
-  #workshop .versions .credit small { min-height:2.95em }
+  #workshop .credit dl { text-align:left; margin:.6em auto; max-width:34em; padding:.8em 1em;
+    border-left:2px solid var(--ridge); background:var(--wash); overflow-wrap:anywhere }
+  #workshop .credit dt { font-size:.9em; margin-top:.6em; font-weight:bold }
+  #workshop .credit dt:first-child { margin-top:0 }
+  #workshop .credit dd { color:var(--text); margin:0 }
+  #workshop .credit summary { justify-content:center; font-size:15px; margin:.3em 0 }
   #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
@@ -432,7 +437,6 @@ section[lang="en"] p{font-size:.96em}
   #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
   #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
   #workshop .part { padding:1.3em 0 }
-  #workshop .versions .credit small { min-height:0 }
   #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
   #workshop .pair:not(.marks) { padding:.85em }
   #workshop summary small { flex-basis:100%; padding-left:2em }
@@ -640,7 +644,7 @@ The saddest, the palest, the ugliest.</p>
 <div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
 <em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
 <div class="topics"><a href="../../index.html#tema-aparencias" title="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-autorretrato" title="Self-portrait">Autorretrato</a></div>
-<div class="credit">Tradução publicada · V1 · ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado</div>
+<div class="credit"><span data-en="Featured translation">Tradução publicada</span> · V1 · ChatGPT<details><summary><span data-en="Provenance record">Ficha de proveniência</span></summary><dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. O golpe final. O último verso termina em “the ugliest”.</span></dd></dl></details></div>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
 <a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
@@ -694,7 +698,7 @@ Que o mais belo, o mais forte, o mais ardente
 Destes sujeitos é precisamente
 O mais triste, o mais pálido, o mais feio.</div></details>
 <details data-version="1" data-heading="If One Could Photograph a Soul">
-<summary>V1 · O golpe final</summary><div class="credit">ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado<small>Modelo informado pelo mantenedor. O golpe final. O último verso termina em “the ugliest”.</small></div>
+<summary>V1 · O golpe final</summary><div class="credit">Se acaso uma alma se fotografasse · V1<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. O golpe final. O último verso termina em “the ugliest”.</span></dd></dl></div>
 <div class="lines" lang="en">If one could photograph a soul, and place
 Upon the selfsame negatives, in bright
 And living lines drawn by the selfsame light,
@@ -713,7 +717,7 @@ That the fairest, the strongest, the most ardent
 Of all these fellows is, to be precise,
 The saddest, the palest, the ugliest.</div></details>
 <details data-version="2" data-heading="If One Could Photograph a Soul">
-<summary>V2 · A rima inteira</summary><div class="credit">ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado<small>Modelo informado pelo mantenedor. A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”.</small></div>
+<summary>V2 · A rima inteira</summary><div class="credit">Se acaso uma alma se fotografasse · V2<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”.</span></dd></dl></div>
 <div class="lines" lang="en">If one could photograph a soul, and place
 Upon the selfsame negatives, in bright
 And living lines drawn by the selfsame light,
@@ -732,7 +736,7 @@ That he in whom most ardour lies concealed,
 The fairest and the strongest, stands revealed
 As the saddest, palest, ugliest of the lot.</div></details>
 <details data-version="3" data-heading="If a Soul Came Out in Photographs">
-<summary>V3 · Ao pé da foto</summary><div class="credit">ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado<small>Modelo informado pelo mantenedor. Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”.</small></div>
+<summary>V3 · Ao pé da foto</summary><div class="credit">Se acaso uma alma se fotografasse · V3<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”.</span></dd></dl></div>
 <div class="lines" lang="en">If by some chance a soul came out in photographs,
 if the very same light, on the very same negatives,
 could draw in living lines
@@ -879,14 +883,6 @@ the saddest, the palest, the ugliest.</div></details>
   const englishNote = notes.querySelector('.english-note');
   if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
-  book.querySelectorAll('.credit').forEach(el => {
-    el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
-      .replace('Modelo e build não registrados', 'Model and build not recorded')
-      .replace('Tradução humana', 'Human translation')
-      .replace('Modelo:', 'Model:').replace(/Não registrado/g, 'Not recorded');
-    const note = el.querySelector('small');
-    if (note) note.lang = 'pt-BR';
-  });
   const theme = document.getElementById('theme');
   const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn',
     poente:'Dusk · dark', 'poente-claro':'Dusk · light'};
@@ -1065,7 +1061,7 @@ the saddest, the palest, the ugliest.</div></details>
 
   function attribution() {
     const info = make('details', '', 'attribution');
-    info.append(make('summary', t('Créditos', 'Credits')));
+    info.append(make('summary', t('Créditos e proveniência', 'Credits and provenance')));
     return info;
   }
   const credits = [left, right].map(pick => {

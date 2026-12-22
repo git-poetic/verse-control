@@ -85,7 +85,7 @@
 
   function attribution() {
     const info = make('details', '', 'attribution');
-    info.append(make('summary', t('Créditos', 'Credits')));
+    info.append(make('summary', t('Créditos e proveniência', 'Credits and provenance')));
     return info;
   }
   const credits = [left, right].map(pick => {

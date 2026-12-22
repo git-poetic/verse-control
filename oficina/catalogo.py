@@ -1,13 +1,15 @@
 """Read the two small, human-editable tables that accompany the poems."""
 from collections import Counter
 from html import escape
+from datetime import datetime
 import re
 from unicodedata import normalize
 from urllib.parse import quote_plus
 
 
-def rows(path, width):
-    table = [line for line in path.read_text(encoding='utf-8').splitlines() if line.startswith('|')]
+def rows(path, width, index=0):
+    tables = re.findall(r'(?:^\|.*(?:\n|$))+', path.read_text(encoding='utf-8'), re.M)
+    table = tables[index].splitlines()
     for line in table[2:]:
         cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
         if len(cells) != width or not all(cells):
@@ -37,7 +39,15 @@ def catalog(root, books):
         key = poem, version
         if key in credits:
             raise ValueError(f'CREDITOS.md: registro repetido {key}')
-        credits[key] = (credit, model, build, source)
+        credits[key] = (credit, model, build, source, None)
+    for poem, version, slug, utc, count in rows(root / 'CREDITOS.md', 5, 1):
+        key = poem, version
+        if key not in credits or credits[key][-1] is not None:
+            raise ValueError(f'CREDITOS.md: cotejo desconhecido ou repetido {key}')
+        datetime.strptime(utc, '%Y-%m-%d %H:%M:%S')
+        if not re.fullmatch(r'[a-zA-Z0-9._-]+', slug):
+            raise ValueError(f'CREDITOS.md: confira o identificador técnico {key}')
+        credits[key] = (*credits[key][:-1], (slug, utc, count))
     expected = {(book['title'], f'V{i}') for book in books.values()
                 for i in range(1, len(book['versions']) + 1)}
     if credits.keys() != expected:
@@ -55,17 +65,41 @@ def by_topic(tags, slug, prefix=''):
     return '<div class="topics">' + ' <span aria-hidden="true">·</span> '.join(links) + '</div>'
 
 
-def credit_line(book, credits, number, current=False):
-    name, model, build, source = map(escape, credits[(book['title'], f'V{number}')])
-    label = f'Tradução publicada · V{number} · ' if current else ''
-    if model == build == 'Não registrado':
-        attribution = 'Modelo e build não registrados'
-    elif model == build == 'Não se aplica':
-        attribution = 'Tradução humana'
+def credit_line(book, credits, number, current=False, lines=None):
+    key = book['title'], f'V{number}'
+    name, model, build, source, match = credits[key]
+    missing = 'Não registrado'
+
+    def pair(pt, en):
+        return f'<span data-en="{escape(en)}">{escape(pt)}</span>'
+
+    def value(text):
+        return pair(text, {missing: 'Not recorded', 'Não se aplica': 'Not applicable'}.get(text, text))
+
+    def row(pt, en, body):
+        return f'<dt>{pair(pt, en)}</dt><dd>{body}</dd>'
+
+    fields = row('Participação', 'Contributor or tool', escape(name))
+    fields += row('Modelo informado', 'Reported model', value(model))
+    if match:
+        slug, utc, count = match
+        if lines is not None and count != f'{lines}/{lines}':
+            raise ValueError(f'CREDITOS.md: confira o total de versos {key}')
+        fields += row('Modelo da resposta', 'Reply model', f'<code>{escape(slug)}</code>')
+        fields += row('Data da resposta', 'Reply time', escape(utc) + ' UTC')
+        fields += row('Cotejo na exportação', 'Export comparison', pair(
+            f'{count} versos em sequência após normalização. Conferência local pelo mantenedor.',
+            f'{count} consecutive lines after normalisation. Checked locally by the maintainer.'))
+    fields += row('Build do modelo', 'Model build', value(build))
+    fields += row('Registro da oficina', 'Workshop note in Portuguese', f'<span lang="pt-BR">{escape(source)}</span>')
+    card = f'<dl>{fields}</dl>'
+    if current:
+        label = pair('Tradução publicada', 'Featured translation')
+        title = pair('Ficha de proveniência', 'Provenance record')
+        card = f'{label} · V{number} · {escape(name)}<details><summary>{title}</summary>{card}</details>'
     else:
-        attribution = f'Modelo: {model} · Build: {build}'
-    detail = '' if current else f'<small>{source}</small>'
-    return f'<div class="credit">{label}{name} · {attribution}{detail}</div>'
+        card = f'{escape(key[0])} · V{number}{card}'
+    return f'<div class="credit">{card}</div>'
 
 
 def roman(n):
