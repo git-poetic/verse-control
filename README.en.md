@@ -34,6 +34,8 @@ Choose two readings and a passage. **Show original** starts ticked. Untick it to
 
 **Translation notes.** Open [the notes on *Contrast*](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html?lang=en#notas). On the English page the English note comes first, followed by the full commentary in Portuguese. The link ending in `#notas` goes straight there.
 
+**Where did the translation come from?** Under **Compare translations**, open **Credits and provenance** for each version. The contributor’s account and the model identifier from an exported reply are recorded separately. [See the September matches](CREDITOS.md#proveniência-digital--respostas-cotejadas).
+
 **Which version?** V1, V2 and so on identify translations. The code beside `main` links to a site revision, or to the history when only the arrow appears. In [the credits](CREDITOS.md), *build* refers to a documented version of an AI model.
 
 ## Join the workshop

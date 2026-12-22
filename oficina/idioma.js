@@ -46,14 +46,6 @@
   const englishNote = notes.querySelector('.english-note');
   if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
-  book.querySelectorAll('.credit').forEach(el => {
-    el.firstChild.textContent = el.firstChild.textContent.replace('Tradução publicada', 'Featured translation')
-      .replace('Modelo e build não registrados', 'Model and build not recorded')
-      .replace('Tradução humana', 'Human translation')
-      .replace('Modelo:', 'Model:').replace(/Não registrado/g, 'Not recorded');
-    const note = el.querySelector('small');
-    if (note) note.lang = 'pt-BR';
-  });
   const theme = document.getElementById('theme');
   const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn',
     poente:'Dusk · dark', 'poente-claro':'Dusk · light'};

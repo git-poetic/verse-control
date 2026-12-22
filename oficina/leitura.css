@@ -63,7 +63,12 @@
   #workshop .credit { font-size:15px; color:var(--muted); margin:0 0 1.15em; line-height:1.45 }
   #workshop > .credit { text-align:center; color:var(--text) }
   #workshop .credit small { display:block; margin-top:.15em; color:var(--text); font-size:14px }
-  #workshop .versions .credit small { min-height:2.95em }
+  #workshop .credit dl { text-align:left; margin:.6em auto; max-width:34em; padding:.8em 1em;
+    border-left:2px solid var(--ridge); background:var(--wash); overflow-wrap:anywhere }
+  #workshop .credit dt { font-size:.9em; margin-top:.6em; font-weight:bold }
+  #workshop .credit dt:first-child { margin-top:0 }
+  #workshop .credit dd { color:var(--text); margin:0 }
+  #workshop .credit summary { justify-content:center; font-size:15px; margin:.3em 0 }
   #workshop .part { padding:1.6em 0; border-top:1px solid var(--rule) }
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
@@ -158,7 +163,6 @@
   #workshop { margin-top:1rem; font-size:17px; padding-top:1.6rem }
   #workshop .pair { grid-template-columns:1fr; grid-gap:1.6em; gap:1.6em }
   #workshop .part { padding:1.3em 0 }
-  #workshop .versions .credit small { min-height:0 }
   #workshop .lines { font-size:clamp(15px,3.8vw,18px) }
   #workshop .pair:not(.marks) { padding:.85em }
   #workshop summary small { flex-basis:100%; padding-left:2em }
