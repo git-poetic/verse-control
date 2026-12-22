@@ -171,14 +171,8 @@
 @media screen and (max-width:485px) {
   .reader div { display:flex }
   .reader a { white-space:nowrap }
-  .reader a[href="#en"], .reader a[href="#pt"] { font-size:0; padding:13px 0; margin:0 5px }
-  .reader a[href="#en"]:after, .reader a[href="#pt"]:after { font-size:14px }
-  .reader a[href="#en"]:after { content:"EN" }
-  .reader a[href="#pt"]:after { content:"PT" }
-  .reader a.work-link { margin-left:5px }
   #workshop { width:100%; padding-right:5vw; padding-left:5vw }
   #workshop .pair:not(.marks) { margin-left:-2.5vw; margin-right:-2.5vw; padding:3vw }
   #workshop .favourite small { display:block; margin:0 }
   #workshop .stars b { font-size:33px }
 }
-@media screen and (max-width:365px) { .reader .work-link { display:none } }

@@ -63,6 +63,10 @@ Em **Todas as versões**, cada verso do original é seguido de V1, V2 e das dema
 - Para as demais propostas abertas contra `main`, a página procura alterações no original, tradução, alternativas, comentário, avaliação, explicação ou versões em Markdown do próprio poema. Regenerar `bilingual.html` não põe a proposta no painel do leitor. O título e as mudanças editoriais ficam visíveis. A descrição completa fica no GitHub. Para destacar uma nota de leitura na página, delimite apenas essa parte do texto do PR com `<!-- leitura -->` e `<!-- /leitura -->`. Ela aceita texto, ênfases simples e tabelas de duas colunas. Essa marcação é opcional e não protege informação privada.
 - Na aceitação de outra tradução, preserve a edição anterior em arquivo, sem trocar o número dela. Atualize a entrada publicada e o campo `edition` em `BOOKS`. Atualize a nota, o histórico e o HTML. Retire a configuração `snapshot` da proposta resolvida. Confira o resultado antes de incorporar. Nunca reaproveite o número de uma versão para um texto diferente.
 
+## Barra de leitura
+
+[retomar.js](retomar.js) guarda na página aberta o trecho visível e o deslocamento ao usar **Topo**, inclusive pelo atalho do rodapé. A volta preserva o endereço e as opções do comparador. Em telas de até 850 pixels, a ordem das duas âncoras do HTML define o original e a tradução. Conserve a primeira âncora para o original e preserve os destinos `#pt` e `#en` de links anteriores.
+
 ## Pronúncia em IPA
 
 Os [léxicos e convenções](pronuncia/README.md) são comuns a todas as leituras. Ao incluir um vocábulo, confira o contexto, os homógrafos, a posição da tônica e a língua. Em `pt.tsv` ou `en.tsv`, use uma palavra minúscula, uma tabulação e a transcrição sem barras. Preserve o apóstrofo simples nos verbetes. A montagem recusa entradas ausentes ou repetidas e mantém a separação em estrofes e versos. [fonetica.py](fonetica.py) aplica as variantes de contexto e [comparar.py](comparar.py) incorpora o resultado ao arquivo de cada leitura em `data-ipa`.
