@@ -63,6 +63,9 @@ h2.long-title em { display:block }
 .compare { font-size:.95rem; color:var(--ink) }
 .topics { font-size:.96rem; color:var(--gold); margin-top:.42em; line-height:1.55 }
 .topics a { display:inline-block; text-decoration:none; padding:.12em 0 }
+.listen { display:flex; align-items:center; flex-wrap:wrap; gap:0 .9em; font-size:.94rem; margin-top:.24em; color:var(--muted) }
+.listen a { display:inline-flex; align-items:center; min-height:36px; color:var(--accent); text-underline-offset:.2em }
+@media print { .listen { display:none } }
 .topics a:hover { text-decoration:underline }
 .topics span { margin:0 .23em }
 .reserve { text-align:center; font-size:1rem; margin:1.45em 0 .65em }

@@ -155,6 +155,17 @@ def shelf(root, books, tags, gh):
         source_lang = 'pt-BR' if book['lang'] == 'en' else 'en'
         path = f'{slug}/bilingual.html'
         count = len(book['versions'])
+        listening = []
+        for key in book.get('audio', {}):
+            lang = source_lang.split('-')[0] if key == 'original' else book['lang']
+            label = lang.upper() if key == 'original' else f'{lang.upper()} V{key}'
+            version = '' if key == 'original' else f'?v={key}'
+            listening.append(f'<a href="{path}{version}#{lang}" aria-labelledby="listen-{i} track-{i}-{lang} title-{i}">'
+                             f'<span id="track-{i}-{lang}">{label}</span></a>')
+        audio = ''
+        if listening:
+            audio = (f'<div class="listen"><span id="listen-{i}" data-en="Listen">Ouvir</span>'
+                     + ''.join(listening) + '</div>')
         compare = ''
         if count > 1:
             compare = (f'<a class="compare" href="{path}#versoes" aria-labelledby="compare-{i} title-{i}">'
@@ -165,7 +176,7 @@ def shelf(root, books, tags, gh):
 <span class="n" aria-hidden="true">{roman(i)}</span>
 <div><p class="author">{author}</p>
 <h2 id="title-{i}"{layout}><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
-{by_topic(tags, slug)}</div>
+{by_topic(tags, slug)}{audio}</div>
 <div class="shelf-actions">
 <a class="read" href="{path}" aria-labelledby="read-{i} title-{i}"><span id="read-{i}" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 {compare}
