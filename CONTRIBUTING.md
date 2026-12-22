@@ -1,3 +1,5 @@
+**PT · Português**　/　[EN · English](CONTRIBUTING.en.md)
+
 # Como participar · How to contribute
 
 [Voltar aos poemas](https://git-poetic.github.io/verse-control/) · [Comentar um verso](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml) · [Propor uma tradução](https://github.com/git-poetic/verse-control/issues/new?template=translation.yml) · [Sugerir outro poema](https://github.com/git-poetic/verse-control/issues/new?template=poem.yml)
