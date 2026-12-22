@@ -241,6 +241,13 @@ h2.long-title em { display:block }
   .shelf-actions .read { margin-right:1.35em }
   .shelf-actions a { padding:.45em 0 }
 }
+.author .witness {
+  display:inline-block; margin-left:.28em; padding-left:.62em;
+  border-left:1px solid var(--line); text-transform:none; letter-spacing:.015em;
+  font:italic .85rem/1.1 Georgia,serif; white-space:nowrap; color:var(--ink);
+  text-decoration:underline dotted var(--line); text-underline-offset:.2em;
+}
+.author .witness:hover, .author .witness:focus-visible { color:var(--red); text-decoration:underline }
 @media print {
   .tools, #temas, .reserve { display:none }
   article[hidden] { display:grid!important }
@@ -299,7 +306,7 @@ h2.long-title em { display:block }
 </nav>
 <article data-topics="aparencias desilusao idealizacao tempo">
 <span class="n" aria-hidden="true">I</span>
-<div><p class="author">Júlio Salusse</p>
+<div><p class="author">Júlio Salusse <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="newspaper 1929">jornal 1929</a></p>
 <h2 id="title-1"><a href="julio-salusse/visao/bilingual.html"><span lang="pt-BR">Visão</span> <span class="sep">·</span> <em lang="en">Vision</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div></div>
 <div class="shelf-actions">
@@ -309,7 +316,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="aparencias arte tempo trabalho">
 <span class="n" aria-hidden="true">II</span>
-<div><p class="author">Henry Wadsworth Longfellow</p>
+<div><p class="author">Henry Wadsworth Longfellow <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="ed. 1850">ed. 1850</a></p>
 <h2 id="title-2"><a href="henry-wadsworth-longfellow/the-builders/bilingual.html"><span lang="en">The Builders</span> <span class="sep">·</span> <em lang="pt-BR">Os Construtores</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-arte" data-en="Art">Arte</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="#tema-trabalho" data-en="Work">Trabalho</a></div></div>
 <div class="shelf-actions">
@@ -319,7 +326,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="amor mar saudade">
 <span class="n" aria-hidden="true">III</span>
-<div><p class="author">Júlio Salusse</p>
+<div><p class="author">Júlio Salusse <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="recorded 1893">registro 1893</a></p>
 <h2 id="title-3"><a href="julio-salusse/cisnes/bilingual.html"><span lang="pt-BR">Cisnes</span> <span class="sep">·</span> <em lang="en">Swans</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a></div></div>
 <div class="shelf-actions">
@@ -329,7 +336,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="amor saudade solidao">
 <span class="n" aria-hidden="true">IV</span>
-<div><p class="author">Alceu Wamosy</p>
+<div><p class="author">Alceu Wamosy <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="magazine 1914">revista 1914</a></p>
 <h2 id="title-4"><a href="alceu-wamosy/duas-almas/bilingual.html"><span lang="pt-BR">Duas Almas</span> <span class="sep">·</span> <em lang="en">Two Souls</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a> <span aria-hidden="true">·</span> <a href="#tema-solidao" data-en="Solitude">Solidão</a></div></div>
 <div class="shelf-actions">
@@ -339,7 +346,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="aparencias autorretrato">
 <span class="n" aria-hidden="true">V</span>
-<div><p class="author">Euclides da Cunha</p>
+<div><p class="author">Euclides da Cunha <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="attributed 1905">atrib. 1905</a></p>
 <h2 id="title-5" class="long-title"><a href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html"><span lang="pt-BR">Se acaso uma alma se fotografasse</span> <span class="sep">·</span> <em lang="en">If One Could Photograph a Soul</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-autorretrato" data-en="Self-portrait">Autorretrato</a></div></div>
 <div class="shelf-actions">
@@ -349,7 +356,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="aparencias compaixao desilusao">
 <span class="n" aria-hidden="true">VI</span>
-<div><p class="author">Raimundo Correia</p>
+<div><p class="author">Raimundo Correia <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="ed. 1883">ed. 1883</a></p>
 <h2 id="title-6"><a href="raimundo-correia/mal-secreto/bilingual.html"><span lang="pt-BR">Mal Secreto</span> <span class="sep">·</span> <em lang="en">The Secret Ill</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-compaixao" data-en="Compassion">Compaixão</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a></div></div>
 <div class="shelf-actions">
@@ -359,7 +366,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="amor idealizacao">
 <span class="n" aria-hidden="true">VII</span>
-<div><p class="author">Guimarães Passos</p>
+<div><p class="author">Guimarães Passos <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="cited ed. 1891">ed. citada 1891</a></p>
 <h2 id="title-7"><a href="guimaraes-passos/soneto/bilingual.html"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a></div></div>
 <div class="shelf-actions">
@@ -369,7 +376,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="mar rebeldia">
 <span class="n" aria-hidden="true">VIII</span>
-<div><p class="author">Lúcio de Mendonça</p>
+<div><p class="author">Lúcio de Mendonça <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="magazine 1886">revista 1886</a></p>
 <h2 id="title-8"><a href="lucio-de-mendonca/o-rebelde/bilingual.html"><span lang="pt-BR">O rebelde</span> <span class="sep">·</span> <em lang="en">The Rebel</em></a></h2>
 <div class="topics"><a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div></div>
 <div class="shelf-actions">
@@ -379,7 +386,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="amor rebeldia">
 <span class="n" aria-hidden="true">IX</span>
-<div><p class="author">Junqueira Freire</p>
+<div><p class="author">Junqueira Freire <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="posthumous 1892">póstumo 1892</a></p>
 <h2 id="title-9"><a href="junqueira-freire/soneto/bilingual.html"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div></div>
 <div class="shelf-actions">
@@ -389,7 +396,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="desilusao esperanca">
 <span class="n" aria-hidden="true">X</span>
-<div><p class="author">Vicente de Carvalho</p>
+<div><p class="author">Vicente de Carvalho <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="early version 1899">versão anterior 1899</a></p>
 <h2 id="title-10"><a href="vicente-de-carvalho/velho-tema/bilingual.html"><span lang="pt-BR">Velho Tema</span> <span class="sep">·</span> <em lang="en">An Old Theme</em></a></h2>
 <div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a></div></div>
 <div class="shelf-actions">
@@ -399,7 +406,7 @@ h2.long-title em { display:block }
 </article>
 <article data-topics="desilusao esperanca tempo">
 <span class="n" aria-hidden="true">XI</span>
-<div><p class="author">Padre Antônio Tomás</p>
+<div><p class="author">Padre Antônio Tomás <a class="witness" href="https://github.com/git-poetic/verse-control/blob/main/DATAS.md" data-en="newspaper 1908">jornal 1908</a></p>
 <h2 id="title-11"><a href="padre-antonio-tomas/contraste/bilingual.html"><span lang="pt-BR">Contraste</span> <span class="sep">·</span> <em lang="en">Contrast</em></a></h2>
 <div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div></div>
 <div class="shelf-actions">

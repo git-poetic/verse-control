@@ -1,4 +1,4 @@
-"""Read the two small, human-editable tables that accompany the poems."""
+"""Read the small, human-editable tables that accompany the poems."""
 from collections import Counter
 from html import escape
 import re
@@ -78,6 +78,16 @@ def roman(n):
 
 
 def shelf(root, books, tags, gh):
+    titles = {book['title'] for book in books.values()}
+    dates = {}
+    for poem, year, pt, en, reference in rows(root / 'DATAS.md', 5):
+        if poem in dates or poem not in titles or not re.fullmatch(r'[0-9]{4}', year):
+            raise ValueError(f'DATAS.md: confira o ano e o título de {poem}')
+        if '](https://' not in reference:
+            raise ValueError(f'DATAS.md: falta o endereço da fonte de {poem}')
+        dates[poem] = (f' <a class="witness" href="{gh}/blob/main/DATAS.md" '
+                       f'data-en="{escape(en)} {year}">{escape(pt)} {year}</a>')
+
     active = ['<a href="#temas" aria-current="true" data-en="All">Todos</a>']
     reserve, clues, entries = [], [], []
     for key, (pt, en, (hint, prompt), paths) in tags.items():
@@ -99,6 +109,7 @@ def shelf(root, books, tags, gh):
         if not original[0].startswith('# ') or book['title'] not in (heading, f'{heading} · {poet}'):
             raise ValueError(f'Confira o título de {slug}')
         title, author = escape(heading), escape(poet)
+        date = dates.get(book['title'], '')
         translation = (folder / 'translation.md').read_text(encoding='utf-8').splitlines()[0]
         translated = escape(translation.removeprefix('# '))
         layout = ' class="long-title"' if len(heading) + len(translation.removeprefix('# ')) > 48 else ''
@@ -113,7 +124,7 @@ def shelf(root, books, tags, gh):
         keys = ' '.join(key for key, (_, _, _, names) in tags.items() if slug in names)
         entries.append(f'''<article data-topics="{keys}">
 <span class="n" aria-hidden="true">{roman(i)}</span>
-<div><p class="author">{author}</p>
+<div><p class="author">{author}{date}</p>
 <h2 id="title-{i}"{layout}><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
 {by_topic(tags, slug)}</div>
 <div class="shelf-actions">

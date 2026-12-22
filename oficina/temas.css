@@ -43,6 +43,13 @@ h2.long-title em { display:block }
   .shelf-actions .read { margin-right:1.35em }
   .shelf-actions a { padding:.45em 0 }
 }
+.author .witness {
+  display:inline-block; margin-left:.28em; padding-left:.62em;
+  border-left:1px solid var(--line); text-transform:none; letter-spacing:.015em;
+  font:italic .85rem/1.1 Georgia,serif; white-space:nowrap; color:var(--ink);
+  text-decoration:underline dotted var(--line); text-underline-offset:.2em;
+}
+.author .witness:hover, .author .witness:focus-visible { color:var(--red); text-decoration:underline }
 @media print {
   .tools, #temas, .reserve { display:none }
   article[hidden] { display:grid!important }

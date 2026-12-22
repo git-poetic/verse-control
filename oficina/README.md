@@ -29,9 +29,11 @@ Use um título `#`, a linha de navegação iniciada por `[Original](original.md)
 
 ## Uma estante por tema
 
-[catalogo.py](catalogo.py) lê duas tabelas em Markdown. Em [TEMAS.md](../TEMAS.md), cada linha gera um filtro e uma pista de leitura. Um tema reservado, sem poemas, oferece o formulário de sugestão. [temas.js](temas.js) e [temas.css](temas.css) cuidam da seleção e da aparência. O endereço pode ser compartilhado, por exemplo [#tema-aparencias](https://git-poetic.github.io/verse-control/#tema-aparencias). Para preservar os links, mantenha o nome do tema estável.
+[catalogo.py](catalogo.py) lê tabelas em Markdown. Em [TEMAS.md](../TEMAS.md), cada linha gera um filtro e uma pista de leitura. Um tema reservado, sem poemas, oferece o formulário de sugestão. [temas.js](temas.js) e [temas.css](temas.css) cuidam da seleção e da aparência. O endereço pode ser compartilhado, por exemplo [#tema-aparencias](https://git-poetic.github.io/verse-control/#tema-aparencias). Para preservar os links, mantenha o nome do tema estável.
 
-Em [CREDITOS.md](../CREDITOS.md), use o título do original e o número permanente da tradução. A montagem confere se há exatamente um registro por versão. Anote a participação humana ou da ferramenta, o modelo, o build e o registro disponível. Se faltar documentação, não deduza o modelo. Não use barras verticais dentro das células das duas tabelas.
+Em [CREDITOS.md](../CREDITOS.md), use o título do original e o número permanente da tradução. A montagem confere se há exatamente um registro por versão. Anote a participação humana ou da ferramenta, o modelo, o build e o registro disponível. Se faltar documentação, não deduza o modelo. Não use barras verticais dentro das células das tabelas.
+
+As datas de circulação e respectivas fontes ficam em [DATAS.md](../DATAS.md). Use o mesmo título de `BOOKS`. Na falta de evidência, deixe o poema fora dessa tabela.
 
 **Dois poemas com o mesmo título.** Preserve o título em `original.md`. Para o novo poema, use “Título · Autor” em `BOOKS` e em `CREDITOS.md`. Esse nome também identifica as conversas e os votos. Mantenha o nome usado no primeiro poema para preservar os votos antigos. Em `TEMAS.md`, identifique pastas homônimas pelo caminho completo para ambos os autores.
 
