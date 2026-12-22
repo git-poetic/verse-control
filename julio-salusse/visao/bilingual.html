@@ -1202,6 +1202,11 @@ function ipaGuide(english) {
     if (!block) return;
     if (current !== number) display(block);
     current = number;
+    const recital = target.querySelector('.recital');
+    if (recital) {
+      recital.hidden = recital.dataset.reading !== number;
+      if (recital.hidden) recital.querySelector('audio').pause();
+    }
     showIPA(enabled);
     for (const button of versionButtons) {
       button.setAttribute('aria-pressed', String(button.value === number));

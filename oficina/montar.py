@@ -7,6 +7,7 @@ import re
 import sys
 from urllib.parse import quote_plus
 from comparar import compare
+from escuta import recordings
 from catalogo import by_topic, catalog, credit_line, shelf
 from notas import commentary
 
@@ -373,7 +374,12 @@ def build(file, tags, credits, slug=None, book=None):
     html = section(html, 'paleta', PALETTE)
     if book:
         verify_plate(file.parent, html)
-        html = section(html, 'caderno', panel(file.parent, slug, book, tags, credits))
+        html = recordings(html, file.parent, book)
+        workshop = panel(file.parent, slug, book, tags, credits)
+        if book.get('audio'):
+            css += '\n' + read(HERE / 'escuta.css')
+            workshop += '\n<script>\n' + read(HERE / 'escuta.js') + '\n</script>'
+        html = section(html, 'caderno', workshop)
         css += '\n' + read(HERE / 'leitura.css') + '\n' + read(HERE / 'comparar.css') + '\n' + read(HERE / 'ipa.css') + '\n' + read(HERE / 'retomar.css')
     else:
         image = b64encode((HERE / 'mar.webp').read_bytes()).decode('ascii')
