@@ -31,7 +31,6 @@
 }
 @media screen and (max-width:380px) {
   .tools #language button { min-width:36px; padding:0 .35em }
-  .author a { font-size:.8rem }
   .tools .palette select { font-size:13px; padding-left:7px }
 }
 [hidden] { display:none!important }
@@ -52,6 +51,10 @@
 #clues div { font-size:.96rem; margin:1em auto .25em; max-width:36em; color:var(--gold) }
 #clues p { font-size:1.04rem; color:var(--ink); margin:.28em auto 0 }
 article { padding:1.15em .1em }
+.author .lifespan {
+  display:inline-block; white-space:nowrap; font-size:.78rem; letter-spacing:.035em;
+  font-variant-numeric:lining-nums tabular-nums; text-transform:none;
+}
 h2.long-title { font-size:clamp(1.4rem,3.15vw,2.04rem); text-wrap:balance }
 h2.long-title .sep { display:none }
 h2.long-title em { display:block }
@@ -70,7 +73,6 @@ h2.long-title em { display:block }
 }
 @media (max-width:720px) {
   .choices a { padding:.35em .47em; font-size:.95rem }
-  article .author a.witness { border:0; margin:0; padding:0 .3em 0 0; display:block; width:fit-content }
   .topics { font-size:.91rem }
   #temas { padding:.9em 0 .75em }
   .reserve { font-size:.95rem }

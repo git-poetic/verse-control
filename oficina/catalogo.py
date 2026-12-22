@@ -1,4 +1,4 @@
-"""Read the two small, human-editable tables that accompany the poems."""
+"""Read the Markdown tables that accompany the poems."""
 from collections import Counter
 from html import escape
 from datetime import datetime
@@ -111,7 +111,20 @@ def roman(n):
     return result
 
 
+def lifespans(root):
+    years = {}
+    for poet, birth, death, source in rows(root / 'POETAS.md', 4):
+        if (poet in years or not re.fullmatch(r'[0-9]{4}', birth)
+                or not re.fullmatch(r'[0-9]{4}', death) or birth > death
+                or not re.fullmatch(r'\[[^\]]+\]\(https://[^\s]+\)', source)):
+            raise ValueError(f'POETAS.md: confira o nome, os anos e a fonte de {poet}')
+        years[poet] = f'({birth}–{death})'
+    return years
+
+
 def shelf(root, books, tags, gh):
+    years = lifespans(root)
+    poets = set()
     active = ['<a href="#temas" aria-current="true" data-en="All">Todos</a>']
     reserve, clues, entries = [], [], []
     for key, (pt, en, (hint, prompt), paths) in tags.items():
@@ -133,6 +146,9 @@ def shelf(root, books, tags, gh):
         if not original[0].startswith('# ') or book['title'] not in (heading, f'{heading} · {poet}'):
             raise ValueError(f'Confira o título de {slug}')
         title, author = escape(heading), escape(poet)
+        poets.add(poet)
+        if poet in years:
+            author += f' <span class="lifespan">{years[poet]}</span>'
         translation = (folder / 'translation.md').read_text(encoding='utf-8').splitlines()[0]
         translated = escape(translation.removeprefix('# '))
         layout = ' class="long-title"' if len(heading) + len(translation.removeprefix('# ')) > 48 else ''
@@ -155,6 +171,8 @@ def shelf(root, books, tags, gh):
 {compare}
 </div>
 </article>''')
+    if years.keys() - poets:
+        raise ValueError('POETAS.md: autor fora da estante · ' + ', '.join(sorted(years.keys() - poets)))
     invitation = ''
     if reserve:
         choices = ' <span data-en="or">ou</span> '.join(reserve)

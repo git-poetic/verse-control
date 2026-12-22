@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from catalogo import lifespans, rows
 from montar import BOOKS, ROOT, poem, read, versions
 
 
@@ -76,8 +77,12 @@ def check_link(file, href, pages):
 
 def main():
     pages = {INDEX: Page(INDEX)}
+    years = lifespans(ROOT)
+    authors = {}
     for slug, book in BOOKS.items():
         folder = ROOT / slug
+        poet = read(folder / 'original.md').splitlines()[2].strip('*')
+        authors[f'{SITE}{slug}/bilingual.html'] = poet + (' ' + years[poet] if poet in years else '')
         file = folder / 'bilingual.html'
         page = pages[file] = Page(file)
         readings = list(versions(folder, book))
@@ -88,6 +93,15 @@ def main():
         featured = [n for n, (_, path) in enumerate(book['versions'], 1) if path == 'translation.md']
         if featured != [book['edition']]:
             raise ValueError(f'{slug}: a edição destacada deve apontar para translation.md')
+
+    for name in ('README.md', 'README.en.md'):
+        remaining = authors.copy()
+        for title, author, _ in rows(ROOT / name, 3):
+            link = re.search(r'\]\(([^)?#]+)', title)
+            if not link or remaining.pop(link[1], None) != author:
+                raise ValueError(f'{name}: confira o link, o poeta e os anos em {title}')
+        if remaining:
+            raise ValueError(f'{name}: faltam poemas na estante {sorted(remaining)}')
 
     for file, page in pages.items():
         missing = set(page.references) - page.ids
