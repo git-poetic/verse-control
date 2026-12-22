@@ -1,6 +1,5 @@
 """Build self-contained reading pages. Run from any directory, with Python 3.9+."""
 import argparse
-from base64 import b64encode
 from html import escape, unescape
 from pathlib import Path
 import re
@@ -373,9 +372,7 @@ def build(file, tags, credits, slug=None, book=None):
         html = section(html, 'caderno', panel(file.parent, slug, book, tags, credits))
         css += '\n' + read(HERE / 'leitura.css') + '\n' + read(HERE / 'comparar.css')
     else:
-        landscape = b64encode((HERE / 'paisagem.webp').read_bytes()).decode('ascii')
-        html = section(html, 'paisagem', f'<img class="land" alt="" width="1200" height="400" '
-                       f'src="data:image/webp;base64,{landscape}">')
+        html = section(html, 'paisagem', read(HERE / 'paisagem.svg'))
         html = section(html, 'estante', shelf(ROOT, BOOKS, tags, GH))
         css += '\n' + read(HERE / 'temas.css')
     html = section(html, 'oficina', css, css=True)
