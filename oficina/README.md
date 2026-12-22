@@ -67,6 +67,12 @@ Em **Todas as versões**, cada verso do original é seguido de V1, V2 e das dema
 
 [retomar.js](retomar.js) guarda na página aberta o trecho visível e o deslocamento ao usar **Topo**, inclusive pelo atalho do rodapé. A volta preserva o endereço e as opções do comparador. Em telas de até 850 pixels, a ordem das duas âncoras do HTML define o original e a tradução. Conserve a primeira âncora para o original e preserve os destinos `#pt` e `#en` de links anteriores.
 
+## Gravações opcionais
+
+Em `BOOKS`, o campo `audio` associa `'original'` e o número da tradução gravada ao par `(nome do MP3, duração em segundos)`. Guarde só as cópias de escuta autorizadas em `audio/` na pasta do poema. Mantenha as matrizes, registros de sessão e credenciais fora do repositório. A montagem confere a presença do arquivo e recusa uma tradução gravada que não corresponda à edição em destaque.
+
+Cada faixa tem controle próprio. Ao publicar, confira o crédito da voz sintética, o texto que a acompanha, a pausa ao trocar de faixa e a impressão sem os controles. A página solicita áudio sob demanda. Para escutar offline, mantenha a subpasta `audio/` junto ao HTML. Para retirar uma gravação, remova a entrada e o MP3 correspondente, atualize os créditos e regenere a página. O histórico do Git conserva revisões anteriores.
+
 ## Pronúncia em IPA
 
 Os [léxicos e convenções](pronuncia/README.md) são comuns a todas as leituras. Ao incluir um vocábulo, confira o contexto, os homógrafos, a posição da tônica e a língua. Em `pt.tsv` ou `en.tsv`, use uma palavra minúscula, uma tabulação e a transcrição sem barras. Preserve o apóstrofo simples nos verbetes. A montagem recusa entradas ausentes ou repetidas e mantém a separação em estrofes e versos. [fonetica.py](fonetica.py) aplica as variantes de contexto e [comparar.py](comparar.py) incorpora o resultado ao arquivo de cada leitura em `data-ipa`.

@@ -1,0 +1,54 @@
+@media print { .recital-slot { display:none!important } }
+@media screen {
+  .recital-slot { margin:-.38em 0 .85em; min-width:0 }
+  .recital-slot:empty { margin:0 }
+  .recital-slot [hidden] { display:none!important }
+  .recital { color:var(--muted); font:normal 15px/1.25 Georgia,serif }
+  .recital small { font-size:inherit; white-space:nowrap }
+  .recital audio { display:block; width:100%; max-width:100%; margin:.3em 0 }
+  .recital a { color:var(--accent) }
+  .recital.ready:not([hidden]) { display:flex; align-items:center; min-height:42px; --space:.65em }
+  .recital.ready small, .recital.ready select { margin-left:var(--space) }
+  .recital button, .recital select { color:inherit; font:inherit; cursor:pointer; background:none }
+  .recital button {
+    width:40px; height:40px; flex:none; border-radius:50%; border:1px solid var(--rule);
+    display:grid; place-items:center; padding:0;
+  }
+  .recital button:hover { color:var(--accent); border-color:currentColor; background:var(--wash) }
+  .recital button:before {
+    content:""; width:0; height:0; margin-left:3px; border:solid transparent;
+    border-width:6px 0 6px 10px; border-left-color:currentColor
+  }
+  .recital .playing:before { width:4px; height:12px; margin:0; border:solid currentColor; border-width:0 3px }
+  .recital input { flex:1; width:0; min-width:32px; margin:0 var(--space); accent-color:var(--accent); cursor:pointer; height:36px }
+  .recital input:disabled { cursor:default; opacity:.75 }
+  @media (forced-colors:none) {
+    .recital input {
+      -webkit-appearance:none; appearance:none; border:0; padding:0;
+      background:linear-gradient(var(--rule),var(--rule)) center/100% 2px no-repeat;
+    }
+    .recital input::-webkit-slider-thumb {
+      -webkit-appearance:none; background:var(--muted); width:11px; height:11px; border-radius:50%
+    }
+    .recital input::-moz-range-thumb {
+      background:var(--muted); width:11px; height:11px; border-radius:50%; border:0
+    }
+  }
+  .recital time { font-variant-numeric:tabular-nums; white-space:nowrap }
+  .recital select { border:0; padding:0; height:40px; min-width:0; max-width:5em }
+  .recital option { color:var(--text); background:var(--sheet) }
+  .recital :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+}
+@media screen and (min-width:851px) {
+  /* Keep the opening lines level even if only one column has a recording. */
+  .recital-slot { min-height:42px }
+  .recital-slot:empty { margin:-.38em 0 .85em }
+}
+@media screen and (max-width:850px) {
+  .recital-slot { margin:0 }
+  .recital:not([hidden]) { margin:-.3em 0 .8em }
+}
+@media screen and (max-width:420px) {
+  .recital.ready { font-size:14px }
+  .recital.ready:not([hidden]) { --space:.43em }
+}
