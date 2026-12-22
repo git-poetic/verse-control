@@ -1,7 +1,7 @@
 // Show an archived text on the book plate. This is independent of votes and comparison.
 (function () {
   const main = document.querySelector('main');
-  const target = main.querySelectorAll('article > section')[1];
+  const [original, target] = main.querySelectorAll('article > section');
   const editions = Array.from(document.querySelectorAll('#archive [data-version]'));
   if (!target || editions.length < 2) return;
 
@@ -55,14 +55,13 @@
     enabled = on;
     ipa.setAttribute('aria-pressed', String(on));
     guide.hidden = !on;
-    bar.classList.toggle('ipa-on', on);
     main.classList.toggle('with-ipa', on);
     main.querySelectorAll('.ipa-line').forEach(el => el.remove());
     if (!on) return;
-    const original = document.getElementById('source-lines');
+    const source = document.getElementById('source-lines');
     const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
     main.querySelectorAll('article > section').forEach((section, side) => {
-      const block = side ? translation : original;
+      const block = side ? translation : source;
       const stanzas = ipaStanzas(block);
       section.querySelectorAll('p').forEach((p, i) => {
         const spans = p.querySelectorAll('span');
@@ -76,9 +75,39 @@
       });
     });
   }
+
+  // Reflow above the verse can otherwise move the reader into another stanza.
+  // Only measure at the time of a change, never while scrolling.
+  function keepPlace(change) {
+    const edge = bar.getBoundingClientRect().bottom;
+    if (main.getBoundingClientRect().top >= edge) return change();
+    const side = original.getBoundingClientRect().bottom <= edge ||
+      target.getBoundingClientRect().top <= edge ? target : original;
+    const paragraphs = side.querySelectorAll('p');
+    const lines = p => Array.from(p.childNodes).filter(node =>
+      node.nodeName === 'SPAN' || (node.nodeType === 3 && node.textContent.trim()));
+    const range = document.createRange();
+    function top(node) {
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect().top;
+    }
+    for (let i = 0; i < paragraphs.length; i++) {
+      if (paragraphs[i].getBoundingClientRect().bottom <= edge) continue;
+      const before = lines(paragraphs[i]).map(top);
+      const line = before.findIndex(y => y >= edge - 1);
+      if (line < 0) continue;
+      change();
+      const stanza = side.querySelectorAll('p')[i];
+      const after = stanza && lines(stanza)[line];
+      if (after) window.scrollBy(0, top(after) - before[line]);
+      return;
+    }
+    change();
+  }
+
   ipa.addEventListener('click', () => {
     const on = guide.hidden;
-    showIPA(on);
+    keepPlace(() => showIPA(on));
     const url = new URL(location.href);
     if (on) url.searchParams.set('ipa', '1');
     else url.searchParams.delete('ipa');
@@ -111,12 +140,19 @@
     button.textContent = names[number].textContent;
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
-    button.addEventListener('click', () => choose(number, true));
+    button.title = button.textContent;
+    button.addEventListener('click', () => {
+      if (number !== current) keepPlace(() => choose(number, true));
+    });
     versionButtons.push(button);
     bar.append(button);
   }
-  bar.append(ipa, status, guide);
-  main.before(bar);
+  // The poem is the sticky boundary. Leave the workshop its own controls.
+  const page = document.createElement('div');
+  page.className = 'reading-page';
+  bar.append(ipa, status);
+  main.before(page);
+  page.append(bar, guide, main);
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
 })();
