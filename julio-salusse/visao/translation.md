@@ -2,10 +2,10 @@
 
 *Júlio Salusse*
 
-I saw, astride a steed that raced my way,  
-While down the road the dust in billows rolled,  
-A giant, like the void, impassive, cold,  
-Whom nothing — neither death nor life — could sway!
+I saw a giant on a headlong steed  
+Sweep past in clouds of dust along the road;  
+Impassive as the void, no care he showed—  
+To death and life alike he paid no heed!
 
 Within his arms a fair-haired fairy lay,  
 As fair as Sleeping Beauty to behold:  

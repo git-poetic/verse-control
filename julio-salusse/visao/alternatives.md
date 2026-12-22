@@ -48,11 +48,16 @@ She is your very Youth—and she has died!’
 
 ## Edição bilíngue · dezembro de 2026
 
-O [texto de dezembro](translation.md) retarda a aparição do gigante até o terceiro verso. Os sons de *way / rolled / cold / sway* retornam em *lay / behold / gold / away*.
+O texto de 18 de dezembro retarda a aparição do gigante até o terceiro verso. Os sons de *way / rolled / cold / sway* retornam em *lay / behold / gold / away*.
+
+> I saw, astride a steed that raced my way,  
+> While down the road the dust in billows rolled,  
+> A giant, like the void, impassive, cold,  
+> Whom nothing — neither death nor life — could sway!
 
 ## Um cavaleiro que passa
 
-**Em discussão.** Nenhuma mudança foi feita no texto da edição. Esta é a proposta que motivou a primeira comparação em aberto:
+**Proposta para comparação.** A leitura abaixo foi aplicada nesta cópia de trabalho. Compare o primeiro quarteto de 18 de dezembro, acima, com este:
 
 > I saw a giant on a headlong steed  
 > Sweep past in clouds of dust along the road;  
