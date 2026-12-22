@@ -132,7 +132,6 @@ BOOKS = {
     },
     'padre-antonio-tomas/contraste': {
         'audio': {
-            'original': ('contraste-pt.mp3', 45),
             1: ('contrast-v1.mp3', 53),
         },
         'title': 'Contraste', 'lang': 'en', 'edition': 1,
