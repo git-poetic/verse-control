@@ -94,28 +94,59 @@
     return info;
   });
 
-  // Stack complete readings in archive order, without aligning dissimilar stanzas.
-  function renderStack(index, caption) {
-    function appendReading(number, verse, lang, label, credit) {
-      const block = make('div', '', 'reading-block');
-      block.dataset.reading = number;
-      const header = make('div', '', 'reading-header');
-      header.append(make('h4', label));
-      if (credit) {
-        const info = attribution();
-        info.append(credit.cloneNode(true));
-        header.append(info);
-      }
-      const passage = index ? segment(verse, index-1).join('\n') : verse.map(st => st.join('\n')).join('\n\n');
-      const body = make('div', passage || '—', 'lines');
-      body.lang = lang;
-      block.append(header, body);
-      parallel.append(block);
+  function verseCell(label, text, side) {
+    const cell = make('div', '', 'verse' + (side === undefined ? '' : ' side-' + side));
+    const body = make('div', '', 'wording');
+    body.lang = language;
+    body.append(text || '—');
+    cell.append(make('div', label, 'version-id'), body);
+    return cell;
+  }
+  function verseRow(line, sourceText) {
+    const row = make('div', '', 'verse-row');
+    if (source.checked && sourceText !== undefined) {
+      row.classList.add('with-source');
+      const text = make('div', sourceText, 'source');
+      text.lang = id('source-lines').lang;
+      row.append(text);
     }
-    if (source.checked) appendReading('original', original, id('source-lines').lang, 'Original');
+    row.append(make('div', line, 'verse-number'));
+    return row;
+  }
+
+  // Keep one original line and every translation together, in permanent V order.
+  function renderStack(index, caption) {
+    const info = attribution();
     for (const [n, reading] of versions) {
       const label = opts[n].textContent + (n === edition ? t(' · em destaque', ' · featured') : '');
-      appendReading(n, reading.verse, language, label, reading.credit);
+      info.append(make('div', label, 'reading-name'), reading.credit.cloneNode(true));
+    }
+    parallel.append(info);
+    for (let i = 0; i < count; i++) {
+      if (index && i+1 !== index) continue;
+      const group = make('div', '', 'stanza');
+      group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
+      const base = segment(original, i);
+      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i)]);
+      const aligned = readings.every(([, lines]) => lines.length === base.length);
+      if (aligned) {
+        for (let j = 0; j < base.length; j++) {
+          const row = verseRow(String(offsets[i] + j+1), base[j]);
+          for (const [label, lines] of readings) row.append(verseCell(label, lines[j]));
+          group.append(row);
+        }
+      } else {
+        // Unequal line counts give us no reliable line correspondence.
+        group.append(make('p', t('Número de versos diferente. Compare a estrofe inteira.',
+          'Line counts differ. Compare the whole stanza.'), 'fine'));
+        if (source.checked) {
+          const block = make('div', base.join('\n') || '—', 'source lines');
+          block.lang = id('source-lines').lang;
+          group.append(block);
+        }
+        for (const [label, lines] of readings) group.append(verseCell(label, lines.join('\n')));
+      }
+      parallel.append(group);
     }
     id('comparison-status').textContent = caption;
   }
@@ -135,29 +166,15 @@
         group.append(whole);
       }
       for (let j = 0; j < Math.max(a.length,b.length); j++) {
-        const row = make('div', '', 'verse-row');
         const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
         const values = [a[j] || '', b[j] || ''];
         const same = values[0] === values[1];
         total++;
         if (!same) changed++;
         if (same && only.checked) continue;
-        if (source.checked && aligned) {
-          row.classList.add('with-source');
-          const text = make('div', base[j], 'source');
-          text.lang = id('source-lines').lang;
-          row.append(text);
-        }
-        row.append(make('div', line, 'verse-number'));
+        const row = verseRow(line, aligned ? base[j] : undefined);
         const words = !same && highlight.checked ? difference(...values) : values;
-        for (let side = 0; side < 2; side++) {
-          const cell = make('div', '', 'verse side-' + side);
-          const body = make('div', '', 'wording');
-          body.lang = language;
-          body.append(values[side] ? words[side] : '—');
-          cell.append(make('div', sides[side], 'version-id'), body);
-          row.append(cell);
-        }
+        sides.forEach((label, side) => row.append(verseCell(label, values[side] && words[side], side)));
         group.append(row);
       }
       if (!group.querySelector('.verse-row')) continue;
@@ -187,6 +204,7 @@
     const label = all.checked ? t('Todas as versões', 'All versions') : pair.map(n => 'V' + n).join(' × ');
     const caption = label + (index ? ' · ' + stanza.selectedOptions[0].text : '');
     parallel.textContent = '';
+    parallel.className = all.checked ? 'stacked' : 'paired';
     selectors.hidden = all.checked;
     // Differences apply to the selected pair. Restore both choices on return.
     for (const filter of [highlight, only]) {

@@ -456,7 +456,7 @@ section[lang="en"] p{font-size:.96em}
   /* The book plate of The Builders has its own rules for verse spans. */
   #workshop span { display:inline; white-space:normal; padding:0; text-indent:0 }
   #workshop .eyebrow a { text-transform:none; letter-spacing:.015em; font-size:15px }
-  #workshop .selectors, #workshop .pair-header, #workshop .verse-row {
+  #workshop .selectors {
     display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-column-gap:2rem;
   }
   #workshop .selectors { margin-bottom:1em }
@@ -477,23 +477,32 @@ section[lang="en"] p{font-size:.96em}
   #workshop #share { font-size:15px; padding:.45em .78em }
   #workshop #manual-copy { color:var(--text); background:var(--wash); width:100%; padding:.6em; font-size:16px; border:1px solid var(--rule) }
   #workshop #share-message:not(:empty) { margin:.4em 0 .65em }
-  #workshop .reading-block { padding:1.2em 0 }
-  #workshop .reading-block + .reading-block { border-top:1px solid var(--ridge) }
-  #workshop .reading-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.35em 1em; margin-bottom:.6em }
-  #workshop .reading-header h4 { margin:0; font-size:1em; color:var(--accent); letter-spacing:.015em; text-transform:none }
-  #workshop .reading-header details[open] { width:100% }
-  #workshop .reading-block[data-reading="original"] .lines { font-style:italic; color:var(--muted) }
-  #workshop .reading-block .lines { font-size:clamp(16px,1.85vw,20px); line-height:1.55 }
+  #workshop .stacked .reading-name { margin-top:.8em; font-size:16px; color:var(--accent) }
+  #workshop .stacked .version-id { color:var(--accent) }
+  #workshop .stacked .stanza { margin:1em 0 1.5em }
+  #workshop .stack-heading {
+    padding-bottom:.5em; border-bottom:1px solid var(--ridge);
+    font-size:15px; letter-spacing:.045em; color:var(--muted)
+  }
   #workshop .pair-header { position:relative; margin:1em 0 .5em; border-bottom:1px solid var(--ridge); padding-bottom:.48em }
   #workshop .stanza-name, #workshop .head-id, #workshop .version-id, #workshop .verse-number {
     font-size:14px; letter-spacing:.045em; color:var(--muted)
   }
-  #workshop .stanza-name { position:absolute; right:0; top:0 }
-  #workshop .verse-row { position:relative; padding:.23em 0; line-height:1.42; font-size:clamp(16px,1.7vw,18px) }
-  #workshop .verse-number { position:absolute; top:.43em; right:calc(100% + 9px); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
-  #workshop .version-id { display:none }
+  #workshop .head-id { display:none }
+  /* A single vertical measure on phones and for all versions at every width. */
+  #workshop .verse-row {
+    position:relative; padding:.55em 0; border-bottom:1px solid var(--ridge);
+    line-height:1.42; font-size:clamp(16px,1.7vw,18px)
+  }
+  #workshop .verse-number {
+    position:absolute; top:.75em; left:0; font-variant-numeric:tabular-nums; white-space:nowrap
+  }
+  #workshop .verse-row:not(.with-source) .verse-number { position:static; margin-bottom:.2em }
+  #workshop .verse { display:grid; grid-template-columns:1.65em minmax(0,1fr); align-items:baseline }
+  #workshop .verse + .verse { margin-top:.5em }
+  #workshop .version-id { letter-spacing:0 }
   #workshop .wording { white-space:pre-wrap }
-  #workshop .source { color:var(--muted); grid-column:1/-1; font-style:italic; margin:.35em 0 .25em; font-size:.96em }
+  #workshop .source { color:var(--muted); font-style:italic; font-size:.96em; padding-left:1.75em; margin:0 0 .4em }
   #workshop .verse-row:hover { background:var(--wash) }
   #workshop mark {
     color:inherit; background:#e6a56628; border-bottom:1px solid var(--accent);
@@ -506,22 +515,23 @@ section[lang="en"] p{font-size:.96em}
   #workshop #compare + #archive + .references { margin-top:.25em; font-size:15px }
   #workshop #archive details { margin:1em 0 }
 }
+@media screen and (min-width:851px) {
+  #workshop .paired .pair-header, #workshop .paired .verse-row {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-column-gap:2rem;
+  }
+  #workshop .paired .head-id, #workshop .paired .verse { display:block; margin:0 }
+  #workshop .paired .stanza-name { position:absolute; right:0; top:0 }
+  #workshop .paired .verse-row { padding:.23em 0; border:0 }
+  #workshop .paired .verse-row .verse-number { position:absolute; top:.43em; left:auto; right:calc(100% + 9px); text-align:right }
+  #workshop .paired .source { grid-column:1/-1; padding:0; margin:.35em 0 .25em }
+  #workshop .paired .version-id { display:none }
+}
 @media screen and (max-width:1050px) {
   #workshop .filters { margin:0; width:100% }
 }
 @media screen and (max-width:850px) {
   #workshop .selectors { grid-column-gap:.75em }
   #workshop .selectors select { font-size:16px; padding:.55em .32em }
-  #workshop .pair-header { display:block }
-  #workshop .stanza-name { position:static }
-  #workshop .head-id { display:none }
-  #workshop .verse-row { display:block; padding:.55em 0; border-bottom:1px solid var(--ridge) }
-  #workshop .verse { display:grid; grid-template-columns:1.65em 1fr; align-items:baseline }
-  #workshop .verse + .verse { margin-top:.5em }
-  #workshop .version-id { display:block; font-size:14px; letter-spacing:0 }
-  #workshop .verse-number { top:.75em; left:0; right:auto }
-  #workshop .source { padding-left:1.75em; margin:0 0 .4em }
-  #workshop .verse-row:not(.with-source) .verse-number { position:static; text-align:left; margin-bottom:.2em }
   #workshop .compare-info { font-size:15px }
   #workshop #share { margin:.25em 0 }
 }
@@ -1063,28 +1073,59 @@ Our brightest hopes fall farther back each day.</div></details>
     return info;
   });
 
-  // Stack complete readings in archive order, without aligning dissimilar stanzas.
-  function renderStack(index, caption) {
-    function appendReading(number, verse, lang, label, credit) {
-      const block = make('div', '', 'reading-block');
-      block.dataset.reading = number;
-      const header = make('div', '', 'reading-header');
-      header.append(make('h4', label));
-      if (credit) {
-        const info = attribution();
-        info.append(credit.cloneNode(true));
-        header.append(info);
-      }
-      const passage = index ? segment(verse, index-1).join('\n') : verse.map(st => st.join('\n')).join('\n\n');
-      const body = make('div', passage || '—', 'lines');
-      body.lang = lang;
-      block.append(header, body);
-      parallel.append(block);
+  function verseCell(label, text, side) {
+    const cell = make('div', '', 'verse' + (side === undefined ? '' : ' side-' + side));
+    const body = make('div', '', 'wording');
+    body.lang = language;
+    body.append(text || '—');
+    cell.append(make('div', label, 'version-id'), body);
+    return cell;
+  }
+  function verseRow(line, sourceText) {
+    const row = make('div', '', 'verse-row');
+    if (source.checked && sourceText !== undefined) {
+      row.classList.add('with-source');
+      const text = make('div', sourceText, 'source');
+      text.lang = id('source-lines').lang;
+      row.append(text);
     }
-    if (source.checked) appendReading('original', original, id('source-lines').lang, 'Original');
+    row.append(make('div', line, 'verse-number'));
+    return row;
+  }
+
+  // Keep one original line and every translation together, in permanent V order.
+  function renderStack(index, caption) {
+    const info = attribution();
     for (const [n, reading] of versions) {
       const label = opts[n].textContent + (n === edition ? t(' · em destaque', ' · featured') : '');
-      appendReading(n, reading.verse, language, label, reading.credit);
+      info.append(make('div', label, 'reading-name'), reading.credit.cloneNode(true));
+    }
+    parallel.append(info);
+    for (let i = 0; i < count; i++) {
+      if (index && i+1 !== index) continue;
+      const group = make('div', '', 'stanza');
+      group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
+      const base = segment(original, i);
+      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i)]);
+      const aligned = readings.every(([, lines]) => lines.length === base.length);
+      if (aligned) {
+        for (let j = 0; j < base.length; j++) {
+          const row = verseRow(String(offsets[i] + j+1), base[j]);
+          for (const [label, lines] of readings) row.append(verseCell(label, lines[j]));
+          group.append(row);
+        }
+      } else {
+        // Unequal line counts give us no reliable line correspondence.
+        group.append(make('p', t('Número de versos diferente. Compare a estrofe inteira.',
+          'Line counts differ. Compare the whole stanza.'), 'fine'));
+        if (source.checked) {
+          const block = make('div', base.join('\n') || '—', 'source lines');
+          block.lang = id('source-lines').lang;
+          group.append(block);
+        }
+        for (const [label, lines] of readings) group.append(verseCell(label, lines.join('\n')));
+      }
+      parallel.append(group);
     }
     id('comparison-status').textContent = caption;
   }
@@ -1104,29 +1145,15 @@ Our brightest hopes fall farther back each day.</div></details>
         group.append(whole);
       }
       for (let j = 0; j < Math.max(a.length,b.length); j++) {
-        const row = make('div', '', 'verse-row');
         const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
         const values = [a[j] || '', b[j] || ''];
         const same = values[0] === values[1];
         total++;
         if (!same) changed++;
         if (same && only.checked) continue;
-        if (source.checked && aligned) {
-          row.classList.add('with-source');
-          const text = make('div', base[j], 'source');
-          text.lang = id('source-lines').lang;
-          row.append(text);
-        }
-        row.append(make('div', line, 'verse-number'));
+        const row = verseRow(line, aligned ? base[j] : undefined);
         const words = !same && highlight.checked ? difference(...values) : values;
-        for (let side = 0; side < 2; side++) {
-          const cell = make('div', '', 'verse side-' + side);
-          const body = make('div', '', 'wording');
-          body.lang = language;
-          body.append(values[side] ? words[side] : '—');
-          cell.append(make('div', sides[side], 'version-id'), body);
-          row.append(cell);
-        }
+        sides.forEach((label, side) => row.append(verseCell(label, values[side] && words[side], side)));
         group.append(row);
       }
       if (!group.querySelector('.verse-row')) continue;
@@ -1156,6 +1183,7 @@ Our brightest hopes fall farther back each day.</div></details>
     const label = all.checked ? t('Todas as versões', 'All versions') : pair.map(n => 'V' + n).join(' × ');
     const caption = label + (index ? ' · ' + stanza.selectedOptions[0].text : '');
     parallel.textContent = '';
+    parallel.className = all.checked ? 'stacked' : 'paired';
     selectors.hidden = all.checked;
     // Differences apply to the selected pair. Restore both choices on return.
     for (const filter of [highlight, only]) {
