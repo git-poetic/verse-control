@@ -1,13 +1,8 @@
 /* Subject index and reading paths on the cover. */
 @media screen {
-  header .land {
-    -webkit-mask-image:radial-gradient(ellipse closest-side, #000 53%, transparent 100%);
-    mask-image:radial-gradient(ellipse closest-side, #000 53%, transparent 100%);
-    mix-blend-mode:multiply;
-  }
-  :root[data-theme="dark"] .land, :root[data-theme="tinta"] .land, :root[data-theme="poente"] .land {
-    mix-blend-mode:normal; opacity:.81; filter:saturate(.74);
-  }
+  [data-theme="light"] .land .sun { fill:#ecd299 }
+  [data-theme="aurora"] .land .sun { fill:#edb597 }
+  [data-theme="poente-claro"] .land .sun { fill:#e7ac7e }
   .tools + header { padding-top:.75em }
   .author { line-height:1.75 }
   article h2 { overflow-wrap:anywhere }
