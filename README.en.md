@@ -22,7 +22,7 @@ Read a poem and its translation side by side. Open a title to start reading. You
 
 ## Finding your way
 
-**Language and colours.** At the top of the [shelf](https://git-poetic.github.io/verse-control/?lang=en), choose PT or EN. Both poems stay in their own languages. The colour menu offers Night, Paper, Ink, Dawn and Dusk in light and dark. Your browser remembers your choices.
+**Language and colours.** At the top of the [shelf](https://git-poetic.github.io/verse-control/?lang=en), choose PT or EN. Both poems stay in their own languages. Choose Night, Paper, Ink, Dawn or one of the two Dusk palettes, light and dark. The moon beside the colour menu toggles **Sleep mode**, a red filter over the whole page. Your browser remembers the filter and colour scheme separately.
 
 **Compare translations.** In [the last stanza of *Swans*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html?lang=en#versoes-1-3-4-s), V1 says *still longing for its own* where V3 keeps *saudade*. Try V2 in the second column. What happens to the pause?
 
