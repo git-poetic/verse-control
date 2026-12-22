@@ -30,7 +30,8 @@ def compare(editions, book, original, sources, issue, offer, history, credits_ur
 <div class="filters">
 <label><input type="checkbox" id="highlight" checked> <span data-en="Highlight changes">Destacar mudanças</span></label>
 <label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
-<label><input type="checkbox" id="show-source"> <span data-en="Show original">Ver original</span></label>
+<label><input type="checkbox" id="show-source" checked> <span data-en="Show original">Ver original</span></label>
+<label><input type="checkbox" id="all-versions" aria-controls="parallel"> <span data-en="All versions">Todas as versões</span></label>
 </div></div>
 <div class="compare-info"><div id="comparison-status" role="status"></div>
 <button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
@@ -44,7 +45,8 @@ def compare(editions, book, original, sources, issue, offer, history, credits_ur
 </div>
 </div>
 <div id="archive">
-<div id="source-lines" class="lines" lang="{source}" hidden>{escape(original)}</div>
+<details open><summary>Original</summary>
+<div id="source-lines" class="lines" lang="{source}">{escape(original)}</div></details>
 {chr(10).join(blocks)}
 </div>
 <div class="actions references">

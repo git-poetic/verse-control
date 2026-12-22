@@ -43,7 +43,7 @@ Os seletores de idioma e de cores são independentes. [temas.js](temas.js) contr
 
 [comparar.py](comparar.py) inclui os textos e créditos no HTML e oferece os textos completos sem JavaScript. [comparar.js](comparar.js) e [comparar.css](comparar.css) alinham as leituras pela posição na estrofe. O destaque compara palavras e pontuação, inclusive maiúsculas. Não identifica equivalências de sentido nem rastreia palavras deslocadas para outro verso. Quando as estrofes têm extensões diferentes, o original aparece em bloco.
 
-O endereço `#versoes-1-3-4-s` abre V1 e V3 na quarta estrofe com o original. Use zero para o poema inteiro. O sufixo é opcional, na ordem `s` para mostrar o original, `d` para só as diferenças e `p` para suprimir o destaque. O link não contém votos. O [formulário de tradução](../.github/ISSUE_TEMPLATE/translation.yml) recebe o título e o trecho de referência. Uma sugestão começa como conversa pública, sem substituir o texto em destaque.
+O endereço `#versoes-1-3-4-s` abre V1 e V3 na quarta estrofe com o original. Use zero para o poema inteiro. O original vem marcado por padrão, inclusive nos links sem sufixo. O sufixo opcional segue a ordem `s` para mostrar ou `n` para ocultar o original, `d` para só as diferenças, `p` para suprimir o destaque e `a` para empilhar todas as versões. Exemplo: `#versoes-1-3-0-sa`. No modo **Todas as versões**, preservam-se o trecho e a escolha de mostrar o original. Os controles de diferenças voltam com o par selecionado ao desmarcar a opção. O link não contém votos. O [formulário de tradução](../.github/ISSUE_TEMPLATE/translation.yml) recebe o título e o trecho de referência. Uma sugestão começa como conversa pública, sem substituir o texto em destaque.
 
 ### Fontes e versões
 

@@ -402,7 +402,7 @@ section[lang="en"] p{font-size:.96em}
   #workshop .selectors { margin-bottom:1em }
   #workshop .selectors label, #workshop .passage { font-size:16px }
   #workshop .selectors select { margin:.35em 0 .5em; font-size:17px; background:var(--wash) }
-  #workshop .selectors .attribution > summary { font-size:15px; color:var(--muted); margin:0 }
+  #workshop .attribution > summary { font-size:15px; color:var(--muted); margin:0 }
   #workshop .attribution .credit { margin:.6em 0 0 }
   #workshop .passage, #workshop .compare-info, #workshop .filters {
     display:flex; flex-wrap:wrap; align-items:center;
@@ -410,13 +410,20 @@ section[lang="en"] p{font-size:.96em}
   #workshop .passage { justify-content:flex-start; padding:.5em 0; border-block:1px solid var(--ridge) }
   #workshop .passage select { margin:.28em .8em; padding:.45em; width:auto }
   #workshop .filters { margin-left:auto }
-  #workshop .filters label { padding:.55em 0; cursor:pointer }
-  #workshop .filters label + label { margin-left:1.1em }
-  #workshop .filters input { margin:0 .3em 0 0; width:16px; height:16px; vertical-align:-.14em; accent-color:var(--muted); cursor:pointer }
+  #workshop .filters label:not(:last-child) { margin-right:1.1em }
+  #workshop .filters label { display:flex; align-items:center; padding:.55em 0; cursor:pointer; line-height:1.3; min-height:44px }
+  #workshop .filters input { flex-shrink:0; margin:0 .45em 0 0; width:16px; height:16px; accent-color:var(--muted); cursor:pointer }
   #workshop .compare-info { color:var(--muted); font-size:16px; justify-content:space-between; padding:.8em 0 .5em }
   #workshop #share { font-size:15px; padding:.45em .78em }
   #workshop #manual-copy { color:var(--text); background:var(--wash); width:100%; padding:.6em; font-size:16px; border:1px solid var(--rule) }
   #workshop #share-message:not(:empty) { margin:.4em 0 .65em }
+  #workshop .reading-block { padding:1.2em 0 }
+  #workshop .reading-block + .reading-block { border-top:1px solid var(--ridge) }
+  #workshop .reading-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.35em 1em; margin-bottom:.6em }
+  #workshop .reading-header h4 { margin:0; font-size:1em; color:var(--accent); letter-spacing:.015em; text-transform:none }
+  #workshop .reading-header details[open] { width:100% }
+  #workshop .reading-block[data-reading="original"] .lines { font-style:italic; color:var(--muted) }
+  #workshop .reading-block .lines { font-size:clamp(16px,1.85vw,20px); line-height:1.55 }
   #workshop .pair-header { position:relative; margin:1em 0 .5em; border-bottom:1px solid var(--ridge); padding-bottom:.48em }
   #workshop .stanza-name, #workshop .head-id, #workshop .version-id, #workshop .verse-number {
     font-size:14px; letter-spacing:.045em; color:var(--muted)
@@ -439,7 +446,7 @@ section[lang="en"] p{font-size:.96em}
   #workshop #compare + #archive + .references { margin-top:.25em; font-size:15px }
   #workshop #archive details { margin:1em 0 }
 }
-@media screen and (max-width:990px) {
+@media screen and (max-width:1050px) {
   #workshop .filters { margin:0; width:100% }
 }
 @media screen and (max-width:850px) {
@@ -458,14 +465,15 @@ section[lang="en"] p{font-size:.96em}
   #workshop .compare-info { font-size:15px }
   #workshop #share { margin:.25em 0 }
 }
+@media screen and (max-width:790px) {
+  #workshop .filters { display:grid; grid-template-columns:1fr 1fr; gap:.1em .65em; font-size:15px }
+  #workshop .filters label:not(:last-child) { margin-right:0 }
+}
 @media screen and (max-width:650px) {
   #workshop .selectors { display:block }
   #workshop .selectors > div { position:relative }
   #workshop .attribution { margin-bottom:.5em }
   #workshop .selectors .attribution > summary { position:absolute; right:0; top:0 }
-  #workshop .filters { display:grid; grid-template-columns:1fr 1fr; grid-gap:.1em .65em; font-size:15px }
-  #workshop .filters label, #workshop .filters label + label { display:flex; align-items:center; margin:0; line-height:1.23 }
-  #workshop .filters input { flex-shrink:0; margin-right:.45em }
   #workshop #share { font-size:14px; padding:.55em }
   #workshop .verse-row { font-size:16.5px }
   #workshop .compare-info { align-items:baseline }
@@ -589,7 +597,8 @@ And never do we set it where we stand.</p>
 <div class="filters">
 <label><input type="checkbox" id="highlight" checked> <span data-en="Highlight changes">Destacar mudanças</span></label>
 <label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
-<label><input type="checkbox" id="show-source"> <span data-en="Show original">Ver original</span></label>
+<label><input type="checkbox" id="show-source" checked> <span data-en="Show original">Ver original</span></label>
+<label><input type="checkbox" id="all-versions" aria-controls="parallel"> <span data-en="All versions">Todas as versões</span></label>
 </div></div>
 <div class="compare-info"><div id="comparison-status" role="status"></div>
 <button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
@@ -603,7 +612,8 @@ And never do we set it where we stand.</p>
 </div>
 </div>
 <div id="archive">
-<div id="source-lines" class="lines" lang="pt-BR" hidden>Só a leve esperança, em toda a vida,
+<details open><summary>Original</summary>
+<div id="source-lines" class="lines" lang="pt-BR">Só a leve esperança, em toda a vida,
 Disfarça a pena de viver, mais nada;
 Nem é mais a existência, resumida,
 Que uma grande esperança malograda.
@@ -619,7 +629,7 @@ Toda arreada de dourados pomos,
 
 Existe, sim: mas nós não a alcançamos
 Porque está sempre apenas onde a pomos,
-E nunca a pomos onde nós estamos.</div>
+E nunca a pomos onde nós estamos.</div></details>
 <details data-version="1" data-heading="An Old Theme">
 <summary>V1 · Os frutos de ouro</summary><div class="credit">ChatGPT · Modelo: 6.3 Astra Pro · Build: Não registrado<small>Modelo informado pelo mantenedor. Os frutos de ouro. Três ocorrências de “set”.</small></div>
 <div class="lines" lang="en">A slender hope alone, through all our days,
@@ -902,6 +912,7 @@ And yet we never plant it where we are.</div></details>
   const t = (pt, eng) => en ? eng : pt;
   const [left, right] = panel.querySelectorAll('.pick');
   const stanza = id('stanza'), highlight = id('highlight'), only = id('only-edits'), source = id('show-source');
+  const all = id('all-versions'), selectors = panel.querySelector('.selectors');
   const archive = id('archive'), parallel = id('parallel');
   const opts = document.querySelector('#ballot select[name=favourite]').options;
   const { title, edition } = id('workshop').dataset;
@@ -976,20 +987,45 @@ And yet we never plant it where we are.</div></details>
     });
   }
 
-  const credits = [];
-  for (const pick of [left, right]) {
+  function attribution() {
     const info = make('details', '', 'attribution');
     info.append(make('summary', t('Créditos', 'Credits')));
-    pick.parentElement.after(info);
-    credits.push(info);
+    return info;
   }
-  function render() {
-    const pair = [left.value, right.value];
+  const credits = [left, right].map(pick => {
+    const info = attribution();
+    pick.parentElement.after(info);
+    return info;
+  });
+
+  // Stack complete readings in archive order, without aligning dissimilar stanzas.
+  function renderStack(index, caption) {
+    function appendReading(number, verse, lang, label, credit) {
+      const block = make('div', '', 'reading-block');
+      block.dataset.reading = number;
+      const header = make('div', '', 'reading-header');
+      header.append(make('h4', label));
+      if (credit) {
+        const info = attribution();
+        info.append(credit.cloneNode(true));
+        header.append(info);
+      }
+      const passage = index ? segment(verse, index-1).join('\n') : verse.map(st => st.join('\n')).join('\n\n');
+      const body = make('div', passage || '—', 'lines');
+      body.lang = lang;
+      block.append(header, body);
+      parallel.append(block);
+    }
+    if (source.checked) appendReading('original', original, id('source-lines').lang, 'Original');
+    for (const [n, reading] of versions) {
+      const label = opts[n].textContent + (n === edition ? t(' · em destaque', ' · featured') : '');
+      appendReading(n, reading.verse, language, label, reading.credit);
+    }
+    id('comparison-status').textContent = caption;
+  }
+  function renderPair(pair, index) {
     const selected = pair.map(n => versions.get(n));
     const sides = pair.map(n => 'V' + n);
-    const index = Number(stanza.value);
-    const caption = sides.join(' × ') + (index ? ' · ' + stanza.selectedOptions[0].text : '');
-    parallel.textContent = '';
     let total = 0, changed = 0;
     for (let i = 0; i < count; i++) {
       if (index && i+1 !== index) continue;
@@ -1047,6 +1083,22 @@ And yet we never plant it where we are.</div></details>
       if (old) old.remove();
       info.append(selected[side].credit.cloneNode(true));
     });
+  }
+
+  function render() {
+    const pair = [left.value, right.value];
+    const index = Number(stanza.value);
+    const label = all.checked ? t('Todas as versões', 'All versions') : pair.map(n => 'V' + n).join(' × ');
+    const caption = label + (index ? ' · ' + stanza.selectedOptions[0].text : '');
+    parallel.textContent = '';
+    selectors.hidden = all.checked;
+    // Differences apply to the selected pair. Restore both choices on return.
+    for (const filter of [highlight, only]) {
+      filter.disabled = all.checked;
+      filter.parentElement.hidden = all.checked;
+    }
+    if (all.checked) renderStack(index, caption);
+    else renderPair(pair, index);
     offer.searchParams.set('version', caption);
     discuss.searchParams.set('where', title + ' · ' + caption);
     id('offer').href = offer.href;
@@ -1057,21 +1109,23 @@ And yet we never plant it where we are.</div></details>
 
   // A link only specifies a reading. It never changes a vote or its saved state.
   function fromHash() {
-    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-(s?d?p?))?$/.exec(location.hash);
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?))?$/.exec(location.hash);
     const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
     left.value = valid ? match[1] : primary;
     right.value = valid ? match[2] : secondary;
     stanza.value = valid && Number(match[3]) <= count ? String(Number(match[3])) : '0';
     const flags = valid && match[4] || '';
-    source.checked = flags.includes('s');
+    source.checked = !flags.includes('n');
+    all.checked = flags.includes('a');
     only.checked = flags.includes('d');
     highlight.checked = !flags.includes('p');
     render();
   }
   function address() {
     const url = new URL(location.href);
-    const flags = (source.checked ? 's' : '') + (only.checked ? 'd' : '') + (highlight.checked ? '' : 'p');
-    url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + (flags ? '-' + flags : '');
+    const flags = (source.checked ? 's' : 'n') + (only.checked ? 'd' : '') +
+      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '');
+    url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + '-' + flags;
     return url.href;
   }
   let previous;
