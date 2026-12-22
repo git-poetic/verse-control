@@ -25,15 +25,28 @@
     const group = document.getElementById('language');
     const buttons = group.querySelectorAll('button');
     const palette = document.getElementById('theme');
-    const colours = { dark: 'Night', light: 'Paper', tinta: 'Ink', aurora: 'Dawn' };
+    const colours = { dark: 'Night', light: 'Paper', tinta: 'Ink', aurora: 'Dawn',
+      poente: 'Dusk · dark', 'poente-claro': 'Dusk · light' };
     for (const option of palette.options) option.dataset.en = colours[option.value];
     const labels = document.querySelectorAll('[data-en]');
     labels.forEach(el => { el.dataset.pt = el.textContent; });
 
+    const guide = document.getElementById('shelf-guide');
+    const ptGuide = guide.href;
+    const moon = document.getElementById('sleep');
+    const links = document.querySelectorAll('article a[href*="bilingual.html"]');
     function apply(lang) {
       const english = lang === 'en';
       document.documentElement.lang = english ? 'en' : 'pt-BR';
       labels.forEach(el => { el.textContent = el.dataset[lang]; });
+      moon.title = english ? 'Sleep mode' : 'Modo sono';
+      moon.setAttribute('aria-label', moon.title);
+      guide.href = english ? ptGuide.replace('#readme', '/blob/main/README.en.md') : ptGuide;
+      links.forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('lang', lang);
+        link.href = url.href;
+      });
       group.setAttribute('aria-label', english ? 'Language' : 'Idioma');
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === lang)));
       palette.title = english ? 'Colour scheme' : 'Cores da página';

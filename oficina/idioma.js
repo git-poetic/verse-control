@@ -23,7 +23,19 @@
   }
   refresh();
   change.addEventListener('click', refresh);
+  document.querySelectorAll('a[href^="../../index.html"]').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set('lang', english ? 'en' : 'pt');
+    link.href = url.href;
+  });
   if (!english) return;
+  const moon = document.getElementById('sleep');
+  moon.title = 'Sleep mode';
+  moon.setAttribute('aria-label', moon.title);
+  book.querySelectorAll('a[href$="#readme"], a[href$="/CONTRIBUTING.md"]').forEach(link => {
+    link.href = link.href.replace('#readme', '/blob/main/README.en.md')
+      .replace('/CONTRIBUTING.md', '/CONTRIBUTING.en.md');
+  });
 
   book.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
   book.querySelectorAll('.topics a').forEach(a => { a.textContent = a.title; });
@@ -43,7 +55,8 @@
     if (note) note.lang = 'pt-BR';
   });
   const theme = document.getElementById('theme');
-  const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn'};
+  const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn',
+    poente:'Dusk · dark', 'poente-claro':'Dusk · light'};
   for (const option of theme.options) option.textContent = names[option.value];
   theme.title = 'Colour scheme';
   theme.setAttribute('aria-label', theme.title);

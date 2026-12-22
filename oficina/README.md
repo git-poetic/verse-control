@@ -15,7 +15,9 @@ python3 oficina/montar.py
 python3 oficina/montar.py --check
 ```
 
-O corpo de cada poema, o desenho da capa e as licenças das fontes são mantidos nos próprios HTML. Os trechos delimitados por `tema`, `paleta`, `oficina`, `estante` e `caderno` são gerados. As fontes comuns ficam em [tema.css](tema.css), [tema.js](tema.js), [leitura.css](leitura.css) e [leitura.js](leitura.js). A impressão usa as regras claras da edição original.
+O corpo de cada poema, o desenho da capa e as licenças das fontes são mantidos nos próprios HTML. Os trechos delimitados por `tema`, `paleta`, `paisagem`, `oficina`, `estante` e `caderno` são gerados. As fontes comuns ficam em [tema.css](tema.css), [tema.js](tema.js), [leitura.css](leitura.css) e [leitura.js](leitura.js). A impressão usa as regras claras da edição original.
+
+A vinheta [paisagem.webp](paisagem.webp) foi criada com IA para a oficina, com traço de gravura e aquarela. A montagem incorpora os 1200 × 400 pixels apenas na capa. As cores de leitura incluem Poente claro e escuro. A lua aplica um filtro vermelho de tela. A preferência `verse-control:sleep` é independente da paleta e vale para a estante e os poemas. O filtro não altera a impressão, a tela do aparelho ou outros aplicativos.
 
 ## Versão do site
 

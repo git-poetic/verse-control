@@ -1,5 +1,6 @@
 """Build self-contained reading pages. Run from any directory, with Python 3.9+."""
 import argparse
+from base64 import b64encode
 from html import escape, unescape
 from pathlib import Path
 import re
@@ -12,9 +13,14 @@ from notas import commentary
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GH = 'https://github.com/git-poetic/verse-control'
-PALETTE = '''<label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
+PALETTE = '''<span class="display-options"><label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
 <option value="dark">Noite</option><option value="light">Papel</option><option value="tinta">Tinta</option><option value="aurora">Aurora</option>
-</select></label>'''
+<option value="poente-claro">Poente · claro</option><option value="poente">Poente · escuro</option>
+</select></label>
+<button type="button" id="sleep" aria-pressed="false" aria-label="Modo sono" title="Modo sono" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+<path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></svg>
+</button></span>'''
 
 # Permanent version numbers belong to a text, not to its status as the current edition.
 BOOKS = {
@@ -367,6 +373,9 @@ def build(file, tags, credits, slug=None, book=None):
         html = section(html, 'caderno', panel(file.parent, slug, book, tags, credits))
         css += '\n' + read(HERE / 'leitura.css') + '\n' + read(HERE / 'comparar.css')
     else:
+        landscape = b64encode((HERE / 'paisagem.webp').read_bytes()).decode('ascii')
+        html = section(html, 'paisagem', f'<img class="land" alt="" width="1200" height="400" '
+                       f'src="data:image/webp;base64,{landscape}">')
         html = section(html, 'estante', shelf(ROOT, BOOKS, tags, GH))
         css += '\n' + read(HERE / 'temas.css')
     html = section(html, 'oficina', css, css=True)
