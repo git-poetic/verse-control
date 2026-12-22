@@ -16,7 +16,7 @@ Na raiz do projeto, use Bash, Python 3.9 ou superior e Node.js 22 ou superior. N
     node --check "$script"
   done
   python3 -B oficina/verificar.py
-  if [ -f oficina/propostas.test.cjs ]; then node --test oficina/propostas.test.cjs; fi
+  node --test oficina/*.test.cjs
 )
 ```
 
@@ -24,10 +24,12 @@ Na raiz do projeto, use Bash, Python 3.9 ou superior e Node.js 22 ou superior. N
 - Se o Node indicar erro de sintaxe, corrija o arquivo em `oficina/` e refaça a montagem.
 - O verificador confere a ordem das versões e o destaque, os links da capa e das páginas bilíngues, os destinos de rótulos e controles, os IDs duplicados e os links diretos do Markdown para o site. Confere também se o tema, a versão e a estrofe indicados existem. Trabalha com os arquivos locais, sem consultar destinos externos.
 
+Os testes em Node simulam o painel de propostas e o comparador. Conferem a sequência das versões em cada verso, a volta ao par e o tratamento de estrofes com números de versos diferentes.
+
 A revisão visual, a navegação por teclado, a impressão, o teste das interações em PT e EN e a conferência do site publicado continuam no [roteiro de revisão](README.md). A decisão editorial permanece humana.
 
 ## English
 
-The read-only **Estante e poemas** check runs on pull requests and pushes to `main`. To reproduce it offline, run the Bash commands above from the project root with Python 3.9+ and Node.js 22+. They check generated pages against their sources, JavaScript syntax, version order, the featured edition, local links, comparison targets and ID references.
+The read-only **Estante e poemas** check runs on pull requests and pushes to `main`. To reproduce it offline, run the Bash commands above from the project root with Python 3.9+ and Node.js 22+. They check generated pages against their sources, JavaScript syntax, version order, the featured edition, local links, comparison targets ID references, the proposal panel and line-by-line comparison.
 
 For stale pages, run `python3 oficina/montar.py`, review the diff and include regenerated HTML in the proposal. Test the interface, printing and live Pages separately. Publication still uses GitHub Pages. A passing check leaves the editorial decision with the maintainer.
