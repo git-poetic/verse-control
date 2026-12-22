@@ -1256,6 +1256,19 @@ You’ll have mine…</div></details>
     a.href = gh + path;
     return a;
   }
+  // A refreshed bilingual.html alone is a site change, not a proposed reading.
+  function editorial(path) {
+    if (!path || !path.startsWith(folder + '/')) return false;
+    const local = path.slice(folder.length + 1);
+    return /^(?:(?:original|translation|alternatives|commentary|avaliacao)|explicacao\/README|versoes\/[^/]+)\.md$/.test(local);
+  }
+
+  // The full PR belongs on GitHub. Only render explicitly selected reader copy.
+  function readingNote(body) {
+    const match = /<!-- leitura -->([\s\S]*?)<!-- \/leitura -->/.exec(body || '');
+    return match ? match[1].trim() : '';
+  }
+
   // Read the workshop's two-column template without executing user markup.
   function description(text) {
     const body = node('div', '', 'description');
@@ -1291,11 +1304,12 @@ You’ll have mine…</div></details>
     const path = '/pull/' + pr.number;
     const card = node('div', '', 'proposal');
     card.append(node('div', proposalLabel(pr.number), 'eyebrow'), node('h3', pr.title));
-    if (pr.body) card.append(description(pr.body));
+    const note = readingNote(pr.body);
+    if (note) card.append(description(note));
     const diff = node('details', '', 'diff');
     diff.append(node('summary', label('Ver as mudanças', 'View changes')));
     for (const file of files) {
-      if (!file.filename.endsWith('.md') || !file.patch) continue;
+      if (!editorial(file.filename) || !file.patch) continue;
       diff.append(node('h4', file.filename.slice(folder.length + 1)));
       const patch = node('div', '', 'patch');
       for (const line of file.patch.split('\n')) {
@@ -1330,7 +1344,7 @@ You’ll have mine…</div></details>
     for (const pr of pulls) {
       if (snap && !snap.hidden && Number(snap.dataset.number) === pr.number) continue;
       const files = (await list('pulls/' + pr.number + '/files')).filter(file =>
-        file.filename.startsWith(folder + '/') || (file.previous_filename || '').startsWith(folder + '/'));
+        editorial(file.filename) || editorial(file.previous_filename));
       if (files.length) {
         count++;
         showPR(pr, files);
