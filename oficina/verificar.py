@@ -1,0 +1,111 @@
+"""Check the local reading paths without a server, credentials or network calls."""
+from html.parser import HTMLParser
+import re
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from montar import BOOKS, ROOT, poem, read, versions
+
+
+SITE = 'https://git-poetic.github.io/verse-control/'
+INDEX = ROOT / 'index.html'
+PAIR = re.compile(r'versoes-(\d+)-(\d+)-(\d+)(?:-[sn]?d?p?a?)?')
+
+
+class Page(HTMLParser):
+    def __init__(self, file):
+        super().__init__()
+        self.file = file
+        self.ids = set()
+        self.references = []
+        self.links = []
+        self.topics = set()
+        self.archive = []
+        self.stanzas = 0
+        self.feed(file.read_text(encoding='utf-8'))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if 'id' in attr:
+            name = attr['id']
+            if not name or name in self.ids:
+                raise ValueError(f'{self.file.relative_to(ROOT)}: ID vazio ou duplicado {name!r}')
+            self.ids.add(name)
+        for key in ('aria-labelledby', 'aria-describedby', 'aria-controls', 'for'):
+            self.references.extend(attr.get(key, '').split())
+        for key in ('href', 'src', 'xlink:href'):
+            if attr.get(key):
+                self.links.append(attr[key])
+        if 'data-topic' in attr:
+            self.topics.add('tema-' + attr['data-topic'])
+        if 'data-version' in attr:
+            self.archive.append(attr['data-version'])
+
+    def accepts(self, fragment):
+        if fragment in ('', 'top') or fragment in self.ids or fragment in self.topics:
+            return True
+        pair = PAIR.fullmatch(fragment)
+        if not pair or 'versoes' not in self.ids:
+            return False
+        a, b, stanza = pair.groups()
+        return a in self.archive and b in self.archive and a != b and int(stanza) <= self.stanzas
+
+
+def check_link(file, href, pages):
+    url = urlsplit(href)
+    if href.startswith(SITE):
+        target = ROOT / unquote(url.path.removeprefix('/verse-control/'))
+    elif url.scheme or url.netloc:
+        return
+    else:
+        target = file.parent / unquote(url.path) if url.path else file
+    target = target.resolve()
+    if not target.is_relative_to(ROOT):
+        raise ValueError(f'{file.relative_to(ROOT)}: destino fora do projeto {href}')
+    if target.is_dir():
+        target /= 'index.html'
+    if not target.is_file():
+        raise ValueError(f'{file.relative_to(ROOT)}: destino ausente {href}')
+    if target in pages:
+        page = pages[target]
+        query = parse_qs(url.query, keep_blank_values=True)
+        if not page.accepts(unquote(url.fragment)) or any(v not in page.archive for v in query.get('v', [])):
+            raise ValueError(f'{file.relative_to(ROOT)}: trecho ou versão ausente em {href}')
+    return target
+
+
+def main():
+    pages = {INDEX: Page(INDEX)}
+    for slug, book in BOOKS.items():
+        folder = ROOT / slug
+        file = folder / 'bilingual.html'
+        page = pages[file] = Page(file)
+        readings = list(versions(folder, book))
+        texts = [poem(read(folder / 'original.md'))] + [text for _, _, text, _ in readings]
+        page.stanzas = max(len(text.split('\n\n')) for text in texts)
+        if page.archive != [str(n) for n, *_ in readings]:
+            raise ValueError(f'{slug}: confira a ordem e os números das versões')
+        featured = [n for n, (_, path) in enumerate(book['versions'], 1) if path == 'translation.md']
+        if featured != [book['edition']]:
+            raise ValueError(f'{slug}: a edição destacada deve apontar para translation.md')
+
+    for file, page in pages.items():
+        missing = set(page.references) - page.ids
+        if missing:
+            raise ValueError(f'{file.relative_to(ROOT)}: referência sem controle ou rótulo {sorted(missing)}')
+        targets = {check_link(file, href, pages) for href in page.links}
+        if file == INDEX:
+            unlisted = [p.relative_to(ROOT) for p in pages if p != INDEX and p not in targets]
+            if unlisted:
+                raise ValueError(f'Falta link na estante para {unlisted}')
+
+    # The reader's guides also link directly to individual comparisons on Pages.
+    links = re.compile(r'\]\((' + re.escape(SITE) + r'[^)\s]*)\)')
+    for file in ROOT.rglob('*.md'):
+        for href in links.findall(file.read_text(encoding='utf-8')):
+            check_link(file, href, pages)
+    print(f'{len(pages)} páginas e {sum(len(p.archive) for p in pages.values())} versões conferidas.')
+
+
+if __name__ == '__main__':
+    main()
