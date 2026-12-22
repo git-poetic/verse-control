@@ -25,9 +25,6 @@
     const group = document.getElementById('language');
     const buttons = group.querySelectorAll('button');
     const palette = document.getElementById('theme');
-    const colours = { dark: 'Night', light: 'Paper', tinta: 'Ink', aurora: 'Dawn',
-      poente: 'Dusk · dark', 'poente-claro': 'Dusk · light' };
-    for (const option of palette.options) option.dataset.en = colours[option.value];
     const labels = document.querySelectorAll('[data-en]');
     labels.forEach(el => { el.dataset.pt = el.textContent; });
 

@@ -14,8 +14,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 GH = 'https://github.com/git-poetic/verse-control'
 PALETTE = '''<span class="display-options"><label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
-<option value="dark">Noite</option><option value="light">Papel</option><option value="tinta">Tinta</option><option value="aurora">Aurora</option>
-<option value="poente-claro">Poente · claro</option><option value="poente">Poente · escuro</option>
+<option value="dark" data-en="Night">Noite</option><option value="light" data-en="Paper">Papel</option><option value="tinta" data-en="Ink">Tinta</option><option value="aurora" data-en="Dawn">Aurora</option>
+<option value="poente-claro" data-en="Peach">Pêssego</option><option value="poente" data-en="Dusk">Poente</option>
 </select></label>
 <button type="button" id="sleep" aria-pressed="false" aria-label="Modo sono" title="Modo sono" hidden>
 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
