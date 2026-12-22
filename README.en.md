@@ -4,7 +4,7 @@
 
 Read a poem and its translation side by side. Open a title to start reading. You can read, compare and print without a GitHub account.
 
-**Choose a translation** above the poem. Try [the fourth opening of *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html?lang=en&v=4). The original stays in place. Copy the address to share your choice, or print the bilingual page. Switching versions leaves the vote unchanged.
+**Choose a translation** with the version buttons. They stay in view as you read the poem. Try [the fourth opening of *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html?lang=en&v=4). The original stays in place. Copy the address to share your choice, or print the bilingual page. Switching versions leaves the vote unchanged.
 
 | Poem | [Poet](POETAS.md) | After reading |
 |---|---|---|

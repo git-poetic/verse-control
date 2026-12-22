@@ -53,7 +53,7 @@ Em **Todas as versões**, cada verso do original é seguido de V1, V2 e das dema
 
 ### Fontes e versões
 
-- [alternar.js](alternar.js) monta o seletor acima do poema a partir das leituras e dos rótulos bilíngues já presentes na página. A segunda coluna segue a escolha do leitor, inclusive ao imprimir. O endereço `?v=2` abre a V2. Uma versão ausente ou inválida abre a edição em destaque. A escolha é independente do comparador, das estrelas e do voto de preferência.
+- [alternar.js](alternar.js) monta o seletor acima do poema a partir das leituras e dos rótulos bilíngues já presentes na página. A barra acompanha o poema até a entrada da oficina, inclusive com o IPA ligado. Ao trocar de versão, o primeiro verso com início visível serve de referência pela estrofe e pela posição dentro dela. A segunda coluna segue a escolha do leitor, inclusive ao imprimir. O endereço `?v=2` abre a V2. Uma versão ausente ou inválida abre a edição em destaque. A escolha é independente do comparador, das estrelas e do voto de preferência.
 - Para títulos diferentes, a montagem lê a primeira linha do Markdown de cada tradução. Leituras antigas sem arquivo próprio usam o título da edição em destaque. Confira também os recuos de Longfellow e os nomes das versões em telas estreitas.
 
 - A pasta `explicacao/` de cada poema contém um `README.md` para editar. A nota em `avaliacao.md` segue a [rubrica](../AVALIACAO.md). Use um título com #, parágrafos separados por linhas em branco e, se necessário, *itálico*, **negrito** e subtítulos com ##.

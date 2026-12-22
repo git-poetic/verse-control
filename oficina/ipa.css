@@ -15,8 +15,7 @@
     color:var(--muted); padding:.65em 1em .15em;
     font:normal .925rem/1.5 Georgia,serif; text-align:center
   }
-  .reading-switch .ipa-guide { width:100% }
-  .reading-switch .ipa-guide[hidden] { display:none }
+  .reading-page > .ipa-guide { padding:0 1em .75em }
   main.with-ipa { aspect-ratio:auto }
   main.with-ipa article section p { height:auto; white-space:normal }
   main.with-ipa article section p > span { white-space:normal }
@@ -32,9 +31,7 @@
 }
 @media screen and (max-width:850px) {
   .reading-switch #read-ipa { margin-left:8px }
-  .reading-switch .ipa-guide { padding:.25em .4em 0; font-size:.85rem; line-height:1.25 }
-  .reading-switch.ipa-on { position:static }
-  main.with-ipa section { scroll-margin-top:55px }
+  .reading-page > .ipa-guide { padding:0 .4em .55em; font-size:.85rem; line-height:1.25 }
 }
 @media screen and (max-width:360px) {
   .reading-switch button { width:46px; min-height:40px }
