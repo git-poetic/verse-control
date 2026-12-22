@@ -557,6 +557,48 @@ aside svg{width:3em}
   #workshop .verse-row { font-size:16.5px }
   #workshop .compare-info { align-items:baseline }
 }
+/* Keep the type and line breaks of the printed edition. */
+@media print {
+  .ipa-line, .ipa-guide { display:none!important }
+}
+@media screen {
+  .reading-switch #read-ipa {
+    color:var(--muted); border:1px dashed var(--rule);
+    letter-spacing:.045em; margin-left:14px
+  }
+  .reading-switch #read-ipa[aria-pressed=true] {
+    color:var(--sheet); background:var(--accent); border-color:var(--accent);
+    border-style:solid
+  }
+  .ipa-guide {
+    color:var(--muted); padding:.65em 1em .15em;
+    font:normal .925rem/1.5 Georgia,serif; text-align:center
+  }
+  .reading-switch .ipa-guide { width:100% }
+  .reading-switch .ipa-guide[hidden] { display:none }
+  main.with-ipa { aspect-ratio:auto }
+  main.with-ipa article section p { height:auto; white-space:normal }
+  main.with-ipa article section p > span { white-space:normal }
+  main.with-ipa article section p > br { display:none }
+  main .ipa-line, #workshop .ipa-line {
+    display:block; color:var(--muted); text-indent:0; text-align:left;
+    font:normal clamp(.85rem,.81em,1.1rem)/1.48 "Charis SIL","Gentium Plus","Noto Sans","DejaVu Sans",Arial,sans-serif;
+    font-variant:normal; text-transform:none; letter-spacing:normal; white-space:normal;
+    overflow-wrap:anywhere; padding:.08em 0 .58em; margin:0
+  }
+  #workshop .ipa-line { padding-bottom:.16em }
+  #workshop .ipa-guide { padding:.65em 0 0; text-align:left }
+}
+@media screen and (max-width:850px) {
+  .reading-switch #read-ipa { margin-left:8px }
+  .reading-switch .ipa-guide { padding:.25em .4em 0; font-size:.85rem; line-height:1.25 }
+  .reading-switch.ipa-on { position:static }
+  main.with-ipa section { scroll-margin-top:55px }
+}
+@media screen and (max-width:360px) {
+  .reading-switch button { width:46px; min-height:40px }
+  .reading-switch #read-ipa { width:48px }
+}
 /* /oficina */
 </style>
 </head><body>
@@ -649,6 +691,7 @@ Nor ever swim beside another swan…</p>
 <label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
 <label><input type="checkbox" id="show-source" checked> <span data-en="Show original">Ver original</span></label>
 <label><input type="checkbox" id="all-versions" aria-controls="parallel"> <span data-en="All versions">Todas as versões</span></label>
+<label><input type="checkbox" id="show-ipa" aria-controls="parallel"> <span data-en="Pronunciation (IPA)">Pronúncia (IPA)</span></label>
 </div></div>
 <div class="compare-info"><div id="comparison-status" role="status"></div>
 <button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
@@ -663,7 +706,7 @@ Nor ever swim beside another swan…</p>
 </div>
 <div id="archive">
 <details open><summary>Original</summary>
-<div id="source-lines" class="lines" lang="pt-BR">A vida, manso lago azul algumas
+<div id="source-lines" class="lines" lang="pt-BR" data-ipa="a ˈvidɐ ˈmɐ̃su ˈlaɡu aˈzuw awˈɡũmɐs&#10;ˈvezis awˈɡũmɐz ˈveziz maɾ fɾeˈmẽtʃi&#10;tẽj̃ ˈsidu ˈpaɾɐ nɔs kõstɐ̃tʃiˈmẽtʃi&#10;ũ ˈlaɡu aˈzuw sẽj̃ ˈõdɐs sẽj̃ isˈpũmɐs&#10;&#10;ˈsobɾi ˈeli ˈkwɐ̃du desfaˈzẽdu az ˈbɾũmɐs&#10;matʃiˈnajs ˈʁõpi ũ sɔw veɾˈmeʎu i ˈkẽtʃi&#10;nɔz dojz vaˈɡɐ̃muz ĩdolẽtʃiˈmẽtʃi&#10;ˈkõmu dows ˈsizniz dʒi awvaˈsẽtɐs ˈplũmɐs&#10;&#10;ũ ˈdʒiɐ ũ ˈsizni moʁeˈɾa poɾ ˈsɛɾtu&#10;ˈkwɐ̃du ʃeˈɡaɾ ˈesi moˈmẽtu ĩˈsɛɾtu&#10;nu ˈlaɡu ˈõdʒi tawˈvez a ˈaɡwɐ si ˈtʃizni&#10;&#10;ki u ˈsizni ˈvivu ˈʃeju dʒi sawˈdadʒi&#10;ˈnũkɐ majs ˈkɐ̃tʃi nẽj̃ soˈzĩɲu ˈnadʒi&#10;nẽj̃ ˈnadʒi ˈnũkɐ aw ˈladu dʒi ˈowtɾu ˈsizni">A vida, manso lago azul algumas
 Vezes, algumas vezes mar fremente,
 Tem sido para nós constantemente
 Um lago azul sem ondas, sem espumas.
@@ -682,7 +725,7 @@ Nunca mais cante, nem sozinho nade,
 Nem nade nunca ao lado de outro cisne...</div></details>
 <details data-version="1" data-heading="Swans">
 <summary>V1 · O soneto · Rimas</summary><div class="credit">Cisnes · V1<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava.</span></dd></dl></div>
-<div class="lines" lang="en">Life, a still lake of deep, unbroken blue
+<div class="lines" lang="en" data-ipa="laɪf ə stɪl leɪk əv diːp ʌnˈbrəʊkən bluː&#10;ət taɪmz ət taɪmz ə siː əv wɪnd ənd spreɪ&#10;hæz biːn fər ʌs deɪ ˈɑːftə ˈkwaɪət deɪ&#10;ə leɪk əv bluː nəʊ weɪv nəʊ fəʊm ɪn vjuː&#10;&#10;ənd ðeə wen ðə red sʌn kʌmz ˈbɜːnɪŋ θruː&#10;ðə mɪsts əv ˈmɔːnɪŋ ˈmeltɪŋ ðəm əˈweɪ&#10;wiː let ðə ˈwɔːtə beər ʌs weər ɪt meɪ&#10;laɪk swɒnz ɪn pluːmz əv ˈmɪlki waɪt wiː tuː&#10;&#10;wʌn deɪ wʌn swɒn mʌst daɪ wiː nəʊ ɪt wel&#10;ənd wen ɪt kʌmz ðæt aʊə nʌn kən fɔːˈtel&#10;əˈpɒn ðə leɪk ɪts bluː pəˈhæps ɔːl ɡɒn&#10;&#10;meɪ ðə ləʊn swɒn stɪl ˈlɒŋɪŋ fər ɪts əʊn&#10;sɪŋ ˌnevəˈmɔː nɔːr ˈevə swɪm əˈləʊn&#10;nɔːr ˈevə swɪm bɪˈsaɪd əˈnʌðə swɒn">Life, a still lake of deep, unbroken blue
 At times, at times a sea of wind and spray,
 Has been for us, day after quiet day,
 A lake of blue, no wave, no foam in view.
@@ -701,7 +744,7 @@ Sing nevermore, nor ever swim alone,
 Nor ever swim beside another swan…</div></details>
 <details data-version="2" data-heading="Swans">
 <summary>V2 · A voz · Sem rima</summary><div class="credit">Cisnes · V2<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Identificação informada pelo mantenedor. Versos sem rima, com “feather touching feather”.</span></dd></dl></div>
-<div class="lines" lang="en">At times, life is a lake of quiet blue.
+<div class="lines" lang="en" data-ipa="ət taɪmz laɪf ɪz ə leɪk əv ˈkwaɪət bluː&#10;ət taɪmz ə siː ðæt ˈʃʌdəz tu ɪts depθs&#10;fər ʌs ɪt hæz ˈɔːlweɪz biːn ə bluː leɪk&#10;wɪˈðaʊt ə weɪv wɪˈðaʊt ə flek əv fəʊm&#10;&#10;ə hɒt red sʌn breɪks θruː ðə ˈmɔːnɪŋ mɪst&#10;ənd ˈskætəz ɪt əˈkrɒs ði ˈəʊpən ˈwɔːtə&#10;ðə tuː əv ʌs ɡəʊ ˈdrɪftɪŋ saɪd baɪ saɪd&#10;laɪk tuː waɪt swɒnz peɪl ˈfeðə ˈtʌtʃɪŋ ˈfeðə&#10;&#10;wʌn deɪ wʌn swɒn wɪl daɪ ðæt mʌtʃ ɪz ˈsɜːtən&#10;wen ðæt ʌnˈsɜːtən ˈməʊmənt kʌmz aʊt ðeə&#10;əˈpɒn ðə leɪk huːz ˈwɔːtəz meɪ tɜːn dɑːk&#10;&#10;meɪ ðə swɒn left əˈlaɪv ˈeɪkɪŋ fə ði ˈʌðə&#10;ˈnevə sɪŋ əˈɡen nɔː swɪm əˈləʊn&#10;nɔː swɪm ˈevə bɪˈsaɪd əˈnʌðə swɒn">At times, life is a lake of quiet blue.
 At times, a sea that shudders to its depths.
 For us it has always been a blue lake
 Without a wave, without a fleck of foam.
@@ -720,7 +763,7 @@ Never sing again, nor swim alone,
 Nor swim, ever, beside another swan…</div></details>
 <details data-version="3" data-heading="Swans">
 <summary>V3 · A intimidade · Verso livre</summary><div class="credit">Cisnes · V3<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Identificação informada pelo mantenedor. Verso livre, com “saudade” em português.</span></dd></dl></div>
-<div class="lines" lang="en">Life is sometimes a quiet lake,
+<div class="lines" lang="en" data-ipa="laɪf ɪz ˈsʌmtaɪmz ə ˈkwaɪət leɪk&#10;ˈsʌmtaɪmz ə siː bɪˈsaɪd ɪtˈself&#10;fər ʌs ˈɔːlweɪz ðə leɪk ˈɔːlweɪz ðə bluː&#10;nɒt ə weɪv nɒt ə wɪsp əv fəʊm&#10;&#10;ənd wen ðə ˈmɔːnɪŋ mɪst ʌnˈrævəlz&#10;ɪn ðə hiːt əv ə red sʌn&#10;wiː drɪft juː ənd aɪ&#10;laɪk tuː swɒnz ɪn sɒft waɪt ˈpluːmɪdʒ&#10;&#10;wʌn deɪ wʌn swɒn wɪl daɪ&#10;wiː nəʊ ðæt wiː duː nɒt nəʊ ðə deɪ&#10;ðæt deɪ ðə ˈwɔːtər əv ðə leɪk meɪ ˈdɑːkən&#10;&#10;meɪ ðə ˈlɪvɪŋ swɒn səʊ fʊl əv sawˈdadʒi&#10;ˈnevə sɪŋ əˈɡen ˈnevə swɪm əˈləʊn&#10;ˈnevə swɪm bɪˈsaɪd əˈnʌðə swɒn">Life is sometimes a quiet lake,
 sometimes a sea beside itself.
 For us, always the lake. Always the blue.
 Not a wave. Not a wisp of foam.
@@ -872,6 +915,28 @@ Never swim beside another swan…</div></details>
 })();
 </script>
 <script>
+(function () {
+'use strict';
+// Both views use the same stanza and line boundaries as the text in the archive.
+function ipaStanzas(el) {
+  return el.dataset.ipa.split('\n\n').map(stanza => stanza.split('\n'));
+}
+function ipaLine(phones, lang) {
+  const small = document.createElement('small');
+  small.className = 'ipa-line';
+  small.lang = lang === 'en' ? 'en-GB-fonipa' : 'pt-BR-fonipa';
+  small.textContent = '/' + phones + '/';
+  return small;
+}
+function ipaGuide(english) {
+  const note = document.createElement('div');
+  note.className = 'ipa-guide';
+  note.lang = english ? 'en' : 'pt-BR';
+  note.textContent = english
+    ? 'Broad IPA · Brazilian Portuguese and British English. ˈ marks the stressed syllable.'
+    : 'IPA amplo · Português brasileiro e inglês britânico. ˈ marca a sílaba tônica.';
+  return note;
+}
 // Show an archived text on the book plate. This is independent of votes and comparison.
 (function () {
   const main = document.querySelector('main');
@@ -914,13 +979,58 @@ Never swim beside another swan…</div></details>
     target.append(fragment);
   }
 
+  const ipa = document.createElement('button');
+  ipa.id = 'read-ipa';
+  ipa.type = 'button';
+  ipa.textContent = ipa.dataset.short = 'IPA';
+  ipa.title = english ? 'Pronunciation · International Phonetic Alphabet' : 'Pronúncia · Alfabeto Fonético Internacional';
+  ipa.setAttribute('aria-label', ipa.title);
+  const guide = ipaGuide(english);
+  const versionButtons = [];
   let current = published;
+  let enabled = new URLSearchParams(location.search).get('ipa') === '1';
+
+  function showIPA(on) {
+    enabled = on;
+    ipa.setAttribute('aria-pressed', String(on));
+    guide.hidden = !on;
+    bar.classList.toggle('ipa-on', on);
+    main.classList.toggle('with-ipa', on);
+    main.querySelectorAll('.ipa-line').forEach(el => el.remove());
+    if (!on) return;
+    const original = document.getElementById('source-lines');
+    const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
+    main.querySelectorAll('article > section').forEach((section, side) => {
+      const block = side ? translation : original;
+      const stanzas = ipaStanzas(block);
+      section.querySelectorAll('p').forEach((p, i) => {
+        const spans = p.querySelectorAll('span');
+        const breaks = p.querySelectorAll('br');
+        stanzas[i].forEach((phones, j) => {
+          const sub = ipaLine(phones, block.lang);
+          if (spans.length) spans[j].append(sub);
+          else if (breaks[j]) breaks[j].before(sub);
+          else p.append(sub);
+        });
+      });
+    });
+  }
+  ipa.addEventListener('click', () => {
+    const on = guide.hidden;
+    showIPA(on);
+    const url = new URL(location.href);
+    if (on) url.searchParams.set('ipa', '1');
+    else url.searchParams.delete('ipa');
+    try { history.replaceState(history.state, '', url.href); } catch (_) {}
+  });
+
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
     if (current !== number) display(block);
     current = number;
-    for (const button of bar.querySelectorAll('button')) {
+    showIPA(enabled);
+    for (const button of versionButtons) {
       button.setAttribute('aria-pressed', String(button.value === number));
     }
     status.textContent = names[number].textContent;
@@ -941,15 +1051,14 @@ Never swim beside another swan…</div></details>
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
     button.addEventListener('click', () => choose(number, true));
+    versionButtons.push(button);
     bar.append(button);
   }
-  bar.append(status);
+  bar.append(ipa, status, guide);
   main.before(bar);
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
 })();
-</script>
-<script>
 // Compare the archived poems locally, even when opened as a downloaded file.
 (function () {
   'use strict';
@@ -968,6 +1077,10 @@ Never swim beside another swan…</div></details>
   const versions = new Map();
   const lines = el => el.textContent.split('\n\n').map(st => st.split('\n'));
   const original = lines(id('source-lines'));
+  const phonetics = id('show-ipa');
+  const originalIPA = ipaStanzas(id('source-lines'));
+  const guide = ipaGuide(en);
+  panel.querySelector('.passage').after(guide);
   const language = archive.querySelector('[data-version] .lines').lang;
   const offsets = [0];
   let count = original.length;
@@ -975,7 +1088,7 @@ Never swim beside another swan…</div></details>
     const n = block.dataset.version;
     const verse = lines(block.querySelector('.lines'));
     count = Math.max(count, verse.length);
-    versions.set(n, { verse, credit:block.querySelector('.credit') });
+    versions.set(n, { verse, ipa:ipaStanzas(block.querySelector('.lines')), credit:block.querySelector('.credit') });
     for (const menu of [left, right]) menu.add(opts[n].cloneNode(true));
   }
   const segment = (poem, i) => poem[i] || [];
@@ -1046,21 +1159,34 @@ Never swim beside another swan…</div></details>
     return info;
   });
 
-  function verseCell(label, text, side) {
+  function addText(body, text, phones) {
+    if (phonetics.checked && Array.isArray(phones) && phones.length) {
+      const whole = text.split('\n');
+      phones.forEach((sound, i) => body.append(whole[i], ipaLine(sound, body.lang)));
+    } else {
+      body.append(text || '—');
+      if (phonetics.checked && typeof phones === 'string' && phones) body.append(ipaLine(phones, body.lang));
+    }
+  }
+  function verseCell(label, text, phones, side) {
     const cell = make('div', '', 'verse' + (side === undefined ? '' : ' side-' + side));
     const body = make('div', '', 'wording');
     body.lang = language;
-    body.append(text || '—');
+    addText(body, text, phones);
     cell.append(make('div', label, 'version-id'), body);
     return cell;
   }
-  function verseRow(line, sourceText) {
+  function sourceCell(value, phones, whole = false) {
+    const text = make('div', '', whole ? 'source lines' : 'source');
+    text.lang = id('source-lines').lang;
+    addText(text, value, phones);
+    return text;
+  }
+  function verseRow(line, sourceText, phones) {
     const row = make('div', '', 'verse-row');
     if (source.checked && sourceText !== undefined) {
       row.classList.add('with-source');
-      const text = make('div', sourceText, 'source');
-      text.lang = id('source-lines').lang;
-      row.append(text);
+      row.append(sourceCell(sourceText, phones));
     }
     row.append(make('div', line, 'verse-number'));
     return row;
@@ -1079,12 +1205,12 @@ Never swim beside another swan…</div></details>
       const group = make('div', '', 'stanza');
       group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
       const base = segment(original, i);
-      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i)]);
+      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i), segment(v.ipa, i)]);
       const aligned = readings.every(([, lines]) => lines.length === base.length);
       if (aligned) {
         for (let j = 0; j < base.length; j++) {
-          const row = verseRow(String(offsets[i] + j+1), base[j]);
-          for (const [label, lines] of readings) row.append(verseCell(label, lines[j]));
+          const row = verseRow(String(offsets[i] + j+1), base[j], originalIPA[i][j]);
+          for (const [label, lines, ipa] of readings) row.append(verseCell(label, lines[j], ipa[j]));
           group.append(row);
         }
       } else {
@@ -1092,11 +1218,9 @@ Never swim beside another swan…</div></details>
         group.append(make('p', t('Número de versos diferente. Compare a estrofe inteira.',
           'Line counts differ. Compare the whole stanza.'), 'fine'));
         if (source.checked) {
-          const block = make('div', base.join('\n') || '—', 'source lines');
-          block.lang = id('source-lines').lang;
-          group.append(block);
+          group.append(sourceCell(base.join('\n'), originalIPA[i], true));
         }
-        for (const [label, lines] of readings) group.append(verseCell(label, lines.join('\n')));
+        for (const [label, lines, ipa] of readings) group.append(verseCell(label, lines.join('\n'), ipa));
       }
       parallel.append(group);
     }
@@ -1113,9 +1237,7 @@ Never swim beside another swan…</div></details>
       const group = make('div', '', 'stanza');
       const aligned = a.length === b.length && a.length === base.length;
       if (source.checked && !aligned) {
-        const whole = make('div', base.join('\n'), 'source lines');
-        whole.lang = id('source-lines').lang;
-        group.append(whole);
+        group.append(sourceCell(base.join('\n'), originalIPA[i], true));
       }
       for (let j = 0; j < Math.max(a.length,b.length); j++) {
         const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
@@ -1124,9 +1246,12 @@ Never swim beside another swan…</div></details>
         total++;
         if (!same) changed++;
         if (same && only.checked) continue;
-        const row = verseRow(line, aligned ? base[j] : undefined);
+        const row = verseRow(line, aligned ? base[j] : undefined, aligned ? originalIPA[i][j] : undefined);
         const words = !same && highlight.checked ? difference(...values) : values;
-        sides.forEach((label, side) => row.append(verseCell(label, values[side] && words[side], side)));
+        sides.forEach((label, side) => {
+          const phones = segment(selected[side].ipa, i)[j];
+          row.append(verseCell(label, values[side] && words[side], phones, side));
+        });
         group.append(row);
       }
       if (!group.querySelector('.verse-row')) continue;
@@ -1158,6 +1283,7 @@ Never swim beside another swan…</div></details>
     parallel.textContent = '';
     parallel.className = all.checked ? 'stacked' : 'paired';
     selectors.hidden = all.checked;
+    guide.hidden = !phonetics.checked;
     // Differences apply to the selected pair. Restore both choices on return.
     for (const filter of [highlight, only]) {
       filter.disabled = all.checked;
@@ -1175,7 +1301,7 @@ Never swim beside another swan…</div></details>
 
   // A link only specifies a reading. It never changes a vote or its saved state.
   function fromHash() {
-    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?))?$/.exec(location.hash);
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?i?))?$/.exec(location.hash);
     const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
     left.value = valid ? match[1] : primary;
     right.value = valid ? match[2] : secondary;
@@ -1183,6 +1309,7 @@ Never swim beside another swan…</div></details>
     const flags = valid && match[4] || '';
     source.checked = !flags.includes('n');
     all.checked = flags.includes('a');
+    phonetics.checked = flags.includes('i');
     only.checked = flags.includes('d');
     highlight.checked = !flags.includes('p');
     render();
@@ -1190,7 +1317,7 @@ Never swim beside another swan…</div></details>
   function address() {
     const url = new URL(location.href);
     const flags = (source.checked ? 's' : 'n') + (only.checked ? 'd' : '') +
-      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '');
+      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '') + (phonetics.checked ? 'i' : '');
     url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + '-' + flags;
     return url.href;
   }
@@ -1226,6 +1353,7 @@ Never swim beside another swan…</div></details>
   remember();
   archive.hidden = true;
   panel.hidden = false;
+})();
 })();
 </script>
 <script>

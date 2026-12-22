@@ -1,6 +1,7 @@
 """One stored copy per version. Without scripts, the same texts open as details."""
 from html import escape
 from catalogo import credit_line
+from fonetica import ipa_attribute
 
 
 def compare(editions, book, original, sources, issue, offer, history, credits_url):
@@ -13,7 +14,7 @@ def compare(editions, book, original, sources, issue, offer, history, credits_ur
         credit = credit_line(book, sources, number, lines=count_lines)
         blocks.append(f'''<details data-version="{number}" data-heading="{escape(title)}">
 <summary>V{number} · {escape(name)}</summary>{credit}
-<div class="lines" lang="{target}">{escape(poem)}</div></details>''')
+<div class="lines" lang="{target}" data-ipa="{ipa_attribute(poem, target)}">{escape(poem)}</div></details>''')
     count = len(editions)
     if count < 2:
         return f'<details id="versoes" class="part"><summary data-en="Translation">Tradução</summary>{blocks[0]}</details>'
@@ -33,6 +34,7 @@ def compare(editions, book, original, sources, issue, offer, history, credits_ur
 <label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
 <label><input type="checkbox" id="show-source" checked> <span data-en="Show original">Ver original</span></label>
 <label><input type="checkbox" id="all-versions" aria-controls="parallel"> <span data-en="All versions">Todas as versões</span></label>
+<label><input type="checkbox" id="show-ipa" aria-controls="parallel"> <span data-en="Pronunciation (IPA)">Pronúncia (IPA)</span></label>
 </div></div>
 <div class="compare-info"><div id="comparison-status" role="status"></div>
 <button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
@@ -47,7 +49,7 @@ def compare(editions, book, original, sources, issue, offer, history, credits_ur
 </div>
 <div id="archive">
 <details open><summary>Original</summary>
-<div id="source-lines" class="lines" lang="{source}">{escape(original)}</div></details>
+<div id="source-lines" class="lines" lang="{source}" data-ipa="{ipa_attribute(original, source)}">{escape(original)}</div></details>
 {chr(10).join(blocks)}
 </div>
 <div class="actions references">

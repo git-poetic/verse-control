@@ -40,13 +40,58 @@
     target.append(fragment);
   }
 
+  const ipa = document.createElement('button');
+  ipa.id = 'read-ipa';
+  ipa.type = 'button';
+  ipa.textContent = ipa.dataset.short = 'IPA';
+  ipa.title = english ? 'Pronunciation · International Phonetic Alphabet' : 'Pronúncia · Alfabeto Fonético Internacional';
+  ipa.setAttribute('aria-label', ipa.title);
+  const guide = ipaGuide(english);
+  const versionButtons = [];
   let current = published;
+  let enabled = new URLSearchParams(location.search).get('ipa') === '1';
+
+  function showIPA(on) {
+    enabled = on;
+    ipa.setAttribute('aria-pressed', String(on));
+    guide.hidden = !on;
+    bar.classList.toggle('ipa-on', on);
+    main.classList.toggle('with-ipa', on);
+    main.querySelectorAll('.ipa-line').forEach(el => el.remove());
+    if (!on) return;
+    const original = document.getElementById('source-lines');
+    const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
+    main.querySelectorAll('article > section').forEach((section, side) => {
+      const block = side ? translation : original;
+      const stanzas = ipaStanzas(block);
+      section.querySelectorAll('p').forEach((p, i) => {
+        const spans = p.querySelectorAll('span');
+        const breaks = p.querySelectorAll('br');
+        stanzas[i].forEach((phones, j) => {
+          const sub = ipaLine(phones, block.lang);
+          if (spans.length) spans[j].append(sub);
+          else if (breaks[j]) breaks[j].before(sub);
+          else p.append(sub);
+        });
+      });
+    });
+  }
+  ipa.addEventListener('click', () => {
+    const on = guide.hidden;
+    showIPA(on);
+    const url = new URL(location.href);
+    if (on) url.searchParams.set('ipa', '1');
+    else url.searchParams.delete('ipa');
+    try { history.replaceState(history.state, '', url.href); } catch (_) {}
+  });
+
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
     if (current !== number) display(block);
     current = number;
-    for (const button of bar.querySelectorAll('button')) {
+    showIPA(enabled);
+    for (const button of versionButtons) {
       button.setAttribute('aria-pressed', String(button.value === number));
     }
     status.textContent = names[number].textContent;
@@ -67,9 +112,10 @@
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
     button.addEventListener('click', () => choose(number, true));
+    versionButtons.push(button);
     bar.append(button);
   }
-  bar.append(status);
+  bar.append(ipa, status, guide);
   main.before(bar);
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);

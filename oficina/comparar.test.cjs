@@ -1,7 +1,7 @@
 // Exercise the actual comparator with a small offline DOM and four readings.
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const script = require('node:fs').readFileSync(__dirname + '/comparar.js', 'utf8');
+const script = ['ipa.js', 'comparar.js'].map(file => require('node:fs').readFileSync(__dirname + '/' + file, 'utf8')).join('\n');
 
 function element(text = '') {
   return {
@@ -9,6 +9,7 @@ function element(text = '') {
     set textContent(value) { this.text = value; this.children = []; },
     children:[], get childElementCount() { return this.children.length; }, dataset:{}, classList:{add() {}},
     append(...nodes) { this.children.push(...nodes); },
+    after() {},
     prepend(node) { this.children.unshift(node); },
     querySelector(cls) { return this.children.find(el => el.className === cls.slice(1)); },
     addEventListener(event, fn) { this[event] = fn; },
@@ -29,10 +30,12 @@ function compare(flags, mismatched = false) {
   const blocks = ['1','2','3','4'].map(version => {
     const lines = element('a'+version+'\nb'+version+'\n\nc'+version);
     if (mismatched && version === '4') lines.textContent = 'a4\n\nc4';
+    lines.dataset.ipa = lines.textContent.toUpperCase();
     return {dataset:{version}, querySelector:s => s === '.lines' ? lines : element('credit')};
   });
   ids.stanza = select();
   id('source-lines').textContent = 'a\nb\n\nc';
+  id('source-lines').dataset.ipa = 'A\nB\n\nC';
   id('archive').querySelectorAll = () => blocks;
   id('archive').querySelector = () => ({lang:'en'});
   id('compare').querySelectorAll = () => picks;
@@ -59,7 +62,7 @@ test('each original line is followed immediately by V1 through V4 in number orde
   assert.equal(rows.length, 3);
   ['a','b','c'].forEach((line, i) => {
     const [source, number, ...translations] = rows[i].children;
-    assert.equal(source.textContent, line);
+    assert.equal(source.children[0], line);
     assert.equal(number.textContent, String(i + 1));
     assert.deepEqual(translations.map(cell => cell.querySelector('.version-id').textContent),
       ['V1','V2','V3','V4']);
@@ -87,4 +90,28 @@ test('only the stanza with unequal line counts falls back to complete blocks', (
   assert.deepEqual(groups[0].children.filter(el => el.className === 'verse')
     .map(cell => cell.querySelector('.wording').children[0]), ['a1\nb1','a2\nb2','a3\nb3','a4']);
   assert.ok(groups[1].querySelector('.verse-row'));
+});
+
+test('IPA follows each reading, keeps highlights and round-trips in shared links', () => {
+  const {groups, id, location} = compare('1-si');
+  const row = groups[0].querySelector('.verse-row');
+  assert.equal(row.querySelector('.source').querySelector('.ipa-line').textContent, '/A/');
+  const cells = row.children.slice(-2).map(cell => cell.querySelector('.wording'));
+  assert.deepEqual(cells.map(cell => cell.querySelector('.ipa-line').textContent), ['/A3/', '/A4/']);
+  assert.equal(id('highlight').checked, true);
+  id('show-ipa').checked = false;
+  id('compare').change({target:id('show-ipa')});
+  assert.equal(location.hash, '#versoes-3-4-1-s');
+  const updated = id('parallel').querySelector('.stanza').querySelector('.verse-row');
+  assert.equal(updated.querySelector('.source').querySelector('.ipa-line'), undefined);
+});
+
+test('stacked IPA displays every line of an unequal stanza with its own transcription', () => {
+  const {groups} = compare('1-nai', true);
+  const group = groups[0];
+  assert.equal(group.querySelector('.source'), undefined);
+  const entries = group.children.filter(el => el.className === 'verse')
+    .map(cell => cell.querySelector('.wording').children.map(item => item.textContent || item));
+  assert.deepEqual(entries[0], ['a1','/A1/','b1','/B1/']);
+  assert.deepEqual(entries[3], ['a4','/A4/']);
 });

@@ -551,6 +551,48 @@ section[lang="en"] p{font-size:.96em}
   #workshop .verse-row { font-size:16.5px }
   #workshop .compare-info { align-items:baseline }
 }
+/* Keep the type and line breaks of the printed edition. */
+@media print {
+  .ipa-line, .ipa-guide { display:none!important }
+}
+@media screen {
+  .reading-switch #read-ipa {
+    color:var(--muted); border:1px dashed var(--rule);
+    letter-spacing:.045em; margin-left:14px
+  }
+  .reading-switch #read-ipa[aria-pressed=true] {
+    color:var(--sheet); background:var(--accent); border-color:var(--accent);
+    border-style:solid
+  }
+  .ipa-guide {
+    color:var(--muted); padding:.65em 1em .15em;
+    font:normal .925rem/1.5 Georgia,serif; text-align:center
+  }
+  .reading-switch .ipa-guide { width:100% }
+  .reading-switch .ipa-guide[hidden] { display:none }
+  main.with-ipa { aspect-ratio:auto }
+  main.with-ipa article section p { height:auto; white-space:normal }
+  main.with-ipa article section p > span { white-space:normal }
+  main.with-ipa article section p > br { display:none }
+  main .ipa-line, #workshop .ipa-line {
+    display:block; color:var(--muted); text-indent:0; text-align:left;
+    font:normal clamp(.85rem,.81em,1.1rem)/1.48 "Charis SIL","Gentium Plus","Noto Sans","DejaVu Sans",Arial,sans-serif;
+    font-variant:normal; text-transform:none; letter-spacing:normal; white-space:normal;
+    overflow-wrap:anywhere; padding:.08em 0 .58em; margin:0
+  }
+  #workshop .ipa-line { padding-bottom:.16em }
+  #workshop .ipa-guide { padding:.65em 0 0; text-align:left }
+}
+@media screen and (max-width:850px) {
+  .reading-switch #read-ipa { margin-left:8px }
+  .reading-switch .ipa-guide { padding:.25em .4em 0; font-size:.85rem; line-height:1.25 }
+  .reading-switch.ipa-on { position:static }
+  main.with-ipa section { scroll-margin-top:55px }
+}
+@media screen and (max-width:360px) {
+  .reading-switch button { width:46px; min-height:40px }
+  .reading-switch #read-ipa { width:48px }
+}
 /* /oficina */
 </style>
 </head><body>
@@ -639,6 +681,7 @@ Within my arms, is your own Youth, now dead!”</p>
 <label><input type="checkbox" id="only-edits"> <span data-en="Changed lines only">Só versos diferentes</span></label>
 <label><input type="checkbox" id="show-source" checked> <span data-en="Show original">Ver original</span></label>
 <label><input type="checkbox" id="all-versions" aria-controls="parallel"> <span data-en="All versions">Todas as versões</span></label>
+<label><input type="checkbox" id="show-ipa" aria-controls="parallel"> <span data-en="Pronunciation (IPA)">Pronúncia (IPA)</span></label>
 </div></div>
 <div class="compare-info"><div id="comparison-status" role="status"></div>
 <button type="button" id="share" class="clear" data-en="Copy link">Copiar link</button></div>
@@ -653,7 +696,7 @@ Within my arms, is your own Youth, now dead!”</p>
 </div>
 <div id="archive">
 <details open><summary>Original</summary>
-<div id="source-lines" class="lines" lang="pt-BR">Vi passar num corcel a toda a brida,
+<div id="source-lines" class="lines" lang="pt-BR" data-ipa="vi paˈsaɾ nũ koɾˈsɛw a ˈtodɐ a ˈbɾidɐ&#10;ˈnuvẽj̃z dʒi poˈejɾɐ eɾˈɡẽdu ˈpelɐ isˈtɾadɐ&#10;ũ ʒiˈɡɐ̃tʃi ĩpaˈsivew ˈkõmu u ˈnadɐ&#10;ĩdʒifeˈɾẽtʃi a ˈtudu a ˈmɔɾtʃi i a ˈvidɐ&#10;&#10;tɐ̃w̃ ˈbɛlɐ ˈkõmu a ˈbɛlɐ adoɾmeˈsidɐ&#10;ˈtʃĩɲɐ nuz ˈbɾasuz ˈũmɐ ˈlowɾɐ ˈfadɐ&#10;ˈlĩdus kaˈbeluz dʒi iluˈzɐ̃w̃ dowˈɾadɐ&#10;ˈpalidɐs ˈfasiz dʒi iluˈzɐ̃w̃ peɾˈdʒidɐ&#10;&#10;asõˈbɾadu ɡɾiˈtej ˈpaɾɐ u ʒiˈɡɐ̃tʃi&#10;kẽj̃ ɛs tu ˈɛsɐ ˈdewzɐ ɛ ˈtuɐ aˈmɐ̃tʃi&#10;i u kavaˈlejɾu u ˈtẽpu ʁespõˈdew&#10;&#10;ew sow ˈtudu i sow ˈnadɐ nuz isˈpasus&#10;i ˈɛstɐ muˈʎɛɾ ki ˈlɛvu nuz mewz ˈbɾasus&#10;ɛ a ˈtuɐ mosiˈdadʒi ki moˈʁew">Vi passar num corcel a toda a brida,
 nuvens de poeira erguendo pela estrada,
 um gigante, impassível como o nada,
 indiferente a tudo — à morte e à vida!
@@ -672,7 +715,7 @@ e esta Mulher que levo nos meus braços
 é a tua Mocidade que morreu!</div></details>
 <details data-version="1" data-heading="">
 <summary>V1 · Primeira tradução</summary><div class="credit">Visão · V1<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Reply model">Modelo da resposta</span></dt><dd><code>gpt-6-astra-wm</code></dd><dt><span data-en="Reply time">Data da resposta</span></dt><dd>2026-09-09 13:41:51 UTC</dd><dt><span data-en="Export comparison">Cotejo na exportação</span></dt><dd><span data-en="14/14 consecutive lines after normalisation. Checked locally by the maintainer.">14/14 versos em sequência após normalização. Conferência local pelo mantenedor.</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Primeira tradução de setembro de 2026, com “a headlong steed”.</span></dd></dl></div>
-<div class="lines" lang="en">I saw a giant on a headlong steed,
+<div class="lines" lang="en" data-ipa="aɪ sɔː ə ˈdʒaɪənt ɒn ə ˈhedlɒŋ stiːd&#10;ˈreɪzɪŋ vɑːst klaʊdz əv dʌst əˈlɒŋ ðə rəʊd&#10;ɪmˈpæsɪv əz ðə vɔɪd nəʊ keə hiː ʃəʊd&#10;tə laɪf ənd deθ əˈlaɪk hiː peɪd nəʊ hiːd&#10;&#10;əz feər əz ˈsliːpɪŋ ˈbjuːti ɪn hɪz ɑːmz&#10;ə ˈfeəri kraʊnd wɪð ˈɡəʊldən ˈtresɪz leɪ&#10;hɜː ˈlʌvli heə ʃɒn braɪt wɪð driːmz əv ɡəʊld&#10;hɜː ˈpælɪd tʃiːks spəʊk əv driːmz swept əˈweɪ&#10;&#10;əˈɡɑːst aɪ heɪld ðə ˈdʒaɪənt haɪ əˈbʌv&#10;huː ɑː juː ɪz ðɪs ˈɡɒdes hɪə jɔː lʌv&#10;ənd taɪm ðə ˈhɔːsmən ˈɑːnsəd miː ənd sed&#10;&#10;aɪ æm ɔːl θɪŋz ənd ˈnʌθɪŋ ɪn ɔːl speɪs&#10;ənd ðɪs ðə ˈwʊmən ɪn maɪ ɑːmz ɪmˈbreɪs&#10;ɪz jɔːr əʊn juːθ naʊ ˈnʌmbəd wɪð ðə ded">I saw a giant on a headlong steed,
 Raising vast clouds of dust along the road;
 Impassive as the void, no care he showed—
 To life and death alike he paid no heed.
@@ -691,7 +734,7 @@ And this, the Woman in my arms’ embrace,
 Is your own Youth, now numbered with the dead!”</div></details>
 <details data-version="2" data-heading="">
 <summary>V2 · Registro intermediário</summary><div class="credit">Visão · V2<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Reply model">Modelo da resposta</span></dt><dd><code>gpt-6-astra-wm</code></dd><dt><span data-en="Reply time">Data da resposta</span></dt><dd>2026-09-09 20:44:29 UTC</dd><dt><span data-en="Export comparison">Cotejo na exportação</span></dt><dd><span data-en="14/14 consecutive lines after normalisation. Checked locally by the maintainer.">14/14 versos em sequência após normalização. Conferência local pelo mantenedor.</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Transcrição intermediária de setembro de 2026, com “a racing steed”.</span></dd></dl></div>
-<div class="lines" lang="en">I saw a giant on a racing steed,
+<div class="lines" lang="en" data-ipa="aɪ sɔː ə ˈdʒaɪənt ɒn ə ˈreɪsɪŋ stiːd&#10;ˈreɪzɪŋ ɡreɪt klaʊdz əv dʌst əˈlɒŋ ðə rəʊd&#10;ɪmˈpæsɪv əz ðə vɔɪd nəʊ keə hiː ʃəʊd&#10;tu ɔːl tə deθ ənd laɪf hiː peɪd nəʊ hiːd&#10;&#10;əz feər əz ˈsliːpɪŋ ˈbjuːti ɪn hɪz ɑːmz&#10;ə ˈfeəri kraʊnd wɪð ˈɡəʊldən ˈtresɪz leɪ&#10;hɜː ˈlʌvli heə ɪˈluːʒən spʌn ɪn ɡəʊld&#10;hɜː ˈpælɪd tʃiːks ɪˈluːʒən swept əˈweɪ&#10;&#10;əˈɡɑːst aɪ ˈʃaʊtɪd ˈdʒaɪənt huː ɑː juː&#10;ɪz ʃiː jɔː ˈlʌvə ðɪs feə ˈɡɒdes hɪə&#10;ənd ðen ðə ˈhɔːsmən taɪm hɪmˈself rɪˈplaɪd&#10;&#10;aɪ æm ɔːl θɪŋz ənd ˈnʌθɪŋ θruːˈaʊt speɪs&#10;ðɪs ˈwʊmən huːm aɪ beər ɪn maɪ ɪmˈbreɪs&#10;ʃiː ɪz jɔː ˈveri juːθ ənd ʃiː hæz daɪd">I saw a giant on a racing steed,
 Raising great clouds of dust along the road;
 Impassive as the void, no care he showed—
 To all—to death and life—he paid no heed.
@@ -710,7 +753,7 @@ This Woman whom I bear in my embrace—
 She is your very Youth—and she has died!’</div></details>
 <details data-version="3" data-heading="Vision">
 <summary>V3 · Edição publicada</summary><div class="credit">Visão · V3<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Edição bilíngue de 18 de dezembro de 2026, com “astride a steed”.</span></dd></dl></div>
-<div class="lines" lang="en">I saw, astride a steed that raced my way,
+<div class="lines" lang="en" data-ipa="aɪ sɔː əˈstraɪd ə stiːd ðæt reɪst maɪ weɪ&#10;waɪl daʊn ðə rəʊd ðə dʌst ɪn ˈbɪləʊz rəʊld&#10;ə ˈdʒaɪənt laɪk ðə vɔɪd ɪmˈpæsɪv kəʊld&#10;huːm ˈnʌθɪŋ ˈnaɪðə deθ nɔː laɪf kəd sweɪ&#10;&#10;wɪˈðɪn hɪz ɑːmz ə feə heəd ˈfeəri leɪ&#10;əz feər əz ˈsliːpɪŋ ˈbjuːti tə bɪˈhəʊld&#10;hɜː ˈlʌvli heə ɪˈluːʒən spʌn tə ɡəʊld&#10;hɜː ˈpælɪd tʃiːks ɪˈluːʒən swept əˈweɪ&#10;&#10;əˈɡɑːst aɪ kraɪd tə hɪm huː luːmd əˈbʌv&#10;huː ɑː juː ɪz ðæt ˈɡɒdes ðen jɔː lʌv&#10;ənd taɪm ðə ˈhɔːsmən əz hiː pɑːst miː sed&#10;&#10;aɪ æm ɔːl θɪŋz ənd ˈnʌθɪŋ ˈevriweə&#10;ənd ðɪs ðə ˈwʊmən huːm juː siː miː beə&#10;wɪˈðɪn maɪ ɑːmz ɪz jɔːr əʊn juːθ naʊ ded">I saw, astride a steed that raced my way,
 While down the road the dust in billows rolled,
 A giant, like the void, impassive, cold,
 Whom nothing — neither death nor life — could sway!
@@ -729,7 +772,7 @@ And this, the Woman whom you see me bear
 Within my arms, is your own Youth, now dead!”</div></details>
 <details data-version="4" data-heading="Vision">
 <summary>V4 · Candidata · Sweep past</summary><div class="credit">Visão · V4<dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor apenas para os versos 1 a 4 da proposta nº 1 (“Sweep past”). Os versos 5 a 14 vêm da V3.</span></dd></dl></div>
-<div class="lines" lang="en">I saw a giant on a headlong steed
+<div class="lines" lang="en" data-ipa="aɪ sɔː ə ˈdʒaɪənt ɒn ə ˈhedlɒŋ stiːd&#10;swiːp pɑːst ɪn klaʊdz əv dʌst əˈlɒŋ ðə rəʊd&#10;ɪmˈpæsɪv əz ðə vɔɪd nəʊ keə hiː ʃəʊd&#10;tə deθ ənd laɪf əˈlaɪk hiː peɪd nəʊ hiːd&#10;&#10;wɪˈðɪn hɪz ɑːmz ə feə heəd ˈfeəri leɪ&#10;əz feər əz ˈsliːpɪŋ ˈbjuːti tə bɪˈhəʊld&#10;hɜː ˈlʌvli heə ɪˈluːʒən spʌn tə ɡəʊld&#10;hɜː ˈpælɪd tʃiːks ɪˈluːʒən swept əˈweɪ&#10;&#10;əˈɡɑːst aɪ kraɪd tə hɪm huː luːmd əˈbʌv&#10;huː ɑː juː ɪz ðæt ˈɡɒdes ðen jɔː lʌv&#10;ənd taɪm ðə ˈhɔːsmən əz hiː pɑːst miː sed&#10;&#10;aɪ æm ɔːl θɪŋz ənd ˈnʌθɪŋ ˈevriweə&#10;ənd ðɪs ðə ˈwʊmən huːm juː siː miː beə&#10;wɪˈðɪn maɪ ɑːmz ɪz jɔːr əʊn juːθ naʊ ded">I saw a giant on a headlong steed
 Sweep past in clouds of dust along the road;
 Impassive as the void, no care he showed—
 To death and life alike he paid no heed!
@@ -911,6 +954,28 @@ To death and life alike he paid no heed!</div></div></div>
 })();
 </script>
 <script>
+(function () {
+'use strict';
+// Both views use the same stanza and line boundaries as the text in the archive.
+function ipaStanzas(el) {
+  return el.dataset.ipa.split('\n\n').map(stanza => stanza.split('\n'));
+}
+function ipaLine(phones, lang) {
+  const small = document.createElement('small');
+  small.className = 'ipa-line';
+  small.lang = lang === 'en' ? 'en-GB-fonipa' : 'pt-BR-fonipa';
+  small.textContent = '/' + phones + '/';
+  return small;
+}
+function ipaGuide(english) {
+  const note = document.createElement('div');
+  note.className = 'ipa-guide';
+  note.lang = english ? 'en' : 'pt-BR';
+  note.textContent = english
+    ? 'Broad IPA · Brazilian Portuguese and British English. ˈ marks the stressed syllable.'
+    : 'IPA amplo · Português brasileiro e inglês britânico. ˈ marca a sílaba tônica.';
+  return note;
+}
 // Show an archived text on the book plate. This is independent of votes and comparison.
 (function () {
   const main = document.querySelector('main');
@@ -953,13 +1018,58 @@ To death and life alike he paid no heed!</div></div></div>
     target.append(fragment);
   }
 
+  const ipa = document.createElement('button');
+  ipa.id = 'read-ipa';
+  ipa.type = 'button';
+  ipa.textContent = ipa.dataset.short = 'IPA';
+  ipa.title = english ? 'Pronunciation · International Phonetic Alphabet' : 'Pronúncia · Alfabeto Fonético Internacional';
+  ipa.setAttribute('aria-label', ipa.title);
+  const guide = ipaGuide(english);
+  const versionButtons = [];
   let current = published;
+  let enabled = new URLSearchParams(location.search).get('ipa') === '1';
+
+  function showIPA(on) {
+    enabled = on;
+    ipa.setAttribute('aria-pressed', String(on));
+    guide.hidden = !on;
+    bar.classList.toggle('ipa-on', on);
+    main.classList.toggle('with-ipa', on);
+    main.querySelectorAll('.ipa-line').forEach(el => el.remove());
+    if (!on) return;
+    const original = document.getElementById('source-lines');
+    const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
+    main.querySelectorAll('article > section').forEach((section, side) => {
+      const block = side ? translation : original;
+      const stanzas = ipaStanzas(block);
+      section.querySelectorAll('p').forEach((p, i) => {
+        const spans = p.querySelectorAll('span');
+        const breaks = p.querySelectorAll('br');
+        stanzas[i].forEach((phones, j) => {
+          const sub = ipaLine(phones, block.lang);
+          if (spans.length) spans[j].append(sub);
+          else if (breaks[j]) breaks[j].before(sub);
+          else p.append(sub);
+        });
+      });
+    });
+  }
+  ipa.addEventListener('click', () => {
+    const on = guide.hidden;
+    showIPA(on);
+    const url = new URL(location.href);
+    if (on) url.searchParams.set('ipa', '1');
+    else url.searchParams.delete('ipa');
+    try { history.replaceState(history.state, '', url.href); } catch (_) {}
+  });
+
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
     if (current !== number) display(block);
     current = number;
-    for (const button of bar.querySelectorAll('button')) {
+    showIPA(enabled);
+    for (const button of versionButtons) {
       button.setAttribute('aria-pressed', String(button.value === number));
     }
     status.textContent = names[number].textContent;
@@ -980,15 +1090,14 @@ To death and life alike he paid no heed!</div></div></div>
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
     button.addEventListener('click', () => choose(number, true));
+    versionButtons.push(button);
     bar.append(button);
   }
-  bar.append(status);
+  bar.append(ipa, status, guide);
   main.before(bar);
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
 })();
-</script>
-<script>
 // Compare the archived poems locally, even when opened as a downloaded file.
 (function () {
   'use strict';
@@ -1007,6 +1116,10 @@ To death and life alike he paid no heed!</div></div></div>
   const versions = new Map();
   const lines = el => el.textContent.split('\n\n').map(st => st.split('\n'));
   const original = lines(id('source-lines'));
+  const phonetics = id('show-ipa');
+  const originalIPA = ipaStanzas(id('source-lines'));
+  const guide = ipaGuide(en);
+  panel.querySelector('.passage').after(guide);
   const language = archive.querySelector('[data-version] .lines').lang;
   const offsets = [0];
   let count = original.length;
@@ -1014,7 +1127,7 @@ To death and life alike he paid no heed!</div></div></div>
     const n = block.dataset.version;
     const verse = lines(block.querySelector('.lines'));
     count = Math.max(count, verse.length);
-    versions.set(n, { verse, credit:block.querySelector('.credit') });
+    versions.set(n, { verse, ipa:ipaStanzas(block.querySelector('.lines')), credit:block.querySelector('.credit') });
     for (const menu of [left, right]) menu.add(opts[n].cloneNode(true));
   }
   const segment = (poem, i) => poem[i] || [];
@@ -1085,21 +1198,34 @@ To death and life alike he paid no heed!</div></div></div>
     return info;
   });
 
-  function verseCell(label, text, side) {
+  function addText(body, text, phones) {
+    if (phonetics.checked && Array.isArray(phones) && phones.length) {
+      const whole = text.split('\n');
+      phones.forEach((sound, i) => body.append(whole[i], ipaLine(sound, body.lang)));
+    } else {
+      body.append(text || '—');
+      if (phonetics.checked && typeof phones === 'string' && phones) body.append(ipaLine(phones, body.lang));
+    }
+  }
+  function verseCell(label, text, phones, side) {
     const cell = make('div', '', 'verse' + (side === undefined ? '' : ' side-' + side));
     const body = make('div', '', 'wording');
     body.lang = language;
-    body.append(text || '—');
+    addText(body, text, phones);
     cell.append(make('div', label, 'version-id'), body);
     return cell;
   }
-  function verseRow(line, sourceText) {
+  function sourceCell(value, phones, whole = false) {
+    const text = make('div', '', whole ? 'source lines' : 'source');
+    text.lang = id('source-lines').lang;
+    addText(text, value, phones);
+    return text;
+  }
+  function verseRow(line, sourceText, phones) {
     const row = make('div', '', 'verse-row');
     if (source.checked && sourceText !== undefined) {
       row.classList.add('with-source');
-      const text = make('div', sourceText, 'source');
-      text.lang = id('source-lines').lang;
-      row.append(text);
+      row.append(sourceCell(sourceText, phones));
     }
     row.append(make('div', line, 'verse-number'));
     return row;
@@ -1118,12 +1244,12 @@ To death and life alike he paid no heed!</div></div></div>
       const group = make('div', '', 'stanza');
       group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
       const base = segment(original, i);
-      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i)]);
+      const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i), segment(v.ipa, i)]);
       const aligned = readings.every(([, lines]) => lines.length === base.length);
       if (aligned) {
         for (let j = 0; j < base.length; j++) {
-          const row = verseRow(String(offsets[i] + j+1), base[j]);
-          for (const [label, lines] of readings) row.append(verseCell(label, lines[j]));
+          const row = verseRow(String(offsets[i] + j+1), base[j], originalIPA[i][j]);
+          for (const [label, lines, ipa] of readings) row.append(verseCell(label, lines[j], ipa[j]));
           group.append(row);
         }
       } else {
@@ -1131,11 +1257,9 @@ To death and life alike he paid no heed!</div></div></div>
         group.append(make('p', t('Número de versos diferente. Compare a estrofe inteira.',
           'Line counts differ. Compare the whole stanza.'), 'fine'));
         if (source.checked) {
-          const block = make('div', base.join('\n') || '—', 'source lines');
-          block.lang = id('source-lines').lang;
-          group.append(block);
+          group.append(sourceCell(base.join('\n'), originalIPA[i], true));
         }
-        for (const [label, lines] of readings) group.append(verseCell(label, lines.join('\n')));
+        for (const [label, lines, ipa] of readings) group.append(verseCell(label, lines.join('\n'), ipa));
       }
       parallel.append(group);
     }
@@ -1152,9 +1276,7 @@ To death and life alike he paid no heed!</div></div></div>
       const group = make('div', '', 'stanza');
       const aligned = a.length === b.length && a.length === base.length;
       if (source.checked && !aligned) {
-        const whole = make('div', base.join('\n'), 'source lines');
-        whole.lang = id('source-lines').lang;
-        group.append(whole);
+        group.append(sourceCell(base.join('\n'), originalIPA[i], true));
       }
       for (let j = 0; j < Math.max(a.length,b.length); j++) {
         const line = aligned ? String(offsets[i] + j+1) : (i+1) + '.' + (j+1);
@@ -1163,9 +1285,12 @@ To death and life alike he paid no heed!</div></div></div>
         total++;
         if (!same) changed++;
         if (same && only.checked) continue;
-        const row = verseRow(line, aligned ? base[j] : undefined);
+        const row = verseRow(line, aligned ? base[j] : undefined, aligned ? originalIPA[i][j] : undefined);
         const words = !same && highlight.checked ? difference(...values) : values;
-        sides.forEach((label, side) => row.append(verseCell(label, values[side] && words[side], side)));
+        sides.forEach((label, side) => {
+          const phones = segment(selected[side].ipa, i)[j];
+          row.append(verseCell(label, values[side] && words[side], phones, side));
+        });
         group.append(row);
       }
       if (!group.querySelector('.verse-row')) continue;
@@ -1197,6 +1322,7 @@ To death and life alike he paid no heed!</div></div></div>
     parallel.textContent = '';
     parallel.className = all.checked ? 'stacked' : 'paired';
     selectors.hidden = all.checked;
+    guide.hidden = !phonetics.checked;
     // Differences apply to the selected pair. Restore both choices on return.
     for (const filter of [highlight, only]) {
       filter.disabled = all.checked;
@@ -1214,7 +1340,7 @@ To death and life alike he paid no heed!</div></div></div>
 
   // A link only specifies a reading. It never changes a vote or its saved state.
   function fromHash() {
-    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?))?$/.exec(location.hash);
+    const match = /^#versoes-(\d+)-(\d+)-(\d+)(?:-([sn]?d?p?a?i?))?$/.exec(location.hash);
     const valid = match && versions.has(match[1]) && versions.has(match[2]) && match[1] !== match[2];
     left.value = valid ? match[1] : primary;
     right.value = valid ? match[2] : secondary;
@@ -1222,6 +1348,7 @@ To death and life alike he paid no heed!</div></div></div>
     const flags = valid && match[4] || '';
     source.checked = !flags.includes('n');
     all.checked = flags.includes('a');
+    phonetics.checked = flags.includes('i');
     only.checked = flags.includes('d');
     highlight.checked = !flags.includes('p');
     render();
@@ -1229,7 +1356,7 @@ To death and life alike he paid no heed!</div></div></div>
   function address() {
     const url = new URL(location.href);
     const flags = (source.checked ? 's' : 'n') + (only.checked ? 'd' : '') +
-      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '');
+      (highlight.checked ? '' : 'p') + (all.checked ? 'a' : '') + (phonetics.checked ? 'i' : '');
     url.hash = 'versoes-' + [left.value,right.value,stanza.value].join('-') + '-' + flags;
     return url.href;
   }
@@ -1265,6 +1392,7 @@ To death and life alike he paid no heed!</div></div></div>
   remember();
   archive.hidden = true;
   panel.hidden = false;
+})();
 })();
 </script>
 <script>
