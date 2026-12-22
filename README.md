@@ -28,6 +28,8 @@ Na [página inicial](https://git-poetic.github.io/verse-control/), escolha **PT*
 
 Escolha duas versões e um trecho. O original já vem marcado. Desmarque **Ver original** para ler só as traduções. O sublinhado mostra o que muda em cada verso. Desmarque **Destacar mudanças** para ler sem marcas. Com **Todas as versões**, as traduções aparecem em sequência. Volte à dupla para comparar palavras. **Copiar link** leva outra pessoa ao mesmo trecho com as mesmas opções. Para ver só a mudança de abertura de *Visão*, [compare a V3 e a V4](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes-3-4-0-d).
 
+**Retomar a leitura.** Ao descer a página, escolha **Topo** ↑. O mesmo botão passa a **Voltar ao trecho** e guarda seu lugar até a volta ou a recarga. No celular, procure a seta e use **Tradução** ou **Original** para saltar de um texto ao outro. **Oficina** abre as comparações e notas.
+
 **Pronúncia.** Toque em **IPA** junto às versões para ver uma transcrição sob cada verso. No comparador, marque **Pronúncia (IPA)**. Experimente [a troca de posições em *Contraste*](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html?ipa=1) ou [compare o último terceto](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#versoes-1-3-4-sai). O [guia de pronúncia](oficina/pronuncia/README.md) explica os sinais e as variedades escolhidas.
 
 **Ler por tema.** Escolha [Desilusão](https://git-poetic.github.io/verse-control/#tema-desilusao) e encontre Salusse. Escolha [Tempo](https://git-poetic.github.io/verse-control/#tema-tempo) e veja o que ele e Longfellow fazem com os nossos dias. Use **Todos** para voltar à estante. A [lista de temas](TEMAS.md) também aceita sugestões.

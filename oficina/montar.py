@@ -351,6 +351,7 @@ def panel(folder, slug, book, tags, credits):
 </div>
 <script>
 {read(HERE / 'idioma.js')}
+{read(HERE / 'retomar.js')}
 </script>
 <script>
 (function () {{
@@ -373,7 +374,7 @@ def build(file, tags, credits, slug=None, book=None):
     if book:
         verify_plate(file.parent, html)
         html = section(html, 'caderno', panel(file.parent, slug, book, tags, credits))
-        css += '\n' + read(HERE / 'leitura.css') + '\n' + read(HERE / 'comparar.css') + '\n' + read(HERE / 'ipa.css')
+        css += '\n' + read(HERE / 'leitura.css') + '\n' + read(HERE / 'comparar.css') + '\n' + read(HERE / 'ipa.css') + '\n' + read(HERE / 'retomar.css')
     else:
         image = b64encode((HERE / 'mar.webp').read_bytes()).decode('ascii')
         html = section(html, 'paisagem',
