@@ -47,9 +47,7 @@
   if (englishNote) notes.prepend(englishNote);
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   const theme = document.getElementById('theme');
-  const names = {dark:'Night', light:'Paper', tinta:'Ink', aurora:'Dawn',
-    poente:'Dusk · dark', 'poente-claro':'Dusk · light'};
-  for (const option of theme.options) option.textContent = names[option.value];
+  for (const option of theme.options) option.textContent = option.dataset.en;
   theme.title = 'Colour scheme';
   theme.setAttribute('aria-label', theme.title);
   const nav = document.querySelector('.reader');
