@@ -1,3 +1,5 @@
+**PT · Português**　/　[EN · English](README.en.md)
+
 # [Verse Control](https://git-poetic.github.io/verse-control/)
 
 Leia o original e a tradução lado a lado. **Basta abrir o título.** Não é preciso baixar arquivos, criar conta ou conhecer o GitHub.
@@ -20,11 +22,11 @@ Leia o original e a tradução lado a lado. **Basta abrir o título.** Não é p
 | [**Velho Tema · An Old Theme**](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html) | Vicente de Carvalho | [Comparar versões](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/vicente-de-carvalho/velho-tema/bilingual.html#voto) |
 | [**Contraste · Contrast**](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html) | Padre Antônio Tomás | [Comparar versões](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#versoes) · [Votar](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#voto) |
 
-Na [página inicial](https://git-poetic.github.io/verse-control/), escolha **PT** ou **EN** no alto à esquerda. Os poemas continuam bilíngues. À direita, troque **Noite** por **Papel**, **Tinta** ou **Aurora**. O navegador guarda as preferências.
+Na [página inicial](https://git-poetic.github.io/verse-control/), escolha **PT** ou **EN** no alto à esquerda. Os poemas continuam bilíngues. À direita, troque **Noite** por **Papel**, **Tinta**, **Aurora** ou **Poente**, em modo claro ou escuro. A lua ao lado das cores liga e desliga o **Modo sono**. O filtro vermelho cobre toda a página de leitura e preserva a paleta escolhida. O navegador guarda as preferências.
 
 **Comparar versões.** Experimente o [último terceto de *Cisnes*](https://git-poetic.github.io/verse-control/julio-salusse/cisnes/bilingual.html#versoes-1-3-4-s). No verso 12, a V1 diz *still longing for its own*. A V3 deixa *saudade* em português. Troque a segunda leitura pela V2 e ouça a diferença.
 
-Escolha duas versões e um trecho. O sublinhado mostra o que muda em cada verso. Desmarque **Destacar mudanças** para ler sem marcas. **Ver original** traz o texto de partida para junto das traduções. **Copiar link** leva outra pessoa ao mesmo trecho com as mesmas opções. Para ver só a mudança de abertura de *Visão*, [compare a V3 e a V4](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes-3-4-0-d).
+Escolha duas versões e um trecho. O original já vem marcado. Desmarque **Ver original** para ler só as traduções. O sublinhado mostra o que muda em cada verso. Desmarque **Destacar mudanças** para ler sem marcas. Com **Todas as versões**, as traduções aparecem em sequência. Volte à dupla para comparar palavras. **Copiar link** leva outra pessoa ao mesmo trecho com as mesmas opções. Para ver só a mudança de abertura de *Visão*, [compare a V3 e a V4](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html#versoes-3-4-0-d).
 
 **Ler por tema.** Escolha [Desilusão](https://git-poetic.github.io/verse-control/#tema-desilusao) e encontre Salusse. Escolha [Tempo](https://git-poetic.github.io/verse-control/#tema-tempo) e veja o que ele e Longfellow fazem com os nossos dias. Use **Todos** para voltar à estante. A [lista de temas](TEMAS.md) também aceita sugestões.
 
