@@ -1,3 +1,108 @@
+/* Cormorant Garamond · subsets for the cover title
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:"Cormorant Garamond VC"; font-weight:400; font-style:normal;font-display:swap;src:url(data:font/woff;base64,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) format('woff')}
+@font-face{font-family:"Cormorant Garamond VC"; font-weight:400; font-style:italic;font-display:swap;src:url(data:font/woff;base64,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) format('woff')}
+main header h1 {
+  font-family:"Cormorant Garamond VC",Georgia,serif; letter-spacing:-.025em; word-spacing:-.012em;
+  font-size:clamp(2.88rem,12vw,5.75rem); line-height:.94; margin:.087em 0 .148em;
+}
+main header h1 i { letter-spacing:-.017em }
+@media (max-width:720px) { main header h1 { margin:.13em 0 .226em } }
+@media (max-width:365px) { main header h1 { font-size:12.4vw } }
+
 /* The whole engraving stays in the file. Only blank margins fall outside the frame. */
 .land {
   position:relative; overflow:hidden; padding-top:15.5%;
@@ -79,6 +184,23 @@ h2.long-title em { display:block }
 .room-entry a svg { color:var(--muted) }
 .room-entry a span:first-of-type { margin:0 .6em }
 .room-entry a:is(:hover,:focus-visible) span:first-of-type { text-decoration:underline }
+.room-entry button {
+  min-height:44px; padding:0 1em; border:0; background:none; color:var(--accent);
+  font:inherit; font-size:1.14rem; cursor:pointer;
+}
+.room-entry button::before {
+  content:""; display:inline-block; height:1em; margin:0 1em -.14em -1em; border-left:1px solid var(--line);
+}
+.room-entry button:is(:hover,:focus-visible) { text-decoration:underline }
+@media (max-width:540px) {
+  .room-entry a, .room-entry button { font-size:1rem }
+  .room-entry a { margin:0 .45em 0 0 }
+  .room-entry button { padding:0 .45em }
+  .room-entry button::before { margin:0 .45em -.14em -.45em }
+  .room-entry a span:first-of-type { margin:0 .35em }
+  .room-entry a span:last-child { display:none }
+}
+@media (max-width:375px) { .room-entry a svg { display:none } }
 .listen { display:contents }
 .listen a:first-child { grid-column:1 }
 .listen a { color:var(--accent); text-decoration:none }

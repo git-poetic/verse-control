@@ -403,7 +403,7 @@ section[lang="en"] p{font-size:.96em}
   .reading-page main .pt p { width:89%; font-size:clamp(13.5px,3.74vw,15px) }
 }
 @media screen and (max-width:355px) {
-  .reading-page main article > section[lang="en"]:last-of-type { width:90% }
+  .reading-page main article > section[lang="en"] { width:90% }
 }
 @media screen {
   #workshop, #workshop [id] { scroll-margin-top:64px }
@@ -859,6 +859,7 @@ And never do we set it where we stand.</p>
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
 <a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#nota" data-en="Workshop score">Nota da oficina</a>
 <a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 <details id="versoes" class="part" open>
@@ -1021,7 +1022,7 @@ And yet we never plant it where we are.</div></details>
 <p><a href="https://www.academia.org.br/academicos/vicente-de-carvalho/biografia">Vicente de Carvalho (1866–1924), Academia Brasileira de Letras</a>. Original em domínio público no Brasil segundo o <a href="https://www.planalto.gov.br/ccivil_03/leis/l9610.htm#art41">art. 41 da Lei 9.610/1998</a>. Traduções e notas preparadas com o ChatGPT. <a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md">Créditos por versão</a> · <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">Licenças</a>.</p></div>
 <div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/vicente-de-carvalho/velho-tema/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/vicente-de-carvalho/velho-tema/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
-<details class="part" id="nota"><summary><span data-en="Workshop score · 10/10">Nota da oficina · 10/10</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
+<details class="part" id="nota"><summary><span data-en="Workshop score · V1 · 10/10">Nota da oficina · V1 · 10/10</span> <small data-en="Featured translation · Details in Portuguese">Tradução publicada</small></summary>
 <div class="prose" lang="pt-BR"><p><em>An Old Theme</em>, V1. Autoavaliação com assistência de IA. As três leituras respondem às mesmas dez perguntas. Duas empatam, embora seja bem diferente o efeito de seus últimos versos.</p>
 <p><strong>Forma · 2/2.</strong> Catorze versos em dois quartetos e dois tercetos.</p>
 <p><strong>Rimas · 2/2.</strong> <em>Days / phrase / gaze / days</em> e <em>more / shore / for / more</em> se cruzam em ABAB BABA. <em>Air / everywhere / there</em> e <em>land / hand / stand</em> alternam-se em CDC DCD.</p>
@@ -1124,6 +1125,7 @@ And yet we never plant it where we are.</div></details>
   const nav = document.querySelector('.reader');
   const [original, translation] = nav.querySelectorAll('a[href="#pt"],a[href="#en"]');
   const target = document.getElementById(translation.hash.slice(1));
+  const source = document.getElementById(original.hash.slice(1));
   const work = nav.querySelector('.work-link');
   const en = document.documentElement.dataset.lang === 'en';
   const word = (pt, eng) => en ? eng : pt;
@@ -1147,8 +1149,9 @@ And yet we never plant it where we are.</div></details>
 
   let place;
   function update() {
-    const below = target.getBoundingClientRect().top <= Math.max(160, window.innerHeight * .35);
-    nav.classList.toggle('in-translation', below);
+    const a = source.getBoundingClientRect().top, b = target.getBoundingClientRect().top;
+    const edge = Math.max(160, window.innerHeight * .35);
+    nav.classList.toggle('in-translation', b < a ? a > edge : b <= edge);
     const hide = !place && window.scrollY < 8;
     if (jump.hidden !== hide) jump.hidden = hide;
     const label = place ? word('Voltar ao trecho','Back to passage') : word('Topo','Top');
@@ -1282,7 +1285,7 @@ function ipaGuide(english) {
     if (!on) return;
     const source = document.getElementById('source-lines');
     const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
-    main.querySelectorAll('article > section').forEach((section, side) => {
+    [original, target].forEach((section, side) => {
       const block = side ? translation : source;
       const stanzas = ipaStanzas(block);
       section.querySelectorAll('p').forEach((p, i) => {
@@ -1303,8 +1306,8 @@ function ipaGuide(english) {
   function keepPlace(change) {
     const edge = bar.getBoundingClientRect().bottom;
     if (main.getBoundingClientRect().top >= edge) return change();
-    const side = original.getBoundingClientRect().bottom <= edge ||
-      target.getBoundingClientRect().top <= edge ? target : original;
+    const side = [original, target].find(el => el.getBoundingClientRect().top <= edge &&
+      el.getBoundingClientRect().bottom > edge) || target;
     const paragraphs = side.querySelectorAll('p');
     const lines = p => Array.from(p.childNodes).filter(node =>
       node.nodeName === 'SPAN' || (node.nodeType === 3 && node.textContent.trim()));
@@ -1384,6 +1387,29 @@ function ipaGuide(english) {
   bar.append(ipa, status);
   main.before(page);
   page.append(bar, guide, main);
+  // On a phone the chosen language leads, including in the tab and reading order.
+  // Move only the silent section and the ornament, keeping the audio element mounted.
+  const narrow = matchMedia('screen and (max-width:850px)');
+  const divider = main.querySelector('article > aside');
+  const skip = document.querySelector('.skip-link');
+  const sourceFirst = original.lang.startsWith(english ? 'en' : 'pt');
+  function order(reverse) {
+    const first = reverse ? target : original;
+    const second = reverse ? original : target;
+    if (first !== main.querySelector('article > section')) {
+      if (first.querySelector('audio')) first.after(divider, second);
+      else second.before(first, divider);
+    }
+    skip.hash = (first.querySelector('h2[id]') || first).id;
+    window.dispatchEvent(new Event('resize'));
+  }
+  if (!sourceFirst) {
+    const arrange = () => order(narrow.matches);
+    arrange();
+    narrow.addListener(arrange);
+    window.addEventListener('beforeprint', () => order(false));
+    window.addEventListener('afterprint', arrange);
+  }
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
 })();
@@ -1995,11 +2021,14 @@ function ipaGuide(english) {
     room.textContent = room.dataset.en;
     room.href += '&lang=en';
   }
-  // The Builders has nine stanzas. Keep the link near its sound on narrow screens.
-  if (room && document.querySelector('main .recital[data-reading="original"]')) {
-    const [first, second] = document.querySelectorAll('main .recital-slot');
-    const narrow = matchMedia('(max-width:850px)');
-    const place = () => (narrow.matches ? first : second).append(room);
+  // On small screens, keep the listening room within the first poem.
+  if (room) {
+    const home = room.parentElement;
+    const narrow = matchMedia('screen and (max-width:850px)');
+    const place = () => {
+      const slot = narrow.matches ? document.querySelector('main .recital-slot') : home;
+      if (slot !== room.parentElement) slot.append(room);
+    };
     place();
     narrow.addListener(place);
   }

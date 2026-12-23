@@ -38,18 +38,20 @@ header{text-align:center;margin:6px auto 18px}
 #by{display:flex;justify-content:center;align-items:center;gap:12px;font-family:Georgia,serif;font-size:13px}
 #by:before,#by:after{content:"";width:60px;height:1px;background:var(--rule)}
 h1{font:italic clamp(36px,4.2vw,61px)/1.07 Georgia,serif;margin:10px auto;color:var(--accent);letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
-#original{color:var(--muted);font-size:16px}
+#original{color:var(--muted);font-size:16px;text-wrap:balance}
 #dock{position:sticky;top:0;z-index:3;background:var(--sheet);padding:8px 12px 5px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:15px}
 #switch,#transport,#options{max-width:730px;margin:auto;justify-content:center}
 #versions{display:flex;gap:5px}
 #versions button{min-width:24px}
 #versions button,#blind,#game button,#sequence{border:1px solid var(--rule);min-height:35px;padding:4px 12px;border-radius:22px;white-space:nowrap}
 #variant{margin-right:auto;color:var(--muted);line-height:1.18}
-#blind{display:flex;align-items:center;gap:7px}
+#blind{display:flex;align-items:center;gap:7px;color:var(--muted)}
+#blind[aria-pressed=true] svg{display:none}
+#blind:hover{color:var(--accent)}
 button svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
-#transport{padding:9px 0 2px;gap:8px}
-#play,#versions [aria-pressed=true],#blind[aria-pressed=true],#sequence[aria-pressed=true],#loop[aria-pressed=true]{color:var(--outside);background:var(--muted);border-color:var(--muted)}
+#transport{padding:10px 0;gap:8px}
+#play,#versions [aria-pressed=true],#loop[aria-pressed=true]{color:var(--outside);background:var(--muted);border-color:var(--muted)}
 #play{width:46px;height:46px}
 #play svg{width:23px;height:23px}
 #play:hover{background:var(--accent)}
@@ -67,8 +69,10 @@ button svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:current
 #range{max-width:42%;height:36px}
 #like{margin-left:auto}
 #like[aria-pressed=true] svg{fill:currentColor;color:var(--accent)}
-#sequence{border-color:transparent}
-#sequence[aria-pressed=false]:hover,.icon:hover{background:var(--wash)}
+#sequence{display:inline-flex;align-items:center;border-color:transparent;padding-inline:4px}
+#sequence span{display:inline-grid;place-items:center;width:1em;height:1em;border:1px solid currentColor;border-radius:3px;margin-right:.35em;line-height:1}
+#sequence[aria-pressed=true] span::before{content:"✓"}
+#sequence:hover,.icon:hover{background:var(--wash)}
 #settings{position:relative}
 #settings>div{scroll-margin-bottom:8px}
 #settings summary{padding:7px 3px}
@@ -90,6 +94,8 @@ input[type=checkbox]{accent-color:var(--muted);width:17px;height:17px}
 #game #read:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #quiet{text-align:center;margin:52px auto;max-width:470px;font-size:22px}
 #quiet>div{color:var(--muted)}
+#game.revealed+#quiet{margin:1em auto;font-size:18px;text-wrap:balance}
+#game.revealed+#quiet>div{display:none}
 #verse{margin:26px auto 12px;width:fit-content;max-width:100%;font-size:clamp(19px,1.65vw,23px);line-height:1.53}
 #verse.parallel{width:100%;font-size:clamp(16px,1.33vw,20px)}
 #verse.large{font-size:clamp(22px,2.1vw,29px)}
@@ -139,7 +145,7 @@ button:disabled{opacity:.42;cursor:default}
  #dock{padding:7px 0;font-size:14px}
  #versions{gap:3px}
  #versions button,#blind,#sequence{padding:4px 9px}
- #transport{gap:4px}
+ #transport{gap:4px;padding:8px 0}
  #clock{font-size:12px;margin-left:2px}
  #play{width:39px;height:39px}
  #options{gap:2px}

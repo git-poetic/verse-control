@@ -33,6 +33,16 @@
     const labels = document.querySelectorAll('[data-en]');
     labels.forEach(el => { el.dataset.pt = el.textContent; });
 
+    const random = document.getElementById('random-poem');
+    if (random) {
+      random.hidden = false;
+      random.addEventListener('click', () => {
+        const visible = Array.from(cards).filter(card => !card.hidden);
+        const poem = visible[Math.floor(Math.random() * visible.length)];
+        if (poem) location.assign(poem.querySelector('h2 a').href);
+      });
+    }
+
     const guide = document.getElementById('shelf-guide');
     const ptGuide = guide.href;
     const moon = document.getElementById('sleep');

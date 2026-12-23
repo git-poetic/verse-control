@@ -8,11 +8,14 @@
     room.textContent = room.dataset.en;
     room.href += '&lang=en';
   }
-  // The Builders has nine stanzas. Keep the link near its sound on narrow screens.
-  if (room && document.querySelector('main .recital[data-reading="original"]')) {
-    const [first, second] = document.querySelectorAll('main .recital-slot');
-    const narrow = matchMedia('(max-width:850px)');
-    const place = () => (narrow.matches ? first : second).append(room);
+  // On small screens, keep the listening room within the first poem.
+  if (room) {
+    const home = room.parentElement;
+    const narrow = matchMedia('screen and (max-width:850px)');
+    const place = () => {
+      const slot = narrow.matches ? document.querySelector('main .recital-slot') : home;
+      if (slot !== room.parentElement) slot.append(room);
+    };
     place();
     narrow.addListener(place);
   }

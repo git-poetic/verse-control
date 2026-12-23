@@ -314,6 +314,7 @@ def panel(folder, slug, book, tags, credits):
 <nav aria-labelledby="work-title" class="jump">
 <a href="#versoes" data-en="Compare">Comparar</a><a href="#voto" data-en="Rate">Avaliar</a>
 <a href="#explicacao" data-en="Explore the poem">Entender o poema</a><a href="#notas" data-en="Translation notes">Notas da tradução</a>
+<a href="#nota" data-en="Workshop score">Nota da oficina</a>
 <a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 {contrast}
@@ -343,7 +344,7 @@ def panel(folder, slug, book, tags, credits):
 <div class="prose" lang="pt-BR">{notes}</div>
 <div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="{ghfile}/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="{GH}/edit/main/{slug}/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
-<details class="part" id="nota"><summary><span data-en="Workshop score · {score.split(' · ')[-1]}">{score}</span> <small data-en="What the translation preserves · in Portuguese">O que a tradução preserva</small></summary>
+<details class="part" id="nota"><summary><span data-en="Workshop score · V{book['edition']} · {score.split(' · ')[-1]}">Nota da oficina · V{book['edition']} · {score.split(' · ')[-1]}</span> <small data-en="Featured translation · Details in Portuguese">Tradução publicada</small></summary>
 <div class="prose" lang="pt-BR">{review}</div>
 <div class="actions"><a href="{GH}/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
