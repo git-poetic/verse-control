@@ -37,7 +37,8 @@
       for (const el of document.querySelectorAll('['+attr+']')) el.setAttribute(attr,tr(el.getAttribute(attr)));
     }
     $('language').textContent = 'PT';
-    $('language').hreflang = 'pt-BR';
+    $('language').lang = $('language').hreflang = 'pt-BR';
+    $('language').setAttribute('aria-label','PT · Português');
   }
   $('home').href += '?lang=' + (english ? 'en' : 'pt');
   const key = web ? 'verse-control:escuta:site:1' : 'verse-control:escuta:1';
@@ -145,7 +146,7 @@
     frame=requestAnimationFrame(tick);
   }
   function follow() {
-    if (!$('follow').checked || current<0 || $('verse').hidden || $('settings').open) return;
+    if (!$('follow').checked || current<0 || $('verse').hidden || $('settings').open || !$('shade').hidden) return;
     const rect=lines[current].getBoundingClientRect();
     const edge=Math.max(0,$('dock').getBoundingClientRect().bottom);
     if (rect.top<edge+4 || rect.bottom>innerHeight-38) {
@@ -157,19 +158,27 @@
     const t=currentTime();
     const end = Math.min(hi,Math.max(lo,t));
     const pct=(end-lo)/(hi-lo);
-    $('seek').value=end;
+    // Keep the native range independent of the track's duration during blind tests.
+    $('seek').value=pct*100;
     $('plot').querySelector('rect').setAttribute('width',450*pct);
     const elapsed=clock(end-lo), total=clock(Math.round(hi-lo));
     const stamp=masked()?elapsed:elapsed+' <span>'+total+'</span>';
-    if ($('clock').innerHTML!==stamp) $('clock').innerHTML=stamp;
-    $('seek').setAttribute('aria-valuetext',masked()?elapsed:elapsed+tr(' de ')+total);
+    if ($('clock').innerHTML!==stamp) {
+      $('clock').innerHTML=stamp;
+      const seconds=n=>n+tr(n===1?' segundo':' segundos');
+      $('seek').setAttribute('aria-valuetext',seconds(Math.floor(end-lo))+(masked()?'':tr(' de ')+seconds(Math.round(hi-lo))));
+    }
     const cursor=stanza && hi<active.seconds ? Math.min(hi-.04, t) : t;
     let line=0;
     while (line+1<active.times.length && active.times[line+1]<=cursor+.015) line++;
     if (line!==current) {
-      if (current>=0) lines[current].classList.remove('active');
+      if (current>=0) {
+        lines[current].classList.remove('active');
+        lines[current].removeAttribute('aria-current');
+      }
       current=line;
       lines[current].classList.add('active');
+      lines[current].setAttribute('aria-current','true');
       if (!a.paused) follow();
     }
     if (!a.paused && Math.floor(t)!==prevSecond) { prevSecond=Math.floor(t); memory(); }
@@ -189,11 +198,11 @@
   function bounds(){
     lo=stanza ? active.times[book.first[stanza-1]] : 0;
     hi=stanza && stanza<book.first.length ? active.times[book.first[stanza]] : active.seconds;
-    $('seek').min=lo; $('seek').max=hi;
     plot();
   }
   function renderText(){
     const text=$('verse');
+    const focusedLine=lines.indexOf(document.activeElement);
     text.textContent=''; lines=[]; current=-1;
     text.hidden=!$('text').checked;
     $('game').hidden=!blind && !text.hidden;
@@ -229,6 +238,7 @@
       }
       text.append(row);
     });
+    if (lines[focusedLine] && !text.hidden) lines[focusedLine].focus({preventScroll:true});
   }
   function mark(){
     Array.from($('verse').children).forEach((row,i)=>row.classList.toggle('faded',!!stanza && i!==stanza-1));
@@ -237,8 +247,11 @@
     $('name').textContent=masked()?book.name:active.title;
     $('name').lang=masked()?'pt-BR':'en';
     $('original').textContent=masked()?tr('Escuta às cegas'):book.pt?book.name:tr('Original em inglês');
+    $('original').lang=!masked() && book.pt?'pt-BR':document.documentElement.lang;
     $('switch').hidden=tracks.length===1;
-    $('variant').textContent=masked()?tr('Leitura ')+letter(slot):aligned?tr('Pausas ajustadas'):tr(active.label);
+    const variant=masked()?tr('Leitura ')+letter(slot):aligned?tr('Pausas ajustadas'):tr(active.label);
+    if ($('variant').textContent!==variant) $('variant').textContent=variant;
+    const focusedVersion=Array.from($('versions').children).indexOf(document.activeElement);
     $('versions').textContent='';
     tracks.forEach((t,i)=>{
       const b=make('button',blind?letter(i):title(t));
@@ -247,7 +260,7 @@
         b.classList.add('chosen');
         b.title+=tr(' · Favorita');
       }
-      b.setAttribute('aria-label',b.title);
+      b.setAttribute('aria-label',(blind && shown?letter(i)+' · ':'')+b.title);
       b.setAttribute('aria-pressed',String(slot===i));
       b.onclick=()=>{
         if(i===slot) return;
@@ -257,6 +270,7 @@
       };
       $('versions').append(b);
     });
+    if ($('versions').children[focusedVersion]) $('versions').children[focusedVersion].focus({preventScroll:true});
     $('blind').hidden=$('sequence').hidden=$('like').hidden=tracks.length<2;
     $('blind').querySelector('span').textContent=blind?tr('Sair do teste'):tr('Às cegas');
     pressed('blind',blind);
@@ -344,9 +358,17 @@
     enter(book.tracks.length>1 && !!prefs.blind);
     window.scrollTo(0,0); message('');
   }
+  function navigate(index){
+    openBook(index);
+    $('name').focus({preventScroll:true});
+  }
   function drawer(open){
     $('library').classList.toggle('open',open);
+    $('library').setAttribute('role',open?'dialog':'complementary');
+    if (open) $('library').setAttribute('aria-modal','true');
+    else $('library').removeAttribute('aria-modal');
     $('menu').setAttribute('aria-expanded',String(open));
+    $('skip').hidden=open;
     $('shade').hidden=!open;
     document.querySelector('main').inert=open;
     document.body.style.overflow=open?'hidden':'';
@@ -357,19 +379,24 @@
     books.reduce((s,b)=>s+b.tracks.length,0)+tr(' leituras');
   books.forEach((b,i)=>{
     const nav=make('button',''),name=make('span',b.name);
+    name.lang=b.pt?'pt-BR':'en';
     name.append(make('small',b.author));
     nav.append(make('i',b.id),name);
-    nav.onclick=()=>{drawer(false);openBook(i);};
+    nav.onclick=()=>{drawer(false);navigate(i);};
     $('books').append(nav);
   });
   $('menu').onclick=()=>drawer(true);
   $('close').onclick=$('shade').onclick=()=>drawer(false);
   media.addListener(()=>drawer(false));
-  $('prev').onclick=()=>openBook(ix-1);
-  $('next').onclick=()=>openBook(ix+1);
+  $('prev').onclick=()=>navigate(ix-1);
+  $('next').onclick=()=>navigate(ix+1);
   $('back').onclick=()=>jump(currentTime()-5);
   $('play').onclick=()=>playing()?stop():start();
-  $('seek').oninput=()=>jump(Number($('seek').value));
+  $('seek').oninput=()=>jump(lo+(hi-lo)*Number($('seek').value)/100);
+  $('seek').onkeydown=e=>{
+    const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
+    if(step){ e.preventDefault(); jump(currentTime()+step); }
+  };
   $('speed').onchange=()=>{rate();prefs.speed=$('speed').value; save();};
   $('range').onchange=()=>{
     stop(); stanza=Number($('range').value);
@@ -388,11 +415,12 @@
     if(!blind && !stanza) memory();
     active=null; prefs.blind=!blind; enter(!blind,true);
   };
-  $('again').onclick=()=>enter(true,true);
+  $('again').onclick=()=>{enter(true,true); message(tr('Novo sorteio'));};
   $('reveal').onclick=()=>{
     shown=state.shown=true;
     if(Number.isInteger(state.pick)) state.fav=tracks[state.pick].n;
     save(); labels(); plot(); $('text').checked=true; renderText(); draw();
+    $('key').focus();
   };
   $('like').onclick=()=>{
     if(masked()) state.pick=on('like')?null:slot;
@@ -404,6 +432,7 @@
     if(!blind&&!stanza) memory();
     aligned=prefs.duel=$('duel').checked;
     $('settings').open=false;
+    $('settings').querySelector('summary').focus();
     active=null; enter(blind,true);
     message(aligned?tr('Pausas ajustadas'):tr('Quatro tomadas originais'));
   };
@@ -415,13 +444,41 @@
       renderText(); draw();
     };
   }
-  $('read').onclick=()=>{ $('text').click(); follow(); };
+  $('read').onclick=()=>{
+    $('text').click();
+    if ($('read').hidden) lines[current].focus();
+    follow();
+  };
   if(prefs.speed) $('speed').value=prefs.speed;
+  $('settings').ontoggle=()=>{
+    if ($('settings').open) $('settings').querySelector('div').scrollIntoView({block:'nearest'});
+  };
   document.addEventListener('click',e=>{
     if(!$('settings').contains(e.target)) $('settings').open=false;
   });
+  document.addEventListener('focusin',e=>{
+    if(!$('settings').contains(e.target)) $('settings').open=false;
+    // Tabbing backwards must not leave the focused line under the sticky player.
+    if(e.target.closest('#game, #verse, footer')){
+      const delta=e.target.getBoundingClientRect().top-$('dock').getBoundingClientRect().bottom-6;
+      if(delta<0) window.scrollBy(0,delta);
+    }
+  });
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){if(!$('shade').hidden)drawer(false); $('settings').open=false;}
+    if(e.key==='Escape'){
+      if(!$('shade').hidden) drawer(false);
+      if($('settings').open) {
+        $('settings').open=false;
+        $('settings').querySelector('summary').focus();
+      }
+    }
+    if(e.key==='Tab' && !$('shade').hidden){
+      const first=$('close'),last=$('books').lastElementChild;
+      if(e.target===(e.shiftKey?first:last)){
+        e.preventDefault();
+        (e.shiftKey?last:first).focus();
+      }
+    }
     if(e.code==='Space' && e.target===document.body){ e.preventDefault(); $('play').click(); }
   });
   window.addEventListener('pagehide',()=>{if(!blind&&!stanza)memory();stop();});

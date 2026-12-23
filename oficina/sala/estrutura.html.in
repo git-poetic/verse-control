@@ -12,33 +12,34 @@
 <body>
 <noscript>Ative o JavaScript para comparar as leituras. <a href="@@HOME@@">Estante · Bookshelf</a></noscript>
 <div id="layout">
-<aside id="library">
+<a id="skip" class="skip-link" href="#name">Ir para o poema</a>
+<div id="library" role="complementary" aria-labelledby="library-title">
 <div class="mast"><span class="small">Verse Control</span><span class="sea"><img src="data:image/webp;base64,@@SEA@@" alt=""></span></div>
-<div class="cap"><h2>Poemas</h2><span id="count"></span><button class="mob icon" id="close" aria-label="Fechar índice">×</button></div>
+<div class="cap"><h2 id="library-title">Poemas</h2><span id="count"></span><button class="mob icon" id="close" aria-label="Fechar índice">×</button></div>
 <nav id="books" aria-label="Escolher poema"></nav>
-</aside>
-<button id="shade" hidden aria-label="Fechar índice"></button>
+</div>
+<div id="shade" hidden aria-hidden="true"></div>
 <main>
 <div id="tools"><button class="mob" id="menu" aria-label="Poemas" aria-controls="library" aria-expanded="false">☰　Poemas</button>
 <a id="home" href="@@HOME@@">‹ Estante</a>
-<div class="end"><a id="language" hreflang="en" href="?lang=en">EN</a>@@PALETTE@@</div></div>
+<div class="end"><a id="language" lang="en" aria-label="EN · English" hreflang="en" href="?lang=en">EN</a>@@PALETTE@@</div></div>
 <section id="page">
 <header>
 <div id="by" class="small"></div>
-<h1 id="name" lang="en"></h1>
+<h1 id="name" lang="en" tabindex="-1"></h1>
 <div id="original"></div>
 </header>
 <div id="dock">
 <div class="row" id="switch">
 <div id="versions" role="group" aria-label="Leituras"></div>
-<span id="variant"></span>
+<span id="variant" role="status"></span>
 <button id="blind" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 4-2 5-3.7m4-4.6C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Às cegas</span></button>
 </div>
 <div class="row" id="transport">
 <button class="icon" id="play" aria-label="Ouvir"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4L21 12 7 20Z"/></svg></button>
 <button class="icon" id="back" title="Voltar 5 segundos" aria-label="Voltar 5 segundos"><svg viewBox="0 0 24 24"><path d="M6 8H1V3M2 8a10 10 0 1 1 0 8"/></svg><b>5</b></button>
 <div class="wave"><svg id="plot" viewBox="0 0 450 60" preserveAspectRatio="none" aria-hidden="true"></svg><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Posição na gravação"></div>
-<time id="clock"></time>
+<span id="clock" aria-hidden="true"></span>
 <select id="speed" aria-label="Velocidade"><option value=".75">0,75×</option><option value=".9">0,9×</option><option selected value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option></select>
 </div>
 <div class="row" id="options">
@@ -52,7 +53,7 @@
 <label id="nativeLab"><input id="native" type="checkbox"> Mostrar o original</label>
 <label><input id="ipa" type="checkbox"> Pronúncia em IPA</label>
 <label><input id="larger" type="checkbox"> Letras maiores</label>
-<label id="duelLab"><input id="duel" type="checkbox"> Comparar com pausas ajustadas</label>
+<label id="duelLab"><input id="duel" type="checkbox" aria-describedby="duelHint"> Comparar com pausas ajustadas</label>
 <p id="duelHint">Duas leituras. Só as pausas mudam.</p>
 </div></details>
 </div>
@@ -63,7 +64,7 @@
 <button id="read" aria-controls="verse" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Acompanhar o texto</span></button>
 <div id="round"><button id="reveal">Revelar versões</button><button id="again">Novo sorteio</button></div>
 </div>
-<p id="key" aria-live="polite"></p></div>
+<p id="key" tabindex="-1"></p></div>
 <article id="verse"></article>
 <div id="quiet" hidden><div aria-hidden="true">✦</div><p id="question"></p></div>
 <footer>

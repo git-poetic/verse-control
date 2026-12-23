@@ -108,7 +108,7 @@ footer i{color:var(--gold)}
   :root {
     color-scheme:dark;
     --outside:#101c1e; --sheet:#192d2e; --wash:#233a3c; --glow:#263d3e;
-    --text:#f0e8d9; --accent:#f0b89c; --muted:#dec298; --rule:#86775f;
+    --text:#f0e8d9; --accent:#f0b89c; --muted:#dec298; --rule:#91826a;
     --hatch:#8aa8a4; --ridge:#34484a;
     --ink:var(--text); --red:var(--accent); --gold:var(--muted);
     --paper:var(--sheet); --line:var(--rule);
@@ -141,10 +141,20 @@ footer i{color:var(--gold)}
   :root[data-theme="poente-claro"] {
     color-scheme:light;
     --outside:#e0d6d4; --sheet:#faf2e9; --wash:#f1e3dd; --glow:#fff9f3;
-    --text:#382d40; --accent:#904420; --muted:#715371; --rule:#a68a87;
+    --text:#382d40; --accent:#904420; --muted:#715371; --rule:#8e726f;
     --hatch:#715371; --ridge:#e4d3ce;
   }
   body { background:var(--outside); color:var(--text) }
+  .skip-link {
+    position:fixed; z-index:100; left:1rem; top:1rem; padding:.7rem 1rem;
+    font:1rem/1.4 Georgia,serif; background:var(--sheet); color:var(--text)
+  }
+  .skip-link:not(:focus) { transform:translateY(calc(-100% - 2rem)) }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+  /* Retain keyboard focus on older engines without :focus-visible. */
+  @supports not selector(:focus-visible) {
+    :focus { outline:2px solid var(--accent); outline-offset:3px }
+  }
   #site-build {
     display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
     font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
@@ -253,9 +263,13 @@ footer i{color:var(--gold)}
 }
 @media (forced-colors:active) {
   :root.sleep body::after { display:none }
-  #sleep[aria-pressed="true"] { outline:2px solid ButtonText }
+  button[aria-pressed="true"], a[aria-current="true"] { border-color:Highlight; text-decoration:underline }
+  :focus-visible { outline-color:Highlight !important }
 }
-@media print { .display-options { display:none } }
+@media (prefers-reduced-motion:reduce) {
+  html, body, body * { scroll-behavior:auto !important; transition:none !important; animation:none !important }
+}
+@media print { .display-options, .skip-link { display:none } }
 /* The whole engraving stays in the file. Only blank margins fall outside the frame. */
 .land {
   position:relative; overflow:hidden; padding-top:15.5%;
@@ -321,6 +335,8 @@ h2.long-title em { display:block }
   column-gap:1.2rem; justify-items:start; font-size:1rem;
 }
 .shelf-actions a { display:inline-flex; align-items:center; min-height:40px }
+.shelf-actions { min-width:0; max-width:100% }
+.shelf-actions a { overflow-wrap:anywhere; min-width:0 }
 .compare { grid-column:2; font-size:.95rem; color:var(--ink) }
 .topics { font-size:.96rem; color:var(--gold); margin-top:.42em; line-height:1.55 }
 .topics a { display:inline-block; text-decoration:none; padding:.12em 0 }
@@ -337,9 +353,7 @@ h2.long-title em { display:block }
 .room-entry a:is(:hover,:focus-visible) span:first-of-type { text-decoration:underline }
 .listen { display:contents }
 .listen a:first-child { grid-column:1 }
-.listen a {
-  color:var(--accent); text-decoration:none; white-space:nowrap;
-}
+.listen a { color:var(--accent); text-decoration:none }
 .listen svg { width:1.14em; height:1.14em; margin-right:.4em; flex:none }
 .listen a:hover, .listen a:focus-visible { text-decoration:underline }
 @media print { .listen, .room-entry { display:none } }
@@ -367,6 +381,12 @@ h2.long-title em { display:block }
   .shelf-actions { column-gap:.9rem; font-size:.94rem }
   .shelf-actions .compare { font-size:.9rem }
 }
+@media screen {
+  #poemas, main header, .choices, .topics { overflow-wrap:anywhere }
+  .tools { flex-wrap:wrap }
+  #poemas article:focus-within .author { color:var(--text) }
+  .topics a:focus-visible { text-decoration:underline }
+}
 @media print {
   .tools, #temas, .reserve { display:none }
   article[hidden] { display:grid!important }
@@ -375,11 +395,12 @@ h2.long-title em { display:block }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#poemas" data-en="Skip to poems">Ir para os poemas</a>
 <main>
 <div class="tools">
 <div id="language" role="group" aria-label="Idioma" hidden>
-<button type="button" lang="pt-BR" aria-label="Português" aria-pressed="true" title="Português" value="pt">PT</button>
-<button type="button" lang="en" aria-label="English" aria-pressed="false" title="English" value="en">EN</button>
+<button type="button" lang="pt-BR" aria-label="PT · Português" aria-pressed="true" title="Português" value="pt">PT</button>
+<button type="button" lang="en" aria-label="EN · English" aria-pressed="false" title="English" value="en">EN</button>
 </div>
 <!-- paleta -->
 <span class="display-options"><label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
@@ -408,10 +429,11 @@ h2.long-title em { display:block }
 <noscript>Os temas estão junto aos títulos. Ative o JavaScript para filtrar a estante.</noscript>
 <div id="clues" aria-live="polite"><div data-topic="amor" hidden><strong data-en="Love">Amor</strong><p data-en="A lake, a bedroom, a cloud, a smile. Where does each lover hope to find rest?">Um lago, uma alcova, uma nuvem, um sorriso. Em que lugar cada amante espera encontrar repouso?</p></div><div data-topic="aparencias" hidden><strong data-en="Appearances">Aparências</strong><p data-en="Euclides looks for the heart in a photograph, Correia in a laughing face. What would change if we could see it?">Euclides procura o coração numa fotografia. Correia, num rosto que ri. O que mudaria se pudéssemos vê-lo?</p></div><div data-topic="arte" hidden><strong data-en="Art">Arte</strong><p data-en="What do a rhyme and a finely dressed stone have in common?">O que uma rima e uma pedra bem lavrada têm em comum?</p></div><div data-topic="autorretrato" hidden><strong data-en="Self-portrait">Autorretrato</strong><p data-en="How do you speak of yourself without saying “I”?">Como falar de si sem dizer “eu”?</p></div><div data-topic="compaixao" hidden><strong data-en="Compassion">Compaixão</strong><p data-en="If we could see the pain of those we envy, what would we feel?">Se víssemos a dor de quem invejamos, o que sentiríamos?</p></div><div data-topic="desilusao" hidden><strong data-en="Disillusionment">Desilusão</strong><p data-en="Salusse sees a lost illusion. In Correia, each illusion dies at birth. In Carvalho, why does hope survive?">Salusse vê uma ilusão perdida. Em Correia, cada ilusão morre ao nascer. Em Carvalho, por que a esperança sobrevive?</p></div><div data-topic="esperanca" hidden><strong data-en="Hope">Esperança</strong><p data-en="In Carvalho, hope stays with us for life. In Tomás, it begins to fall behind. How far does it follow us?">Em Carvalho, a esperança nos acompanha a vida inteira. Em Tomás, ela começa a ficar para trás. Até onde nos segue?</p></div><div data-topic="idealizacao" hidden><strong data-en="Idealisation">Idealização</strong><p data-en="Salusse calls a woman he barely glimpses a goddess. Passos sees his beloved in a cloud of gold. What happens when they look again?">Salusse chama de deusa uma mulher que mal entrevê. Passos vê a amada numa nuvem de ouro. E quando os dois olham de novo?</p></div><div data-topic="mar" hidden><strong data-en="Sea">Mar</strong><p data-en="Salusse sets a turbulent sea against the lovers’ lake. In Mendonça, how can a raging sea bring peace?">Salusse opõe o mar fremente ao lago dos amantes. Em Mendonça, como pode o mar revolto trazer sossego?</p></div><div data-topic="rebeldia" hidden><strong data-en="Rebellion">Rebeldia</strong><p data-en="Both rebels sleep. One has the sea at his door, the other a smile. What does each need to sleep in peace?">Os dois rebeldes dormem. Um tem o mar à porta. O outro, um sorriso. Do que cada um precisa para dormir em paz?</p></div><div data-topic="saudade" hidden><strong data-en="Longing">Saudade</strong><p data-en="How can we miss someone who is still beside us?">Como se sente falta de alguém que ainda está ao nosso lado?</p></div><div data-topic="solidao" hidden><strong data-en="Solitude">Solidão</strong><p data-en="If the road is still empty, why will the traveller feel less alone?">Se a estrada continua deserta, o que faz a viajante partir menos só?</p></div><div data-topic="tempo" hidden><strong data-en="Time">Tempo</strong><p data-en="A passing horseman, a quarry that yields our days. What does Time take away, and what does it let us build?">Um cavaleiro que passa, uma pedreira que nos dá os dias. O que o Tempo leva e o que nos deixa construir?</p></div><div data-topic="trabalho" hidden><strong data-en="Work">Trabalho</strong><p data-en="Who notices the care that goes into the part of the work no one sees?">Quem percebe o cuidado posto na parte da obra que ninguém vê?</p></div></div>
 </nav>
-<article data-topics="aparencias desilusao idealizacao tempo">
+<div id="poemas" tabindex="-1">
+<article data-topics="aparencias desilusao idealizacao tempo" aria-labelledby="title-1 author-1">
 <span class="n" aria-hidden="true">I</span>
-<div><p class="author">Júlio Salusse <span class="lifespan">(1872–1948)</span></p>
-<h2 id="title-1"><a href="julio-salusse/visao/bilingual.html"><span lang="pt-BR">Visão</span> <span class="sep">·</span> <em lang="en">Vision</em></a></h2>
+<div><p class="author" id="author-1">Júlio Salusse <span class="lifespan">(1872–1948)</span></p>
+<h2 id="title-1"><a href="julio-salusse/visao/bilingual.html" aria-describedby="author-1"><span lang="pt-BR">Visão</span> <span class="sep">·</span> <em lang="en">Vision</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="julio-salusse/visao/bilingual.html" aria-labelledby="read-1 title-1"><span id="read-1" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -419,10 +441,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="julio-salusse/visao/bilingual.html?v=3#en" aria-labelledby="listen-1 title-1"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-1" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=julio-salusse/visao" aria-labelledby="blind-1 title-1"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-1" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="aparencias arte tempo trabalho">
+<article data-topics="aparencias arte tempo trabalho" aria-labelledby="title-2 author-2">
 <span class="n" aria-hidden="true">II</span>
-<div><p class="author">Henry Wadsworth Longfellow <span class="lifespan">(1807–1882)</span></p>
-<h2 id="title-2"><a href="henry-wadsworth-longfellow/the-builders/bilingual.html"><span lang="en">The Builders</span> <span class="sep">·</span> <em lang="pt-BR">Os Construtores</em></a></h2>
+<div><p class="author" id="author-2">Henry Wadsworth Longfellow <span class="lifespan">(1807–1882)</span></p>
+<h2 id="title-2"><a href="henry-wadsworth-longfellow/the-builders/bilingual.html" aria-describedby="author-2"><span lang="en">The Builders</span> <span class="sep">·</span> <em lang="pt-BR">Os Construtores</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-arte" data-en="Art">Arte</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="#tema-trabalho" data-en="Work">Trabalho</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="henry-wadsworth-longfellow/the-builders/bilingual.html" aria-labelledby="read-2 title-2"><span id="read-2" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -430,10 +452,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="henry-wadsworth-longfellow/the-builders/bilingual.html#en" aria-labelledby="listen-2 title-2"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-2" data-en="Listen">Ouvir</span></a></div>
 </div>
 </article>
-<article data-topics="amor mar saudade">
+<article data-topics="amor mar saudade" aria-labelledby="title-3 author-3">
 <span class="n" aria-hidden="true">III</span>
-<div><p class="author">Júlio Salusse <span class="lifespan">(1872–1948)</span></p>
-<h2 id="title-3"><a href="julio-salusse/cisnes/bilingual.html"><span lang="pt-BR">Cisnes</span> <span class="sep">·</span> <em lang="en">Swans</em></a></h2>
+<div><p class="author" id="author-3">Júlio Salusse <span class="lifespan">(1872–1948)</span></p>
+<h2 id="title-3"><a href="julio-salusse/cisnes/bilingual.html" aria-describedby="author-3"><span lang="pt-BR">Cisnes</span> <span class="sep">·</span> <em lang="en">Swans</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="julio-salusse/cisnes/bilingual.html" aria-labelledby="read-3 title-3"><span id="read-3" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -441,10 +463,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="julio-salusse/cisnes/bilingual.html?v=1#en" aria-labelledby="listen-3 title-3"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-3" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=julio-salusse/cisnes" aria-labelledby="blind-3 title-3"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-3" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="amor saudade solidao">
+<article data-topics="amor saudade solidao" aria-labelledby="title-4 author-4">
 <span class="n" aria-hidden="true">IV</span>
-<div><p class="author">Alceu Wamosy <span class="lifespan">(1895–1923)</span></p>
-<h2 id="title-4"><a href="alceu-wamosy/duas-almas/bilingual.html"><span lang="pt-BR">Duas Almas</span> <span class="sep">·</span> <em lang="en">Two Souls</em></a></h2>
+<div><p class="author" id="author-4">Alceu Wamosy <span class="lifespan">(1895–1923)</span></p>
+<h2 id="title-4"><a href="alceu-wamosy/duas-almas/bilingual.html" aria-describedby="author-4"><span lang="pt-BR">Duas Almas</span> <span class="sep">·</span> <em lang="en">Two Souls</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a> <span aria-hidden="true">·</span> <a href="#tema-solidao" data-en="Solitude">Solidão</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="alceu-wamosy/duas-almas/bilingual.html" aria-labelledby="read-4 title-4"><span id="read-4" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -452,10 +474,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="alceu-wamosy/duas-almas/bilingual.html?v=1#en" aria-labelledby="listen-4 title-4"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-4" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=alceu-wamosy/duas-almas" aria-labelledby="blind-4 title-4"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-4" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="aparencias autorretrato">
+<article data-topics="aparencias autorretrato" aria-labelledby="title-5 author-5">
 <span class="n" aria-hidden="true">V</span>
-<div><p class="author">Euclides da Cunha <span class="lifespan">(1866–1909)</span></p>
-<h2 id="title-5" class="long-title"><a href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html"><span lang="pt-BR">Se acaso uma alma se fotografasse</span> <span class="sep">·</span> <em lang="en">If One Could Photograph a Soul</em></a></h2>
+<div><p class="author" id="author-5">Euclides da Cunha <span class="lifespan">(1866–1909)</span></p>
+<h2 id="title-5" class="long-title"><a href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html" aria-describedby="author-5"><span lang="pt-BR">Se acaso uma alma se fotografasse</span> <span class="sep">·</span> <em lang="en">If One Could Photograph a Soul</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-autorretrato" data-en="Self-portrait">Autorretrato</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html" aria-labelledby="read-5 title-5"><span id="read-5" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -463,10 +485,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html?v=1#en" aria-labelledby="listen-5 title-5"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-5" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=euclides-da-cunha/se-acaso-uma-alma-se-fotografasse" aria-labelledby="blind-5 title-5"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-5" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="aparencias compaixao desilusao">
+<article data-topics="aparencias compaixao desilusao" aria-labelledby="title-6 author-6">
 <span class="n" aria-hidden="true">VI</span>
-<div><p class="author">Raimundo Correia <span class="lifespan">(1859–1911)</span></p>
-<h2 id="title-6"><a href="raimundo-correia/mal-secreto/bilingual.html"><span lang="pt-BR">Mal Secreto</span> <span class="sep">·</span> <em lang="en">The Secret Ill</em></a></h2>
+<div><p class="author" id="author-6">Raimundo Correia <span class="lifespan">(1859–1911)</span></p>
+<h2 id="title-6"><a href="raimundo-correia/mal-secreto/bilingual.html" aria-describedby="author-6"><span lang="pt-BR">Mal Secreto</span> <span class="sep">·</span> <em lang="en">The Secret Ill</em></a></h2>
 <div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-compaixao" data-en="Compassion">Compaixão</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="raimundo-correia/mal-secreto/bilingual.html" aria-labelledby="read-6 title-6"><span id="read-6" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -474,10 +496,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="raimundo-correia/mal-secreto/bilingual.html?v=1#en" aria-labelledby="listen-6 title-6"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-6" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=raimundo-correia/mal-secreto" aria-labelledby="blind-6 title-6"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-6" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="amor idealizacao">
+<article data-topics="amor idealizacao" aria-labelledby="title-7 author-7">
 <span class="n" aria-hidden="true">VII</span>
-<div><p class="author">Guimarães Passos <span class="lifespan">(1867–1909)</span></p>
-<h2 id="title-7"><a href="guimaraes-passos/soneto/bilingual.html"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
+<div><p class="author" id="author-7">Guimarães Passos <span class="lifespan">(1867–1909)</span></p>
+<h2 id="title-7"><a href="guimaraes-passos/soneto/bilingual.html" aria-describedby="author-7"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="guimaraes-passos/soneto/bilingual.html" aria-labelledby="read-7 title-7"><span id="read-7" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -485,10 +507,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="guimaraes-passos/soneto/bilingual.html?v=1#en" aria-labelledby="listen-7 title-7"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-7" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=guimaraes-passos/soneto" aria-labelledby="blind-7 title-7"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-7" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="mar rebeldia">
+<article data-topics="mar rebeldia" aria-labelledby="title-8 author-8">
 <span class="n" aria-hidden="true">VIII</span>
-<div><p class="author">Lúcio de Mendonça <span class="lifespan">(1854–1909)</span></p>
-<h2 id="title-8"><a href="lucio-de-mendonca/o-rebelde/bilingual.html"><span lang="pt-BR">O rebelde</span> <span class="sep">·</span> <em lang="en">The Rebel</em></a></h2>
+<div><p class="author" id="author-8">Lúcio de Mendonça <span class="lifespan">(1854–1909)</span></p>
+<h2 id="title-8"><a href="lucio-de-mendonca/o-rebelde/bilingual.html" aria-describedby="author-8"><span lang="pt-BR">O rebelde</span> <span class="sep">·</span> <em lang="en">The Rebel</em></a></h2>
 <div class="topics"><a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="lucio-de-mendonca/o-rebelde/bilingual.html" aria-labelledby="read-8 title-8"><span id="read-8" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -496,10 +518,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="lucio-de-mendonca/o-rebelde/bilingual.html?v=1#en" aria-labelledby="listen-8 title-8"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-8" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=lucio-de-mendonca/o-rebelde" aria-labelledby="blind-8 title-8"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-8" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="amor rebeldia">
+<article data-topics="amor rebeldia" aria-labelledby="title-9 author-9">
 <span class="n" aria-hidden="true">IX</span>
-<div><p class="author">Junqueira Freire <span class="lifespan">(1832–1855)</span></p>
-<h2 id="title-9"><a href="junqueira-freire/soneto/bilingual.html"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
+<div><p class="author" id="author-9">Junqueira Freire <span class="lifespan">(1832–1855)</span></p>
+<h2 id="title-9"><a href="junqueira-freire/soneto/bilingual.html" aria-describedby="author-9"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
 <div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="junqueira-freire/soneto/bilingual.html" aria-labelledby="read-9 title-9"><span id="read-9" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -507,10 +529,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="junqueira-freire/soneto/bilingual.html?v=1#en" aria-labelledby="listen-9 title-9"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-9" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=junqueira-freire/soneto" aria-labelledby="blind-9 title-9"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-9" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="desilusao esperanca">
+<article data-topics="desilusao esperanca" aria-labelledby="title-10 author-10">
 <span class="n" aria-hidden="true">X</span>
-<div><p class="author">Vicente de Carvalho <span class="lifespan">(1866–1924)</span></p>
-<h2 id="title-10"><a href="vicente-de-carvalho/velho-tema/bilingual.html"><span lang="pt-BR">Velho Tema</span> <span class="sep">·</span> <em lang="en">An Old Theme</em></a></h2>
+<div><p class="author" id="author-10">Vicente de Carvalho <span class="lifespan">(1866–1924)</span></p>
+<h2 id="title-10"><a href="vicente-de-carvalho/velho-tema/bilingual.html" aria-describedby="author-10"><span lang="pt-BR">Velho Tema</span> <span class="sep">·</span> <em lang="en">An Old Theme</em></a></h2>
 <div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="vicente-de-carvalho/velho-tema/bilingual.html" aria-labelledby="read-10 title-10"><span id="read-10" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -518,10 +540,10 @@ h2.long-title em { display:block }
 <div class="listen"><a href="vicente-de-carvalho/velho-tema/bilingual.html?v=1#en" aria-labelledby="listen-10 title-10"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-10" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=vicente-de-carvalho/velho-tema" aria-labelledby="blind-10 title-10"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-10" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
-<article data-topics="desilusao esperanca tempo">
+<article data-topics="desilusao esperanca tempo" aria-labelledby="title-11 author-11">
 <span class="n" aria-hidden="true">XI</span>
-<div><p class="author">Padre Antônio Tomás <span class="lifespan">(1868–1941)</span></p>
-<h2 id="title-11"><a href="padre-antonio-tomas/contraste/bilingual.html"><span lang="pt-BR">Contraste</span> <span class="sep">·</span> <em lang="en">Contrast</em></a></h2>
+<div><p class="author" id="author-11">Padre Antônio Tomás <span class="lifespan">(1868–1941)</span></p>
+<h2 id="title-11"><a href="padre-antonio-tomas/contraste/bilingual.html" aria-describedby="author-11"><span lang="pt-BR">Contraste</span> <span class="sep">·</span> <em lang="en">Contrast</em></a></h2>
 <div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div></div>
 <div class="shelf-actions">
 <a class="read" href="padre-antonio-tomas/contraste/bilingual.html" aria-labelledby="read-11 title-11"><span id="read-11" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -529,6 +551,7 @@ h2.long-title em { display:block }
 <div class="listen"><a href="padre-antonio-tomas/contraste/bilingual.html?v=1#en" aria-labelledby="listen-11 title-11"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 6v8l6-4z" fill="currentColor"/></svg><span id="listen-11" data-en="Listen">Ouvir</span></a><a class="blind-link" href="escuta/index.html?p=padre-antonio-tomas/contraste" aria-labelledby="blind-11 title-11"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg><span id="blind-11" data-en="Blind listening">Às cegas</span></a></div>
 </div>
 </article>
+</div>
 
 <script>
 (function () {
@@ -548,6 +571,11 @@ h2.long-title em { display:block }
     });
     clues.forEach(clue => { clue.hidden = clue.dataset.topic !== topic; });
   }
+  // Keep the selected topic in the URL when skipping past its filters.
+  document.querySelector('.skip-link').addEventListener('click', event => {
+    const first = document.querySelector('#poemas article:not([hidden]) h2 a');
+    if (first) { event.preventDefault(); first.focus(); first.scrollIntoView({block:'center'}); }
+  });
   window.addEventListener('hashchange', update);
   window.addEventListener('pageshow', update);
   update();

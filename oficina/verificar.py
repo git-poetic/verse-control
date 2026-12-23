@@ -19,6 +19,8 @@ class Page(HTMLParser):
         super().__init__()
         self.file = file
         self.ids = set()
+        self.skip = None
+        self.anchors = set()
         self.references = []
         self.links = []
         self.topics = set()
@@ -26,9 +28,21 @@ class Page(HTMLParser):
         self.stanzas = 0
         self.feed(file.read_text(encoding='utf-8'))
         self.close()
+        if self.skip not in self.anchors:
+            raise ValueError(f'{file.relative_to(ROOT)}: confira o atalho de teclado e seu destino')
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        if tag == 'a' and 'skip-link' in attr.get('class', '').split():
+            self.skip = attr.get('href')
+        if 'id' in attr and attr.get('tabindex') == '-1':
+            self.anchors.add('#' + attr['id'])
+        if (tag == 'html' and not attr.get('lang')) or (tag == 'img' and 'alt' not in attr):
+            raise ValueError(f'{self.file.relative_to(ROOT)}: idioma ou alternativa da imagem ausente')
+        if 'autoplay' in attr or int(attr.get('tabindex', '0')) > 0:
+            raise ValueError(f'{self.file.relative_to(ROOT)}: reprodução automática ou tabulação forçada')
+        if tag == 'section' and self.file.name == 'bilingual.html' and not attr.get('lang'):
+            raise ValueError(f'{self.file.relative_to(ROOT)}: indique o idioma dos versos')
         if 'id' in attr:
             name = attr['id']
             if not name or name in self.ids:

@@ -55,6 +55,10 @@
     const connected = anchor && anchor.isConnected && anchor.getClientRects().length;
     window.scrollTo(0, connected ? window.scrollY + anchor.getBoundingClientRect().top - top : y);
     update();
+    if (connected) {
+      if (anchor.tabIndex < 0) anchor.tabIndex = -1;
+      anchor.focus({preventScroll:true});
+    }
   });
   const footer = document.querySelector('#workshop a[href="#top"]');
   if (footer) footer.addEventListener('click', event => {

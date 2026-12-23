@@ -87,13 +87,15 @@
     });
   }
 
-  function attribution() {
+  function attribution(reading) {
     const info = make('details', '', 'attribution');
-    info.append(make('summary', t('Créditos e proveniência', 'Credits and provenance')));
+    const summary = make('summary', t('Créditos e proveniência', 'Credits and provenance'));
+    if (reading) summary.append(make('span', ' · ' + reading, 'credit-side'));
+    info.append(summary);
     return info;
   }
   const credits = [left, right].map(pick => {
-    const info = attribution();
+    const info = attribution(pick === left ? t('primeira leitura', 'first reading') : t('segunda leitura', 'second reading'));
     pick.parentElement.after(info);
     return info;
   });
@@ -142,7 +144,7 @@
     for (let i = 0; i < count; i++) {
       if (index && i+1 !== index) continue;
       const group = make('div', '', 'stanza');
-      group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
+      group.append(make('h4', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
       const base = segment(original, i);
       const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i), segment(v.ipa, i)]);
       const aligned = readings.every(([, lines]) => lines.length === base.length);
@@ -195,7 +197,7 @@
       }
       if (!group.querySelector('.verse-row')) continue;
       const heading = make('div', '', 'pair-header');
-      heading.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stanza-name'));
+      heading.append(make('h4', t('Estrofe ', 'Stanza ') + (i+1), 'stanza-name'));
       sides.forEach((version, side) => heading.append(make('div', version + (pair[side] === edition ?
         t(' · em destaque', ' · featured') : ''), 'head-id side-' + side)));
       group.prepend(heading);
@@ -284,6 +286,7 @@
     } catch (_) {
       input.hidden = false;
       input.value = url;
+      input.focus();
       input.select();
       id('share-message').textContent = t('Copie o endereço selecionado.', 'Copy the selected link.');
     }

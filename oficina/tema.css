@@ -5,7 +5,7 @@
   :root {
     color-scheme:dark;
     --outside:#101c1e; --sheet:#192d2e; --wash:#233a3c; --glow:#263d3e;
-    --text:#f0e8d9; --accent:#f0b89c; --muted:#dec298; --rule:#86775f;
+    --text:#f0e8d9; --accent:#f0b89c; --muted:#dec298; --rule:#91826a;
     --hatch:#8aa8a4; --ridge:#34484a;
     --ink:var(--text); --red:var(--accent); --gold:var(--muted);
     --paper:var(--sheet); --line:var(--rule);
@@ -38,10 +38,20 @@
   :root[data-theme="poente-claro"] {
     color-scheme:light;
     --outside:#e0d6d4; --sheet:#faf2e9; --wash:#f1e3dd; --glow:#fff9f3;
-    --text:#382d40; --accent:#904420; --muted:#715371; --rule:#a68a87;
+    --text:#382d40; --accent:#904420; --muted:#715371; --rule:#8e726f;
     --hatch:#715371; --ridge:#e4d3ce;
   }
   body { background:var(--outside); color:var(--text) }
+  .skip-link {
+    position:fixed; z-index:100; left:1rem; top:1rem; padding:.7rem 1rem;
+    font:1rem/1.4 Georgia,serif; background:var(--sheet); color:var(--text)
+  }
+  .skip-link:not(:focus) { transform:translateY(calc(-100% - 2rem)) }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+  /* Retain keyboard focus on older engines without :focus-visible. */
+  @supports not selector(:focus-visible) {
+    :focus { outline:2px solid var(--accent); outline-offset:3px }
+  }
   #site-build {
     display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
     font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
@@ -150,6 +160,10 @@
 }
 @media (forced-colors:active) {
   :root.sleep body::after { display:none }
-  #sleep[aria-pressed="true"] { outline:2px solid ButtonText }
+  button[aria-pressed="true"], a[aria-current="true"] { border-color:Highlight; text-decoration:underline }
+  :focus-visible { outline-color:Highlight !important }
 }
-@media print { .display-options { display:none } }
+@media (prefers-reduced-motion:reduce) {
+  html, body, body * { scroll-behavior:auto !important; transition:none !important; animation:none !important }
+}
+@media print { .display-options, .skip-link { display:none } }

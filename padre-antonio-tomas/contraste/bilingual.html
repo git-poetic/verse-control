@@ -124,7 +124,7 @@ section[lang="en"] p{font-size:.96em}
   :root {
     color-scheme:dark;
     --outside:#101c1e; --sheet:#192d2e; --wash:#233a3c; --glow:#263d3e;
-    --text:#f0e8d9; --accent:#f0b89c; --muted:#dec298; --rule:#86775f;
+    --text:#f0e8d9; --accent:#f0b89c; --muted:#dec298; --rule:#91826a;
     --hatch:#8aa8a4; --ridge:#34484a;
     --ink:var(--text); --red:var(--accent); --gold:var(--muted);
     --paper:var(--sheet); --line:var(--rule);
@@ -157,10 +157,20 @@ section[lang="en"] p{font-size:.96em}
   :root[data-theme="poente-claro"] {
     color-scheme:light;
     --outside:#e0d6d4; --sheet:#faf2e9; --wash:#f1e3dd; --glow:#fff9f3;
-    --text:#382d40; --accent:#904420; --muted:#715371; --rule:#a68a87;
+    --text:#382d40; --accent:#904420; --muted:#715371; --rule:#8e726f;
     --hatch:#715371; --ridge:#e4d3ce;
   }
   body { background:var(--outside); color:var(--text) }
+  .skip-link {
+    position:fixed; z-index:100; left:1rem; top:1rem; padding:.7rem 1rem;
+    font:1rem/1.4 Georgia,serif; background:var(--sheet); color:var(--text)
+  }
+  .skip-link:not(:focus) { transform:translateY(calc(-100% - 2rem)) }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+  /* Retain keyboard focus on older engines without :focus-visible. */
+  @supports not selector(:focus-visible) {
+    :focus { outline:2px solid var(--accent); outline-offset:3px }
+  }
   #site-build {
     display:block; justify-self:end; width:fit-content; margin:1rem 1rem 1rem auto;
     font:12px/1.4 ui-monospace,Consolas,monospace; color:var(--muted);
@@ -269,9 +279,13 @@ section[lang="en"] p{font-size:.96em}
 }
 @media (forced-colors:active) {
   :root.sleep body::after { display:none }
-  #sleep[aria-pressed="true"] { outline:2px solid ButtonText }
+  button[aria-pressed="true"], a[aria-current="true"] { border-color:Highlight; text-decoration:underline }
+  :focus-visible { outline-color:Highlight !important }
 }
-@media print { .display-options { display:none } }
+@media (prefers-reduced-motion:reduce) {
+  html, body, body * { scroll-behavior:auto !important; transition:none !important; animation:none !important }
+}
+@media print { .display-options, .skip-link { display:none } }
 @media print { .recital-slot { display:none!important } }
 @media screen {
   .recital-slot { margin:-.38em 0 .85em; min-width:0 }
@@ -286,7 +300,8 @@ section[lang="en"] p{font-size:.96em}
   .recital:not(.ready):not([hidden]) { display:flex; min-height:42px; align-items:center; gap:.65em; flex-wrap:wrap }
   main article .en .recital-slot, main article .pt .recital-slot { width:86%; max-width:22em; margin-left:auto; margin-right:auto; text-align:center }
   .recital { color:var(--muted); font:normal 15px/1.25 Georgia,serif }
-  .recital small { font-size:inherit; white-space:nowrap }
+  .recital small { font-size:inherit }
+  .recital.ready small { white-space:nowrap }
   .recital audio { display:block; width:100%; max-width:100%; margin:.3em 0 }
   .recital a { color:var(--accent) }
   .recital.ready:not([hidden]) { display:flex; align-items:center; min-height:42px; --space:.65em }
@@ -302,6 +317,9 @@ section[lang="en"] p{font-size:.96em}
     border-width:6px 0 6px 10px; border-left-color:currentColor
   }
   .recital .playing:before { width:4px; height:12px; margin:0; border:solid currentColor; border-width:0 3px }
+  @media (forced-colors:active) {
+    .recital button:before { forced-color-adjust:none; color:ButtonText }
+  }
   .recital input { flex:1; width:0; min-width:32px; margin:0 var(--space); accent-color:var(--accent); cursor:pointer; height:36px }
   .recital input:disabled { cursor:default; opacity:.75 }
   @media (forced-colors:none) {
@@ -358,6 +376,16 @@ section[lang="en"] p{font-size:.96em}
   .reading-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
   .reading-switch output { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .reading-page main section, .reading-page main h2 { scroll-margin-top:114px }
+  /* Allow room for both sticky rows when tabbing in either direction. */
+  .reading-page main :focus, .reading-page main a,
+  .reading-page main button, .reading-page main input { scroll-margin-top:144px }
+  .reading-switch button, #workshop :focus { scroll-margin-top:68px }
+  .reader { flex-wrap:wrap }
+  .reading-page main { overflow-wrap:anywhere }
+  /* The nine quatrains have fixed heights only on the printed sheet. */
+  main .pt p, main .en p { height:auto; max-width:100% }
+  main .pt p > span, main .en p > span { white-space:normal }
+  main .pt h2, main .en h2 { height:auto; min-height:1.6em }
 }
 @media screen and (max-width:1050px) {
   .reading-switch button { font-size:0; padding:0; width:52px; min-height:40px; border-radius:20px }
@@ -386,7 +414,7 @@ section[lang="en"] p{font-size:.96em}
     border-top:1px solid var(--rule); box-shadow:0 16px 45px #0002;
   }
   #workshop [hidden] { display:none!important }
-  #workshop :focus-visible { outline:2px solid currentColor; outline-offset:4px }
+  #workshop :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
   #workshop h3 {
     margin:0 0 .75em; font:normal clamp(26px,3.4vw,36px)/1.17 Georgia,serif;
     letter-spacing:-.03em; color:var(--accent);
@@ -483,7 +511,7 @@ section[lang="en"] p{font-size:.96em}
   #workshop button:enabled:hover { outline:1px solid var(--accent); outline-offset:2px }
   #workshop fieldset, #workshop legend { margin:0; padding:0; border:none; min-width:0 }
   #workshop legend small { display:block }
-  #workshop .stars { display:flex; margin:.3em 0 .1em }
+  #workshop .stars { display:flex; flex-wrap:wrap; margin:.3em 0 .1em }
   #workshop .stars label { position:relative; cursor:pointer; padding:0 }
   #workshop .stars b {
     display:block; color:var(--muted); font:normal 32px/1.35 Georgia,serif;
@@ -492,7 +520,7 @@ section[lang="en"] p{font-size:.96em}
   #workshop .stars b:before { content:'☆' }
   #workshop .stars label.rated b:before { content:'★' }
   #workshop .stars input { position:absolute; opacity:0; margin:0; top:0; left:0; width:100%; height:100%; cursor:pointer }
-  #workshop .stars input:focus-visible + b { outline:2px solid var(--accent); outline-offset:2px }
+  #workshop .stars input:focus + b { outline:2px solid var(--accent); outline-offset:1px }
   #workshop .stars label:hover b { color:var(--accent) }
   #workshop .favourite { max-width:27em; margin-top:1.5em }
   #workshop .favourite small { margin-left:.5em }
@@ -516,6 +544,13 @@ section[lang="en"] p{font-size:.96em}
   #workshop .favourite small { display:block; margin:0 }
   #workshop .stars b { font-size:33px }
 }
+@media screen and (max-height:480px) {
+  .reader, .reading-switch { position:relative; top:auto }
+}
+@media (forced-colors:active) {
+  #workshop .stars input:checked + b { border-bottom:2px solid Highlight }
+  #workshop .stars input:focus + b { outline-color:Highlight }
+}
 @media screen {
   /* The book plate of The Builders has its own rules for verse spans. */
   #workshop span { display:inline; white-space:normal; padding:0; text-indent:0 }
@@ -526,7 +561,8 @@ section[lang="en"] p{font-size:.96em}
   #workshop .selectors { margin-bottom:1em }
   #workshop .selectors label, #workshop .passage { font-size:16px }
   #workshop .selectors select { margin:.35em 0 .5em; font-size:17px; background:var(--wash) }
-  #workshop .attribution > summary { font-size:15px; color:var(--muted); margin:0 }
+  #workshop .attribution > summary { font-size:15px; color:var(--muted); margin:0; min-height:24px }
+  #workshop .credit-side { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   #workshop .attribution .credit { margin:.6em 0 0 }
   #workshop .passage, #workshop .compare-info, #workshop .filters {
     display:flex; flex-wrap:wrap; align-items:center;
@@ -544,6 +580,7 @@ section[lang="en"] p{font-size:.96em}
   #workshop .stacked .reading-name { margin-top:.8em; font-size:16px; color:var(--accent) }
   #workshop .stacked .version-id { color:var(--accent) }
   #workshop .stacked .stanza { margin:1em 0 1.5em }
+  #workshop .stanza h4 { font-family:inherit; font-weight:normal; text-transform:none; margin:0 }
   #workshop .stack-heading {
     padding-bottom:.5em; border-bottom:1px solid var(--ridge);
     font-size:15px; letter-spacing:.045em; color:var(--muted)
@@ -588,7 +625,10 @@ section[lang="en"] p{font-size:.96em}
   #workshop .paired .verse-row { padding:.23em 0; border:0 }
   #workshop .paired .verse-row .verse-number { position:absolute; top:.43em; left:auto; right:calc(100% + 9px); text-align:right }
   #workshop .paired .source { grid-column:1/-1; padding:0; margin:.35em 0 .25em }
-  #workshop .paired .version-id { display:none }
+  /* Column headings are not repeated when a screen reader reads each line. */
+  #workshop .paired .version-id {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)
+  }
 }
 @media screen and (max-width:1050px) {
   #workshop .filters { margin:0; width:100% }
@@ -717,7 +757,8 @@ main aside svg{width:3em}
 
 </style>
 </head><body>
-<nav class="reader" aria-label="Leitura · Reading"><a href="../../index.html">Verse Control</a><div><a href="#pt">Português</a><a href="#en" lang="en">English</a><a class="work-link" href="#workshop">Oficina</a></div><!-- paleta -->
+<a class="skip-link" href="#pt">Ir para o poema</a>
+<nav class="reader" aria-label="Leitura"><a href="../../index.html">Verse Control</a><div><a href="#pt" lang="pt-BR">Português</a><a href="#en" lang="en">English</a><a class="work-link" href="#workshop">Oficina</a></div><!-- paleta -->
 <span class="display-options"><label class="palette" hidden><select id="theme" aria-label="Tema de leitura · Reading theme" title="Tema de leitura · Reading theme">
 <option value="dark" data-en="Night">Noite</option><option value="light" data-en="Paper">Papel</option><option value="tinta" data-en="Ink">Tinta</option><option value="aurora" data-en="Dawn">Aurora</option>
 <option value="poente-claro" data-en="Peach">Pêssego</option><option value="poente" data-en="Dusk">Poente</option>
@@ -730,7 +771,7 @@ main aside svg{width:3em}
 <main>
 <header>Padre Antônio Tomás</header>
 <article>
-<section id="pt" aria-label="Original em português">
+<section id="pt" lang="pt-BR" tabindex="-1" aria-label="Original em português">
 <h1>Contraste</h1>
 <!-- escuta --><div class="recital-slot"><a class="recital-room" lang="pt-BR" data-en="Blind listening · English" href="../../escuta/index.html?p=padre-antonio-tomas/contraste">Ouvir às cegas · inglês</a></div><!-- /escuta -->
 <p>Quando partimos no verdor dos anos,<br>
@@ -760,7 +801,7 @@ E as esperanças vão ficando atrás.</p>
 <path d="M50 1L53 5L50 9L47 5ZM50 118L53 122L50 126L47 122Z" fill="currentColor"/>
 </svg>
 </aside>
-<section id="en" lang="en" aria-label="English translation">
+<section id="en" lang="en" tabindex="-1" aria-label="English translation">
 <h2>Contrast</h2>
 <!-- escuta --><div class="recital-slot"><div class="recital" data-reading="1" data-seconds="53" lang="pt-BR">
 <small>Voz de IA · V1</small>
@@ -794,9 +835,9 @@ Our brightest hopes fall one by one behind.</p>
 <footer aria-hidden="true">· ✦ ·</footer>
 </main>
 <!-- caderno -->
-<div id="workshop" role="region" aria-labelledby="work-title" data-folder="padre-antonio-tomas/contraste" data-edition="1" data-title="Contraste">
-<div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
-<em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
+<div id="workshop" tabindex="-1" role="region" aria-labelledby="work-title" data-folder="padre-antonio-tomas/contraste" data-edition="1" data-title="Contraste">
+<div class="eyebrow"><span id="work-title" role="heading" aria-level="2" data-en="Reading workshop">Oficina de leitura</span>
+<em aria-hidden="true">✦</em><a lang="en" href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
 <div class="topics"><a href="../../index.html#tema-desilusao" title="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-esperanca" title="Hope">Esperança</a> <span aria-hidden="true">·</span> <a href="../../index.html#tema-tempo" title="Time">Tempo</a></div>
 <div class="credit"><span data-en="Featured translation">Tradução publicada</span> · V1 · ChatGPT<details><summary><span data-en="Provenance record">Ficha de proveniência</span></summary><dl><dt><span data-en="Contributor or tool">Participação</span></dt><dd>ChatGPT</dd><dt><span data-en="Reported model">Modelo informado</span></dt><dd><span data-en="6.3 Astra Pro">6.3 Astra Pro</span></dd><dt><span data-en="Model build">Build do modelo</span></dt><dd><span data-en="Not recorded">Não registrado</span></dd><dt><span data-en="Workshop note in Portuguese">Registro da oficina</span></dt><dd><span lang="pt-BR">Modelo informado pelo mantenedor. O mesmo passo. “Brightest hopes” e “broken dreams” trocam de lugar.</span></dd></dl></details></div>
 <nav aria-labelledby="work-title" class="jump">
@@ -915,7 +956,7 @@ Our brightest hopes fall farther back each day.</div></details>
 <a href="https://github.com/git-poetic/verse-control/blob/main/CREDITOS.md" data-en="Credits and models ↗">Créditos e modelos ↗</a>
 </div>
 </details>
-<div id="voto" class="part">
+<div id="voto" tabindex="-1" class="part">
 <h3 data-en="Your reading">Sua leitura</h3>
 <form id="ballot" hidden>
 <div class="pair marks"><fieldset><legend data-en="Rate the poem">Avaliar o poema</legend>
@@ -930,7 +971,7 @@ Our brightest hopes fall farther back each day.</div></details>
 </form>
 <noscript>Para dar estrelas, ative o JavaScript. Você também pode enviar sua opinião pelo link abaixo.</noscript>
 </div>
-<div id="propostas" class="part">
+<div id="propostas" tabindex="-1" class="part">
 <div id="live-proposals"></div>
 
 <div id="pr-status" class="fine" role="status"><a href="https://github.com/git-poetic/verse-control/pulls" data-en="View proposals on GitHub ↗">Consultar propostas no GitHub ↗</a></div>
@@ -985,7 +1026,7 @@ Our brightest hopes fall farther back each day.</div></details>
 <p class="fine" data-en="This exercise does not affect the score or ratings.">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
 <div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Contraste&amp;title=Em+voz+alta+%C2%B7+Contraste" data-en="Tell us how it sounded ↗">Contar como soou ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md#declamabilidade" data-en="How to try it ↗">Como experimentar ↗</a></div>
 </details>
-<div class="part" id="conversar">
+<div class="part" id="conversar" tabindex="-1">
 <h3 data-en="What would you change?">O que você mudaria?</h3>
 <p data-en="Send a line or a full translation. Give credit and mention any use of AI. You can review your proposal before posting it publicly on GitHub.">Pode ser um verso ou uma tradução inteira. Indique os créditos e conte se usou IA. Antes de publicar a proposta no GitHub, você poderá conferir o texto.</p>
 <div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Contraste" data-en="Discuss a line ↗">Comentar um verso ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=translation.yml&amp;poem=Contraste&amp;title=Tradu%C3%A7%C3%A3o+%C2%B7+Contraste" data-en="Offer a translation ↗">Propor tradução ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=poem.yml" data-en="Suggest a poem ↗">Sugerir um poema ↗</a></div>
@@ -1007,6 +1048,19 @@ Our brightest hopes fall farther back each day.</div></details>
   const english = lang === 'en';
   root.dataset.lang = english ? 'en' : 'pt';
   const book = document.getElementById('workshop');
+  const nav = document.querySelector('.reader');
+  // Backward tabbing can place a control behind one or both sticky rows.
+  document.addEventListener('focusin', ({target}) => {
+    if (nav.contains(target) || target.tabIndex < 0) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target) return;
+      const bar = target.closest('main') && document.querySelector('.reading-switch');
+      const edge = Math.max(nav.getBoundingClientRect().bottom,
+        bar ? bar.getBoundingClientRect().bottom : 0);
+      const top = target.getBoundingClientRect().top;
+      if (edge > 0 && top < edge + 6) window.scrollBy(0, top - edge - 6);
+    });
+  });
   book.lang = english ? 'en' : 'pt-BR';
   const change = document.getElementById('change-lang');
   change.hidden = false;
@@ -1023,7 +1077,10 @@ Our brightest hopes fall farther back each day.</div></details>
     url.searchParams.set('lang', english ? 'en' : 'pt');
     link.href = url.href;
   });
+  change.lang = english ? 'pt-BR' : 'en';
   if (!english) return;
+  root.lang = 'en';
+  document.querySelector('.skip-link').textContent = 'Skip to poem';
   const moon = document.getElementById('sleep');
   moon.title = 'Sleep mode';
   moon.setAttribute('aria-label', moon.title);
@@ -1045,7 +1102,6 @@ Our brightest hopes fall farther back each day.</div></details>
   for (const option of theme.options) option.textContent = option.dataset.en;
   theme.title = 'Colour scheme';
   theme.setAttribute('aria-label', theme.title);
-  const nav = document.querySelector('.reader');
   nav.querySelector('.work-link').textContent = 'Workshop';
   nav.querySelector('.work-link').lang = 'en';
   nav.setAttribute('aria-label', 'Reading');
@@ -1107,6 +1163,10 @@ Our brightest hopes fall farther back each day.</div></details>
     const connected = anchor && anchor.isConnected && anchor.getClientRects().length;
     window.scrollTo(0, connected ? window.scrollY + anchor.getBoundingClientRect().top - top : y);
     update();
+    if (connected) {
+      if (anchor.tabIndex < 0) anchor.tabIndex = -1;
+      anchor.focus({preventScroll:true});
+    }
   });
   const footer = document.querySelector('#workshop a[href="#top"]');
   if (footer) footer.addEventListener('click', event => {
@@ -1149,6 +1209,9 @@ function ipaGuide(english) {
   const [original, target] = main.querySelectorAll('article > section');
   const editions = Array.from(document.querySelectorAll('#archive [data-version]'));
   if (!target || editions.length < 2) return;
+  // The Builders keeps its existing #en and #pt links on the headings.
+  if (!original.id) original.id = 'original-poem';
+  if (!target.id) target.id = 'translated-poem';
 
   const published = document.getElementById('workshop').dataset.edition;
   const names = document.querySelector('#ballot select[name=favourite]').options;
@@ -1189,8 +1252,9 @@ function ipaGuide(english) {
   ipa.id = 'read-ipa';
   ipa.type = 'button';
   ipa.textContent = ipa.dataset.short = 'IPA';
-  ipa.title = english ? 'Pronunciation · International Phonetic Alphabet' : 'Pronúncia · Alfabeto Fonético Internacional';
+  ipa.title = english ? 'IPA · Pronunciation · International Phonetic Alphabet' : 'IPA · Pronúncia · Alfabeto Fonético Internacional';
   ipa.setAttribute('aria-label', ipa.title);
+  ipa.setAttribute('aria-controls', original.id + ' ' + target.id);
   const guide = ipaGuide(english);
   const versionButtons = [];
   let current = published;
@@ -1293,6 +1357,7 @@ function ipaGuide(english) {
     button.textContent = names[number].textContent;
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
+    button.setAttribute('aria-controls', target.id);
     button.title = button.textContent;
     button.addEventListener('click', () => {
       if (number !== current) keepPlace(() => choose(number, true));
@@ -1398,13 +1463,15 @@ function ipaGuide(english) {
     });
   }
 
-  function attribution() {
+  function attribution(reading) {
     const info = make('details', '', 'attribution');
-    info.append(make('summary', t('Créditos e proveniência', 'Credits and provenance')));
+    const summary = make('summary', t('Créditos e proveniência', 'Credits and provenance'));
+    if (reading) summary.append(make('span', ' · ' + reading, 'credit-side'));
+    info.append(summary);
     return info;
   }
   const credits = [left, right].map(pick => {
-    const info = attribution();
+    const info = attribution(pick === left ? t('primeira leitura', 'first reading') : t('segunda leitura', 'second reading'));
     pick.parentElement.after(info);
     return info;
   });
@@ -1453,7 +1520,7 @@ function ipaGuide(english) {
     for (let i = 0; i < count; i++) {
       if (index && i+1 !== index) continue;
       const group = make('div', '', 'stanza');
-      group.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
+      group.append(make('h4', t('Estrofe ', 'Stanza ') + (i+1), 'stack-heading'));
       const base = segment(original, i);
       const readings = Array.from(versions, ([n, v]) => ['V' + n, segment(v.verse, i), segment(v.ipa, i)]);
       const aligned = readings.every(([, lines]) => lines.length === base.length);
@@ -1506,7 +1573,7 @@ function ipaGuide(english) {
       }
       if (!group.querySelector('.verse-row')) continue;
       const heading = make('div', '', 'pair-header');
-      heading.append(make('div', t('Estrofe ', 'Stanza ') + (i+1), 'stanza-name'));
+      heading.append(make('h4', t('Estrofe ', 'Stanza ') + (i+1), 'stanza-name'));
       sides.forEach((version, side) => heading.append(make('div', version + (pair[side] === edition ?
         t(' · em destaque', ' · featured') : ''), 'head-id side-' + side)));
       group.prepend(heading);
@@ -1595,6 +1662,7 @@ function ipaGuide(english) {
     } catch (_) {
       input.hidden = false;
       input.value = url;
+      input.focus();
       input.select();
       id('share-message').textContent = t('Copie o endereço selecionado.', 'Copy the selected link.');
     }
@@ -1678,7 +1746,11 @@ function ipaGuide(english) {
     }
   } catch (_) {}
   form.addEventListener('change', () => paint(true));
-  form.addEventListener('reset', () => setTimeout(() => paint(true), 0));
+  form.addEventListener('reset', () => setTimeout(() => {
+    paint(true);
+    // The reset button just became disabled.
+    form.querySelector('input').focus();
+  }, 0));
   form.addEventListener('submit', e => {
     e.preventDefault();
     const v = getChoices();
@@ -1787,6 +1859,7 @@ function ipaGuide(english) {
   // Read the workshop's two-column template without executing user markup.
   function description(text) {
     const body = node('div', '', 'description');
+    body.tabIndex = 0;
     const paragraphs = text.replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').trim().split(/\n\s*\n/);
     for (const paragraph of paragraphs) {
       const rows = paragraph.split('\n');
@@ -1827,6 +1900,7 @@ function ipaGuide(english) {
       if (!editorial(file.filename) || !file.patch) continue;
       diff.append(node('h4', file.filename.slice(folder.length + 1)));
       const patch = node('div', '', 'patch');
+      patch.tabIndex = 0;
       for (const line of file.patch.split('\n')) {
         if (line.startsWith('-') || line.startsWith('+')) {
           patch.append(node('div', line, line.startsWith('-') ? 'change0' : 'change1'));
@@ -1949,7 +2023,7 @@ function ipaGuide(english) {
     function position() {
       const t = audio.currentTime;
       seek.value = t;
-      seek.setAttribute('aria-valuetext', clock(t) + ' / ' + clock(Number(seek.max)));
+      seek.setAttribute('aria-valuetext', clock(t) + (en ? ' of ' : ' de ') + clock(Number(seek.max)));
       const s = t > 0 ? t : Number(row.dataset.seconds);
       time.dateTime = 'PT' + Math.floor(s) + 'S';
       time.textContent = clock(s);
@@ -1962,12 +2036,17 @@ function ipaGuide(english) {
       play.setAttribute('aria-label', play.title);
     }
     function fallback() {
+      if (!link.hidden) return;
+      const focused = row.contains(document.activeElement);
       link.hidden = false;
       link.textContent = en ? 'Open MP3' : 'Abrir MP3';
+      link.setAttribute('aria-label', link.textContent + ' · ' + version);
+      row.querySelector('small').textContent = name + (en ? ' · Audio unavailable' : ' · Áudio indisponível');
       for (const el of [play, seek, time, speed]) el.hidden = true;
       audio.hidden = false;
       audio.controls = true;
       row.classList.remove('ready');
+      if (focused) link.focus();
     }
     audio.addEventListener('error', fallback);
     audio.addEventListener('loadedmetadata', () => {
@@ -1977,7 +2056,10 @@ function ipaGuide(english) {
         position();
       }
     });
-    seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); });
+    seek.addEventListener('input', () => {
+      audio.currentTime = Number(seek.value);
+      position();
+    });
     audio.addEventListener('timeupdate', position);
     audio.addEventListener('play', () => {
       if (row.hidden || audio.paused) return audio.pause();

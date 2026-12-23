@@ -184,10 +184,10 @@ def shelf(root, books, tags, gh):
                        f'<span id="compare-{i}" data-en="Compare {count} versions">'
                        f'Comparar {count} versões</span></a>')
         keys = ' '.join(key for key, (_, _, _, names) in tags.items() if slug in names)
-        entries.append(f'''<article data-topics="{keys}">
+        entries.append(f'''<article data-topics="{keys}" aria-labelledby="title-{i} author-{i}">
 <span class="n" aria-hidden="true">{roman(i)}</span>
-<div><p class="author">{author}</p>
-<h2 id="title-{i}"{layout}><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
+<div><p class="author" id="author-{i}">{author}</p>
+<h2 id="title-{i}"{layout}><a href="{path}" aria-describedby="author-{i}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
 {by_topic(tags, slug)}</div>
 <div class="shelf-actions">
 <a class="read" href="{path}" aria-labelledby="read-{i} title-{i}"><span id="read-{i}" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
@@ -214,7 +214,9 @@ def shelf(root, books, tags, gh):
 <noscript>Os temas estão junto aos títulos. Ative o JavaScript para filtrar a estante.</noscript>
 <div id="clues" aria-live="polite">{''.join(clues)}</div>
 </nav>
+<div id="poemas" tabindex="-1">
 {chr(10).join(entries)}
+</div>
 {invitation}
 <script>
 {(root / 'oficina/temas.js').read_text(encoding='utf-8').strip()}

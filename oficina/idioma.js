@@ -12,6 +12,19 @@
   const english = lang === 'en';
   root.dataset.lang = english ? 'en' : 'pt';
   const book = document.getElementById('workshop');
+  const nav = document.querySelector('.reader');
+  // Backward tabbing can place a control behind one or both sticky rows.
+  document.addEventListener('focusin', ({target}) => {
+    if (nav.contains(target) || target.tabIndex < 0) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target) return;
+      const bar = target.closest('main') && document.querySelector('.reading-switch');
+      const edge = Math.max(nav.getBoundingClientRect().bottom,
+        bar ? bar.getBoundingClientRect().bottom : 0);
+      const top = target.getBoundingClientRect().top;
+      if (edge > 0 && top < edge + 6) window.scrollBy(0, top - edge - 6);
+    });
+  });
   book.lang = english ? 'en' : 'pt-BR';
   const change = document.getElementById('change-lang');
   change.hidden = false;
@@ -28,7 +41,10 @@
     url.searchParams.set('lang', english ? 'en' : 'pt');
     link.href = url.href;
   });
+  change.lang = english ? 'pt-BR' : 'en';
   if (!english) return;
+  root.lang = 'en';
+  document.querySelector('.skip-link').textContent = 'Skip to poem';
   const moon = document.getElementById('sleep');
   moon.title = 'Sleep mode';
   moon.setAttribute('aria-label', moon.title);
@@ -50,7 +66,6 @@
   for (const option of theme.options) option.textContent = option.dataset.en;
   theme.title = 'Colour scheme';
   theme.setAttribute('aria-label', theme.title);
-  const nav = document.querySelector('.reader');
   nav.querySelector('.work-link').textContent = 'Workshop';
   nav.querySelector('.work-link').lang = 'en';
   nav.setAttribute('aria-label', 'Reading');

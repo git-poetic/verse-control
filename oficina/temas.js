@@ -15,6 +15,11 @@
     });
     clues.forEach(clue => { clue.hidden = clue.dataset.topic !== topic; });
   }
+  // Keep the selected topic in the URL when skipping past its filters.
+  document.querySelector('.skip-link').addEventListener('click', event => {
+    const first = document.querySelector('#poemas article:not([hidden]) h2 a');
+    if (first) { event.preventDefault(); first.focus(); first.scrollIntoView({block:'center'}); }
+  });
   window.addEventListener('hashchange', update);
   window.addEventListener('pageshow', update);
   update();
