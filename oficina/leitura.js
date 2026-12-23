@@ -69,7 +69,11 @@
     }
   } catch (_) {}
   form.addEventListener('change', () => paint(true));
-  form.addEventListener('reset', () => setTimeout(() => paint(true), 0));
+  form.addEventListener('reset', () => setTimeout(() => {
+    paint(true);
+    // The reset button just became disabled.
+    form.querySelector('input').focus();
+  }, 0));
   form.addEventListener('submit', e => {
     e.preventDefault();
     const v = getChoices();
@@ -178,6 +182,7 @@
   // Read the workshop's two-column template without executing user markup.
   function description(text) {
     const body = node('div', '', 'description');
+    body.tabIndex = 0;
     const paragraphs = text.replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').trim().split(/\n\s*\n/);
     for (const paragraph of paragraphs) {
       const rows = paragraph.split('\n');
@@ -218,6 +223,7 @@
       if (!editorial(file.filename) || !file.patch) continue;
       diff.append(node('h4', file.filename.slice(folder.length + 1)));
       const patch = node('div', '', 'patch');
+      patch.tabIndex = 0;
       for (const line of file.patch.split('\n')) {
         if (line.startsWith('-') || line.startsWith('+')) {
           patch.append(node('div', line, line.startsWith('-') ? 'change0' : 'change1'));

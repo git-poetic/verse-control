@@ -8,7 +8,8 @@
   #workshop .selectors { margin-bottom:1em }
   #workshop .selectors label, #workshop .passage { font-size:16px }
   #workshop .selectors select { margin:.35em 0 .5em; font-size:17px; background:var(--wash) }
-  #workshop .attribution > summary { font-size:15px; color:var(--muted); margin:0 }
+  #workshop .attribution > summary { font-size:15px; color:var(--muted); margin:0; min-height:24px }
+  #workshop .credit-side { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   #workshop .attribution .credit { margin:.6em 0 0 }
   #workshop .passage, #workshop .compare-info, #workshop .filters {
     display:flex; flex-wrap:wrap; align-items:center;
@@ -26,6 +27,7 @@
   #workshop .stacked .reading-name { margin-top:.8em; font-size:16px; color:var(--accent) }
   #workshop .stacked .version-id { color:var(--accent) }
   #workshop .stacked .stanza { margin:1em 0 1.5em }
+  #workshop .stanza h4 { font-family:inherit; font-weight:normal; text-transform:none; margin:0 }
   #workshop .stack-heading {
     padding-bottom:.5em; border-bottom:1px solid var(--ridge);
     font-size:15px; letter-spacing:.045em; color:var(--muted)
@@ -70,7 +72,10 @@
   #workshop .paired .verse-row { padding:.23em 0; border:0 }
   #workshop .paired .verse-row .verse-number { position:absolute; top:.43em; left:auto; right:calc(100% + 9px); text-align:right }
   #workshop .paired .source { grid-column:1/-1; padding:0; margin:.35em 0 .25em }
-  #workshop .paired .version-id { display:none }
+  /* Column headings are not repeated when a screen reader reads each line. */
+  #workshop .paired .version-id {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)
+  }
 }
 @media screen and (max-width:1050px) {
   #workshop .filters { margin:0; width:100% }

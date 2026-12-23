@@ -4,6 +4,9 @@
   const [original, target] = main.querySelectorAll('article > section');
   const editions = Array.from(document.querySelectorAll('#archive [data-version]'));
   if (!target || editions.length < 2) return;
+  // The Builders keeps its existing #en and #pt links on the headings.
+  if (!original.id) original.id = 'original-poem';
+  if (!target.id) target.id = 'translated-poem';
 
   const published = document.getElementById('workshop').dataset.edition;
   const names = document.querySelector('#ballot select[name=favourite]').options;
@@ -44,8 +47,9 @@
   ipa.id = 'read-ipa';
   ipa.type = 'button';
   ipa.textContent = ipa.dataset.short = 'IPA';
-  ipa.title = english ? 'Pronunciation · International Phonetic Alphabet' : 'Pronúncia · Alfabeto Fonético Internacional';
+  ipa.title = english ? 'IPA · Pronunciation · International Phonetic Alphabet' : 'IPA · Pronúncia · Alfabeto Fonético Internacional';
   ipa.setAttribute('aria-label', ipa.title);
+  ipa.setAttribute('aria-controls', original.id + ' ' + target.id);
   const guide = ipaGuide(english);
   const versionButtons = [];
   let current = published;
@@ -148,6 +152,7 @@
     button.textContent = names[number].textContent;
     button.dataset.short = 'V' + number;
     button.setAttribute('aria-label', button.textContent);
+    button.setAttribute('aria-controls', target.id);
     button.title = button.textContent;
     button.addEventListener('click', () => {
       if (number !== current) keepPlace(() => choose(number, true));

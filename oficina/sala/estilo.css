@@ -6,7 +6,6 @@ button,select{background:transparent;font:inherit;color:inherit;border:0;padding
 button,a,summary,select{-webkit-tap-highlight-color:transparent}
 option{background:var(--sheet);color:var(--text)}
 a,summary{color:var(--muted);text-underline-offset:4px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:hover,summary:hover,a:hover,select:hover{color:var(--accent)}
 .row,#tools,.cap{display:flex;align-items:center;gap:10px}
 .small,.cap,footer small,#tips,#feedback,#key{font:12px/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -29,18 +28,21 @@ h2{margin:0;font:inherit}
 #books [aria-current=true] small{color:var(--text)}
 main{min-width:0;margin:14px 18px 14px 0;padding:0 20px;outline:1px solid var(--rule);outline-offset:-8px;min-height:calc(100vh - 28px)}
 #tools .end{display:flex;align-items:center;margin-left:auto}
-#tools a{font:14px system-ui,sans-serif;text-decoration:none}
+#tools a{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:32px;font:14px system-ui,sans-serif;text-decoration:none}
+#menu,#browse>*{min-height:32px;min-width:24px}
+#tools,#switch,#options,#browse,.cap{flex-wrap:wrap}
 #tools #language{margin-right:15px;font-size:12px;letter-spacing:.08em}
 #tools{gap:0;padding:20px 10px 0;justify-content:space-between}
 #page{max-width:840px;margin:auto}
 header{text-align:center;margin:6px auto 18px}
 #by{display:flex;justify-content:center;align-items:center;gap:12px;font-family:Georgia,serif;font-size:13px}
 #by:before,#by:after{content:"";width:60px;height:1px;background:var(--rule)}
-h1{font:italic clamp(36px,4.2vw,61px)/1.07 Georgia,serif;margin:10px auto;color:var(--accent);letter-spacing:-.035em;text-wrap:balance}
+h1{font:italic clamp(36px,4.2vw,61px)/1.07 Georgia,serif;margin:10px auto;color:var(--accent);letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
 #original{color:var(--muted);font-size:16px}
 #dock{position:sticky;top:0;z-index:3;background:var(--sheet);padding:8px 12px 5px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:15px}
 #switch,#transport,#options{max-width:730px;margin:auto;justify-content:center}
 #versions{display:flex;gap:5px}
+#versions button{min-width:24px}
 #versions button,#blind,#game button,#sequence{border:1px solid var(--rule);min-height:35px;padding:4px 12px;border-radius:22px;white-space:nowrap}
 #variant{margin-right:auto;color:var(--muted);line-height:1.18}
 #blind{display:flex;align-items:center;gap:7px}
@@ -54,10 +56,10 @@ button svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:current
 #back{position:relative}
 #back svg{width:24px;height:24px}
 #back b{position:absolute;font:13px Georgia;top:10px;left:15px}
-.wave{position:relative;height:45px;flex:1;min-width:0}
+.wave{position:relative;height:45px;flex:1;min-width:28px}
 .wave svg,.wave input{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;width:100%;height:100%}
 .wave input{opacity:0}
-.wave:focus-within{outline:1px solid var(--accent)}
+.wave:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 #clock,#speed{font:13px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 #clock{margin-left:6px}
 #speed{color:var(--muted);height:36px}
@@ -66,8 +68,9 @@ button svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:current
 #like{margin-left:auto}
 #like[aria-pressed=true] svg{fill:currentColor;color:var(--accent)}
 #sequence{border-color:transparent}
-#sequence:hover,.icon:hover{background:var(--wash)}
+#sequence[aria-pressed=false]:hover,.icon:hover{background:var(--wash)}
 #settings{position:relative}
+#settings>div{scroll-margin-bottom:8px}
 #settings summary{padding:7px 3px}
 #settings>div{position:absolute;right:0;top:105%;background:var(--outside);border:1px solid var(--rule);padding:12px 18px;box-shadow:0 10px 20px #0003;width:min(268px,84vw);max-height:50vh;overflow:auto;color:var(--text)}
 label{cursor:pointer}
@@ -75,7 +78,6 @@ label{cursor:pointer}
 input[type=checkbox]{accent-color:var(--muted);width:17px;height:17px}
 #duelHint{margin:0 0 6px 32px;font-size:14px;color:var(--muted)}
 #feedback,#tips,#key{letter-spacing:.01em;text-transform:none;text-align:center;font-size:13px}
-#feedback:empty{display:none}
 #game{margin:18px 0}
 #game .row{justify-content:center;flex-wrap:wrap;gap:0;font-size:15px;margin:-4px}
 #game button{margin:4px;min-height:40px}
@@ -93,12 +95,13 @@ input[type=checkbox]{accent-color:var(--muted);width:17px;height:17px}
 #verse.large{font-size:clamp(22px,2.1vw,29px)}
 .stanza{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;margin-bottom:1.15em}
 .parallel .stanza{grid-template-columns:24px repeat(2,minmax(0,1fr))}
-.stanza>i{font:normal 14px/1.6 Georgia;text-align:right;color:var(--muted);padding-top:.28em;opacity:.8}
+.stanza>i{font:normal 14px/1.6 Georgia;text-align:right;color:var(--muted);padding-top:.28em}
 .pt{border-left:1px solid var(--rule);padding-left:14px}
 .verse{display:block;text-align:left;padding:0 0 0 1.1em;text-indent:-1.1em;white-space:normal;overflow-wrap:anywhere;border-radius:1px;width:100%}
 .verse em{display:block;font:normal .75em/1.55 system-ui,sans-serif;text-indent:0;margin:1px 0 9px -1.1em;color:var(--muted)}
 .verse.active{color:var(--accent);box-shadow:-3px 0 var(--accent);background:var(--wash);outline:3px solid var(--wash);border-left:3px solid var(--accent);margin-left:-9px;padding-left:calc(1.1em + 6px);width:calc(100% + 9px)}
-.stanza.faded{opacity:.55}
+.stanza.faded{color:var(--muted)}
+#verse button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 footer{max-width:720px;margin:1.2em auto 0;padding:0 0 26px}
 footer details{border-bottom:1px solid var(--ridge)}
 footer summary{padding:13px 0}
@@ -131,7 +134,7 @@ button:disabled{opacity:.42;cursor:default}
  #by{font-size:11px}
  #by:before,#by:after{width:24px}
  header{margin:15px auto}
- #variant{display:none}
+ #variant{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  #blind{margin-left:auto}
  #dock{padding:7px 0;font-size:14px}
  #versions{gap:3px}
@@ -149,7 +152,7 @@ button:disabled{opacity:.42;cursor:default}
  #quiet{margin:24px auto;font-size:20px}
  #original{font-size:14px}
  #clock{max-width:39px;white-space:normal;text-align:center;line-height:1.25}
- #clock span{display:block;opacity:.8}
+ #clock span{display:block}
  #clock span:before{content:none}
  #dock{font-size:14px}
  #range{max-width:34%}
@@ -164,7 +167,6 @@ button:disabled{opacity:.42;cursor:default}
  #options .icon{width:31px}
 }
 @media(max-height:445px){#dock{position:relative}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{#library,#tools,#dock,#game,footer,#quiet{display:none}body,main{background:white;color:black;outline:0;box-shadow:none}#layout{display:block}.stanza{break-inside:avoid}#verse{font-size:13pt}}
 
 @media(min-width:481px){#clock span:before{content:" / ";opacity:.7}}
@@ -215,3 +217,9 @@ button:disabled{opacity:.42;cursor:default}
 #by{line-height:1.5}
 #library button[aria-current=true] i{color:var(--accent)}
 #shade{height:100%;width:100%}
+@media(forced-colors:active){
+ .wave input{opacity:1}
+ .wave svg{display:none}
+ button[aria-pressed=true],#books [aria-current=true]{outline:2px solid Highlight;outline-offset:-3px}
+ #verse button.active{border-left-color:Highlight}
+}

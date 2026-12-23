@@ -243,11 +243,11 @@ def proposal(folder, book):
             changes.append(f'<div class="change{side}">{sign} {escape(row[side])}</div>')
     return f'''<div id="snapshot" data-number="{number}" data-sha="{sha}" data-body="{escape(md)}">
 <div class="eyebrow" id="snapshot-label">Proposta nº {number} · cópia da oficina</div>
-<h3>{escape(question)}</h3>
+<h3 lang="pt-BR">{escape(question)}</h3>
 <div class="pair">{''.join(columns)}</div>
-<div class="prose">{prose(notes)}</div>
+<div class="prose" lang="pt-BR">{prose(notes)}</div>
 <details class="diff"><summary data-en="See changes line by line">Ver as mudanças verso a verso</summary>
-<div class="patch" lang="{book['lang']}">{''.join(changes)}</div>
+<div class="patch" tabindex="0" lang="{book['lang']}">{''.join(changes)}</div>
 <a href="{url}/changes/{sha}" data-en="All changes on GitHub ↗">Ver todos os arquivos desta revisão no GitHub ↗</a></details>
 <div class="actions"><a href="#versoes" data-en="Compare the versions ↑">Comparar as versões ↑</a><a href="#voto" data-en="Vote for a favourite ↑">Votar na favorita ↑</a><a href="{url}" data-en="Comment on proposal #{number} ↗">Comentar a proposta nº {number} ↗</a></div>
 </div>'''
@@ -306,9 +306,9 @@ def panel(folder, slug, book, tags, credits):
              f'&amp;title={quote_plus("Tradução · " + book["title"])}')
     contrast = compare(editions, book, clean(poem(read(folder / 'original.md'))), credits, issue, offer,
                        f'{ghfile}/alternatives.md', f'{GH}/blob/main/CREDITOS.md')
-    return f'''<div id="workshop" role="region" aria-labelledby="work-title" data-folder="{slug}" data-edition="{book['edition']}" data-title="{escape(book['title'])}">
-<div class="eyebrow"><span id="work-title" data-en="Reading workshop">Oficina de leitura</span>
-<em>✦</em><a href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
+    return f'''<div id="workshop" tabindex="-1" role="region" aria-labelledby="work-title" data-folder="{slug}" data-edition="{book['edition']}" data-title="{escape(book['title'])}">
+<div class="eyebrow"><span id="work-title" role="heading" aria-level="2" data-en="Reading workshop">Oficina de leitura</span>
+<em aria-hidden="true">✦</em><a lang="en" href="?lang=en#workshop" id="change-lang" data-en="Português" hidden>English</a></div>
 {by_topic(tags, slug, '../../index.html')}
 {credit_line(book, credits, book['edition'], current=True)}
 <nav aria-labelledby="work-title" class="jump">
@@ -317,7 +317,7 @@ def panel(folder, slug, book, tags, credits):
 <a href="#voz" data-en="Read aloud">Ler em voz alta</a>
 <a href="#propostas" data-en="Proposals">Propostas</a><a href="#conversar" data-en="Contribute">Participar</a></nav>
 {contrast}
-<div id="voto" class="part">
+<div id="voto" tabindex="-1" class="part">
 <h3 data-en="Your reading">Sua leitura</h3>
 <form id="ballot" hidden>
 <div class="pair marks">{stars('poem', 'Avaliar o poema', 'Rate the poem')}{stars('translation', 'Avaliar a tradução publicada · V' + str(book['edition']), 'Rate the featured translation · V' + str(book['edition']))}</div>
@@ -330,7 +330,7 @@ def panel(folder, slug, book, tags, credits):
 </form>
 <noscript>Para dar estrelas, ative o JavaScript. Você também pode enviar sua opinião pelo link abaixo.</noscript>
 </div>
-<div id="propostas" class="part">
+<div id="propostas" tabindex="-1" class="part">
 <div id="live-proposals"></div>
 {proposal(folder, book)}
 <div id="pr-status" class="fine" role="status"><a href="{GH}/pulls" data-en="View proposals on GitHub ↗">Consultar propostas no GitHub ↗</a></div>
@@ -352,7 +352,7 @@ def panel(folder, slug, book, tags, credits):
 <p class="fine" data-en="This exercise does not affect the score or ratings.">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
 <div class="actions"><a href="{issue}&amp;title={quote_plus('Em voz alta · ' + book['title'])}" data-en="Tell us how it sounded ↗">Contar como soou ↗</a><a href="{GH}/blob/main/AVALIACAO.md#declamabilidade" data-en="How to try it ↗">Como experimentar ↗</a></div>
 </details>
-<div class="part" id="conversar">
+<div class="part" id="conversar" tabindex="-1">
 <h3 data-en="What would you change?">O que você mudaria?</h3>
 <p data-en="Send a line or a full translation. Give credit and mention any use of AI. You can review your proposal before posting it publicly on GitHub.">Pode ser um verso ou uma tradução inteira. Indique os créditos e conte se usou IA. Antes de publicar a proposta no GitHub, você poderá conferir o texto.</p>
 <div class="actions"><a href="{issue}" data-en="Discuss a line ↗">Comentar um verso ↗</a><a href="{offer}" data-en="Offer a translation ↗">Propor tradução ↗</a><a href="{GH}/issues/new?template=poem.yml" data-en="Suggest a poem ↗">Sugerir um poema ↗</a></div>

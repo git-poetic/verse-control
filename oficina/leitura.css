@@ -18,6 +18,16 @@
   .reading-switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
   .reading-switch output { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .reading-page main section, .reading-page main h2 { scroll-margin-top:114px }
+  /* Allow room for both sticky rows when tabbing in either direction. */
+  .reading-page main :focus, .reading-page main a,
+  .reading-page main button, .reading-page main input { scroll-margin-top:144px }
+  .reading-switch button, #workshop :focus { scroll-margin-top:68px }
+  .reader { flex-wrap:wrap }
+  .reading-page main { overflow-wrap:anywhere }
+  /* The nine quatrains have fixed heights only on the printed sheet. */
+  main .pt p, main .en p { height:auto; max-width:100% }
+  main .pt p > span, main .en p > span { white-space:normal }
+  main .pt h2, main .en h2 { height:auto; min-height:1.6em }
 }
 @media screen and (max-width:1050px) {
   .reading-switch button { font-size:0; padding:0; width:52px; min-height:40px; border-radius:20px }
@@ -46,7 +56,7 @@
     border-top:1px solid var(--rule); box-shadow:0 16px 45px #0002;
   }
   #workshop [hidden] { display:none!important }
-  #workshop :focus-visible { outline:2px solid currentColor; outline-offset:4px }
+  #workshop :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
   #workshop h3 {
     margin:0 0 .75em; font:normal clamp(26px,3.4vw,36px)/1.17 Georgia,serif;
     letter-spacing:-.03em; color:var(--accent);
@@ -143,7 +153,7 @@
   #workshop button:enabled:hover { outline:1px solid var(--accent); outline-offset:2px }
   #workshop fieldset, #workshop legend { margin:0; padding:0; border:none; min-width:0 }
   #workshop legend small { display:block }
-  #workshop .stars { display:flex; margin:.3em 0 .1em }
+  #workshop .stars { display:flex; flex-wrap:wrap; margin:.3em 0 .1em }
   #workshop .stars label { position:relative; cursor:pointer; padding:0 }
   #workshop .stars b {
     display:block; color:var(--muted); font:normal 32px/1.35 Georgia,serif;
@@ -152,7 +162,7 @@
   #workshop .stars b:before { content:'☆' }
   #workshop .stars label.rated b:before { content:'★' }
   #workshop .stars input { position:absolute; opacity:0; margin:0; top:0; left:0; width:100%; height:100%; cursor:pointer }
-  #workshop .stars input:focus-visible + b { outline:2px solid var(--accent); outline-offset:2px }
+  #workshop .stars input:focus + b { outline:2px solid var(--accent); outline-offset:1px }
   #workshop .stars label:hover b { color:var(--accent) }
   #workshop .favourite { max-width:27em; margin-top:1.5em }
   #workshop .favourite small { margin-left:.5em }
@@ -175,4 +185,11 @@
   #workshop .pair:not(.marks) { margin-left:-2.5vw; margin-right:-2.5vw; padding:3vw }
   #workshop .favourite small { display:block; margin:0 }
   #workshop .stars b { font-size:33px }
+}
+@media screen and (max-height:480px) {
+  .reader, .reading-switch { position:relative; top:auto }
+}
+@media (forced-colors:active) {
+  #workshop .stars input:checked + b { border-bottom:2px solid Highlight }
+  #workshop .stars input:focus + b { outline-color:Highlight }
 }

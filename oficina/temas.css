@@ -63,6 +63,8 @@ h2.long-title em { display:block }
   column-gap:1.2rem; justify-items:start; font-size:1rem;
 }
 .shelf-actions a { display:inline-flex; align-items:center; min-height:40px }
+.shelf-actions { min-width:0; max-width:100% }
+.shelf-actions a { overflow-wrap:anywhere; min-width:0 }
 .compare { grid-column:2; font-size:.95rem; color:var(--ink) }
 .topics { font-size:.96rem; color:var(--gold); margin-top:.42em; line-height:1.55 }
 .topics a { display:inline-block; text-decoration:none; padding:.12em 0 }
@@ -79,9 +81,7 @@ h2.long-title em { display:block }
 .room-entry a:is(:hover,:focus-visible) span:first-of-type { text-decoration:underline }
 .listen { display:contents }
 .listen a:first-child { grid-column:1 }
-.listen a {
-  color:var(--accent); text-decoration:none; white-space:nowrap;
-}
+.listen a { color:var(--accent); text-decoration:none }
 .listen svg { width:1.14em; height:1.14em; margin-right:.4em; flex:none }
 .listen a:hover, .listen a:focus-visible { text-decoration:underline }
 @media print { .listen, .room-entry { display:none } }
@@ -108,6 +108,12 @@ h2.long-title em { display:block }
 @media (max-width:380px) {
   .shelf-actions { column-gap:.9rem; font-size:.94rem }
   .shelf-actions .compare { font-size:.9rem }
+}
+@media screen {
+  #poemas, main header, .choices, .topics { overflow-wrap:anywhere }
+  .tools { flex-wrap:wrap }
+  #poemas article:focus-within .author { color:var(--text) }
+  .topics a:focus-visible { text-decoration:underline }
 }
 @media print {
   .tools, #temas, .reserve { display:none }

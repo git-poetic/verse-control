@@ -28,6 +28,14 @@ Os testes em Node simulam o painel de propostas e o comparador. Conferem a sequ�
 
 A revisão visual, a navegação por teclado, a impressão, o teste das interações em PT e EN e a conferência do site publicado continuam no [roteiro de revisão](README.md). A decisão editorial permanece humana.
 
+## Acessibilidade
+
+O verificador confere os destinos dos atalhos, os idiomas declarados, a presença de alternativas para imagens e a ausência de reprodução automática e de índices de tabulação positivos. A cada mudança de interface, confira também estes percursos em PT e EN.
+
+- Com Tab e Shift+Tab, pule para o conteúdo, compare duas versões, mude a avaliação e volte. O foco deve ficar visível, inclusive junto às barras fixas.
+- Na sala, abra a lista de poemas em tela estreita, feche com Esc e confirme a volta do foco. Acompanhe a estrofe pelo texto, avance pelo áudio e revele a edição. Antes de revelar, confira com leitor de tela se os controles identificam as letras sorteadas e preservam o segredo das versões.
+- Com 320 pixels CSS de largura ou ampliação de 400% numa janela de 1280 pixels, confira a última estrofe de The Builders, os controles e a comparação por verso. Teste também as cores forçadas e a preferência por menos movimento.
+
 ## English
 
 The read-only **Estante e poemas** check runs on pull requests and pushes to `main`. To reproduce it offline, run the Bash commands above from the project root with Python 3.9+ and Node.js 22+. They check generated pages against their sources, JavaScript syntax, version order, the featured edition, local links, comparison targets ID references, the proposal panel and line-by-line comparison.

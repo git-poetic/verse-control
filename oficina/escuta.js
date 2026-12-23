@@ -49,7 +49,7 @@
     function position() {
       const t = audio.currentTime;
       seek.value = t;
-      seek.setAttribute('aria-valuetext', clock(t) + ' / ' + clock(Number(seek.max)));
+      seek.setAttribute('aria-valuetext', clock(t) + (en ? ' of ' : ' de ') + clock(Number(seek.max)));
       const s = t > 0 ? t : Number(row.dataset.seconds);
       time.dateTime = 'PT' + Math.floor(s) + 'S';
       time.textContent = clock(s);
@@ -62,12 +62,17 @@
       play.setAttribute('aria-label', play.title);
     }
     function fallback() {
+      if (!link.hidden) return;
+      const focused = row.contains(document.activeElement);
       link.hidden = false;
       link.textContent = en ? 'Open MP3' : 'Abrir MP3';
+      link.setAttribute('aria-label', link.textContent + ' · ' + version);
+      row.querySelector('small').textContent = name + (en ? ' · Audio unavailable' : ' · Áudio indisponível');
       for (const el of [play, seek, time, speed]) el.hidden = true;
       audio.hidden = false;
       audio.controls = true;
       row.classList.remove('ready');
+      if (focused) link.focus();
     }
     audio.addEventListener('error', fallback);
     audio.addEventListener('loadedmetadata', () => {
@@ -77,7 +82,10 @@
         position();
       }
     });
-    seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); });
+    seek.addEventListener('input', () => {
+      audio.currentTime = Number(seek.value);
+      position();
+    });
     audio.addEventListener('timeupdate', position);
     audio.addEventListener('play', () => {
       if (row.hidden || audio.paused) return audio.pause();
