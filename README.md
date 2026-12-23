@@ -4,6 +4,8 @@
 
 Leia o original e a tradução lado a lado. **Basta abrir o título.** Não é preciso baixar arquivos, criar conta ou conhecer o GitHub.
 
+**Ouvir.** A voz de IA acompanha a versão inglesa escolhida. Em *The Builders*, ouça o original de Longfellow. Para comparar pelo ouvido, entre na [Sala de escuta](https://git-poetic.github.io/verse-control/escuta/). As letras são sorteadas. Você pode repetir uma estrofe, acompanhar o texto e revelar os nomes depois. O coração guarda a escolha só neste navegador.
+
 **Trocar a tradução.** Escolha **V1**, **V2** ou outra versão na barra que acompanha a leitura até o fim do poema. O original fica no lugar. Para compartilhar ou imprimir a leitura escolhida, copie o endereço do navegador ou use **Imprimir**. Experimente [a V4 de *Vision*](https://git-poetic.github.io/verse-control/julio-salusse/visao/bilingual.html?v=4). Trocar a leitura não registra voto. As estrelas avaliam a edição publicada. Para preferir outra, use **Qual versão você prefere?** na oficina.
 
 *The version buttons stay in view as you read the poem. The original stays in place. Copy the address or print to keep that reading. Switching versions does not cast a vote.*

@@ -14,9 +14,44 @@
     node.textContent = value;
     return node;
   };
-  const key = 'verse-control:escuta:1';
+  const web = document.documentElement.dataset.mode === 'public';
+  const query = new URLSearchParams(location.search);
+  let lang = query.get('lang');
+  try {
+    if (lang === 'en' || lang === 'pt') localStorage.setItem('verse-control:lang',lang);
+    else lang = localStorage.getItem('verse-control:lang');
+  } catch (_) {}
+  const english = lang === 'en';
+  const words = english ? JSON.parse($('english').textContent) : {};
+  $('english').remove();
+  const tr = s => Object.prototype.hasOwnProperty.call(words,s) ? words[s] : s;
+  if (english) {
+    document.documentElement.lang = 'en';
+    document.title = tr(document.title);
+    const nodes = document.createTreeWalker($('layout'), NodeFilter.SHOW_TEXT);
+    while (nodes.nextNode()) {
+      const node = nodes.currentNode, value = node.data.trim();
+      if (value) node.data = node.data.replace(value, () => node.parentNode.dataset.en || tr(value));
+    }
+    for (const attr of ['title','aria-label']) {
+      for (const el of document.querySelectorAll('['+attr+']')) el.setAttribute(attr,tr(el.getAttribute(attr)));
+    }
+    $('language').textContent = 'PT';
+    $('language').hreflang = 'pt-BR';
+  }
+  $('home').href += '?lang=' + (english ? 'en' : 'pt');
+  const key = web ? 'verse-control:escuta:site:1' : 'verse-control:escuta:1';
   let prefs = {}, local = true;
   try { prefs = JSON.parse(localStorage.getItem(key)) || {}; } catch (_) { local=false; }
+  if (web) {
+    // A fresh public link must never resume a revealed round.
+    prefs.blind=true;
+    prefs.duel=false;
+    for (const b of books) for (const suffix of ['', '/duo']) {
+      const saved = prefs[b.slug+suffix];
+      if (saved) { delete saved.order; delete saved.shown; delete saved.pick; }
+    }
+  }
   function save() {
     try { localStorage.setItem(key,JSON.stringify(prefs)); }
     catch (_) { local=false; }
@@ -57,7 +92,7 @@
   }
   function icon() {
     $('play').querySelector('path').setAttribute('d',playing() ? 'M6 4h4v16H6z M14 4h4v16h-4z' : 'M7 4L21 12 7 20Z');
-    $('play').setAttribute('aria-label',playing()?'Pausar':'Ouvir');
+    $('play').setAttribute('aria-label',playing()?tr('Pausar'):tr('Ouvir'));
     $('play').title = $('play').getAttribute('aria-label');
   }
   function jump(t) {
@@ -72,10 +107,16 @@
     if (fresh) rest=on('sequence') ? tracks.length-1 : 0;
     if (a.ended || currentTime()>=hi-.04 || currentTime()<lo) jump(lo);
     rate();
+    if (web && (!a.hasAttribute('src') || a.error)) a.src=active.src;
+    if ('mediaSession' in navigator && 'MediaMetadata' in window) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title:masked()?book.name+' · '+letter(slot):active.title, artist:book.author
+      });
+    }
     const id=generation;
     a.play().catch(e=>{
       if (id===generation && e.name!=='AbortError') {
-        stop(); message('Não foi possível tocar. Abra o arquivo baixado no navegador e pressione Ouvir.');
+        stop(); message(web?unavailable:tr('Não foi possível tocar. Abra o arquivo baixado no navegador e pressione Ouvir.'));
       }
     });
   }
@@ -121,7 +162,7 @@
     const elapsed=clock(end-lo), total=clock(Math.round(hi-lo));
     const stamp=masked()?elapsed:elapsed+' <span>'+total+'</span>';
     if ($('clock').innerHTML!==stamp) $('clock').innerHTML=stamp;
-    $('seek').setAttribute('aria-valuetext',masked()?elapsed:elapsed+' de '+total);
+    $('seek').setAttribute('aria-valuetext',masked()?elapsed:elapsed+tr(' de ')+total);
     const cursor=stanza && hi<active.seconds ? Math.min(hi-.04, t) : t;
     let line=0;
     while (line+1<active.times.length && active.times[line+1]<=cursor+.015) line++;
@@ -168,7 +209,7 @@
       arr.forEach((verse,j)=>{
         const n=lines.length;
         const b=make('button',verse,'verse');
-        b.title='Ouvir do verso '+(n+1);
+        b.title=tr('Ouvir do verso ')+(n+1);
         if ($('ipa').checked) b.append(make('em','/'+active.ipa[i][j]+'/'));
         b.onclick=()=>{
           if (stanza && stanza!==i+1) { stanza=i+1; $('range').value=stanza; bounds(); mark(); }
@@ -178,7 +219,7 @@
       });
       row.append(en);
       if(parallel) {
-        const pt=make('div','','pt');
+        const pt=make('div','','pt'); pt.lang='pt-BR';
         for(const v of book.pt[i]) pt.append(make('span',v,'verse'));
         row.append(pt);
       }
@@ -191,16 +232,16 @@
   function labels(){
     $('name').textContent=masked()?book.name:active.title;
     $('name').lang=masked()?'pt-BR':'en';
-    $('original').textContent=masked()?'Escuta às cegas':book.pt?book.name:'Original em inglês';
+    $('original').textContent=masked()?tr('Escuta às cegas'):book.pt?book.name:tr('Original em inglês');
     $('switch').hidden=tracks.length===1;
-    $('variant').textContent=masked()?'Leitura '+letter(slot):aligned?'Pausas ajustadas':active.label;
+    $('variant').textContent=masked()?tr('Leitura ')+letter(slot):aligned?tr('Pausas ajustadas'):tr(active.label);
     $('versions').textContent='';
     tracks.forEach((t,i)=>{
       const b=make('button',blind?letter(i):title(t));
-      b.title=masked()?'Leitura '+letter(i):title(t)+' · '+t.label;
+      b.title=masked()?tr('Leitura ')+letter(i):title(t)+' · '+tr(t.label);
       if (masked()?state.pick===i:state.fav===t.n) {
         b.classList.add('chosen');
-        b.title+=' · Favorita';
+        b.title+=tr(' · Favorita');
       }
       b.setAttribute('aria-label',b.title);
       b.setAttribute('aria-pressed',String(slot===i));
@@ -213,24 +254,25 @@
       $('versions').append(b);
     });
     $('blind').hidden=$('sequence').hidden=$('like').hidden=tracks.length<2;
-    $('blind').querySelector('span').textContent=blind?'Sair do teste':'Às cegas';
+    $('blind').querySelector('span').textContent=blind?tr('Sair do teste'):tr('Às cegas');
     pressed('blind',blind);
     $('game').hidden=!blind;
     $('game').classList.toggle('revealed',shown);
     $('reveal').hidden=shown;
-    $('key').textContent=shown?tracks.map((t,i)=>letter(i)+' = '+title(t)+(state.fav===t.n?' ♥':'')).join('　·　'):'Escolha pelo ouvido. O coração marca a sua favorita.';
+    $('key').textContent=shown?tracks.map((t,i)=>letter(i)+' = '+title(t)+(state.fav===t.n?' ♥':'')).join('　·　'):tr('Escolha pelo ouvido. O coração marca a sua favorita.');
     $('notes').hidden=$('site').hidden=masked();
     $('credits').textContent='';
     if(!masked()) {
-      $('site').href='https://git-poetic.github.io/verse-control/'+book.slug+'/bilingual.html'+(active.n?'?v='+active.n:'');
-      for (const s of [active.credit,book.source]) $('credits').append(make('p',s));
+      const root = web ? '../' : 'https://git-poetic.github.io/verse-control/';
+      $('site').href=root+book.slug+'/bilingual.html?lang='+(english?'en':'pt')+(active.n?'&v='+active.n:'');
+      for (const s of [active.credit,book.source]) if(s) $('credits').append(make('p',tr(s)));
     } else $('site').removeAttribute('href');
     pressed('like',masked()?state.pick===slot:state.fav===active.n);
-    $('like').title=on('like')?'Desmarcar favorita':'Marcar favorita';
+    $('like').title=on('like')?tr('Desmarcar favorita'):tr('Marcar favorita');
     $('like').setAttribute('aria-label',$('like').title);
     $('lesson').textContent='';
     if (!masked()) {
-      for(const p of [book.note,active.note,aligned?book.duoNote:'']) if(p) $('lesson').append(make('p',p));
+      for(const p of [book.note,active.note,aligned?book.duoNote:'']) if(p) $('lesson').append(make('p',tr(p)));
     }
   }
   function choose(i,series=false,reset=false){
@@ -241,14 +283,20 @@
     else state.slot=slot;
     state.shown=shown; save();
     $('notes').open=$('about').open=false;
+    message('');
     labels(); bounds(); renderText();
     pending=(!series && !stanza && !blind && !reset)?Number(state.times[active.n])||0:lo;
     if(pending>=hi-.1 || pending<lo) pending=lo;
-    const raw=atob(active.audio), bytes=new Uint8Array(raw.length);
-    for(let j=0;j<raw.length;j++) bytes[j]=raw.charCodeAt(j);
-    if(url) URL.revokeObjectURL(url);
-    url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-    a.src=url; a.load(); rate(); draw();
+    if (web) {
+      a.removeAttribute('src');
+    } else {
+      const raw=atob(active.audio), bytes=new Uint8Array(raw.length);
+      for(let j=0;j<raw.length;j++) bytes[j]=raw.charCodeAt(j);
+      if(url) URL.revokeObjectURL(url);
+      url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+      a.src=url;
+    }
+    a.load(); rate(); draw();
   }
   function enter(test,reshuffle=false){
     blind=test;
@@ -273,10 +321,15 @@
     if(active && !blind && !stanza) memory();
     active=null; ix=index; book=books[ix]; prefs.last=book.slug;
     stanza=0; aligned=!!(book.duo && prefs.duel);
-    $('range').options.length=0; $('range').add(new Option(innerWidth<370?'Inteiro':'Poema inteiro',0));
-    book.first.forEach((_,i)=>$('range').add(new Option('Estrofe '+book.roman[i],i+1)));
+    $('range').options.length=0; $('range').add(new Option(innerWidth<370?tr('Inteiro'):tr('Poema inteiro'),0));
+    book.first.forEach((_,i)=>$('range').add(new Option(tr('Estrofe ')+book.roman[i],i+1)));
     $('by').textContent=book.author;
-    $('question').textContent=book.question;
+    $('question').textContent=tr(book.question);
+    const place='?p='+book.slug+'&lang=';
+    $('language').href=place+(english?'pt':'en');
+    if (web && location.protocol!=='file:') {
+      history.replaceState(null,'',place+(english?'en':'pt'));
+    }
     $('duelLab').hidden=$('duelHint').hidden=!book.duo;
     $('nativeLab').hidden=!book.pt;
     $('duel').checked=aligned;
@@ -296,7 +349,8 @@
     if(open) $('books').children[ix].focus();
     else if(media.matches) $('menu').focus({preventScroll:true});
   }
-  $('count').textContent=books.length+' poemas · '+books.reduce((s,b)=>s+b.tracks.length,0)+' leituras';
+  $('count').textContent=books.length+tr(' poemas · ')+
+    books.reduce((s,b)=>s+b.tracks.length,0)+tr(' leituras');
   books.forEach((b,i)=>{
     const nav=make('button',''),name=make('span',b.name);
     name.append(make('small',b.author));
@@ -319,12 +373,12 @@
   };
   $('loop').onclick=()=>{
     pressed('loop',!on('loop'));
-    if (on('loop')) { pressed('sequence',false); rest=0; message('Repetição do trecho ativada'); }
+    if (on('loop')) { pressed('sequence',false); rest=0; message(tr('Repetição do trecho ativada')); }
   };
   $('sequence').onclick=()=>{
     pressed('sequence',!on('sequence'));
     rest=on('sequence')?tracks.length-1:0;
-    if(rest){pressed('loop',false);message('Ouvir todas a partir desta leitura, uma vez cada');}
+    if(rest){pressed('loop',false);message(tr('Ouvir todas a partir desta leitura, uma vez cada'));}
   };
   $('blind').onclick=()=>{
     if(!blind && !stanza) memory();
@@ -340,18 +394,19 @@
     if(masked()) state.pick=on('like')?null:slot;
     else state.fav=on('like')?null:active.n;
     save(); labels();
-    message((on('like')?'Favorita marcada':'Marca retirada')+(local?' neste navegador.':' nesta sessão.'));
+    message((on('like')?tr('Favorita marcada'):tr('Marca retirada'))+(local?tr(' neste navegador.'):tr(' nesta sessão.')));
   };
   $('duel').onchange=()=>{
     if(!blind&&!stanza) memory();
     aligned=prefs.duel=$('duel').checked;
     $('settings').open=false;
     active=null; enter(blind,true);
-    message(aligned?'V3 e V4 · 45,01 s cada':'Quatro tomadas originais');
+    message(aligned?tr('Pausas ajustadas'):tr('Quatro tomadas originais'));
   };
   for(const id of ['text','native','larger','ipa','follow']){
     if (prefs[id]!==undefined) $(id).checked=prefs[id];
     $(id).onchange=()=>{
+      if ((id==='native' || id==='ipa') && $(id).checked) $('text').checked=true;
       if (id!=='text' || !blind) { prefs[id]=$(id).checked; save(); }
       renderText(); draw();
     };
@@ -374,6 +429,10 @@
     if (document.hidden && !a.paused && stanza && a.currentTime>=hi && hi<active.seconds) finish();
   };
   a.onended=finish;
-  a.onerror=()=>{stop();message('Áudio indisponível. Abra a página baixada no Firefox ou Safari.');};
-  openBook(Math.max(0,books.findIndex(b=>b.slug===prefs.last)));
+  const unavailable=english?'Audio unavailable. Press Play to try again.':'Áudio indisponível. Toque em Ouvir para tentar de novo.';
+  a.onerror=()=>{
+    if (!a.hasAttribute('src')) return;
+    stop(); message(web?unavailable:tr('Áudio indisponível. Abra a página baixada no Firefox ou Safari.'));
+  };
+  openBook(Math.max(0,books.findIndex(b=>b.slug===(query.get('p') || (!web && prefs.last)))));
 })();

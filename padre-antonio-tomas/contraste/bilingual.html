@@ -277,6 +277,14 @@ section[lang="en"] p{font-size:.96em}
   .recital-slot { margin:-.38em 0 .85em; min-width:0 }
   .recital-slot:empty { margin:0 }
   .recital-slot [hidden] { display:none!important }
+  .recital-room {
+    display:inline-flex; align-items:center; min-height:42px;
+    font:normal 15px/1.25 Georgia,serif; color:var(--muted);
+    text-decoration:underline; text-underline-offset:.24em; text-decoration-color:var(--rule)
+  }
+  .recital-room:hover, .recital-room:focus-visible { color:var(--accent); text-decoration-color:currentColor }
+  .recital:not(.ready):not([hidden]) { display:flex; min-height:42px; align-items:center; gap:.65em; flex-wrap:wrap }
+  main article .en .recital-slot, main article .pt .recital-slot { width:86%; max-width:22em; margin-left:auto; margin-right:auto; text-align:center }
   .recital { color:var(--muted); font:normal 15px/1.25 Georgia,serif }
   .recital small { font-size:inherit; white-space:nowrap }
   .recital audio { display:block; width:100%; max-width:100%; margin:.3em 0 }
@@ -317,10 +325,14 @@ section[lang="en"] p{font-size:.96em}
   /* Keep the opening lines level even if only one column has a recording. */
   .recital-slot { min-height:42px }
   .recital-slot:empty { margin:-.38em 0 .85em }
+  /* Align the nine Roman numerals in The Builders with their stanzas. */
+  main.with-ipa article .en ~ aside i { visibility:hidden }
+  main article .en ~ aside .tool { height:calc(3.488em + 42px + .47em) }
 }
 @media screen and (max-width:850px) {
   .recital-slot { margin:0 }
   .recital:not([hidden]) { margin:-.3em 0 .8em }
+  .recital-room { margin:-.3em 0 .8em }
 }
 @media screen and (max-width:420px) {
   .recital.ready { font-size:14px }
@@ -720,7 +732,7 @@ main aside svg{width:3em}
 <article>
 <section id="pt" aria-label="Original em português">
 <h1>Contraste</h1>
-<!-- escuta --><div class="recital-slot"></div><!-- /escuta -->
+<!-- escuta --><div class="recital-slot"><a class="recital-room" lang="pt-BR" data-en="Blind listening · English" href="../../escuta/index.html?p=padre-antonio-tomas/contraste">Ouvir às cegas · inglês</a></div><!-- /escuta -->
 <p>Quando partimos no verdor dos anos,<br>
 Da vida pela estrada florescente,<br>
 As esperanças vão conosco à frente<br>
@@ -752,8 +764,16 @@ E as esperanças vão ficando atrás.</p>
 <h2>Contrast</h2>
 <!-- escuta --><div class="recital-slot"><div class="recital" data-reading="1" data-seconds="53" lang="pt-BR">
 <small>Voz de IA · V1</small>
-<audio controls preload="none" src="audio/contrast-v1.mp3" aria-label="Voz de IA · V1"></audio>
-<a href="audio/contrast-v1.mp3" hidden>MP3</a>
+<audio hidden preload="none" aria-label="Voz de IA · V1"></audio>
+<a href="audio/contrast-v1.mp3">Abrir MP3</a>
+</div><div class="recital" data-reading="2" data-seconds="42" lang="pt-BR" hidden>
+<small>Voz de IA · V2</small>
+<audio hidden preload="none" aria-label="Voz de IA · V2"></audio>
+<a href="audio/en-958df180a523.mp3">Abrir MP3</a>
+</div><div class="recital" data-reading="3" data-seconds="46" lang="pt-BR" hidden>
+<small>Voz de IA · V3</small>
+<audio hidden preload="none" aria-label="Voz de IA · V3"></audio>
+<a href="audio/en-198b25033ad6.mp3">Abrir MP3</a>
 </div></div><!-- /escuta -->
 <p>We set out in the green of youth and find<br>
 The road of life with blossom overspread.<br>
@@ -1242,12 +1262,15 @@ function ipaGuide(english) {
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
-    if (current !== number) display(block);
+    if (current !== number) {
+      main.querySelectorAll('.recital audio').forEach(audio => {
+        if (!audio.paused) audio.pause();
+      });
+      display(block);
+    }
     current = number;
-    const recital = target.querySelector('.recital');
-    if (recital) {
+    for (const recital of target.querySelectorAll('.recital')) {
       recital.hidden = recital.dataset.reading !== number;
-      if (recital.hidden) recital.querySelector('audio').pause();
     }
     showIPA(enabled);
     for (const button of versionButtons) {
@@ -1875,13 +1898,28 @@ function ipaGuide(english) {
 })();
 </script>
 <script>
-// The printed text is also the transcript. Native audio works without JavaScript.
+// The MP3 link also works without JavaScript. Attach a source only on Play.
 (function () {
   const en = document.documentElement.dataset.lang === 'en';
   const players = Array.from(document.querySelectorAll('main .recital audio'));
+  const room = document.querySelector('main .recital-room');
+  if (room && en) {
+    room.lang = 'en';
+    room.textContent = room.dataset.en;
+    room.href += '&lang=en';
+  }
+  // The Builders has nine stanzas. Keep the link near its sound on narrow screens.
+  if (room && document.querySelector('main .recital[data-reading="original"]')) {
+    const [first, second] = document.querySelectorAll('main .recital-slot');
+    const narrow = matchMedia('(max-width:850px)');
+    const place = () => (narrow.matches ? first : second).append(room);
+    place();
+    narrow.addListener(place);
+  }
   const clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
   for (const audio of players) {
     const row = audio.closest('.recital');
+    const link = row.querySelector('a');
     const version = row.dataset.reading === 'original' ? 'Original' : 'V' + row.dataset.reading;
     const label = en ? 'AI voice' : 'Voz de IA';
     const name = label + ' · ' + version;
@@ -1924,7 +1962,6 @@ function ipaGuide(english) {
       play.setAttribute('aria-label', play.title);
     }
     function fallback() {
-      const link = row.querySelector('a');
       link.hidden = false;
       link.textContent = en ? 'Open MP3' : 'Abrir MP3';
       for (const el of [play, seek, time, speed]) el.hidden = true;
@@ -1951,14 +1988,17 @@ function ipaGuide(english) {
     audio.addEventListener('ended', state);
     play.addEventListener('click', () => {
       if (!audio.paused) audio.pause();
-      else audio.play().catch(error => { if (error.name !== 'AbortError') fallback(); });
+      else {
+        if (!audio.hasAttribute('src')) audio.src = link.href;
+        audio.play().catch(error => { if (error.name !== 'AbortError') fallback(); });
+      }
       state();
     });
     row.prepend(play);
     row.append(seek, time, speed);
     position();
     state();
-    audio.hidden = true;
+    link.hidden = true;
     row.classList.add('ready');
   }
 })();

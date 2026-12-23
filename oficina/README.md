@@ -67,11 +67,15 @@ Em **Todas as versões**, cada verso do original é seguido de V1, V2 e das dema
 
 [retomar.js](retomar.js) guarda na página aberta o trecho visível e o deslocamento ao usar **Topo**, inclusive pelo atalho do rodapé. A volta preserva o endereço e as opções do comparador. Em telas de até 850 pixels, a ordem das duas âncoras do HTML define o original e a tradução. Conserve a primeira âncora para o original e preserve os destinos `#pt` e `#en` de links anteriores.
 
-## Gravações opcionais
+## Gravações e sala de escuta
 
-Em `BOOKS`, o campo `audio` associa `'original'` e o número da tradução gravada ao par `(nome do MP3, duração em segundos)`. Guarde só as cópias de escuta autorizadas em `audio/` na pasta do poema. Mantenha as matrizes, registros de sessão e credenciais fora do repositório. A montagem confere a presença do arquivo e recusa uma tradução gravada que não corresponda à edição em destaque.
+A edição e a sala usam os mesmos MP3. Mantenha só as cópias autorizadas em `audio/` na pasta do poema. Matrizes, provas, registros de sessão e credenciais ficam fora do Git. O histórico conserva revisões anteriores.
 
-Cada faixa tem controle próprio. Ao publicar, confira o crédito da voz sintética, o texto que a acompanha, a pausa ao trocar de faixa e a impressão sem os controles. A página solicita áudio sob demanda. Para escutar offline, mantenha a subpasta `audio/` junto ao HTML. Para retirar uma gravação, remova a entrada e o MP3 correspondente, atualize os créditos e regenere a página. O histórico do Git conserva revisões anteriores.
+O catálogo público [faixas.json](sala/faixas.json) segue os campos descritos abaixo para a prova local. A montagem lê os MP3 da pasta de cada poema. O número zero indica o original em inglês. As entradas de `tracks` acompanham o seletor da edição. O par `duo` só aparece nas opções da sala. As notas de escuta são comentários de ChatGPT. A voz sintética é da OpenAI. Modelo solicitado `gpt-realtime-2.1`. Build da voz — Não registrado. Modelos de tradução e registros de autoria vêm dos [créditos](../CREDITOS.md).
+
+Edite a interface em [sala](sala/) e confira as correspondências em [ingles.json](sala/ingles.json). Regenere a estante, os poemas e `escuta/index.html` com `montar.py`. Confira os destinos com `python3 -B oficina/verificar.py` e os testes da sala indicados abaixo. Para distribuir uma cópia offline, mantenha a árvore de pastas. O navegador só solicita um MP3 ao tocar.
+
+O endereço da sala recebe apenas o poema em `?p=autor/poema` e o idioma. Havendo alternativas, a entrada pública começa com um sorteio. A sala esconde as versões, a duração total, o desenho da onda e as notas. O leitor pode pedir o texto antes de revelar as letras. Quem inspecionar o código de uma página estática pode identificar as gravações. A favorita não sai do navegador e não participa da votação.
 
 ## Pronúncia em IPA
 

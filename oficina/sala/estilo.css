@@ -28,7 +28,10 @@ h2{margin:0;font:inherit}
 #books [aria-current=true]{background:var(--wash);border-color:var(--accent);color:var(--accent)}
 #books [aria-current=true] small{color:var(--text)}
 main{min-width:0;margin:14px 18px 14px 0;padding:0 20px;outline:1px solid var(--rule);outline-offset:-8px;min-height:calc(100vh - 28px)}
-#tools{padding:20px 10px 0;justify-content:space-between}
+#tools .end{display:flex;align-items:center;margin-left:auto}
+#tools a{font:14px system-ui,sans-serif;text-decoration:none}
+#tools #language{margin-right:15px;font-size:12px;letter-spacing:.08em}
+#tools{gap:0;padding:20px 10px 0;justify-content:space-between}
 #page{max-width:840px;margin:auto}
 header{text-align:center;margin:6px auto 18px}
 #by{display:flex;justify-content:center;align-items:center;gap:12px;font-family:Georgia,serif;font-size:13px}
@@ -110,7 +113,9 @@ button:disabled{opacity:.42;cursor:default}
 }
 @media(max-width:740px){
  #tools .small{display:none}
- #tools{padding:16px 0 0}
+ #tools{padding:16px 0 0;font-size:15px}
+ #tools #language{margin-right:8px}
+ #tools #home{margin-left:14px;font-size:13px;white-space:nowrap}
  #verse.parallel .stanza{grid-template-columns:20px minmax(0,1fr)}
  .pt{grid-column:2;padding:0;border:0;font-size:.93em;color:var(--muted)}
  #verse{font-size:clamp(16px,4.44vw,20px)}
@@ -185,6 +190,11 @@ button:disabled{opacity:.42;cursor:default}
  .mast{padding-top:16px}
 }
 
+@media(max-width:390px){
+ #menu{font-size:0}
+ #menu:before{content:"☰";font-size:21px}
+ #tools #home{margin-left:10px}
+}
 @media(max-width:370px){
  #versions button{padding:4px 6px}
  #versions{gap:2px}

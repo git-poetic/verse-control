@@ -117,12 +117,15 @@
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
-    if (current !== number) display(block);
+    if (current !== number) {
+      main.querySelectorAll('.recital audio').forEach(audio => {
+        if (!audio.paused) audio.pause();
+      });
+      display(block);
+    }
     current = number;
-    const recital = target.querySelector('.recital');
-    if (recital) {
+    for (const recital of target.querySelectorAll('.recital')) {
       recital.hidden = recital.dataset.reading !== number;
-      if (recital.hidden) recital.querySelector('audio').pause();
     }
     showIPA(enabled);
     for (const button of versionButtons) {

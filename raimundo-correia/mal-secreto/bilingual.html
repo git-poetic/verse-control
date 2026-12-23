@@ -272,6 +272,72 @@ section[lang="en"] p{font-size:.96em}
   #sleep[aria-pressed="true"] { outline:2px solid ButtonText }
 }
 @media print { .display-options { display:none } }
+@media print { .recital-slot { display:none!important } }
+@media screen {
+  .recital-slot { margin:-.38em 0 .85em; min-width:0 }
+  .recital-slot:empty { margin:0 }
+  .recital-slot [hidden] { display:none!important }
+  .recital-room {
+    display:inline-flex; align-items:center; min-height:42px;
+    font:normal 15px/1.25 Georgia,serif; color:var(--muted);
+    text-decoration:underline; text-underline-offset:.24em; text-decoration-color:var(--rule)
+  }
+  .recital-room:hover, .recital-room:focus-visible { color:var(--accent); text-decoration-color:currentColor }
+  .recital:not(.ready):not([hidden]) { display:flex; min-height:42px; align-items:center; gap:.65em; flex-wrap:wrap }
+  main article .en .recital-slot, main article .pt .recital-slot { width:86%; max-width:22em; margin-left:auto; margin-right:auto; text-align:center }
+  .recital { color:var(--muted); font:normal 15px/1.25 Georgia,serif }
+  .recital small { font-size:inherit; white-space:nowrap }
+  .recital audio { display:block; width:100%; max-width:100%; margin:.3em 0 }
+  .recital a { color:var(--accent) }
+  .recital.ready:not([hidden]) { display:flex; align-items:center; min-height:42px; --space:.65em }
+  .recital.ready small, .recital.ready select { margin-left:var(--space) }
+  .recital button, .recital select { color:inherit; font:inherit; cursor:pointer; background:none }
+  .recital button {
+    width:40px; height:40px; flex:none; border-radius:50%; border:1px solid var(--rule);
+    display:grid; place-items:center; padding:0;
+  }
+  .recital button:hover { color:var(--accent); border-color:currentColor; background:var(--wash) }
+  .recital button:before {
+    content:""; width:0; height:0; margin-left:3px; border:solid transparent;
+    border-width:6px 0 6px 10px; border-left-color:currentColor
+  }
+  .recital .playing:before { width:4px; height:12px; margin:0; border:solid currentColor; border-width:0 3px }
+  .recital input { flex:1; width:0; min-width:32px; margin:0 var(--space); accent-color:var(--accent); cursor:pointer; height:36px }
+  .recital input:disabled { cursor:default; opacity:.75 }
+  @media (forced-colors:none) {
+    .recital input {
+      -webkit-appearance:none; appearance:none; border:0; padding:0;
+      background:linear-gradient(var(--rule),var(--rule)) center/100% 2px no-repeat;
+    }
+    .recital input::-webkit-slider-thumb {
+      -webkit-appearance:none; background:var(--muted); width:11px; height:11px; border-radius:50%
+    }
+    .recital input::-moz-range-thumb {
+      background:var(--muted); width:11px; height:11px; border-radius:50%; border:0
+    }
+  }
+  .recital time { font-variant-numeric:tabular-nums; white-space:nowrap }
+  .recital select { border:0; padding:0; height:40px; min-width:0; max-width:5em }
+  .recital option { color:var(--text); background:var(--sheet) }
+  .recital :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+}
+@media screen and (min-width:851px) {
+  /* Keep the opening lines level even if only one column has a recording. */
+  .recital-slot { min-height:42px }
+  .recital-slot:empty { margin:-.38em 0 .85em }
+  /* Align the nine Roman numerals in The Builders with their stanzas. */
+  main.with-ipa article .en ~ aside i { visibility:hidden }
+  main article .en ~ aside .tool { height:calc(3.488em + 42px + .47em) }
+}
+@media screen and (max-width:850px) {
+  .recital-slot { margin:0 }
+  .recital:not([hidden]) { margin:-.3em 0 .8em }
+  .recital-room { margin:-.3em 0 .8em }
+}
+@media screen and (max-width:420px) {
+  .recital.ready { font-size:14px }
+  .recital.ready:not([hidden]) { --space:.43em }
+}
 /* The original book plate has its own typography. Scope all reader tools here. */
 @media print { #workshop, .reading-switch { display:none } }
 @media screen {
@@ -666,6 +732,7 @@ main aside svg{width:3em}
 <article>
 <section id="pt" aria-label="Original em português">
 <h1>Mal Secreto</h1>
+<!-- escuta --><div class="recital-slot"><a class="recital-room" lang="pt-BR" data-en="Blind listening · English" href="../../escuta/index.html?p=raimundo-correia/mal-secreto">Ouvir às cegas · inglês</a></div><!-- /escuta -->
 <p>Se a cólera que espuma, a dor que mora<br>
 N&#x27;alma, e destrói cada ilusão que nasce,<br>
 Tudo o que punge, tudo o que devora<br>
@@ -693,6 +760,19 @@ Em parecer aos outros venturosa!</p>
 </aside>
 <section id="en" lang="en" aria-label="English translation">
 <h2>The Secret Ill</h2>
+<!-- escuta --><div class="recital-slot"><div class="recital" data-reading="1" data-seconds="44" lang="pt-BR">
+<small>Voz de IA · V1</small>
+<audio hidden preload="none" aria-label="Voz de IA · V1"></audio>
+<a href="audio/en-e05dd99c8209.mp3">Abrir MP3</a>
+</div><div class="recital" data-reading="2" data-seconds="46" lang="pt-BR" hidden>
+<small>Voz de IA · V2</small>
+<audio hidden preload="none" aria-label="Voz de IA · V2"></audio>
+<a href="audio/en-50b4f6a0f351.mp3">Abrir MP3</a>
+</div><div class="recital" data-reading="3" data-seconds="37" lang="pt-BR" hidden>
+<small>Voz de IA · V3</small>
+<audio hidden preload="none" aria-label="Voz de IA · V3"></audio>
+<a href="audio/en-37a6f25bb14a.mp3">Abrir MP3</a>
+</div></div><!-- /escuta -->
 <p>If all the rage that foams, the grief that lies<br>
 Deep in the soul, each newborn dream its prey,<br>
 If all that stings, if all that gnaws, could rise<br>
@@ -1179,12 +1259,15 @@ function ipaGuide(english) {
   function choose(number, updateURL) {
     const block = editions.find(el => el.dataset.version === number);
     if (!block) return;
-    if (current !== number) display(block);
+    if (current !== number) {
+      main.querySelectorAll('.recital audio').forEach(audio => {
+        if (!audio.paused) audio.pause();
+      });
+      display(block);
+    }
     current = number;
-    const recital = target.querySelector('.recital');
-    if (recital) {
+    for (const recital of target.querySelectorAll('.recital')) {
       recital.hidden = recital.dataset.reading !== number;
-      if (recital.hidden) recital.querySelector('audio').pause();
     }
     showIPA(enabled);
     for (const button of versionButtons) {
@@ -1808,6 +1891,112 @@ function ipaGuide(english) {
   } else {
     byId('counts').textContent = label('Abra a edição online para ver a contagem pública.',
       'Open the online edition to see the public results.');
+  }
+})();
+</script>
+<script>
+// The MP3 link also works without JavaScript. Attach a source only on Play.
+(function () {
+  const en = document.documentElement.dataset.lang === 'en';
+  const players = Array.from(document.querySelectorAll('main .recital audio'));
+  const room = document.querySelector('main .recital-room');
+  if (room && en) {
+    room.lang = 'en';
+    room.textContent = room.dataset.en;
+    room.href += '&lang=en';
+  }
+  // The Builders has nine stanzas. Keep the link near its sound on narrow screens.
+  if (room && document.querySelector('main .recital[data-reading="original"]')) {
+    const [first, second] = document.querySelectorAll('main .recital-slot');
+    const narrow = matchMedia('(max-width:850px)');
+    const place = () => (narrow.matches ? first : second).append(room);
+    place();
+    narrow.addListener(place);
+  }
+  const clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+  for (const audio of players) {
+    const row = audio.closest('.recital');
+    const link = row.querySelector('a');
+    const version = row.dataset.reading === 'original' ? 'Original' : 'V' + row.dataset.reading;
+    const label = en ? 'AI voice' : 'Voz de IA';
+    const name = label + ' · ' + version;
+    row.lang = en ? 'en' : 'pt-BR';
+    row.querySelector('small').textContent = label;
+    audio.setAttribute('aria-label', name);
+    const play = document.createElement('button');
+    play.type = 'button';
+    const seek = document.createElement('input');
+    seek.type = 'range';
+    seek.min = 0;
+    seek.max = row.dataset.seconds;
+    seek.value = 0;
+    seek.step = .1;
+    seek.disabled = true;
+    seek.setAttribute('aria-label', (en ? 'Position' : 'Posição') + ' · ' + version);
+    const time = document.createElement('time');
+    const speed = document.createElement('select');
+    speed.setAttribute('aria-label', (en ? 'Speed' : 'Velocidade') + ' · ' + version);
+    for (const rate of [.75, 1, 1.25]) {
+      const value = String(rate);
+      speed.add(new Option((en ? value : value.replace('.', ',')) + '×', value, rate === 1, rate === 1));
+    }
+    speed.addEventListener('change', () => {
+      audio.defaultPlaybackRate = audio.playbackRate = Number(speed.value);
+    });
+    function position() {
+      const t = audio.currentTime;
+      seek.value = t;
+      seek.setAttribute('aria-valuetext', clock(t) + ' / ' + clock(Number(seek.max)));
+      const s = t > 0 ? t : Number(row.dataset.seconds);
+      time.dateTime = 'PT' + Math.floor(s) + 'S';
+      time.textContent = clock(s);
+    }
+    function state() {
+      const playing = !audio.paused && !audio.ended;
+      const verb = playing ? (en ? 'Pause' : 'Pausar') : (en ? 'Play' : 'Ouvir');
+      play.classList.toggle('playing', playing);
+      play.title = verb + ' · ' + name;
+      play.setAttribute('aria-label', play.title);
+    }
+    function fallback() {
+      link.hidden = false;
+      link.textContent = en ? 'Open MP3' : 'Abrir MP3';
+      for (const el of [play, seek, time, speed]) el.hidden = true;
+      audio.hidden = false;
+      audio.controls = true;
+      row.classList.remove('ready');
+    }
+    audio.addEventListener('error', fallback);
+    audio.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        seek.max = audio.duration;
+        seek.disabled = false;
+        position();
+      }
+    });
+    seek.addEventListener('input', () => { audio.currentTime = Number(seek.value); });
+    audio.addEventListener('timeupdate', position);
+    audio.addEventListener('play', () => {
+      if (row.hidden || audio.paused) return audio.pause();
+      players.forEach(other => { if (other !== audio) other.pause(); });
+      state();
+    });
+    audio.addEventListener('pause', state);
+    audio.addEventListener('ended', state);
+    play.addEventListener('click', () => {
+      if (!audio.paused) audio.pause();
+      else {
+        if (!audio.hasAttribute('src')) audio.src = link.href;
+        audio.play().catch(error => { if (error.name !== 'AbortError') fallback(); });
+      }
+      state();
+    });
+    row.prepend(play);
+    row.append(seek, time, speed);
+    position();
+    state();
+    link.hidden = true;
+    row.classList.add('ready');
   }
 })();
 </script>

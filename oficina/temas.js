@@ -31,7 +31,7 @@
     const guide = document.getElementById('shelf-guide');
     const ptGuide = guide.href;
     const moon = document.getElementById('sleep');
-    const links = document.querySelectorAll('article a[href*="bilingual.html"]');
+    const links = document.querySelectorAll('article a[href*="bilingual.html"], a[href^="escuta/index.html"]');
     function apply(lang) {
       const english = lang === 'en';
       document.documentElement.lang = english ? 'en' : 'pt-BR';

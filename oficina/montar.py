@@ -1,5 +1,6 @@
 """Build self-contained reading pages. Run from any directory, with Python 3.9+."""
 import argparse
+import json
 from base64 import b64encode
 from html import escape, unescape
 from pathlib import Path
@@ -131,9 +132,6 @@ BOOKS = {
         ),
     },
     'padre-antonio-tomas/contraste': {
-        'audio': {
-            1: ('contrast-v1.mp3', 53),
-        },
         'title': 'Contraste', 'lang': 'en', 'edition': 1,
         'versions': [
             ('O mesmo passo', 'translation.md'),
@@ -151,6 +149,14 @@ BOOKS = {
 
 def read(file):
     return file.read_text(encoding='utf-8').strip()
+
+
+# Both reading paths use the same public copies. Adjusted pairs are room-only.
+RECORDINGS = json.loads(read(HERE / 'sala/faixas.json'))
+for entry in RECORDINGS:
+    BOOKS[entry['slug']]['audio'] = {
+        t['n'] or 'original': (t['file'], round(t['seconds'])) for t in entry['tracks']
+    }
 
 
 def section(html, name, content, css=False):
@@ -409,13 +415,16 @@ def main():
     for slug, book in BOOKS.items():
         file = ROOT / slug / 'bilingual.html'
         pages[file] = build(file, tags, credits, slug, book)
+    from escutar import public_page
+    pages[ROOT / 'escuta/index.html'] = public_page(RECORDINGS, credits)
     stale = False
     for file, output in pages.items():
-        if file.read_text(encoding='utf-8') != output:
+        if not file.exists() or file.read_text(encoding='utf-8') != output:
             print(file.relative_to(ROOT))
             if check:
                 stale = True
             else:
+                file.parent.mkdir(exist_ok=True)
                 file.write_text(output, encoding='utf-8')
     sys.exit(1 if stale else 0)
 

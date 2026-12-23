@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html data-mode="@@MODE@@" lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src @@MEDIA@@; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Verse Control · Sala de escuta</title>
 <style>@@STYLE@@</style>
 <script>@@THEME@@</script>
 </head>
 <body>
-<noscript>Ative o JavaScript para ouvir as gravações locais.</noscript>
+<noscript>Ative o JavaScript para comparar as leituras. <a href="@@HOME@@">Estante · Bookshelf</a></noscript>
 <div id="layout">
 <aside id="library">
 <div class="mast"><span class="small">Verse Control</span><span class="sea"><img src="data:image/webp;base64,@@SEA@@" alt=""></span></div>
@@ -19,9 +19,9 @@
 </aside>
 <button id="shade" hidden aria-label="Fechar índice"></button>
 <main>
-<div id="tools"><button class="mob" id="menu" aria-controls="library" aria-expanded="false">☰　Poemas</button>
-<span class="small">Sala de escuta</span>
-<div class="end">@@PALETTE@@</div></div>
+<div id="tools"><button class="mob" id="menu" aria-label="Poemas" aria-controls="library" aria-expanded="false">☰　Poemas</button>
+<a id="home" href="@@HOME@@">‹ Estante</a>
+<div class="end"><a id="language" hreflang="en" href="?lang=en">EN</a>@@PALETTE@@</div></div>
 <section id="page">
 <header>
 <div id="by" class="small"></div>
@@ -52,33 +52,35 @@
 <label id="nativeLab"><input id="native" type="checkbox"> Mostrar o original</label>
 <label><input id="ipa" type="checkbox"> Pronúncia em IPA</label>
 <label><input id="larger" type="checkbox"> Letras maiores</label>
-<label id="duelLab"><input id="duel" type="checkbox"> V3 e V4 com pausas ajustadas</label>
-<p id="duelHint">Duas tomadas de 45,01 s. Só as pausas mudam.</p>
+<label id="duelLab"><input id="duel" type="checkbox"> Comparar com pausas ajustadas</label>
+<p id="duelHint">Duas leituras. Só as pausas mudam.</p>
 </div></details>
 </div>
 <div id="feedback" role="status"></div>
 </div>
 <div id="game" hidden>
 <div class="row"><button id="reveal">Revelar versões</button><button id="again">Novo sorteio</button></div>
-<p id="key"></p></div>
+<p id="key" aria-live="polite"></p></div>
 <article id="verse"></article>
 <div id="quiet" hidden><div aria-hidden="true">✦</div><p id="question"></p><button id="read">Acompanhar o texto</button></div>
 <footer>
 <div id="tips">Toque num verso para ouvir a partir dele.</div>
-<details id="notes"><summary>Notas de escuta</summary><div id="lesson"></div></details>
+<details id="notes"><summary>Notas de escuta</summary><p class="signature">Leitura comentada por ChatGPT · Preferência independente da edição</p><div id="lesson"></div></details>
 <details id="about"><summary>Como ouvir e créditos</summary>
 <p>Escolha uma estrofe para comparar o mesmo trecho. Com <b>Em série</b>, a escuta começa na leitura selecionada e passa pelas demais uma vez. O botão de repetição mantém um só trecho. Use a barra de espaço para pausar quando o foco estiver fora dos controles.</p>
 <p>No modo <b>Às cegas</b>, as letras são sorteadas para cada poema. O coração guarda sua favorita neste navegador, se o armazenamento local estiver disponível. Revele a ordem quando quiser. A marcação é particular e não conta como voto. O sorteio fica ativo ao trocar de poema. Cada novo teste começa sem preferência.</p>
 <p>As marcas de tempo são aproximadas. O IPA é uma referência de pronúncia. O texto segue a edição da oficina, inclusive quando a voz articula uma palavra de outro modo.</p>
+<p id="voice">Voz de IA da OpenAI · Modelo solicitado gpt-realtime-2.1 · Build da voz — Não registrado.</p>
 <div id="credits"></div>
 </details>
-<div class="row" id="browse"><button id="prev">‹ Anterior</button><a id="site" target="_blank" rel="noopener noreferrer">Edição no site</a><button id="next">Próximo ›</button></div>
-<small>Verse Control　·　Escuta privada　·　Voz de IA da OpenAI</small>
+<div class="row" id="browse"><button id="prev">‹ Anterior</button><a id="site">Edição no site</a><button id="next">Próximo ›</button></div>
+<small>Verse Control　·　@@SCOPE@@　·　Voz de IA da OpenAI</small>
 </footer>
 </section>
 </main>
 </div>
-<audio preload="metadata"></audio>
+<audio preload="none"></audio>
+<script id="english" type="application/json">@@ENGLISH@@</script>
 <script id="data" type="application/json">@@RECORDS@@</script>
 <script>@@APP@@</script>
 </body></html>

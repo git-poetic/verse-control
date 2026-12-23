@@ -1,4 +1,4 @@
-"""Export a portable private listening page from a local manifest. No network."""
+"""Build the listening room, with linked public MP3s or embedded private copies."""
 from argparse import ArgumentParser
 from base64 import b64encode
 from pathlib import Path
@@ -19,7 +19,7 @@ def split(text):
     return [s.splitlines() for s in clean(text).split('\n\n')]
 
 
-def assemble(config, folder, credits):
+def assemble(config, folder, credits, public=False):
     slug = config['slug']
     book = BOOKS[slug]
     base = ROOT / slug
@@ -43,7 +43,7 @@ def assemble(config, folder, credits):
         filename = spec['file']
         if not re.fullmatch(r'[a-zA-Z0-9_-]+\.mp3', filename):
             raise ValueError(filename)
-        path = folder / filename
+        path = (base / 'audio' if public else folder) / filename
         if path.is_symlink() or not path.stat().st_size:
             raise ValueError(filename)
         times = spec['times']
@@ -62,8 +62,9 @@ def assemble(config, folder, credits):
             if match:
                 credit += f' Identificador da resposta — {match[0]}.'
         ipa = [[transcribe(line, 'en') for line in group] for group in lines]
+        media = dict(src=f'../{slug}/audio/{filename}') if public else dict(audio=encode(path))
         return dict(n=n, title=heading, label=label, verses=lines, ipa=ipa, credit=credit,
-                    times=times, seconds=duration, wave=peaks, audio=encode(path), note=spec.get('note',''))
+                    times=times, seconds=duration, wave=peaks, note=spec.get('note',''), **media)
 
     items = config['tracks']
     if sorted(item['n'] for item in items) != sorted(texts):
@@ -72,7 +73,7 @@ def assemble(config, folder, credits):
                   slug=slug, first=first, roman=[roman(i+1) for i in range(len(first))],
                   pt=original if english else None, edition=book['edition'] if english else 0,
                   tracks=[track(item) for item in items], note=config['note'],
-                  question=config['question'], source=config['source'])
+                  question=config['question'], source=config.get('source', ''))
     if 'duo' in config:
         duo = [track(item) for item in config['duo']]
         if (len(duo) != 2 or duo[0]['n'] == duo[1]['n'] or duo[0]['seconds'] != duo[1]['seconds']
@@ -89,13 +90,29 @@ def export(manifest, target):
     books = [assemble(config, manifest.parent, credits) for config in json.loads(read(manifest))]
     if not books or len({b['slug'] for b in books}) != len(books):
         raise ValueError('Índice vazio ou repetido.')
+    target.write_text(render(books, False), encoding='utf-8')
+
+
+def public_page(recordings, credits):
+    if not recordings or len({c['slug'] for c in recordings}) != len(recordings):
+        raise ValueError('Confira os poemas com áudio')
+    return render([assemble(c, None, credits, public=True) for c in recordings], True)
+
+
+def render(books, public):
     src = HERE / 'sala'
     data = json.dumps(books, ensure_ascii=False, separators=(',',':'), allow_nan=False)
-    parts = dict(STYLE=read(HERE/'tema.css')+'\n'+read(src/'estilo.css'),
+    parts = dict(MODE='public' if public else 'local',
+                 MEDIA="'self'" if public else 'blob: data:',
+                 HOME='../index.html' if public else 'https://git-poetic.github.io/verse-control/',
+                 SCOPE='Inglês' if public else 'Escuta privada',
+                 STYLE=read(HERE/'tema.css')+'\n'+read(src/'estilo.css'),
+                 ENGLISH=json.dumps(json.loads(read(src/'ingles.json')), ensure_ascii=False,
+                                    separators=(',',':')).replace('<',r'\u003c'),
                  APP=read(src/'leitor.js'), THEME=read(HERE/'tema.js'), PALETTE=PALETTE,
                  SEA=encode(HERE/'mar.webp'), RECORDS=data.replace('<',r'\u003c'))
     html = re.sub(r'@@([A-Z]+)@@', lambda m: parts[m[1]], read(src / 'estrutura.html.in'))
-    target.write_text(html+'\n', encoding='utf-8')
+    return html+'\n'
 
 
 if __name__ == '__main__':
