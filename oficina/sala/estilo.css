@@ -46,7 +46,7 @@ h1{font:italic clamp(36px,4.2vw,61px)/1.07 Georgia,serif;margin:10px auto;color:
 #versions button,#blind,#game button,#sequence{border:1px solid var(--rule);min-height:35px;padding:4px 12px;border-radius:22px;white-space:nowrap}
 #variant{margin-right:auto;color:var(--muted);line-height:1.18}
 #blind{display:flex;align-items:center;gap:7px;color:var(--muted)}
-#blind[aria-pressed=true] svg{display:none}
+#blind.browse svg{display:none}
 #blind:hover{color:var(--accent)}
 button svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
@@ -81,11 +81,16 @@ label{cursor:pointer}
 #settings label{display:flex;align-items:center;gap:9px;min-height:36px}
 input[type=checkbox]{accent-color:var(--muted);width:17px;height:17px}
 #duelHint{margin:0 0 6px 32px;font-size:14px;color:var(--muted)}
-#feedback,#tips,#key{letter-spacing:.01em;text-transform:none;text-align:center;font-size:13px}
+#feedback,#tips,#key,#duration{letter-spacing:.01em;text-transform:none;text-align:center;font-size:13px}
+#duration{font-family:system-ui,sans-serif;color:var(--muted)}
+#feedback:not(:empty)+#duration{display:none}
 #game{margin:18px 0}
 #game .row{justify-content:center;flex-wrap:wrap;gap:0;font-size:15px;margin:-4px}
 #game button{margin:4px;min-height:40px}
 #round{display:flex;justify-content:center;flex-wrap:wrap}
+#game #adjust{white-space:normal}
+#links{text-align:center;font-size:16px}
+#links a{display:inline-block;margin:0 .65em;padding:7px 0;text-decoration-thickness:1px}
 #game #read{display:inline-flex;align-items:center;font-size:16px;padding:5px 16px}
 #read svg{margin-right:.45em}
 #read[aria-expanded=false]{background:var(--accent);border-color:var(--accent);color:var(--sheet)}
@@ -219,7 +224,7 @@ button:disabled{opacity:.42;cursor:default}
  #options .icon{width:29px}
  #verse{font-size:15.5px}
 }
-#game.revealed #key{color:var(--accent)}
+#game.revealed #key{color:var(--accent);margin:1em auto .3em;width:fit-content}
 #by{line-height:1.5}
 #library button[aria-current=true] i{color:var(--accent)}
 #shade{height:100%;width:100%}

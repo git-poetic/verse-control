@@ -39,6 +39,10 @@ Para a proposta fixa de Visão, `versoes/pr-1.md` preserva o texto recebido do G
 
 Na sala, `?p=julio-salusse/visao&lang=en&stanza=1` abre as quatro primeiras quadras a 1×, em ordem sorteada. O leitor inicia a reprodução. Sem `stanza`, abre-se o poema inteiro.
 
+Na escuta às cegas, **Em série** mostra a duração aproximada de uma volta completa, considerando o trecho, a velocidade e os intervalos entre as leituras. O fim da sequência mantém as letras em segredo. Depois da revelação, o comparador abre a favorita da rodada ou, sem marcação, a leitura ativa. O segundo texto é a edição em destaque. Se ela já for a escolhida, em *Visão* aparece a V4 e nos demais poemas a primeira alternativa disponível.
+
+Em *Visão*, o atalho do cavaleiro abre a proposta nº 1 em `#snapshot`. Ao arquivar a proposta, confira também esse destino em [leitor.js](sala/leitor.js). O par com pausas ajustadas tem sorteio próprio. O botão de volta recupera as quatro letras e a preferência da rodada anterior.
+
 ## Uma estante por tema
 
 [catalogo.py](catalogo.py) lê os índices em Markdown. Em [POETAS.md](../POETAS.md), registre uma única vez o nome tal como aparece em `original.md`, o ano de nascimento, o de morte e o link da fonte biográfica. Os anos aparecem ao lado do nome na capa. Sem dados confirmados, omita a linha do autor. Mantenha os índices [PT](../README.md) e [EN](../README.en.md) em acordo com a capa.

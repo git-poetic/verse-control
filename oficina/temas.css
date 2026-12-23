@@ -188,9 +188,10 @@ h2.long-title em { display:block }
   min-height:44px; padding:0 1em; border:0; background:none; color:var(--accent);
   font:inherit; font-size:1.14rem; cursor:pointer;
 }
-.room-entry button::before {
-  content:""; display:inline-block; height:1em; margin:0 1em -.14em -1em; border-left:1px solid var(--line);
+.room-entry button:first-child::after, .room-entry button:last-child::before {
+  content:""; display:inline-block; height:1em; border-left:1px solid var(--line);
 }
+.room-entry button::after { margin:0 -1em -.14em 1em }
 .room-entry button:is(:hover,:focus-visible) { text-decoration:underline }
 @media (max-width:540px) {
   .room-entry a, .room-entry button { font-size:1rem }
