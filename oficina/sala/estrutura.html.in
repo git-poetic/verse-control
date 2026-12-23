@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Verse Control · Sala de escuta</title>
+<style>@@STYLE@@</style>
+<script>@@THEME@@</script>
+</head>
+<body>
+<noscript>Ative o JavaScript para ouvir as gravações locais.</noscript>
+<div id="layout">
+<aside id="library">
+<div class="mast"><span class="small">Verse Control</span><span class="sea"><img src="data:image/webp;base64,@@SEA@@" alt=""></span></div>
+<div class="cap"><h2>Poemas</h2><span id="count"></span><button class="mob icon" id="close" aria-label="Fechar índice">×</button></div>
+<nav id="books" aria-label="Escolher poema"></nav>
+</aside>
+<button id="shade" hidden aria-label="Fechar índice"></button>
+<main>
+<div id="tools"><button class="mob" id="menu" aria-controls="library" aria-expanded="false">☰　Poemas</button>
+<span class="small">Sala de escuta</span>
+<div class="end">@@PALETTE@@</div></div>
+<section id="page">
+<header>
+<div id="by" class="small"></div>
+<h1 id="name" lang="en"></h1>
+<div id="original"></div>
+</header>
+<div id="dock">
+<div class="row" id="switch">
+<div id="versions" role="group" aria-label="Leituras"></div>
+<span id="variant"></span>
+<button id="blind" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 4-2 5-3.7m4-4.6C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Às cegas</span></button>
+</div>
+<div class="row" id="transport">
+<button class="icon" id="play" aria-label="Ouvir"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4L21 12 7 20Z"/></svg></button>
+<button class="icon" id="back" title="Voltar 5 segundos" aria-label="Voltar 5 segundos"><svg viewBox="0 0 24 24"><path d="M6 8H1V3M2 8a10 10 0 1 1 0 8"/></svg><b>5</b></button>
+<div class="wave"><svg id="plot" viewBox="0 0 450 60" preserveAspectRatio="none" aria-hidden="true"></svg><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Posição na gravação"></div>
+<time id="clock"></time>
+<select id="speed" aria-label="Velocidade"><option value=".75">0,75×</option><option value=".9">0,9×</option><option selected value="1">1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option></select>
+</div>
+<div class="row" id="options">
+<select id="range" aria-label="Escolher trecho"></select>
+<button id="loop" class="icon" title="Repetir trecho" aria-label="Repetir trecho" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11V9q0-4 4-4h12m-3-3 3 3-3 3M21 13v2q0 4-4 4H5m3-3-3 3 3 3"/></svg></button>
+<button id="sequence" title="Ouvir as leituras em sequência" aria-pressed="false">Em série</button>
+<button id="like" class="icon" aria-label="Marcar como favorita neste aparelho" title="Favorita neste aparelho" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5C10 18 2 13.3 2 7.8 2 2.5 9 1 12 6c3-5 10-3.5 10 1.8 0 5.5-8 10.2-10 12.7Z"/></svg></button>
+<details id="settings"><summary>Opções</summary><div>
+<label><input id="follow" type="checkbox" checked> Seguir os versos</label>
+<label><input id="text" type="checkbox" checked> Mostrar texto</label>
+<label id="nativeLab"><input id="native" type="checkbox"> Mostrar o original</label>
+<label><input id="ipa" type="checkbox"> Pronúncia em IPA</label>
+<label><input id="larger" type="checkbox"> Letras maiores</label>
+<label id="duelLab"><input id="duel" type="checkbox"> V3 e V4 com pausas ajustadas</label>
+<p id="duelHint">Duas tomadas de 45,01 s. Só as pausas mudam.</p>
+</div></details>
+</div>
+<div id="feedback" role="status"></div>
+</div>
+<div id="game" hidden>
+<div class="row"><button id="reveal">Revelar versões</button><button id="again">Novo sorteio</button></div>
+<p id="key"></p></div>
+<article id="verse"></article>
+<div id="quiet" hidden><div aria-hidden="true">✦</div><p id="question"></p><button id="read">Acompanhar o texto</button></div>
+<footer>
+<div id="tips">Toque num verso para ouvir a partir dele.</div>
+<details id="notes"><summary>Notas de escuta</summary><div id="lesson"></div></details>
+<details id="about"><summary>Como ouvir e créditos</summary>
+<p>Escolha uma estrofe para comparar o mesmo trecho. Com <b>Em série</b>, a escuta começa na leitura selecionada e passa pelas demais uma vez. O botão de repetição mantém um só trecho. Use a barra de espaço para pausar quando o foco estiver fora dos controles.</p>
+<p>No modo <b>Às cegas</b>, as letras são sorteadas para cada poema. O coração guarda sua favorita neste navegador, se o armazenamento local estiver disponível. Revele a ordem quando quiser. A marcação é particular e não conta como voto. O sorteio fica ativo ao trocar de poema. Cada novo teste começa sem preferência.</p>
+<p>As marcas de tempo são aproximadas. O IPA é uma referência de pronúncia. O texto segue a edição da oficina, inclusive quando a voz articula uma palavra de outro modo.</p>
+<div id="credits"></div>
+</details>
+<div class="row" id="browse"><button id="prev">‹ Anterior</button><a id="site" target="_blank" rel="noopener noreferrer">Edição no site</a><button id="next">Próximo ›</button></div>
+<small>Verse Control　·　Escuta privada　·　Voz de IA da OpenAI</small>
+</footer>
+</section>
+</main>
+</div>
+<audio preload="metadata"></audio>
+<script id="data" type="application/json">@@RECORDS@@</script>
+<script>@@APP@@</script>
+</body></html>

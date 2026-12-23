@@ -90,3 +90,30 @@ Para cada item, conta a *issue* válida de maior número por conta de usuário, 
 O site lê as [issues](https://docs.github.com/en/rest/issues/issues#list-repository-issues) e as [propostas](https://docs.github.com/en/rest/pulls/pulls) públicas sem credenciais. O link de votação usa os [campos de URL do GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query). Pode haver demora de atualização. Se faltar rede, a API limitar o acesso ou uma listagem passar de dez páginas de cem resultados, a oficina avisa em vez de apresentar totais parciais. Se o acervo crescer além disso, reveja a apuração antes de elevar os limites.
 
 Montagem, explicações e fichas iniciais preparadas com assistência de IA. A interpretação e a nota são propostas de leitura abertas à crítica.
+
+## Sala de escuta local
+
+A partir da raiz, use Python 3.9 ou superior. O comando produz um único HTML com os MP3 incorporados. Mantenha o manifesto, o áudio e a página gerada fora do repositório. A montagem do Pages continua independente.
+
+```sh
+python3 -B oficina/escutar.py ../escuta/manifesto.json ../Ouvir.html
+```
+
+O manifesto é uma lista em UTF-8. Para cada poema, forneça `slug` (chave de `BOOKS`), `question` (pergunta que não identifique a versão), `note` (nota de escuta), `source` (crédito da voz e revisão do texto) e `tracks`. Esta última lista deve conter uma entrada para cada tradução em inglês em ordem de leitura. Para um original inglês, use uma única entrada de número zero. O programa extrai versos, rótulos, pronúncia de referência e créditos dos textos da oficina. Não use as letras de um sorteio como identificadores.
+
+Cada entrada tem os campos abaixo.
+
+| Campo | Conteúdo |
+|---|---|
+| `n` | Número permanente ou zero para o original |
+| `file` | Nome simples de um MP3 ao lado do manifesto, sem caminhos ou links simbólicos |
+| `seconds` | Duração em segundos, sem arredondar para o segundo inteiro |
+| `times` | Início de cada verso em segundos, começando em zero e em ordem crescente |
+| `wave` | Amplitudes de janelas iguais ao longo da faixa, inteiros de 0 a 100 |
+| `note` | Nota opcional da tomada, como o registro de uma edição |
+
+Se houver um segundo par para comparar pausas, inclua `duo` com duas entradas de números diferentes e `duoNote` com a descrição do ajuste. As duas leituras devem ter a mesma duração e o mesmo início de cada estrofe. Os tempos de cada verso podem diferir.
+
+Antes de distribuir uma prova, confira o som, as emendas e a correspondência entre MP3 e texto. O programa valida a estrutura, não a dicção. O modo às cegas oculta os rótulos na interface, mas o arquivo contém todas as versões. A marca de favorita é local. Nenhum voto é enviado. Uma prévia pode conter material ainda sem autorização de publicação.
+
+Teste com `python3 -B oficina/testar_sala.py` e `node --check oficina/sala/leitor.js`. No navegador, confira telas estreitas, troca de poema e versão, estrofes, retomada, repetição, sequência e revelação das letras. Verifique que o arquivo toca sem rede e só inicia a reprodução após uma ação do leitor.
