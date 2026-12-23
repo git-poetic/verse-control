@@ -1,13 +1,15 @@
-# O que os pés descobrem
+# O que os pés descobrem / What the feet find
 
-Quem vai saber se uma pedra ficou mal assentada, lá onde ninguém olha? A primeira resposta de Longfellow vem do alto. “Os Deuses tudo veem em toda parte.” Duas estrofes depois, vem outra, bem rente ao chão. O pé que tropeça descobre o que escapou aos olhos.
+O pedreiro pode até contar com a distração de quem passa. Com a dos Deuses, diz Longfellow, não. Duas estrofes adiante, quem dá com o vão que ficou entre as pedras é o pé.
 
-Somos, a um só tempo, os pedreiros e os que hão de subir a escada. Se os blocos são os dias, um cuidado que tivemos ontem pode sustentar hoje o peso do nosso corpo.
+Em inglês, o verso acaba em *feet*. O tropeço, *Stumble*, vem assim que se põe o pé no verso seguinte.
 
-Vale reparar no que acontece ao olhar. Passamos quase todo o poema debruçados sobre a obra, atentos até à face escondida de uma pedra. Quando enfim erguemos a cabeça, do alto da torre, cabe a Terra inteira na vista.
+Os blocos são os nossos dias. E somos nós que vamos subir por ali.
 
 ## In English
 
-Who will ever notice a gap in the stonework? Longfellow gives two answers. The gods see everything. Two stanzas later, a foot stumbles. We have to climb the very stairs we build.
+The Gods, we’re told, can see every gap in the stonework. Two stanzas later a foot finds one.
 
-For much of the poem we have been bending over the work, looking closely at the smallest hidden detail. When at last we look up from the turrets, the whole world comes into view.
+“Broken stairways, where the feet” leaves the feet hanging at the end of the line. The first word on the next step is *Stumble*.
+
+We laid those stones ourselves. They were our days.

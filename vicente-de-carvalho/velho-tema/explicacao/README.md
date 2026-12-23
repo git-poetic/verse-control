@@ -1,19 +1,15 @@
-# Quem adiou a hora?
+# Uma hora, uma vida / One hour in a lifetime
 
-No primeiro verso, a esperança é leve. Basta para disfarçar a pena de viver. Três versos depois, a esperança é grande. Basta para resumir a vida inteira, desde que se acrescente uma palavra: “malograda”.
+Em toda uma vida, a alma pede uma hora. “Sempre adiada”, diz o verso, sem dizer por quem.
 
-A alma pede tão pouco: uma hora feliz. Quem a adia? Até o fim dos quartetos, parece que a culpa é do tempo. A hora é que “não chega”. Nos tercetos, a pergunta muda. Em vez de “quando?”, passamos a perguntar “onde?”.
+Só nos tercetos aparece um endereço para a queixa. O fim de “supomos” já contém os “pomos” de ouro da árvore. Dois versos depois, “pomos” é o que nós fazemos com a felicidade.
 
-Repare no que acontece com o fim de “supomos”. Dois versos depois, “pomos” são os frutos de ouro que quase podemos colher. Mais dois e “pomos” é um verbo. Agora temos algo a ver com a distância que nos separa da árvore.
-
-“Existe, sim” talvez seja a parte mais cruel do soneto. Se a árvore fosse uma ilusão, poderíamos culpar o sonho. Mas o poeta nos deixa a árvore e nos põe a escolher, toda vez, o lugar errado.
+“Existe, sim” talvez seja a parte mais cruel do soneto. Se a árvore fosse uma ilusão, poderíamos culpar o sonho. O poeta nos deixa a árvore e, toda vez, a escolha do lugar errado.
 
 ## In English
 
-A little hope is enough to hide the pain of living. One great hope is enough to sum up a life, provided we know how it ends: in disappointment.
+In a whole lifetime the soul asks for one happy hour. “Sempre adiada”, the poet says. Always postponed. He leaves us to wonder by whom.
 
-The soul asks for a single happy hour. Who keeps putting it off? At first it seems to be time’s fault. The hour fails to arrive. Then the question changes from “when?” to “where?”.
+Then, in the Portuguese, something odd happens to the golden fruit. Two lines after “pomos” means fruit, the very same word means “we put”. And there we are, deciding where happiness shall grow.
 
-Listen to the end of the Portuguese word “supomos” (we suppose). Two lines later, “pomos” are the golden fruit almost within reach. Two lines later still, “pomos” means “we put”. Suddenly we have a hand in the distance between ourselves and the tree.
-
-The cruellest words may be “Existe, sim” (it does exist). If the tree were an illusion, we could blame the dream. The poet lets us keep the tree and leaves us to choose the wrong spot for it every time.
+The cruellest words may be “Existe, sim”. It does exist. If the tree were an illusion, we could blame the dream. The poet lets us keep the tree and leaves us to choose the wrong spot for it every time.

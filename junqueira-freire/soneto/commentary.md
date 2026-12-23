@@ -1,10 +1,10 @@
-# O que um homem pode dar
+# O que um homem pode dar / The smile that lies
 
-[Original](original.md) · [Tradução](translation.md) · [Comparar os finais](alternatives.md) · [Que faz o riso entre dois desprezos?](explicacao/README.md) · [Índice](../../README.md)
+[Original](original.md) · [Tradução](translation.md) · [Comparar os finais](alternatives.md) · [Os dois risos](explicacao/README.md) · [Índice](../../README.md)
 
 ## Duas letras, duas decisões
 
-Traduzimos a transcrição recebida, inclusive “Une-se todo” no verso 5 e “os homens dão” no 14. Há outras leituras. Vale a pena ouvir a diferença.
+Traduzimos a transcrição recebida, inclusive “Une-se todo” no verso 5 e “os homens dão” no 14. Em cada passagem, uma letra basta para mudar a leitura.
 
 | Passagem | Texto da oficina | [*A Época*, Caxias, nº 123, 23 de março de 1941, PDF p. 6](https://hemeroteca-pdf.bn.gov.br/097209/per097209_1941_00123.pdf#page=6) | [*Jornal de Poesia*](https://www.jornaldepoesia.jor.br/jf02.html) |
 |---|---|---|---|
@@ -25,13 +25,13 @@ Lemos “um nome não preciso” como “um nome de que não preciso”. O conte
 
 As leituras rimadas dão à calúnia veias e uma página onde destilar veneno. Imaginamos a palavra escrita fazendo circular a ofensa. O português não diz por que meio a calúnia se espalha.
 
-Na V2, *Earth, who harbours me* volta como *harbour a hatred for me*. O inglês permite que a terra abrigue o poeta e abrigue o ódio que lhe tem. O mesmo verbo dá lugar aos dois.
+Na V2, *Earth, who harbours me* volta como *harbour a hatred for me*. A terra abriga o poeta e o ódio que lhe tem.
 
 ## A voz e o pé
 
-Na V1, *pride* é primeiro aquilo de que se ri, depois o que se admira nos lábios da mulher. A mesma rima reúne *race / trace / grace*. Mas, para rimar com *prize* e *lies*, o desprezo vem depois do gesto. Na V3, *sweet / feet* põe os lábios e os pés a uma rima de distância. O verbo “desprezar” fica implícito na violência de *grind*.
+A V1 repete *pride* onde o português varia entre “vaidade” e “ufanos”. À rima *race / trace / grace* responde *prize / lies / despise*. Para fechar com *despise*, ele pisa antes de desprezar. Na V3, *sweet / feet* põe os lábios e os pés a uma rima de distância. O desprezo fica por conta da violência de *grind*.
 
-*English note.* Try “I sleep content upon the smile that lies” without looking at the next line. For an instant, in a poem full of slander, a smile might be telling a lie. Then “Soft on a woman’s lips” tells you where it rests. That fleeting ambiguity belongs to the English.
+*English note.* In V1 the rhyme with *prize* leaves us for a moment with ‘the smile that lies’. After all that slander, even the smile is suspect. ‘Soft on a woman’s lips’ tells us where it lies. There’s no hint of deceit in the Portuguese smile.
 
 ## Procedência e créditos
 

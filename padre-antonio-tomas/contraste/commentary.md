@@ -1,30 +1,28 @@
-# Duas maneiras de ouvir o fim
+# Duas maneiras de ouvir o fim / Two endings for a march
 
-[Original](original.md) · [Tradução](translation.md) · [Comparar os finais](alternatives.md) · [Quem mudou de lugar?](explicacao/README.md) · [Índice](../../README.md)
+[Original](original.md) · [Tradução](translation.md) · [Comparar os finais](alternatives.md) · [De costas para as esperanças](explicacao/README.md) · [Índice](../../README.md)
 
-## A estrada e o passo
+## O mesmo passo
 
-A primeira imagem já prepara o caminho. O “verdor” dos anos passa para as flores da estrada. *The green of youth* permite ao inglês conservar a cor e a inexperiência. Na V1 e na V3, duas sílabas fortes de cada lado bastam para trocar os viajantes: *BRIGHTest HOPES*, *BROken DREAMS*. Até o ataque em *br* é comum aos dois.
+*The green of youth* conserva no “verdor” a cor e a inexperiência. Na V1 e na V3, *brightest hopes* e *broken dreams* começam pelo mesmo *br* e têm a mesma distribuição de acentos. Cabem no mesmo lugar do verso.
 
-A expressão “desenganos” pode nomear tanto a dor de uma expectativa frustrada quanto a descoberta de que se vivia enganado. *Broken dreams* dá mais peso à dor. A V2 prefere *disappointments*. Nenhuma delas reproduz inteiramente o que se ouve no original: a velhice mata os “enganos” no verso 8, mas eles voltam dentro de “desenganos” no 13.
+*Broken dreams* dá aos “desenganos” a dor de um desejo frustrado. A V2 prefere *disappointments*. Perde-se em ambas a pequena ironia de “matando enganos”. Cinco versos depois de mortos, lá estão eles dentro de “desenganos”.
 
 ## A chegada
 
-No verso 7, as duas leituras rimadas tiram o verbo da chegada. *Then, all at once, old age!* O nome aparece antes que a frase possa se organizar. *Dead* fecha o verso e volta logo depois da quebra. A palavra *dear* em *the dear deceits* é uma interpretação: talvez houvesse enganos aos quais éramos afeiçoados.
+Em *Then, all at once, old age!* a velhice chega sem verbo. Nas duas versões rimadas, *dead* fecha o verso e volta logo depois da quebra. *Dear* em *the dear deceits* é um acréscimo. Talvez tivéssemos afeição a certos enganos.
 
-A V2 deixa a sintaxe correr até o fim de *how fast life goes, how well it fools us!* A segunda metade do verso tem o mesmo impulso da primeira. Só depois de andar tão depressa com a vida é que ouvimos o que ela nos fez.
+Na V2, *how fast life goes, how well it fools us!* dá à segunda metade do verso o mesmo impulso da primeira. Ainda vamos no embalo de *how fast* quando a vida nos passa a perna.
 
-## Por que maio?
+O mês de *all the world was May* também é uma liberdade das versões rimadas. Para fazer a estrada florir outra vez, foi preciso levá-la à primavera do hemisfério norte. A V2 dispensa a viagem.
 
-O mês não está no original. Em *all the world was May*, a primavera do hemisfério norte devolve por um instante ao leitor de inglês a estrada em flor. O verso acrescenta uma estação e uma geografia. Na V2, a comparação com o tempo de rapaz dispensa ambas.
+## O último verso
 
-## Um verso decide a rima
+No verso 4, “atrás” vem antes de “os desenganos”. No 14, o poeta põe “as esperanças” no início e deixa “atrás” para o fim. Assim recupera o movimento do verso 4 e ainda rima com “falaz” e “rapaz”.
 
-O português faz as duas coisas de uma vez. No verso 4, “atrás” vem antes de “os desenganos”. No 14, o poeta põe “as esperanças” no início e deixa “atrás” para a última palavra. Assim recupera o movimento do verso 4 e ainda rima com “falaz” e “rapaz”.
+Na V1, o sujeito vem sempre à frente. *Fall one by one behind* volta por inteiro, à custa da rima dos tercetos. A V3 muda só o final do último verso. Em *fall farther back each day*, a distância aumenta dia a dia e *day* responde a *way* e *May*.
 
-A V1 faz os quatro versos marcharem com o sujeito na frente. O ouvido reconhece imediatamente a troca, mas *behind* repete a rima do primeiro quarteto. A V3 troca só a segunda metade do verso final para que *day* responda a *way* e *May*.
-
-*English note.* In the Portuguese fourth line, the disappointments that fall behind come last in the sentence. In the fourteenth, the hopes come first and the word for “behind” comes last. That small change in word order lets the poet bring back the old movement and complete a new rhyme.
+*English note.* After “Our brightest hopes fall”, the ear has two good reasons to guess what comes next. We’ve heard “one by one behind” in the first stanza. More recently we’ve heard “way” and “May”, and we’re due a rhyme. V1 repeats the earlier phrase. V3, otherwise identical, ends with “farther back each day”.
 
 ## Texto e fontes
 

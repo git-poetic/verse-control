@@ -83,7 +83,8 @@
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
-  #notas blockquote, #notas .english-note {
+  #workshop .parallel > summary { font-size:.94em; min-height:32px; align-items:center }
+  #notas blockquote {
     border-left:2px solid var(--muted); padding:.75em 1em;
     margin:1.1em 0; background:var(--wash);
   }

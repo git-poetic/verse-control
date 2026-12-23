@@ -24,7 +24,7 @@ Indicate whether the translation is human, AI-assisted or AI-generated. Give you
 
 Choose your ratings and favourite version on the reading page. To have a public vote counted, select **Publish on GitHub** and submit the pre-filled issue without changing the fields. Your username and vote will be visible.
 
-Changed your mind? Vote again. For each item, the last valid vote from your account counts. Closing the issue leaves the vote in the tally. The [workshop assessment](AVALIACAO.md) has its own criteria. You can question it using the same feedback form.
+Changed your mind? Vote again. For each item, the last valid vote from your account counts. Closing the issue leaves the vote in the tally. The [workshop assessment](AVALIACAO.en.md) has its own criteria. You can question it using the same feedback form.
 
 ## Who decides?
 
@@ -43,8 +43,8 @@ Open one PR per decision. A title such as *Vision — can we hear the rider pass
 | A variant for discussion | Record it in `alternatives.md` while keeping the published reading. |
 | The featured translation | Archive the existing version. Update `translation.md` and `bilingual.html` together. Explain your choices in `commentary.md` and review `avaliacao.md`. |
 | An interpretation | Edit `explicacao/README.md`, pointing readers to the line that supports it. |
-| A score | Give the criterion and lines in `avaliacao.md`. Propose changes to the rubric separately in [AVALIACAO.md](AVALIACAO.md). |
-| Reading aloud | In `avaliacao.md`, distinguish a suggestion from an actual reading. This carries no points. |
+| A score | Give the criterion and the lines in `avaliacao.md` and `avaliacao.en.md`. Propose changes to the rubric separately in [the ten checks](AVALIACAO.en.md). |
+| Reading aloud | In both assessment files, distinguish a suggestion from an actual reading. This carries no points. |
 | A theme | Add the poem and a reading prompt in both languages to [TEMAS.md](TEMAS.md). |
 | Credits | Record every new version in [CREDITOS.md](CREDITOS.md), with sources for the model and build when known. |
 

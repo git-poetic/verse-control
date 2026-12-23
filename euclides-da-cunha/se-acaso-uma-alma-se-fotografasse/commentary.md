@@ -1,4 +1,4 @@
-# A luz, a chapa e o amigo
+# A luz, a chapa e o amigo / A clue in the rhyme
 
 [Original](original.md) · [Tradução](translation.md) · [Finais em confronto](alternatives.md) · [Um autorretrato sem “eu”](explicacao/README.md) · [Índice](../../README.md)
 
@@ -10,19 +10,19 @@ O título e os catorze versos desta edição seguem a transcrição entregue à 
 
 ## Negativos e traços vivos
 
-A palavra *features* serve bem para as feições de um rosto. Dar feições também ao coração, *the features of our heart and of our face*, é pedir ao inglês a mesma pequena impossibilidade que o poeta pede à luz. A repetição de *selfsame* sublinha que não se trata de juntar duas chapas ou de fazer duas exposições.
+Em *the features of our heart and of our face*, o coração ganha feições, como o rosto. O inglês repete *selfsame* nos versos 2 e 3. A mesma luz, nos mesmos negativos, teria de fotografar os dois.
 
 ## Cativos e fugitivos
 
-No começo e no fim do segundo quarteto rimam “cativos” e “fugitivos”. Há sonhos que se guardam tão bem que ninguém os vê. E há sinais de emoção que escapam no instante em que aparecem. Uma só chapa teria de apanhar ambos.
+“Cativos” e “fugitivos” rimam nas pontas do segundo quarteto. A chapa apanharia tanto os sonhos mais bem guardados quanto a emoção que mal dá sinal e já se foi.
 
-Lemos “cativos” como os sonhos mais presos, mais guardados. A V1 e a V2 preferem *kept out of sight*. O desaparecimento do traço se ouve na rima *sight / flight* e na pausa instável entre *efface* e *Themselves*. A V3 retém *captive* e procura fazer a marca sumir depressa na boca, *the faintest, fleetest trace*.
+Na V1 e na V2, *kept out of sight* dá a rima com *flight*. O verso 7 acaba em *efface*. A frase precisa passar ao verso seguinte para que se saiba o que esses traços apagam. *Themselves*, a si mesmos. A V3 retém *captive* e procura fazer a marca sumir depressa na boca, *the faintest, fleetest trace*.
 
 ## Precisamente
 
-O homem que se põe entre “estes sujeitos” ainda pede um instante para ser preciso. Na V1, *to be precise* cria uma pequena interrupção no exato lugar em que já queremos ouvir o predicado. A V3 conserva o advérbio, *precisely*, sem as vírgulas. A V2 sacrifica essa demora para fechar as rimas.
+Já sabemos onde está o homem e até ouvimos o verbo *is*. A V1 ainda nos faz esperar um *to be precise* entre vírgulas. A V3 conserva o advérbio, *precisely*, sem as vírgulas. A V2 abre mão dessa demora e dá a última palavra a *lot*, que rima com *shot*.
 
-*English note.* The Portuguese words for captive and fleeting rhyme. A camera fit for the job would have to catch both the dreams we keep locked up and the feeling that escapes before we know it. Then, just before the last line, the speaker takes a moment to be precise.
+*English note.* In Portuguese, *meio* (middle) rhymes with *feio* (ugly). By the time we’ve found the man in the photograph, we’ve heard a clue to the punchline. V2 gets a rhyme out of “shot” and “lot”. V1 gives up the rhyme to let “the ugliest” have the last word.
 
 ## Procedência e créditos
 

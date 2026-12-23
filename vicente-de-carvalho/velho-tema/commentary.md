@@ -1,6 +1,6 @@
-# Onde pôr a árvore
+# Onde pôr a árvore / Where to put the tree
 
-[Original](original.md) · [Tradução](translation.md) · [Comparar os tercetos](alternatives.md) · [Quem adiou a hora?](explicacao/README.md) · [Índice](../../README.md)
+[Original](original.md) · [Tradução](translation.md) · [Comparar os tercetos](alternatives.md) · [Uma hora, uma vida](explicacao/README.md) · [Índice](../../README.md)
 
 ## O primeiro soneto
 
@@ -8,23 +8,21 @@ O texto da oficina é a transcrição recebida, com a vírgula no fim do verso 1
 
 Em [*Poemas e canções*, 3ª edição aumentada, São Paulo, 1917](https://digital.bbm.usp.br/handle/bbm/5144), da Biblioteca Brasiliana Guita e José Mindlin da USP, o soneto traz o número I. Veja a [página 29 do PDF](https://digital.bbm.usp.br/bitstream/bbm/5144/1/003930_COMPLETO.pdf#page=29). Na [página 270](https://digital.bbm.usp.br/bitstream/bbm/5144/1/003930_COMPLETO.pdf#page=270), antes de transcrever o soneto de novo, um crítico já supõe que os leitores o saibam de cor.
 
-## Uma vida entre dois versos
+## Outra vez
 
-“Em toda a vida” ocupa o fim do primeiro verso e do oitavo. Na primeira vez, é o tempo durante o qual a esperança nos vale. Na segunda, é o tempo durante o qual a felicidade nos falta. Nas leituras rimadas, *all our days* volta no mesmo lugar. Na V2, volta *our whole life long*.
+“Em toda a vida” fecha os versos 1 e 8. A esperança nos vale a vida inteira. A felicidade nos falta pelo mesmo tempo. Nas versões rimadas volta *all our days*, na V2, *our whole life long*.
 
-No verso 4, a V1 e a V3 fazem a esperança naufragar perto da praia. *Founders short of shore* oferece uma imagem para “malograda”, mas introduz um mar que o soneto não menciona. A V2 fica com *comes to nothing*. O *nothing* que encerra a esperança já estava no *Nothing else* do verso 2.
+Na V1 e na V3, *Nothing more* parecia encerrar o assunto. Cinco versos depois, a hora feliz é adiada *once more*. Já caberia aí o ponto final. Vem outro *once more*.
 
-## Um atraso que se pode ouvir
-
-*Nothing more* parecia encerrar o assunto. Quando *more* volta em *once more, once more*, o verso pode acabar depois da primeira vez. O leitor que espera a hora feliz tem de esperar mais dois tempos.
+As duas versões dão a “malograda” um naufrágio à vista da praia, *founders short of shore*. O mar é um acréscimo. Na V2, a esperança dá em nada, *comes to nothing*. Esse *nothing* já estava no *Nothing else* do verso 2.
 
 ## Os frutos e o verbo
 
-Em português, o fim de “supomos” já anuncia a rima. “Pomos” é substantivo no verso 11 e verbo nos versos 13 e 14. A V1 conserva os três lugares, mudando a função de *set*. Em *set thick with golden apples*, a árvore parece uma joia incrustada de ouro. Em *we have set it* e *we set it*, escolhemos o lugar da árvore. Perde-se o encontro exato entre o nome dos frutos e o verbo. As maçãs também dão espécie a frutos que o poema deixa em aberto.
+O fim de “supomos” anuncia os “pomos” do verso 11. Nos versos 13 e 14, “pomos” é verbo. Na V1, *set* ocupa os três últimos lugares dessa sequência. Em *set thick with golden apples*, a árvore parece uma joia incrustada de ouro. Em *we have set it* e *we set it*, escolhemos onde pôr a árvore. Perde-se a coincidência entre o nome dos frutos e o verbo. As maçãs dão espécie a frutos que o poema deixa em aberto.
 
-Na V2, a felicidade fica onde a pomos. Na V3, ela cresce onde a plantamos. Cada vez que a imagem ganha nitidez, a palavra “felicidade” perde um pouco da liberdade de significar outra coisa.
+Na V2, a felicidade fica onde a pomos. Na V3, cresce onde a plantamos. Plantar dá à árvore tempo de crescer. No original, para pôr a felicidade fora de alcance basta um gesto.
 
-*English note.* There are four places to listen for the same sound: the end of *supomos* (we suppose), *pomos* (fruit), then twice *pomos* (we put). The ear gets there before the mind does. In V1, try listening instead for the narrowing distance between *everywhere* and *only there*.
+*English note.* Portuguese can make the fruit itself, *pomos*, do duty as a verb, “we put”. V1 borrows a word from the jeweller. The tree is “Set thick with golden apples”. By the time we get to “we have set it” and “we set it”, we’re choosing a place for the tree. The apples are “everywhere”. Happiness grows “only there”.
 
 ## Procedência e créditos
 

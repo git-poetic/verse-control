@@ -1,3 +1,5 @@
+**PT · Português**　/　[EN · English](AVALIACAO.en.md)
+
 # Nota da oficina
 
 O que a tradução conserva do original? Escolhemos dez traços que qualquer leitor pode conferir nos versos. Cada traço preservado vale um ponto. As estrelas dos leitores são uma avaliação à parte.

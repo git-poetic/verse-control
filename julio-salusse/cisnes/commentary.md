@@ -1,4 +1,4 @@
-# Cisnes · Notas de tradução
+# De dois a um / From two to one
 
 [Original](original.md) · [Swans](translation.md) · [Três versões](alternatives.md) · [O lugar ao lado](explicacao/README.md) · [Índice](../../README.md)
 
@@ -8,17 +8,17 @@ A oficina recebeu o soneto com o título *Cisnes*. A transcrição conserva “N
 
 Há uma leitura diferente em *Almenáras*, ano 1, nº 1, março de 1921, reproduzida pela [Biblioteca Nacional](https://bndigital.bn.gov.br/dossies/periodicos-literatura/personagens-periodicos-literatura/julio-salusse/). Ali o título é *O cysne*. No quarto verso aparecem névoas onde aqui há ondas. No sétimo, os dois boiam onde aqui vagam. A referência documenta outra leitura; não a usamos para corrigir a transcrição recebida.
 
-## V1 · O soneto
+## A conta dos cisnes
 
-**A primeira respiração.** “Algumas / Vezes” suspende uma locução no meio. Em inglês, partir *sometimes* ao meio chamaria mais atenção para o corte do que para o lago. Por isso o verso termina em *blue*. A voz descobre, só depois da quebra, que esse azul é *at times*. Na mesma linha, a repetição de *at times* já a leva para o mar.
+“Algumas / Vezes” deixa o leitor à espera de meia expressão. Cortar *sometimes* ao meio já seria uma pequena extravagância. Na V1, o primeiro verso termina em *blue*. Dos dois *at times* que vêm a seguir, um ainda pertence ao lago, o outro já pertence ao mar.
 
-**Dois, depois um.** Em *day after quiet day*, a passagem dos dias faz o trabalho do longo “constantemente”. Já em *We let the water bear us where it may*, os amantes cedem à água a escolha do caminho. Desloquei “nós dois” para o último lugar da oitava. É aí que os dois ficam mais perto de se tornar um.
+Em *day after quiet day* passam os dias de “constantemente”. Na segunda quadra, os amantes entregam à água a escolha do caminho, *We let the water bear us where it may*. O “Nós dois” que abria o verso 7 vai fechar o 8. Entre *we two* e *One day one swan* sobra apenas o intervalo de uma estrofe.
 
-**A cor da água.** “Se tisne” sugere uma água que talvez escureça. Na V1, o que pode desaparecer é o próprio azul do começo. *All gone* vai mais longe que o original. Em troca, a palavra que diz a perda prepara, à distância, o último *swan*. Confira as pronúncias britânicas de [gone](https://dictionary.cambridge.org/pronunciation/english/gone) e [swan](https://dictionary.cambridge.org/pronunciation/english/swan). A V2 volta à possibilidade de a água escurecer.
+“Se tisne” admite que a água escureça. Em *its blue perhaps all gone*, pode ir embora todo o azul. A perda é maior e rende uma rima que espera até o fim do soneto, [gone](https://dictionary.cambridge.org/pronunciation/english/gone) e [swan](https://dictionary.cambridge.org/pronunciation/english/swan), na pronúncia britânica. A V2 volta a escurecer a água.
 
-**O que falta à saudade.** *Longing* também pode ser desejo de algo que nunca tivemos. *Still* e *its own* procuram devolver à palavra o passado comum dos dois. A V2 dá à falta uma dor física. A V3 deixa ao leitor de inglês o encontro com *saudade*.
+*Longing* pode ser desejo até do que nunca se teve. Em *still longing for its own*, *still* e *its own* dão aos dois um passado em comum. A V2 faz doer a falta, *aching for the other*. A V3 conserva *saudade*.
 
-*English note.* Read straight from “we two” into “One day one swan”. The octave has scarcely brought the pair together before the sestet begins to count in ones. The first translation keeps the rhyme scheme; the other two try different ways of speaking the loss.
+*English note.* In Portuguese, “Nós dois” opens line seven. In V1, “we two” has to wait for the rhyme with “blue” at the very end of line eight. It gives the pair barely a moment together before the poem starts counting in ones. “One day one swan must die.”
 
 ## Procedência e créditos
 
