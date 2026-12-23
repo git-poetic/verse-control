@@ -162,16 +162,22 @@ def shelf(root, books, tags, gh):
             if key not in tracks:
                 raise ValueError(f'{slug}: confira a gravação em destaque')
             lang = source_lang.split('-')[0] if key == 'original' else book['lang']
-            label = lang.upper() if key == 'original' else f'{lang.upper()} V{key}'
             version = '' if key == 'original' else f'?v={key}'
             blind = ''
             if len(tracks) > 1:
                 blind = (f'<a class="blind-link" href="escuta/index.html?p={escape(slug)}" '
-                         f'aria-labelledby="blind-{i} title-{i}"><span id="blind-{i}" '
+                         f'aria-labelledby="blind-{i} title-{i}">'
+                         '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" '
+                         'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+                         '<path d="M2 5h2c5 0 7 10 12 10h2m-3-3 3 3-3 3M2 15h2c1.7 0 3-1.4 4-2.6M12 7.6C13 6 14.4 5 16 5h2m-3-3 3 3-3 3"/></svg>'
+                         f'<span id="blind-{i}" '
                          f'data-en="Blind listening">Às cegas</span></a>')
             audio = (f'<div class="listen"><a href="{path}{version}#{lang}" '
-                     f'aria-labelledby="listen-{i} title-{i}"><span id="listen-{i}" '
-                     f'data-en="Listen · {label}">Ouvir · {label}</span></a>{blind}</div>')
+                     f'aria-labelledby="listen-{i} title-{i}">'
+                     '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none">'
+                     '<circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/>'
+                     '<path d="M8 6v8l6-4z" fill="currentColor"/></svg>'
+                     f'<span id="listen-{i}" data-en="Listen">Ouvir</span></a>{blind}</div>')
         compare = ''
         if count > 1:
             compare = (f'<a class="compare" href="{path}#versoes" aria-labelledby="compare-{i} title-{i}">'
@@ -182,10 +188,11 @@ def shelf(root, books, tags, gh):
 <span class="n" aria-hidden="true">{roman(i)}</span>
 <div><p class="author">{author}</p>
 <h2 id="title-{i}"{layout}><a href="{path}"><span lang="{source_lang}">{title}</span> <span class="sep">·</span> <em lang="{book['lang']}">{translated}</em></a></h2>
-{by_topic(tags, slug)}{audio}</div>
+{by_topic(tags, slug)}</div>
 <div class="shelf-actions">
 <a class="read" href="{path}" aria-labelledby="read-{i} title-{i}"><span id="read-{i}" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 {compare}
+{audio}
 </div>
 </article>''')
     if years.keys() - poets:
