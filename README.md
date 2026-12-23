@@ -42,7 +42,7 @@ Escolha duas versões e um trecho. O original já vem marcado. Desmarque **Ver o
 
 *Choose [Translation notes](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html?lang=en#notas) to read the English note first, followed by the full commentary in Portuguese.*
 
-**De onde veio a tradução?** Em **Comparar traduções**, abra **Créditos e proveniência** para ver a ficha da versão. O nome informado por quem traduziu e o identificador técnico da resposta aparecem separados. [Veja os três cotejos de setembro](CREDITOS.md#proveniência-digital--respostas-cotejadas).
+**De onde veio a tradução?** Em **Comparar traduções**, abra **Créditos e proveniência** para ver a ficha da versão. O nome informado por quem traduziu e o identificador técnico da resposta aparecem separados. [Veja os cotejos de setembro e dezembro](CREDITOS.md#proveniência-digital--respostas-cotejadas).
 
 **Versão do site.** No canto inferior direito, o código depois de `main` leva à publicação no GitHub. Em telas menores ele fica no fim da página. Se aparecer apenas `main ↗`, o link abre o histórico. V1, V2 e V3 são as versões da tradução. O campo **Build** nos créditos identifica a compilação do modelo de IA, quando conhecida.
 
