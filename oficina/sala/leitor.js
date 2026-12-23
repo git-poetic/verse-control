@@ -71,7 +71,8 @@
     return arr;
   }
   let book, ix, set, tracks, state, active, slot, blind, shown, aligned, url;
-  let lo=0, hi=0, stanza=0, lines=[], current=-1, pending=null, rest=0, moving=false;
+  let lo=0, hi=0, stanza=0, lines=[], current=-1, pending=null, moving=false;
+  let sequence=web, rest=null; // null starts a new round. Zero means the last track is playing.
   let frame, timer, generation=0, prevSecond=-1;
   const mediaKey = () => book.slug+(aligned ? '/duo':'');
   const masked = () => blind && !shown;
@@ -127,6 +128,7 @@
     cancelAnimationFrame(frame);
     if (!blind && !stanza) { state.times[active.n]=0; save(); }
     if (!on('loop') && !rest) {
+      rest=null;
       if (stanza && hi<active.seconds) jump(hi);
       icon(); return;
     }
@@ -209,7 +211,7 @@
     $('read').hidden=!masked() && !text.hidden;
     $('read').setAttribute('aria-expanded', String(!text.hidden));
     $('read').querySelector('span').textContent=tr(text.hidden?'Acompanhar o texto':'Ocultar o texto');
-    $('quiet').hidden=!text.hidden;
+    $('quiet').hidden=masked() || (!blind && !text.hidden);
     $('tips').hidden=text.hidden;
     const parallel=$('native').checked && book.pt;
     text.classList.toggle('parallel',!!parallel);
@@ -240,13 +242,21 @@
     });
     if (lines[focusedLine] && !text.hidden) lines[focusedLine].focus({preventScroll:true});
   }
+  function updateLink(){
+    const place=code=>'?p='+book.slug+'&lang='+code+(stanza?'&stanza='+stanza:'');
+    $('language').href=place(english?'pt':'en');
+    if (web && location.protocol!=='file:') {
+      history.replaceState(null,'',place(english?'en':'pt'));
+    }
+  }
   function mark(){
+    updateLink();
     Array.from($('verse').children).forEach((row,i)=>row.classList.toggle('faded',!!stanza && i!==stanza-1));
   }
   function labels(){
     $('name').textContent=masked()?book.name:active.title;
     $('name').lang=masked()?'pt-BR':'en';
-    $('original').textContent=masked()?tr('Escuta às cegas'):book.pt?book.name:tr('Original em inglês');
+    $('original').textContent=masked()?tr('Escuta às cegas · ')+tracks.length+tr(' traduções com ChatGPT · Uma voz de IA da OpenAI'):book.pt?book.name:tr('Original em inglês');
     $('original').lang=!masked() && book.pt?'pt-BR':document.documentElement.lang;
     $('switch').hidden=tracks.length===1;
     const variant=masked()?tr('Leitura ')+letter(slot):aligned?tr('Pausas ajustadas'):tr(active.label);
@@ -264,7 +274,10 @@
       b.setAttribute('aria-pressed',String(slot===i));
       b.onclick=()=>{
         if(i===slot) return;
-        choose(i);
+        const resume=playing();
+        if(resume) memory();
+        choose(i,false,resume);
+        if(resume) start();
         $('versions').children[i].focus({preventScroll:true});
         if(stanza) follow();
       };
@@ -272,7 +285,7 @@
     });
     if ($('versions').children[focusedVersion]) $('versions').children[focusedVersion].focus({preventScroll:true});
     $('blind').hidden=$('sequence').hidden=$('like').hidden=tracks.length<2;
-    $('blind').querySelector('span').textContent=blind?tr('Sair do teste'):tr('Às cegas');
+    $('blind').querySelector('span').textContent=blind?tr('Ver edições'):tr('Às cegas');
     pressed('blind',blind);
     $('round').hidden=$('key').hidden=!blind;
     $('game').classList.toggle('revealed',shown);
@@ -282,9 +295,10 @@
     $('credits').textContent='';
     if(!masked()) {
       const root = web ? '../' : 'https://git-poetic.github.io/verse-control/';
+      $('site').textContent=tr('Edição no site')+(active.n?' · '+title(active):'');
       $('site').href=root+book.slug+'/bilingual.html?lang='+(english?'en':'pt')+(active.n?'&v='+active.n:'');
       for (const s of [active.credit,book.source]) if(s) $('credits').append(make('p',tr(s)));
-    } else $('site').removeAttribute('href');
+    } else { $('site').removeAttribute('href'); $('site').textContent=''; }
     pressed('like',masked()?state.pick===slot:state.fav===active.n);
     $('like').title=on('like')?tr('Desmarcar favorita'):tr('Marcar favorita');
     $('like').setAttribute('aria-label',$('like').title);
@@ -294,6 +308,7 @@
     }
   }
   function choose(i,series=false,reset=false){
+    if (!series) rest=null;
     if (!series && !reset && !blind && !stanza) memory();
     stop(); generation++;
     slot=i; active=tracks[i];
@@ -335,24 +350,21 @@
     const pos=blind?state.slot:set.findIndex(t=>t.n===(state.n || book.edition));
     choose(pos>=0 && pos<tracks.length?pos:0,false,blind);
   }
-  function openBook(index){
+  function openBook(index, initial=0){
     if(active && !blind && !stanza) memory();
     active=null; ix=index; book=books[ix]; prefs.last=book.slug;
-    stanza=0; aligned=!!(book.duo && prefs.duel);
+    stanza=initial; aligned=!!(book.duo && prefs.duel);
     $('range').options.length=0; $('range').add(new Option(innerWidth<370?tr('Inteiro'):tr('Poema inteiro'),0));
     book.first.forEach((_,i)=>$('range').add(new Option(tr('Estrofe ')+book.roman[i],i+1)));
+    $('range').value=String(stanza);
     $('by').textContent=book.author;
     $('question').textContent=tr(book.question);
-    const place='?p='+book.slug+'&lang=';
-    $('language').href=place+(english?'pt':'en');
-    if (web && location.protocol!=='file:') {
-      history.replaceState(null,'',place+(english?'en':'pt'));
-    }
+    updateLink();
     $('duelLab').hidden=$('duelHint').hidden=!book.duo;
     $('nativeLab').hidden=!book.pt;
     $('duel').checked=aligned;
     $('settings').open=false;
-    pressed('loop',false); pressed('sequence',false);
+    pressed('loop',false); pressed('sequence',sequence && book.tracks.length>1);
     Array.from($('books').children).forEach((b,i)=>b.setAttribute('aria-current',String(ix===i)));
     $('prev').disabled=ix===0; $('next').disabled=ix===books.length-1;
     enter(book.tracks.length>1 && !!prefs.blind);
@@ -391,7 +403,7 @@
   $('prev').onclick=()=>navigate(ix-1);
   $('next').onclick=()=>navigate(ix+1);
   $('back').onclick=()=>jump(currentTime()-5);
-  $('play').onclick=()=>playing()?stop():start();
+  $('play').onclick=()=>playing()?stop():start(rest===null);
   $('seek').oninput=()=>jump(lo+(hi-lo)*Number($('seek').value)/100);
   $('seek').onkeydown=e=>{
     const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
@@ -399,7 +411,7 @@
   };
   $('speed').onchange=()=>{rate();prefs.speed=$('speed').value; save();};
   $('range').onchange=()=>{
-    stop(); stanza=Number($('range').value);
+    stop(); rest=null; stanza=Number($('range').value);
     bounds(); mark(); jump(lo); follow();
   };
   $('loop').onclick=()=>{
@@ -407,9 +419,11 @@
     if (on('loop')) { pressed('sequence',false); rest=0; message(tr('Repetição do trecho ativada')); }
   };
   $('sequence').onclick=()=>{
-    pressed('sequence',!on('sequence'));
+    sequence=!on('sequence');
+    pressed('sequence',sequence);
     rest=on('sequence')?tracks.length-1:0;
     if(rest){pressed('loop',false);message(tr('Ouvir todas a partir desta leitura, uma vez cada'));}
+    else message(tr('Ouvir apenas esta leitura'));
   };
   $('blind').onclick=()=>{
     if(!blind && !stanza) memory();
@@ -418,7 +432,10 @@
   $('again').onclick=()=>{enter(true,true); message(tr('Novo sorteio'));};
   $('reveal').onclick=()=>{
     shown=state.shown=true;
-    if(Number.isInteger(state.pick)) state.fav=tracks[state.pick].n;
+    if(Number.isInteger(state.pick)) {
+      state.fav=tracks[state.pick].n;
+      if(!playing() && state.pick!==slot) choose(state.pick);
+    }
     save(); labels(); plot(); $('text').checked=true; renderText(); draw();
     $('key').focus();
   };
@@ -495,5 +512,9 @@
     if (!a.hasAttribute('src')) return;
     stop(); message(web?unavailable:tr('Áudio indisponível. Abra a página baixada no Firefox ou Safari.'));
   };
-  openBook(Math.max(0,books.findIndex(b=>b.slug===(query.get('p') || (!web && prefs.last)))));
+  const firstBook=books.findIndex(b=>b.slug===(query.get('p') || (!web && prefs.last)));
+  const passage=query.get('stanza');
+  const sample=web && firstBook>=0 && /^[1-9]\d*$/.test(passage) && Number(passage)<=books[firstBook].first.length;
+  if(sample) $('speed').value='1';
+  openBook(Math.max(0,firstBook),sample?Number(passage):0);
 })();

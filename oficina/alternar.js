@@ -64,7 +64,7 @@
     if (!on) return;
     const source = document.getElementById('source-lines');
     const translation = editions.find(el => el.dataset.version === current).querySelector('.lines');
-    main.querySelectorAll('article > section').forEach((section, side) => {
+    [original, target].forEach((section, side) => {
       const block = side ? translation : source;
       const stanzas = ipaStanzas(block);
       section.querySelectorAll('p').forEach((p, i) => {
@@ -85,8 +85,8 @@
   function keepPlace(change) {
     const edge = bar.getBoundingClientRect().bottom;
     if (main.getBoundingClientRect().top >= edge) return change();
-    const side = original.getBoundingClientRect().bottom <= edge ||
-      target.getBoundingClientRect().top <= edge ? target : original;
+    const side = [original, target].find(el => el.getBoundingClientRect().top <= edge &&
+      el.getBoundingClientRect().bottom > edge) || target;
     const paragraphs = side.querySelectorAll('p');
     const lines = p => Array.from(p.childNodes).filter(node =>
       node.nodeName === 'SPAN' || (node.nodeType === 3 && node.textContent.trim()));
@@ -166,6 +166,29 @@
   bar.append(ipa, status);
   main.before(page);
   page.append(bar, guide, main);
+  // On a phone the chosen language leads, including in the tab and reading order.
+  // Move only the silent section and the ornament, keeping the audio element mounted.
+  const narrow = matchMedia('screen and (max-width:850px)');
+  const divider = main.querySelector('article > aside');
+  const skip = document.querySelector('.skip-link');
+  const sourceFirst = original.lang.startsWith(english ? 'en' : 'pt');
+  function order(reverse) {
+    const first = reverse ? target : original;
+    const second = reverse ? original : target;
+    if (first !== main.querySelector('article > section')) {
+      if (first.querySelector('audio')) first.after(divider, second);
+      else second.before(first, divider);
+    }
+    skip.hash = (first.querySelector('h2[id]') || first).id;
+    window.dispatchEvent(new Event('resize'));
+  }
+  if (!sourceFirst) {
+    const arrange = () => order(narrow.matches);
+    arrange();
+    narrow.addListener(arrange);
+    window.addEventListener('beforeprint', () => order(false));
+    window.addEventListener('afterprint', arrange);
+  }
   const requested = new URLSearchParams(location.search).get('v');
   choose(editions.some(el => el.dataset.version === requested) ? requested : published, false);
 })();

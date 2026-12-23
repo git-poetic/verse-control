@@ -45,7 +45,7 @@
 <div class="row" id="options">
 <select id="range" aria-label="Escolher trecho"></select>
 <button id="loop" class="icon" title="Repetir trecho" aria-label="Repetir trecho" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11V9q0-4 4-4h12m-3-3 3 3-3 3M21 13v2q0 4-4 4H5m3-3-3 3 3 3"/></svg></button>
-<button id="sequence" title="Ouvir as leituras em sequência" aria-pressed="false">Em série</button>
+<button id="sequence" title="Ouvir as leituras em sequência" aria-pressed="false"><span aria-hidden="true"></span>Em série</button>
 <button id="like" class="icon" aria-label="Marcar como favorita neste aparelho" title="Favorita neste aparelho" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5C10 18 2 13.3 2 7.8 2 2.5 9 1 12 6c3-5 10-3.5 10 1.8 0 5.5-8 10.2-10 12.7Z"/></svg></button>
 <details id="settings"><summary>Opções</summary><div>
 <label><input id="follow" type="checkbox" checked> Seguir os versos</label>
@@ -54,7 +54,7 @@
 <label><input id="ipa" type="checkbox"> Pronúncia em IPA</label>
 <label><input id="larger" type="checkbox"> Letras maiores</label>
 <label id="duelLab"><input id="duel" type="checkbox" aria-describedby="duelHint"> Comparar com pausas ajustadas</label>
-<p id="duelHint">Duas leituras. Só as pausas mudam.</p>
+<p id="duelHint">Duas traduções. As pausas foram ajustadas para alinhar as estrofes sem mudar a velocidade da fala.</p>
 </div></details>
 </div>
 <div id="feedback" role="status"></div>
@@ -65,8 +65,8 @@
 <div id="round"><button id="reveal">Revelar versões</button><button id="again">Novo sorteio</button></div>
 </div>
 <p id="key" tabindex="-1"></p></div>
-<article id="verse"></article>
 <div id="quiet" hidden><div aria-hidden="true">✦</div><p id="question"></p></div>
+<article id="verse"></article>
 <footer>
 <div id="tips">Toque num verso para ouvir a partir dele.</div>
 <details id="notes"><summary>Notas de escuta</summary><p class="signature">Leitura comentada por ChatGPT · Preferência independente da edição</p><div id="lesson"></div></details>

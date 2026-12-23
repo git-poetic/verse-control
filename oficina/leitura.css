@@ -45,7 +45,7 @@
   .reading-page main .pt p { width:89%; font-size:clamp(13.5px,3.74vw,15px) }
 }
 @media screen and (max-width:355px) {
-  .reading-page main article > section[lang="en"]:last-of-type { width:90% }
+  .reading-page main article > section[lang="en"] { width:90% }
 }
 @media screen {
   #workshop, #workshop [id] { scroll-margin-top:64px }

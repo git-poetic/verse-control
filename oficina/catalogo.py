@@ -207,6 +207,7 @@ def shelf(root, books, tags, gh):
         room = '''<div class="room-entry">
 <a href="escuta/index.html"><svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-17v20m4-14v8m4-5v2"/></svg>
 <span data-en="Listening room">Sala de escuta</span><span aria-hidden="true">→</span></a>
+<button type="button" id="random-poem" hidden data-en="Random poem">Poema ao acaso</button>
 </div>'''
     return f'''{room}<nav id="temas" aria-labelledby="topic-title">
 <div class="topic-title" id="topic-title" data-en="Themes">Temas</div>

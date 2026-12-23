@@ -3,6 +3,7 @@
   const nav = document.querySelector('.reader');
   const [original, translation] = nav.querySelectorAll('a[href="#pt"],a[href="#en"]');
   const target = document.getElementById(translation.hash.slice(1));
+  const source = document.getElementById(original.hash.slice(1));
   const work = nav.querySelector('.work-link');
   const en = document.documentElement.dataset.lang === 'en';
   const word = (pt, eng) => en ? eng : pt;
@@ -26,8 +27,9 @@
 
   let place;
   function update() {
-    const below = target.getBoundingClientRect().top <= Math.max(160, window.innerHeight * .35);
-    nav.classList.toggle('in-translation', below);
+    const a = source.getBoundingClientRect().top, b = target.getBoundingClientRect().top;
+    const edge = Math.max(160, window.innerHeight * .35);
+    nav.classList.toggle('in-translation', b < a ? a > edge : b <= edge);
     const hide = !place && window.scrollY < 8;
     if (jump.hidden !== hide) jump.hidden = hide;
     const label = place ? word('Voltar ao trecho','Back to passage') : word('Topo','Top');
