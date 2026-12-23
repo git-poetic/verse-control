@@ -460,9 +460,10 @@ h2.long-title em { display:block }
   min-height:44px; padding:0 1em; border:0; background:none; color:var(--accent);
   font:inherit; font-size:1.14rem; cursor:pointer;
 }
-.room-entry button::before {
-  content:""; display:inline-block; height:1em; margin:0 1em -.14em -1em; border-left:1px solid var(--line);
+.room-entry button:first-child::after, .room-entry button:last-child::before {
+  content:""; display:inline-block; height:1em; border-left:1px solid var(--line);
 }
+.room-entry button::after { margin:0 -1em -.14em 1em }
 .room-entry button:is(:hover,:focus-visible) { text-decoration:underline }
 @media (max-width:540px) {
   .room-entry a, .room-entry button { font-size:1rem }
@@ -714,6 +715,16 @@ h2.long-title em { display:block }
 
     const random = document.getElementById('random-poem');
     if (random) {
+      const room = random.parentElement.querySelector('a');
+      const narrow = matchMedia('(max-width:540px)');
+      function arrange() {
+        // Keep tab order in reading order without moving the focused control.
+        const [first, second] = narrow.matches ? [room, random] : [random, room];
+        if (first === document.activeElement) first.after(second);
+        else second.before(first);
+      }
+      arrange();
+      narrow.addListener(arrange);
       random.hidden = false;
       random.addEventListener('click', () => {
         const visible = Array.from(cards).filter(card => !card.hidden);

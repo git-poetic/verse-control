@@ -57,10 +57,10 @@
     try { localStorage.setItem(key,JSON.stringify(prefs)); }
     catch (_) { local=false; }
   }
-  function message(s) {
+  function message(s, keep=false) {
     $('feedback').textContent = s;
     clearTimeout(message.timer);
-    if (s) message.timer = setTimeout(()=> $('feedback').textContent='',4000);
+    if (s && !keep) message.timer = setTimeout(()=> $('feedback').textContent='',4000);
   }
   function shuffle(n) {
     const arr = Array.from({length:n},(_,i)=>i);
@@ -73,6 +73,7 @@
   let book, ix, set, tracks, state, active, slot, blind, shown, aligned, url;
   let lo=0, hi=0, stanza=0, lines=[], current=-1, pending=null, moving=false;
   let sequence=web, rest=null; // null starts a new round. Zero means the last track is playing.
+  const gap=550; // Milliseconds between readings.
   let frame, timer, generation=0, prevSecond=-1;
   const mediaKey = () => book.slug+(aligned ? '/duo':'');
   const masked = () => blind && !shown;
@@ -106,7 +107,10 @@
   function start(fresh=true) {
     clearTimeout(timer);
     moving=false;
-    if (fresh) rest=on('sequence') ? tracks.length-1 : 0;
+    if (fresh) {
+      message('');
+      rest=on('sequence') ? tracks.length-1 : 0;
+    }
     if (a.ended || currentTime()>=hi-.04 || currentTime()<lo) jump(lo);
     rate();
     if (web && (!a.hasAttribute('src') || a.error)) a.src=active.src;
@@ -128,8 +132,10 @@
     cancelAnimationFrame(frame);
     if (!blind && !stanza) { state.times[active.n]=0; save(); }
     if (!on('loop') && !rest) {
+      const complete=rest===0 && on('sequence');
       rest=null;
       if (stanza && hi<active.seconds) jump(hi);
+      if (complete) message(tr('Sequência concluída.'),true);
       icon(); return;
     }
     moving=true; icon();
@@ -139,7 +145,7 @@
       else if (rest) { --rest; choose((slot+1)%tracks.length,true); }
       else { icon(); return; }
       start(false);
-    },550);
+    },gap);
   }
   function tick() {
     if (a.paused) return;
@@ -197,9 +203,27 @@
       '<path stroke="var(--hatch)" opacity=".72" stroke-width="1.8" d="'+path+'"/>'+
       '<path clip-path="url(#progress)" stroke="var(--accent)" stroke-width="2.2" d="'+path+'"/>';
   }
+  const passageStart=t=>stanza ? t.times[book.first[stanza-1]] : 0;
+  const passageEnd=t=>stanza && stanza<book.first.length ? t.times[book.first[stanza]] : t.seconds;
+  function duration(){
+    // The total is independent of the blind order. Keep individual lengths hidden.
+    const hint=$('duration');
+    hint.hidden=!masked() || !on('sequence');
+    if (hint.hidden) {
+      $('sequence').removeAttribute('aria-describedby');
+      return;
+    }
+    const n=tracks.length;
+    const total=tracks.reduce((sum,t)=>sum+passageEnd(t)-passageStart(t),0);
+    const sec=Math.round(total/Number($('speed').value)+(n-1)*gap/1000);
+    const time=sec<60 ? sec+tr(' segundos') : Math.floor(sec/60)+' min'+(sec%60?' '+(sec%60)+' s':'');
+    const passage=stanza ? tr(' leituras da estrofe ')+book.roman[stanza-1] : tr(' leituras do poema inteiro');
+    hint.textContent=n+passage+tr(' · cerca de ')+time;
+    $('sequence').setAttribute('aria-describedby','duration');
+  }
   function bounds(){
-    lo=stanza ? active.times[book.first[stanza-1]] : 0;
-    hi=stanza && stanza<book.first.length ? active.times[book.first[stanza]] : active.seconds;
+    lo=passageStart(active);
+    hi=passageEnd(active);
     plot();
   }
   function renderText(){
@@ -211,7 +235,7 @@
     $('read').hidden=!masked() && !text.hidden;
     $('read').setAttribute('aria-expanded', String(!text.hidden));
     $('read').querySelector('span').textContent=tr(text.hidden?'Acompanhar o texto':'Ocultar o texto');
-    $('quiet').hidden=masked() || (!blind && !text.hidden);
+    $('quiet').hidden=masked() || !$('debate').hidden || (!blind && !text.hidden);
     $('tips').hidden=text.hidden;
     const parallel=$('native').checked && book.pt;
     text.classList.toggle('parallel',!!parallel);
@@ -251,7 +275,32 @@
   }
   function mark(){
     updateLink();
+    duration();
+    links();
     Array.from($('verse').children).forEach((row,i)=>row.classList.toggle('faded',!!stanza && i!==stanza-1));
+  }
+  function edition(n){
+    const root=web ? '../' : 'https://git-poetic.github.io/verse-control/';
+    return root+book.slug+'/bilingual.html?lang='+(english?'en':'pt')+(n?'&v='+n:'');
+  }
+  function links(){
+    $('links').hidden=!shown;
+    const compare=$('compare'), debate=$('debate');
+    compare.removeAttribute('href');
+    compare.textContent='';
+    debate.removeAttribute('href');
+    debate.hidden=true;
+    if (!shown) return;
+    // Prefer this round's pick, never a favourite left over from a previous draw.
+    const n=(tracks[state.pick] || active).n;
+    const other=n!==book.edition ? book.edition :
+      (book.duo || book.tracks).find(t=>t.n!==n).n;
+    compare.textContent=tr('Comparar {a} com {b}').replace('{a}','V'+n).replace('{b}','V'+other);
+    compare.href=edition(n)+'#versoes-'+n+'-'+other+'-'+stanza+'-s';
+    if (book.slug==='julio-salusse/visao') {
+      debate.hidden=false;
+      debate.href=edition(n)+'#snapshot';
+    }
   }
   function labels(){
     $('name').textContent=masked()?book.name:active.title;
@@ -260,13 +309,14 @@
     $('original').lang=!masked() && book.pt?'pt-BR':document.documentElement.lang;
     $('switch').hidden=tracks.length===1;
     const variant=masked()?tr('Leitura ')+letter(slot):aligned?tr('Pausas ajustadas'):tr(active.label);
+    const chosen=blind ? state.pick : tracks.findIndex(t=>t.n===state.fav);
     if ($('variant').textContent!==variant) $('variant').textContent=variant;
     const focusedVersion=Array.from($('versions').children).indexOf(document.activeElement);
     $('versions').textContent='';
     tracks.forEach((t,i)=>{
       const b=make('button',blind?letter(i):title(t));
       b.title=masked()?tr('Leitura ')+letter(i):title(t)+' · '+tr(t.label);
-      if (masked()?state.pick===i:state.fav===t.n) {
+      if (chosen===i) {
         b.classList.add('chosen');
         b.title+=tr(' · Favorita');
       }
@@ -286,24 +336,29 @@
     if ($('versions').children[focusedVersion]) $('versions').children[focusedVersion].focus({preventScroll:true});
     $('blind').hidden=$('sequence').hidden=$('like').hidden=tracks.length<2;
     $('blind').querySelector('span').textContent=blind?tr('Ver edições'):tr('Às cegas');
-    pressed('blind',blind);
+    $('blind').classList.toggle('browse',blind);
     $('round').hidden=$('key').hidden=!blind;
     $('game').classList.toggle('revealed',shown);
     $('reveal').hidden=shown;
-    $('key').textContent=shown?tracks.map((t,i)=>letter(i)+' = '+title(t)+(state.fav===t.n?' ♥':'')).join('　·　'):tr('Escolha pelo ouvido. O coração marca a sua favorita.');
+    $('adjust').hidden=!book.duo || !(shown || aligned);
+    $('adjust').textContent=$('adjust').hidden?'':aligned?tr('Voltar a todas as leituras'):
+      book.duo.map(title).join(' × ')+' · '+tr('Pausas ajustadas');
+    duration();
+    links();
+    $('key').textContent=shown?tracks.map((t,i)=>letter(i)+' = '+title(t)+(chosen===i?' ♥':'')).join('　·　'):tr('Escolha pelo ouvido. O coração marca a sua favorita.');
     $('notes').hidden=$('site').hidden=masked();
     $('credits').textContent='';
     if(!masked()) {
-      const root = web ? '../' : 'https://git-poetic.github.io/verse-control/';
       $('site').textContent=tr('Edição no site')+(active.n?' · '+title(active):'');
-      $('site').href=root+book.slug+'/bilingual.html?lang='+(english?'en':'pt')+(active.n?'&v='+active.n:'');
+      $('site').href=edition(active.n);
       for (const s of [active.credit,book.source]) if(s) $('credits').append(make('p',tr(s)));
     } else { $('site').removeAttribute('href'); $('site').textContent=''; }
-    pressed('like',masked()?state.pick===slot:state.fav===active.n);
+    pressed('like',chosen===slot);
     $('like').title=on('like')?tr('Desmarcar favorita'):tr('Marcar favorita');
     $('like').setAttribute('aria-label',$('like').title);
     $('lesson').textContent='';
     if (!masked()) {
+      if (!$('debate').hidden) $('lesson').append(make('p',tr(book.question)));
       for(const p of [book.note,active.note,aligned?book.duoNote:'']) if(p) $('lesson').append(make('p',tr(p)));
     }
   }
@@ -409,14 +464,15 @@
     const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
     if(step){ e.preventDefault(); jump(currentTime()+step); }
   };
-  $('speed').onchange=()=>{rate();prefs.speed=$('speed').value; save();};
+  $('speed').onchange=()=>{rate(); duration(); prefs.speed=$('speed').value; save();};
   $('range').onchange=()=>{
-    stop(); rest=null; stanza=Number($('range').value);
+    stop(); rest=null; message(''); stanza=Number($('range').value);
     bounds(); mark(); jump(lo); follow();
   };
   $('loop').onclick=()=>{
     pressed('loop',!on('loop'));
     if (on('loop')) { pressed('sequence',false); rest=0; message(tr('Repetição do trecho ativada')); }
+    duration();
   };
   $('sequence').onclick=()=>{
     sequence=!on('sequence');
@@ -424,6 +480,7 @@
     rest=on('sequence')?tracks.length-1:0;
     if(rest){pressed('loop',false);message(tr('Ouvir todas a partir desta leitura, uma vez cada'));}
     else message(tr('Ouvir apenas esta leitura'));
+    duration();
   };
   $('blind').onclick=()=>{
     if(!blind && !stanza) memory();
@@ -431,6 +488,7 @@
   };
   $('again').onclick=()=>{enter(true,true); message(tr('Novo sorteio'));};
   $('reveal').onclick=()=>{
+    message('');
     shown=state.shown=true;
     if(Number.isInteger(state.pick)) {
       state.fav=tracks[state.pick].n;
@@ -440,18 +498,27 @@
     $('key').focus();
   };
   $('like').onclick=()=>{
-    if(masked()) state.pick=on('like')?null:slot;
-    else state.fav=on('like')?null:active.n;
+    if(blind) state.pick=on('like')?null:slot;
+    if(!masked()) state.fav=on('like')?null:active.n;
     save(); labels();
     message((on('like')?tr('Favorita marcada'):tr('Marca retirada'))+(local?tr(' neste navegador.'):tr(' nesta sessão.')));
   };
-  $('duel').onchange=()=>{
+  function switchPauses(restore){
     if(!blind&&!stanza) memory();
     aligned=prefs.duel=$('duel').checked;
     $('settings').open=false;
-    $('settings').querySelector('summary').focus();
-    active=null; enter(blind,true);
+    active=null; enter(blind,!restore);
     message(aligned?tr('Pausas ajustadas'):tr('Quatro tomadas originais'));
+  }
+  $('duel').onchange=()=>{
+    switchPauses(false);
+    $('settings').querySelector('summary').focus();
+  };
+  $('adjust').onclick=()=>{
+    // A second draw for the pair must not destroy the original round.
+    $('duel').checked=!aligned;
+    switchPauses(aligned);
+    $('play').focus();
   };
   for(const id of ['text','native','larger','ipa','follow']){
     if (prefs[id]!==undefined) $(id).checked=prefs[id];

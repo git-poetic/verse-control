@@ -33,7 +33,7 @@
 <div class="row" id="switch">
 <div id="versions" role="group" aria-label="Leituras"></div>
 <span id="variant" role="status"></span>
-<button id="blind" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 4-2 5-3.7m4-4.6C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Às cegas</span></button>
+<button id="blind"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 4-2 5-3.7m4-4.6C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Às cegas</span></button>
 </div>
 <div class="row" id="transport">
 <button class="icon" id="play" aria-label="Ouvir"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4L21 12 7 20Z"/></svg></button>
@@ -58,13 +58,16 @@
 </div></details>
 </div>
 <div id="feedback" role="status"></div>
+<div id="duration" hidden></div>
 </div>
 <div id="game" hidden>
 <div class="row">
 <button id="read" aria-controls="verse" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Acompanhar o texto</span></button>
-<div id="round"><button id="reveal">Revelar versões</button><button id="again">Novo sorteio</button></div>
+<div id="round"><button id="reveal">Revelar versões</button><button id="adjust" hidden></button><button id="again">Novo sorteio</button></div>
 </div>
-<p id="key" tabindex="-1"></p></div>
+<p id="key" tabindex="-1"></p>
+<div id="links" hidden><a id="compare"></a><a id="debate" hidden>Quando o cavaleiro passa por nós?</a></div>
+</div>
 <div id="quiet" hidden><div aria-hidden="true">✦</div><p id="question"></p></div>
 <article id="verse"></article>
 <footer>

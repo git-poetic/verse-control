@@ -35,6 +35,16 @@
 
     const random = document.getElementById('random-poem');
     if (random) {
+      const room = random.parentElement.querySelector('a');
+      const narrow = matchMedia('(max-width:540px)');
+      function arrange() {
+        // Keep tab order in reading order without moving the focused control.
+        const [first, second] = narrow.matches ? [room, random] : [random, room];
+        if (first === document.activeElement) first.after(second);
+        else second.before(first);
+      }
+      arrange();
+      narrow.addListener(arrange);
       random.hidden = false;
       random.addEventListener('click', () => {
         const visible = Array.from(cards).filter(card => !card.hidden);
