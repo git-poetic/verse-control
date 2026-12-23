@@ -1,4 +1,4 @@
-// Keep both poems intact. Only the workshop interface follows the shelf language.
+// Select the reader's language without changing the poems.
 (function () {
   const root = document.documentElement;
   const query = new URLSearchParams(location.search).get('lang');
@@ -53,14 +53,25 @@
       .replace('/CONTRIBUTING.md', '/CONTRIBUTING.en.md');
   });
 
+  book.querySelectorAll('a[href*="/AVALIACAO.md"]').forEach(link => {
+    link.href = link.href.replace('/AVALIACAO.md', '/AVALIACAO.en.md')
+      .replace('#declamabilidade', '#reading-aloud');
+  });
+  book.querySelectorAll('a[href*="/issues/new?"][href*="title="]').forEach(link => {
+    const dest = new URL(link.href);
+    const title = dest.searchParams.get('title');
+    dest.searchParams.set('title', title.replace(/^Tradução · /, 'Translation · ')
+      .replace(/^Em voz alta · /, 'Reading aloud · '));
+    link.href = dest.href;
+  });
   book.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
   book.querySelectorAll('.topics a').forEach(a => { a.textContent = a.title; });
-  const explanation = book.querySelector('#explicacao .prose');
-  const translation = explanation.querySelector('[lang="en"]');
-  if (translation) explanation.prepend(translation);
-  const notes = book.querySelector('#notas .prose');
-  const englishNote = notes.querySelector('.english-note');
-  if (englishNote) notes.prepend(englishNote);
+  book.querySelectorAll('details.parallel').forEach(other => {
+    const pt = other.previousElementSibling;
+    const en = other.lastElementChild;
+    pt.replaceWith(en);
+    other.append(pt);
+  });
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   const theme = document.getElementById('theme');
   for (const option of theme.options) option.textContent = option.dataset.en;

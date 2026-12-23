@@ -52,6 +52,7 @@ def commentary(markdown, folder, repository, github, inline):
                 f'<table><thead><tr>{headings}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
     result = []
+    english = ''
     for block in blocks:
         if block.startswith('## '):
             result.append(f'<h4>{rich(block[3:])}</h4>')
@@ -61,7 +62,7 @@ def commentary(markdown, folder, repository, github, inline):
             lines = [rich(line.removeprefix('> ').rstrip()) for line in block.splitlines()]
             result.append(f'<blockquote>{"<br>".join(lines)}</blockquote>')
         elif block.startswith(('*English note.*', '*Editorial note.*')):
-            result.append(f'<p lang="en" class="english-note">{rich(block)}</p>')
+            english += f'<p>{rich(block.split(".*", 1)[1].strip())}</p>'
         else:
             result.append(f'<p>{rich(block)}</p>')
-    return escape(title.removeprefix('# ')), '\n'.join(result)
+    return escape(title.removeprefix('# ')), '\n'.join(result), english

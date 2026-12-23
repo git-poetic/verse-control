@@ -1,15 +1,15 @@
-# Quem mudou de lugar?
+# A nuvem de ouro / The cloud of gold
 
-Na primeira leitura, parece que ela desceu. Vale a pena voltar ao quarto verso. O que ele viu na nuvem de ouro? “A tua imagem.” E o que viu lá de cima? “Vi-te.” Bastou trocar a imagem pela pessoa para que o mundo virasse de cabeça para baixo.
+É fácil imaginar que ela desceu enquanto ele subia. Mas na nuvem de ouro o que ele via era “a tua imagem”. Só lá de cima, quando olha para a terra, é que pode dizer “vi-te”.
 
-“Na terra” abre o primeiro verso e volta a abrir o oitavo. Entre uma coisa e outra, o amante ganhou uma asa, atravessou o céu e conseguiu pôr entre os dois toda a distância que queria vencer.
+“Na terra” abre os versos 1 e 8. De uma vez à outra, o amante pôs entre si e a mulher que procurava o céu inteiro.
 
-Nos tercetos, a voz se afasta um pouco. Em vez de dizer “meus olhos”, diz “Olhos de amante”. Agora cabe mais gente no poema. E a mesma palavra, “ventura”, aparece duas vezes: primeiro como parte de uma ilusão, depois como algo que esses olhos já têm por perto. Quanto será preciso andar para chegar lá?
+Nos dois últimos versos, a “ventura” também aparece duas vezes. A que ele sonha está longe. A outra, tão perto que lhe escapa.
 
 ## In English
 
-Did she come down from the cloud? Look again. What he saw in it was “your image”. What he saw from above was “you”. Only one of the two has had to move.
+It’s easy to picture her coming down just as he flies up. Yet all he saw in the cloud was an image of her. Only when he looks down can he say “I saw you.”
 
-“On earth” opens the first line and comes back at the start of the eighth. In between, the lover has flown high enough to put the whole sky between himself and the woman he went looking for.
+“On earth” opens both the first line and the eighth. In the space between, the lover has managed to put the whole sky between himself and the woman he went looking for.
 
-Then he stops saying “I”. Whose eyes are we looking through now? The last two lines give us the same word twice, once for the happiness we dream of far away and once for the happiness close at hand.
+At the end, the distance between the happiness he dreams of and the happiness he can’t see is a single line.

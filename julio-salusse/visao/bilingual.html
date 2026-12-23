@@ -440,7 +440,8 @@ section[lang="en"] p{font-size:.96em}
   #workshop p { line-height:1.55; margin:.8em 0; padding:0; height:auto; max-width:69ch }
   #workshop h4:not(:first-child) { margin:1.6em 0 .5em }
   #workshop .prose { max-width:69ch }
-  #notas blockquote, #notas .english-note {
+  #workshop .parallel > summary { font-size:.94em; min-height:32px; align-items:center }
+  #notas blockquote {
     border-left:2px solid var(--muted); padding:.75em 1em;
     margin:1.1em 0; background:var(--wash);
   }
@@ -992,20 +993,23 @@ Within my arms, is your own Youth, now dead!”</div></details>
 *Which opening sounds better to you? Can we keep the motion, the delayed appearance of the giant and the shared rhymes of the octave?*
 
 Proposta de oficina com assistência do ChatGPT, sob as licenças do projeto. Conferi a correspondência entre Markdown e HTML e a prova de impressão em uma folha A4. Só mudam os versos 1–4 em inglês. O texto anterior permanece nas variantes.">
-<div class="eyebrow" id="snapshot-label">Proposta nº 1 · cópia da oficina</div>
-<h3 lang="pt-BR">Ao ler em voz alta, onde o cavaleiro passa por nós?</h3>
-<div class="pair"><div><h4>Edição de 18 de dezembro</h4><div class="lines" lang="en">I saw, astride a steed that raced my way,
+<div class="eyebrow" id="snapshot-label" data-en="Proposal #1 · Workshop copy">Proposta nº 1 · cópia da oficina</div>
+<h3 data-en="Read the opening aloud. At what point does the horseman ride past you?">Ao ler em voz alta, onde o cavaleiro passa por nós?</h3>
+<div class="pair"><div><h4 data-en="18 December edition · V3">Edição de 18 de dezembro</h4><div class="lines" lang="en">I saw, astride a steed that raced my way,
 While down the road the dust in billows rolled,
 A giant, like the void, impassive, cold,
-Whom nothing — neither death nor life — could sway!</div></div><div><h4>Proposta</h4><div class="lines" lang="en">I saw a giant on a headlong steed
+Whom nothing — neither death nor life — could sway!</div></div><div><h4 data-en="Proposed opening · V4">Proposta</h4><div class="lines" lang="en">I saw a giant on a headlong steed
 Sweep past in clouds of dust along the road;
 Impassive as the void, no care he showed—
 To death and life alike he paid no heed!</div></div></div>
-<div class="prose" lang="pt-BR"><p><strong>O que se ganha.</strong> A frase atravessa a quebra do primeiro verso. <em>Sweep past</em> antecipa <em>illusion swept away</em>. Volta a comparação direta com o nada.</p>
+<div class="prose"><div lang="pt-BR"><p><strong>O que se ganha.</strong> A frase atravessa a quebra do primeiro verso. <em>Sweep past</em> antecipa <em>illusion swept away</em>. Volta a comparação direta com o nada.</p>
 <p><strong>O que se perde.</strong> O gigante aparece dois versos antes. Mantêm-se as rimas abraçadas, mas a oitava passa de ABBA ABBA a ABBA CDDC.</p>
 <p><strong>Para quem lê.</strong> Qual abertura funciona melhor ao ouvido? Há outro caminho para preservar a passagem, a surpresa e as rimas?</p>
 <p><em>Which opening sounds better to you? Can we keep the motion, the delayed appearance of the giant and the shared rhymes of the octave?</em></p>
-<p>Proposta de oficina com assistência do ChatGPT, sob as licenças do projeto. Conferi a correspondência entre Markdown e HTML e a prova de impressão em uma folha A4. Só mudam os versos 1–4 em inglês. O texto anterior permanece nas variantes.</p></div>
+<p>Proposta de oficina com assistência do ChatGPT, sob as licenças do projeto. Conferi a correspondência entre Markdown e HTML e a prova de impressão em uma folha A4. Só mudam os versos 1–4 em inglês. O texto anterior permanece nas variantes.</p></div><details class="parallel"><summary lang="en" data-en="Original proposal in Portuguese">In English</summary><div lang="en"><p><strong>What we gain.</strong> The horse carries the sentence across the line break in <em>steed / Sweep past</em>. The verb returns in <em>illusion swept away</em>. The giant is once again as impassive as the void.</p>
+<p><strong>What we lose.</strong> We see the giant two lines sooner. Each quatrain still has enclosing rhymes, but the octave changes from ABBA ABBA to ABBA CDDC.</p>
+<p><strong>Which opening sounds better to you?</strong> Can we keep the motion, the delayed appearance of the giant and the shared rhymes of the octave?</p>
+<p>Only lines 1–4 of the English translation change. The earlier reading remains in the archive. This proposal was prepared with ChatGPT under the project licences. The original submission records a check against the Markdown source and a single-page A4 print proof.</p></div></details></div>
 <details class="diff"><summary data-en="See changes line by line">Ver as mudanças verso a verso</summary>
 <div class="patch" tabindex="0" lang="en"><div class="change0">− I saw, astride a steed that raced my way,</div><div class="change0">− While down the road the dust in billows rolled,</div><div class="change0">− A giant, like the void, impassive, cold,</div><div class="change0">− Whom nothing — neither death nor life — could sway!</div><div class="change1">+ I saw a giant on a headlong steed</div><div class="change1">+ Sweep past in clouds of dust along the road;</div><div class="change1">+ Impassive as the void, no care he showed—</div><div class="change1">+ To death and life alike he paid no heed!</div></div>
 <a href="https://github.com/git-poetic/verse-control/pull/1/changes/dcb69e058f77d41062a11adea4151b6388c07c508d32a35b6bfe5bbafed4de66" data-en="All changes on GitHub ↗">Ver todos os arquivos desta revisão no GitHub ↗</a></details>
@@ -1013,39 +1017,48 @@ To death and life alike he paid no heed!</div></div></div>
 </div>
 <div id="pr-status" class="fine" role="status"><a href="https://github.com/git-poetic/verse-control/pulls" data-en="View proposals on GitHub ↗">Consultar propostas no GitHub ↗</a></div>
 </div>
-<details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> <small lang="pt-BR">Duas vezes “tua”</small></summary>
-<div class="prose" lang="pt-BR"><div lang="pt-BR"><p>“Essa deusa é tua amante?” Quem vê o cavaleiro passar imagina ter surpreendido uma história de amor alheia. A pergunta é quase indiscreta. Como poderia adivinhar que a história é a sua?</p>
-<p>Há, no entanto, um aviso no rosto da moça. Dos cabelos às faces, basta ao olhar descer um pouco para que a “ilusão dourada” se torne “ilusão perdida”. Ainda podemos acreditar, por causa da Bela Adormecida, que a palidez seja a de quem dorme.</p>
-<p>Na resposta, o Tempo devolve ao homem uma palavra da pergunta. Em “tua amante”, <em>tua</em> apontava para o cavaleiro. Em “tua Mocidade”, aponta para quem ficou na estrada. E a última palavra do soneto desfaz a promessa do conto de fadas. A moça não vai acordar.</p>
-</div><div lang="en"><h4>In English</h4>
-<p>“Is that goddess, then, your love?” The speaker thinks he has caught a glimpse of someone else’s love story. Time turns a single word back on him. The <em>your</em> in “your love” points to the rider. The <em>your</em> in “your own Youth” points to the man left standing in the road.</p>
-<p>Until the very last word, Sleeping Beauty gives us reason to hope that the pale young woman might wake.</p></div></div>
+<details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> <small data-en="The second “your”">Duas vezes “tua”</small></summary>
+<div class="prose"><div lang="pt-BR"><p>“Essa deusa é tua amante?” É uma pergunta de quem se julga à margem da história. A moça vai nos braços de outro.</p>
+<p>A resposta do Tempo traz de volta uma palavra da pergunta. Em “tua amante”, o “tua” apontava para o cavaleiro. Em “tua Mocidade”, aponta para quem ficou na estrada.</p>
+<p>A lembrança da Bela Adormecida ainda nos permite tomar aquela palidez por sono. Até a última palavra.</p>
+</div><details class="parallel"><summary lang="en" data-en="Read in Portuguese">In English</summary><div lang="en">
+<p>“Is that goddess, then, your love?” The man by the roadside is curious about somebody else’s love affair.</p>
+<p>Time hands him back a word. The <em>your</em> in “your love” was addressed to the rider. The <em>your</em> in “your own Youth” is addressed to the man who asked.</p>
+<p>With Sleeping Beauty in mind, we can still imagine the pale girl will wake. We have until the last word.</p></div></details></div>
 <div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/julio-salusse/visao/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
 </details>
-<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">Visão · Notas de leitura</small></summary>
-<div class="prose" lang="pt-BR"><p><strong>Texto de partida.</strong> Júlio Salusse. A transcrição recebida pela oficina mantém “a toda a brida” e “a Bela Adormecida”. A edição em duas línguas usa travessão no quarto verso. A <a href="https://www.antoniomiranda.com.br/poesia_brasis/rio_de_janeiro/julio_salusse.html">antologia de Antonio Miranda</a>, sob o título “Soneto”, permite conferir essa família de leituras.</p>
-<p>Há uma variante importante na revista <a href="https://hemeroteca-pdf.bn.gov.br/120588/per120588_1943_00761.pdf#page=26"><em>A Noite Ilustrada</em>, 5 de outubro de 1943, p. 27</a>. Sob o título <em>Visão</em>, o quinto verso traz “Tinha nos braços, como adormecida,”. É uma comparação com o sono; na versão de trabalho, há uma alusão ao conto de fadas. A diferença importa para quem traduz <em>Sleeping Beauty</em>. A data da revista, por si só, não diz qual leitura o poeta preferiu.</p>
-<h4>O que o cavaleiro leva</h4>
-<p><strong>I.</strong> O verbo “passar” dá ao leitor uma pista antes de se saber o nome do cavaleiro. Na edição inglesa, o gigante aparece no verso 3 e <em>passed</em> só chega no verso 11. A leitura da abertura está <a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/alternatives.md">em discussão</a>.</p>
-<p><strong>II.</strong> <em>Fair-haired fairy</em> e <em>As fair as Sleeping Beauty</em> fazem o ouvido reencontrar o “bela / Bela”. Em <em>illusion spun to gold</em> e <em>illusion swept away</em>, a mesma palavra se repete. Mudam os verbos: um fia os cabelos, o outro desfaz a ilusão.</p>
-<p><strong>III–IV.</strong> A resposta do Tempo atravessa os três últimos versos. <em>Now dead</em> devolve à última palavra a secura que <em>now numbered with the dead</em> diluía. O ponto de partida desta edição é o HTML de 18 de dezembro de 2026, com rimas ABBA ABBA CCD EED.</p>
-<p lang="en" class="english-note"><em>Editorial note.</em> The two Portuguese readings differ even in the image of sleep. The workshop follows the text that explicitly names Sleeping Beauty. Whether the opening can recover the sense of passing without losing the delayed appearance of the giant remains open.</p>
-<p>Tradução e notas de oficina com assistência do ChatGPT. Texto original em domínio público; <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">termos para as contribuições</a>.</p></div>
-<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/julio-salusse/visao/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small data-en="When the giant appears">O cavalo passa, o gigante aparece</small></summary>
+<div class="prose"><div lang="pt-BR"><p>Entre “Vi passar” e “um gigante” cabem um cavalo a toda a brida e as nuvens de poeira que ele levanta.</p>
+<p>Na V3, <em>A giant</em> entra a tempo, no terceiro verso. Mas <em>raced my way</em> traz o cavalo na minha direção. Só quando o Tempo responde, no verso 11, lemos <em>as he passed me</em>. A V4 recupera o movimento na quebra de <em>steed / Sweep past</em>. A essa altura, o gigante já está à vista. A <a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/alternatives.md">discussão sobre a abertura</a> continua.</p>
+<p>Na segunda quadra, <em>fair-haired fairy</em> e <em>As fair as Sleeping Beauty</em> fazem eco a “bela” e “Bela”. A ilusão, fiada em ouro nos cabelos, se desfaz no verso seguinte. Na V4, <em>swept away</em> ainda traz de volta o <em>Sweep past</em> do cavalo.</p>
+<p>Na <a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/alternatives.md">primeira tradução</a>, a moça já se contava entre os mortos, <em>now numbered with the dead</em>. Na V3 e na V4 bastam duas palavras, <em>now dead</em>.</p>
+<h4>A Bela Adormecida</h4>
+<p>A transcrição usada na oficina conserva “a toda a brida” e “a Bela Adormecida”. A edição bilíngue traz um travessão no verso 4. Na <a href="https://www.antoniomiranda.com.br/poesia_brasis/rio_de_janeiro/julio_salusse.html">antologia de Antonio Miranda</a>, o poema figura como “Soneto”.</p>
+<p>Em <a href="https://hemeroteca-pdf.bn.gov.br/120588/per120588_1943_00761.pdf#page=26"><em>A Noite Ilustrada</em>, 5 de outubro de 1943, p. 27</a>, sob o título <em>Visão</em>, o quinto verso diz “Tinha nos braços, como adormecida,”. Ali ela parece dormir. Para traduzir <em>Sleeping Beauty</em>, seguimos a leitura que nomeia a princesa. A data da revista, por si só, não diz qual leitura o poeta preferiu.</p>
+<p>A V3 segue o HTML de 18 de dezembro de 2026, com rimas ABBA ABBA CCD EED.</p>
+<p>Tradução e notas de oficina com assistência do ChatGPT. Texto original em domínio público; <a href="https://github.com/git-poetic/verse-control/blob/main/LICENSE.md">termos para as contribuições</a>.</p></div><details class="parallel"><summary lang="en" data-en="Full notes and sources in Portuguese">In English</summary><div lang="en"><p>Salusse gives us the horse and the dust before he lets us see the giant. V3 keeps him out of sight until line three, but the horse is coming towards us. In <a href="?v=4#top">V4</a> we see the giant at once. The horse goes straight over the line break in “a headlong steed / Sweep past”.</p></div></details></div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="https://github.com/git-poetic/verse-control/blob/main/julio-salusse/visao/commentary.md" data-en="Full notes on GitHub (PT) ↗">Ver notas no GitHub ↗</a><a href="https://github.com/git-poetic/verse-control/edit/main/julio-salusse/visao/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
-<details class="part" id="nota"><summary><span data-en="Workshop score · V3 · 9/10">Nota da oficina · V3 · 9/10</span> <small data-en="Featured translation · Details in Portuguese">Tradução publicada</small></summary>
-<div class="prose" lang="pt-BR"><p><em>Vision</em>, edição de 18 de dezembro de 2026. Autoavaliação com assistência de IA.</p>
+<details class="part" id="nota"><summary><span data-en="Workshop score · V3 · 9/10">Nota da oficina · V3 · 9/10</span> <small data-en="Featured translation">Tradução publicada</small></summary>
+<div class="prose"><div lang="pt-BR"><p><em>Vision</em>, edição de 18 de dezembro de 2026. Autoavaliação com assistência de IA.</p>
 <p><strong>Forma · 2/2.</strong> Os dois sonetos têm 14 versos, com pausas de estrofe depois dos versos 4, 8 e 11.</p>
 <p><strong>Rimas · 2/2.</strong> <em>Way</em> volta em <em>lay</em>, e <em>rolled</em> em <em>gold</em>. Os quartetos conservam ABBA ABBA. Nos tercetos, <em>said</em> espera por <em>dead</em> até o fim, fechando CCD EED.</p>
 <p><strong>Sentido · 2/2.</strong> Nem a morte nem a vida movem o gigante, no verso 4. No verso 14, <em>your own Youth, now dead</em> devolve a quem pergunta a sua própria Mocidade morta.</p>
 <p><strong>Imagens · 2/2.</strong> A Bela Adormecida reaparece no verso 6. O ouro dos cabelos contrasta com a palidez do rosto nos versos 7 e 8.</p>
 <p><strong>Percurso · 1/2.</strong> O gigante só se revela no verso 3. Mas <em>raced my way</em> o traz na direção de quem fala. O “passar” que abre o soneto só se completa em <em>as he passed me</em>, no verso 11.</p>
-</div>
-<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+</div><details class="parallel"><summary lang="en" data-en="Assessment in Portuguese">In English</summary><div lang="en"><p><em>Vision</em>, V3, 18 December 2026. AI-assisted self-assessment.</p>
+<p><strong>Form · 2/2.</strong> Both sonnets have 14 lines, with stanza breaks after lines 4, 8 and 11.</p>
+<p><strong>Rhyme · 2/2.</strong> <em>Way</em> returns in <em>lay</em>, and <em>rolled</em> in <em>gold</em>. The quatrains keep ABBA ABBA. In the tercets, <em>said</em> waits until the very end for <em>dead</em>, completing CCD EED.</p>
+<p><strong>Meaning · 2/2.</strong> Neither death nor life moves the giant in line 4. In line 14, <em>your own Youth, now dead</em> gives the questioner back his own dead youth.</p>
+<p><strong>Imagery · 2/2.</strong> Sleeping Beauty reappears in line 6. The gold of the hair contrasts with the pallor of the face in lines 7 and 8.</p>
+<p><strong>Sequence · 1/2.</strong> The giant first appears in line 3. But <em>raced my way</em> brings him towards the speaker. In Portuguese he rides past in the opening words, “Vi passar”. In English we have to wait until line 11 for <em>as he passed me</em>.</p>
+</div></details></div>
+<div class="actions"><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md" data-en="How the ten points work ↗">Conferir os dez critérios ↗</a><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o+%C2%B7+V3" data-en="Question a score or a criterion ↗">Discutir a nota ou um critério ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
-<details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
-<div class="prose" lang="pt-BR"><p>No último terceto, experimente dizer <em>bear / Within my arms</em> de um só fôlego. Dê a <em>bear</em> tempo suficiente para que se ouça o eco de <em>everywhere</em>, mas guarde a pausa para a vírgula depois de <em>arms</em>.</p>
-<p>E se a voz baixar em <em>now dead</em>? Veja se ainda se ouve, na última palavra, a rima com <em>said</em>, lá no fim do terceto anterior.</p></div>
+<details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Unscored">Sem pontuação</small></summary>
+<div class="prose"><div lang="pt-BR"><p>No último terceto, experimente dizer <em>bear / Within my arms</em> de um só fôlego. Dê a <em>bear</em> tempo suficiente para que se ouça o eco de <em>everywhere</em>, mas guarde a pausa para a vírgula depois de <em>arms</em>.</p>
+<p>E se a voz baixar em <em>now dead</em>? Veja se ainda se ouve, na última palavra, a rima com <em>said</em>, lá no fim do terceto anterior.</p></div><details class="parallel"><summary lang="en" data-en="Reading aloud in Portuguese">In English</summary><div lang="en"><p>In the final tercet, try saying <em>bear / Within my arms</em> in one breath. Give <em>bear</em> enough time for the echo of <em>everywhere</em> to come through, but save the pause for the comma after <em>arms</em>.</p>
+<p>What if you lower your voice on <em>now dead</em>? Listen for the rhyme between that last word and <em>said</em>, all the way back at the end of the previous tercet.</p></div></details></div>
 <p class="fine" data-en="This exercise does not affect the score or ratings.">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
 <div class="actions"><a href="https://github.com/git-poetic/verse-control/issues/new?template=verse.yml&amp;where=Vis%C3%A3o&amp;title=Em+voz+alta+%C2%B7+Vis%C3%A3o" data-en="Tell us how it sounded ↗">Contar como soou ↗</a><a href="https://github.com/git-poetic/verse-control/blob/main/AVALIACAO.md#declamabilidade" data-en="How to try it ↗">Como experimentar ↗</a></div>
 </details>
@@ -1057,7 +1070,7 @@ To death and life alike he paid no heed!</div></div></div>
 <div class="actions end"><a href="../../index.html" data-en="‹ All poems">‹ Todos os poemas</a><a href="https://github.com/git-poetic/verse-control#readme" data-en="Reader’s guide ↗">Guia do leitor ↗</a><a href="#top" data-en="Back to the poem ↑">Voltar ao poema ↑</a></div>
 </div>
 <script>
-// Keep both poems intact. Only the workshop interface follows the shelf language.
+// Select the reader's language without changing the poems.
 (function () {
   const root = document.documentElement;
   const query = new URLSearchParams(location.search).get('lang');
@@ -1112,14 +1125,25 @@ To death and life alike he paid no heed!</div></div></div>
       .replace('/CONTRIBUTING.md', '/CONTRIBUTING.en.md');
   });
 
+  book.querySelectorAll('a[href*="/AVALIACAO.md"]').forEach(link => {
+    link.href = link.href.replace('/AVALIACAO.md', '/AVALIACAO.en.md')
+      .replace('#declamabilidade', '#reading-aloud');
+  });
+  book.querySelectorAll('a[href*="/issues/new?"][href*="title="]').forEach(link => {
+    const dest = new URL(link.href);
+    const title = dest.searchParams.get('title');
+    dest.searchParams.set('title', title.replace(/^Tradução · /, 'Translation · ')
+      .replace(/^Em voz alta · /, 'Reading aloud · '));
+    link.href = dest.href;
+  });
   book.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
   book.querySelectorAll('.topics a').forEach(a => { a.textContent = a.title; });
-  const explanation = book.querySelector('#explicacao .prose');
-  const translation = explanation.querySelector('[lang="en"]');
-  if (translation) explanation.prepend(translation);
-  const notes = book.querySelector('#notas .prose');
-  const englishNote = notes.querySelector('.english-note');
-  if (englishNote) notes.prepend(englishNote);
+  book.querySelectorAll('details.parallel').forEach(other => {
+    const pt = other.previousElementSibling;
+    const en = other.lastElementChild;
+    pt.replaceWith(en);
+    other.append(pt);
+  });
   book.querySelectorAll('.stars input').forEach(el => el.setAttribute('aria-label', el.value + ' out of 5'));
   const theme = document.getElementById('theme');
   for (const option of theme.options) option.textContent = option.dataset.en;

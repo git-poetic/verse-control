@@ -1,22 +1,22 @@
-# A distância de um verso
+# A distância de um verso / One line apart
 
-[Original](original.md) · [Tradução](translation.md) · [Três finais](alternatives.md) · [Quem mudou de lugar?](explicacao/README.md) · [Índice](../../README.md)
+[Original](original.md) · [Tradução](translation.md) · [Três finais](alternatives.md) · [A nuvem de ouro](explicacao/README.md) · [Índice](../../README.md)
 
 ## O primeiro desejo
 
-“Te queria / De todas as mulheres diferente” deixa por dizer em que ela teria de ser diferente. A V1 arrisca *a grace*, um encanto que nenhuma outra pudesse ter. É uma escolha que estreita o desejo. A V3 mantém a pergunta em aberto com *unlike all other women*. Qual das duas você ouviria na voz de alguém apaixonado?
+“Te queria / De todas as mulheres diferente” deixa por dizer em que ela teria de ser diferente. A V1 arrisca *a grace*, um encanto que nenhuma outra pudesse ter. É uma escolha que estreita o desejo. A V3 mantém a pergunta em aberto com *unlike all other women*.
 
 ## A asa e a pausa
 
-Nos quartetos rimados, *enshrined* põe o rosto da mulher num pequeno santuário. O “fervor dum crente” autoriza a leitura, mas o santuário é da tradução. Na V3, *your image* e *the enchanted wing that passion spread* devolvem à cena dois pormenores: é uma imagem que ele vê, e a paixão abre a asa para ele.
+O “fervor dum crente” sugeriu *enshrined*. Nas duas versões rimadas, o rosto da mulher ganha um santuário na nuvem. Na V3 voltam a imagem que ele vê, *your image*, e a asa que a paixão lhe abre, *the enchanted wing that passion spread*.
 
-Nas duas primeiras versões, a frase para em *I saw you.* Sobram três palavras no verso: *You were there*. Se a voz se demorar em *there*, ainda podemos pensar que ele a encontrou no alto. O verso seguinte tem duas sílabas para nos corrigir: *On earth*.
+A frase acaba em *I saw you*. Ainda cabem três palavras no verso. *You were there* parece localizar a mulher lá no alto, até porque *there* rima com *air*. Vêm então as duas sílabas de *On earth*.
 
 ## O que a rima aproxima
 
-Na V1, experimente ouvir só os fins dos versos 12 e 14: *clear / near*. Aquilo que está **perto** é a única coisa que esses olhos não veem com **clareza**. A V2 troca esse par por *skies / eyes*. O céu cabe dentro dos olhos, até no som.
+Na V1, *clear* rima com *near*. Justamente o que está perto escapa à vista. Na V2, a rima de *skies* com *eyes* devolve aos olhos o céu que eles percorreram.
 
-*English note.* Where do you imagine her when you hear “You were there”? Try stopping there before reading on. In V3 the speaker sees her “all at once”. The little interval of suspense is gone, but the repeated “I rose” lets us hear him retrace his flight.
+*English note.* “You were there” sounds almost like the end of his search. In V1 and V2, *there* even rhymes with *air*. It takes the first two syllables of the next line to bring us down to earth. In V3 he retraces his flight in the echo of “I rose”.
 
 ## Procedência e créditos
 

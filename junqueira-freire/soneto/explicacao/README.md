@@ -1,17 +1,11 @@
-# Que faz o riso entre dois desprezos?
+# Os dois risos / A laugh and a smile
 
-Há dois risos no soneto. O primeiro é dele, no verso 9. Ri **da** vaidade dos homens. O segundo é dela, no verso 12. É **sobre** esse riso que ele dorme.
+Depois de três versos começados por “Sei”, quase se espera um quarto desafio. Vem “Durmo”. Já era uma proeza dormir com o mundo inteiro conjurado contra ele.
 
-Até lá, a intriga arde, a inveja morre, a calúnia destila veneno. O mundo inteiro se põe contra um só homem. De onde ele tira tanta segurança para dizer três vezes “Sei”? A resposta vem num verbo que ninguém esperaria depois de tamanho desafio. “Durmo.”
-
-O coração da terra que o abriga pode odiá-lo. Bastam dois lábios para lhe dar outra morada. E que coisa curiosa: quem acaba de rir da vaidade humana se encanta com uns lábios “ufanos”. Que diferença haverá entre o orgulho que ele despreza e aquele que ama?
-
-O último verso é uma boa prova para quem declama. Depois de dizer “ufanos”, ainda resta nos lábios um pouco do sorriso dela. Quanto tempo ele dura quando chega a palavra “piso”?
+No primeiro terceto ele ri da vaidade dos homens. No segundo, dorme sobre o riso de uma mulher. E os lábios dela são “ufanos”. O orgulho, tão ridículo nos outros, fica-lhe bem.
 
 ## In English
 
-There are two smiles here, though the first sounds more like a laugh. He laughs **at** human vanity. He falls asleep **on** a woman’s smile.
+After three lines beginning ‘I can’, you almost expect a fourth boast. What you get is ‘I sleep’. With the whole world plotting against him, that may be quite a feat.
 
-Intrigue burns, Envy dies, Slander distils her poison. The whole world has joined forces against one man. What makes him so sure of himself? After three ringing declarations of what he can do, the answer comes in two quiet words. “I sleep.”
-
-The earth that shelters him may hate him. A pair of lips gives him another home. And the very man who laughs at human pride delights in a proud mouth. Can you hear the difference between the pride he scorns and the pride he loves?
+He laughs at human pride. Three lines later he falls asleep on a woman’s smile. There’s pride on her lips too, and how well it suits her.

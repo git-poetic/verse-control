@@ -27,7 +27,17 @@ Na capa e nos poemas, [revisao.js](revisao.js) consulta as publicações de `mai
 
 Edite o `commentary.md` da pasta do poema. A montagem inclui as notas no HTML, ao lado de **Entender o poema**. O link `#notas` abre a seção. Não é preciso editar o HTML nem manter uma segunda cópia das notas.
 
-Use um título `#`, a linha de navegação iniciada por `[Original](original.md) · ` e uma linha em branco entre os blocos. A página usa sua própria navegação. [notas.py](notas.py) aceita subtítulos `##`, parágrafos, itálico, negrito, links, citações com `> ` em cada verso e tabelas com a primeira coluna como cabeçalho das linhas. Na interface inglesa, o parágrafo que começa com `*English note.*` ou `*Editorial note.*` aparece primeiro. Confira os links, em especial os de outras versões, depois de rodar a montagem.
+Use um título `#`, a linha de navegação iniciada por `[Original](original.md) · ` e uma linha em branco entre os blocos. A página usa sua própria navegação. [notas.py](notas.py) aceita subtítulos `##`, parágrafos, itálico, negrito, links, citações com `> ` em cada verso e tabelas com a primeira coluna como cabeçalho das linhas. Confira os links, em especial os de outras versões, depois de rodar a montagem.
+
+Para dar títulos nos dois idiomas a uma explicação ou nota, use `# Título em português / Title in English`. Em uma explicação, o texto em inglês começa depois de `## In English`. Nas notas, use um parágrafo iniciado por `*English note.*` ou `*Editorial note.*`. A interface mostra a leitura no idioma escolhido e deixa a outra disponível na mesma página. Confira a abertura das notas completas e das fontes nos dois idiomas.
+
+## Fichas de avaliação e propostas
+
+Mantenha a mesma edição e as mesmas notas em `avaliacao.md` e `avaliacao.en.md`. A segunda ficha indica a versão no primeiro parágrafo. Separe a leitura sem pontuação com `## Declamabilidade` e `## Reading aloud`. Confira a correspondência entre [os critérios em português](../AVALIACAO.md) e [a versão inglesa](../AVALIACAO.en.md). O painel `#nota` identifica a edição avaliada mesmo quando o leitor escolhe outra tradução.
+
+Para a proposta fixa de Visão, `versoes/pr-1.md` preserva o texto recebido do GitHub. A apresentação em `versoes/pr-1.en.md` mantém os mesmos versos. A atualização pública compara o original com a ponta e o corpo da proposta.
+
+Na sala, `?p=julio-salusse/visao&lang=en&stanza=1` abre as quatro primeiras quadras a 1×, em ordem sorteada. O leitor inicia a reprodução. Sem `stanza`, abre-se o poema inteiro.
 
 ## Uma estante por tema
 

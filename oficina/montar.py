@@ -231,21 +231,27 @@ def proposal(folder, book):
     number, sha = book['snapshot']
     url = f'{GH}/pull/{number}'
     md = read(folder / f'versoes/pr-{number}.md')
-    question, table, notes = md.split('\n\n', 2)
-    rows = [[cell.strip() for cell in line.strip('|').split('|')] for line in table.splitlines()]
+    def parts(text):
+        question, table, notes = text.split('\n\n', 2)
+        rows = [[cell.strip() for cell in line.strip('|').split('|')] for line in table.splitlines()]
+        return question, rows, notes
+    question, rows, notes = parts(md)
+    question_en, rows_en, notes_en = parts(read(folder / f'versoes/pr-{number}.en.md'))
+    if rows_en[2:] != rows[2:]:
+        raise ValueError(f'{folder.name}: as duas apresentações da proposta devem citar os mesmos versos')
     columns = []
     for side in (0, 1):
         col = '\n'.join(escape(row[side]) for row in rows[2:])
-        columns.append(f'<div><h4>{escape(rows[0][side])}</h4><div class="lines" lang="{book["lang"]}">{col}</div></div>')
+        columns.append(f'<div><h4 data-en="{escape(rows_en[0][side])}">{escape(rows[0][side])}</h4><div class="lines" lang="{book["lang"]}">{col}</div></div>')
     changes = []
     for side, sign in enumerate('−+'):
         for row in rows[2:]:
             changes.append(f'<div class="change{side}">{sign} {escape(row[side])}</div>')
     return f'''<div id="snapshot" data-number="{number}" data-sha="{sha}" data-body="{escape(md)}">
-<div class="eyebrow" id="snapshot-label">Proposta nº {number} · cópia da oficina</div>
-<h3 lang="pt-BR">{escape(question)}</h3>
+<div class="eyebrow" id="snapshot-label" data-en="Proposal #{number} · Workshop copy">Proposta nº {number} · cópia da oficina</div>
+<h3 data-en="{escape(question_en)}">{escape(question)}</h3>
 <div class="pair">{''.join(columns)}</div>
-<div class="prose" lang="pt-BR">{prose(notes)}</div>
+<div class="prose">{parallel(prose(notes), prose(notes_en), 'Original proposal in Portuguese')}</div>
 <details class="diff"><summary data-en="See changes line by line">Ver as mudanças verso a verso</summary>
 <div class="patch" tabindex="0" lang="{book['lang']}">{''.join(changes)}</div>
 <a href="{url}/changes/{sha}" data-en="All changes on GitHub ↗">Ver todos os arquivos desta revisão no GitHub ↗</a></details>
@@ -253,12 +259,28 @@ def proposal(folder, book):
 </div>'''
 
 
+def subtitle(heading):
+    # Both note readers already escape the Markdown heading.
+    pt, _, en = heading.partition(' / ')
+    if not en:
+        return f'<small lang="pt-BR">{pt}</small>'
+    return f'<small data-en="{en}">{pt}</small>'
+
+
+def parallel(pt, en, label):
+    if not en:
+        return f'<div lang="pt-BR">{pt}</div>'
+    return (f'<div lang="pt-BR">{pt}</div>'
+            f'<details class="parallel"><summary lang="en" data-en="{label}">In English</summary>'
+            f'<div lang="en">{en}</div></details>')
+
+
 def panel(folder, slug, book, tags, credits):
     title, reading = note(folder, 'explicacao/README.md')
-    notes_title, notes = commentary(read(folder / 'commentary.md'), folder, ROOT, GH, inline)
-    pt, sep, en = reading.partition('<h4>In English</h4>')
-    if sep:
-        reading = f'<div lang="pt-BR">{pt}</div><div lang="en">{sep}{en}</div>'
+    notes_title, notes, en_notes = commentary(read(folder / 'commentary.md'), folder, ROOT, GH, inline)
+    pt, _, en = reading.partition('<h4>In English</h4>')
+    reading = parallel(pt, en, 'Read in Portuguese')
+    notes = parallel(notes, en_notes, 'Full notes and sources in Portuguese')
     if 'reference' in book:
         pt_label, en_label, url = map(escape, book['reference'])
         reading += f'<p><a href="{url}" data-en="{en_label}">{pt_label}</a></p>'
@@ -266,6 +288,13 @@ def panel(folder, slug, book, tags, credits):
     review, separator, voice = review.partition('<h4>Declamabilidade</h4>')
     if not separator or not voice.strip():
         raise ValueError(f'{slug}/avaliacao.md: falta a seção ## Declamabilidade')
+    en_score, en_review = note(folder, 'avaliacao.en.md')
+    en_review, sep, en_voice = en_review.partition('<h4>Reading aloud</h4>')
+    total = score.split(' · ')[-1]
+    if (not sep or not en_voice.strip() or en_score != 'Workshop score · ' + total
+            or f'V{book["edition"]}' not in en_review.split('</p>', 1)[0]
+            or re.findall(r'\b\d+/(?:2|10)\b', review) != re.findall(r'\b\d+/(?:2|10)\b', en_review)):
+        raise ValueError(f'{slug}/avaliacao.en.md: confira a edição, as notas e a seção Reading aloud')
     editions = list(versions(folder, book))
     names = {
         'Primeira tradução': 'First translation', 'Registro intermediário': 'Earlier draft',
@@ -302,6 +331,7 @@ def panel(folder, slug, book, tags, credits):
 
     ghfile = f'{GH}/blob/main/{slug}'
     issue = f'{GH}/issues/new?template=verse.yml&amp;where={quote_plus(book["title"])}'
+    challenge = issue + quote_plus(f' · V{book["edition"]}')
     offer = (f'{GH}/issues/new?template=translation.yml&amp;poem={quote_plus(book["title"])}'
              f'&amp;title={quote_plus("Tradução · " + book["title"])}')
     contrast = compare(editions, book, clean(poem(read(folder / 'original.md'))), credits, issue, offer,
@@ -336,20 +366,20 @@ def panel(folder, slug, book, tags, credits):
 {proposal(folder, book)}
 <div id="pr-status" class="fine" role="status"><a href="{GH}/pulls" data-en="View proposals on GitHub ↗">Consultar propostas no GitHub ↗</a></div>
 </div>
-<details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> <small lang="pt-BR">{title}</small></summary>
-<div class="prose" lang="pt-BR">{reading}</div>
+<details class="part" id="explicacao"><summary><span data-en="Explore the poem">Entender o poema</span> {subtitle(title)}</summary>
+<div class="prose">{reading}</div>
 <div class="actions"><a href="#notas" data-en="Translation notes ↓">Notas da tradução ↓</a><a href="{issue}" data-en="Offer another reading ↗">Propor outra leitura ↗</a><a href="{GH}/edit/main/{slug}/explicacao/README.md" data-en="Edit the explanation ↗">Editar explicação ↗</a></div>
 </details>
-<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> <small lang="pt-BR">{notes_title}</small></summary>
-<div class="prose" lang="pt-BR">{notes}</div>
-<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="{ghfile}/commentary.md" data-en="View notes on GitHub ↗">Ver notas no GitHub ↗</a><a href="{GH}/edit/main/{slug}/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
+<details class="part" id="notas"><summary><span data-en="Translation notes">Notas da tradução</span> {subtitle(notes_title)}</summary>
+<div class="prose">{notes}</div>
+<div class="actions"><a href="#versoes" data-en="Compare translations ↑">Comparar traduções ↑</a><a href="{ghfile}/commentary.md" data-en="Full notes on GitHub (PT) ↗">Ver notas no GitHub ↗</a><a href="{GH}/edit/main/{slug}/commentary.md" data-en="Edit notes ↗">Editar notas ↗</a></div>
 </details>
-<details class="part" id="nota"><summary><span data-en="Workshop score · V{book['edition']} · {score.split(' · ')[-1]}">Nota da oficina · V{book['edition']} · {score.split(' · ')[-1]}</span> <small data-en="Featured translation · Details in Portuguese">Tradução publicada</small></summary>
-<div class="prose" lang="pt-BR">{review}</div>
-<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md" data-en="The ten criteria ↗">Conferir os dez critérios ↗</a><a href="#notas" data-en="Translation notes ↑">Notas da tradução ↑</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
+<details class="part" id="nota"><summary><span data-en="Workshop score · V{book['edition']} · {total}">Nota da oficina · V{book['edition']} · {total}</span> <small data-en="Featured translation">Tradução publicada</small></summary>
+<div class="prose">{parallel(review, en_review, 'Assessment in Portuguese')}</div>
+<div class="actions"><a href="{GH}/blob/main/AVALIACAO.md" data-en="How the ten points work ↗">Conferir os dez critérios ↗</a><a href="{challenge}" data-en="Question a score or a criterion ↗">Discutir a nota ou um critério ↗</a><a href="#voz" data-en="Read aloud ↓">Experimentar em voz alta ↓</a></div>
 </details>
-<details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Notes in Portuguese">Em voz alta</small></summary>
-<div class="prose" lang="pt-BR">{voice.strip()}</div>
+<details class="part" id="voz"><summary><span data-en="Reading aloud">Declamabilidade</span> <small data-en="Unscored">Sem pontuação</small></summary>
+<div class="prose">{parallel(voice.strip(), en_voice.strip(), 'Reading aloud in Portuguese')}</div>
 <p class="fine" data-en="This exercise does not affect the score or ratings.">Ensaio de leitura, sem efeito sobre a nota ou as estrelas.</p>
 <div class="actions"><a href="{issue}&amp;title={quote_plus('Em voz alta · ' + book['title'])}" data-en="Tell us how it sounded ↗">Contar como soou ↗</a><a href="{GH}/blob/main/AVALIACAO.md#declamabilidade" data-en="How to try it ↗">Como experimentar ↗</a></div>
 </details>

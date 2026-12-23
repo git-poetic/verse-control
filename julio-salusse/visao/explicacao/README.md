@@ -1,13 +1,15 @@
-# Duas vezes “tua”
+# Duas vezes “tua” / The second “your”
 
-“Essa deusa é tua amante?” Quem vê o cavaleiro passar imagina ter surpreendido uma história de amor alheia. A pergunta é quase indiscreta. Como poderia adivinhar que a história é a sua?
+“Essa deusa é tua amante?” É uma pergunta de quem se julga à margem da história. A moça vai nos braços de outro.
 
-Há, no entanto, um aviso no rosto da moça. Dos cabelos às faces, basta ao olhar descer um pouco para que a “ilusão dourada” se torne “ilusão perdida”. Ainda podemos acreditar, por causa da Bela Adormecida, que a palidez seja a de quem dorme.
+A resposta do Tempo traz de volta uma palavra da pergunta. Em “tua amante”, o “tua” apontava para o cavaleiro. Em “tua Mocidade”, aponta para quem ficou na estrada.
 
-Na resposta, o Tempo devolve ao homem uma palavra da pergunta. Em “tua amante”, *tua* apontava para o cavaleiro. Em “tua Mocidade”, aponta para quem ficou na estrada. E a última palavra do soneto desfaz a promessa do conto de fadas. A moça não vai acordar.
+A lembrança da Bela Adormecida ainda nos permite tomar aquela palidez por sono. Até a última palavra.
 
 ## In English
 
-“Is that goddess, then, your love?” The speaker thinks he has caught a glimpse of someone else’s love story. Time turns a single word back on him. The *your* in “your love” points to the rider. The *your* in “your own Youth” points to the man left standing in the road.
+“Is that goddess, then, your love?” The man by the roadside is curious about somebody else’s love affair.
 
-Until the very last word, Sleeping Beauty gives us reason to hope that the pale young woman might wake.
+Time hands him back a word. The *your* in “your love” was addressed to the rider. The *your* in “your own Youth” is addressed to the man who asked.
+
+With Sleeping Beauty in mind, we can still imagine the pale girl will wake. We have until the last word.

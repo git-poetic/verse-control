@@ -1,14 +1,14 @@
-# Duas Almas · Notas de tradução
+# A saudade toma a estrada / An ache takes to the road
 
 [Original](original.md) · [Two Souls](translation.md) · [Três leituras](alternatives.md) · [A estrada continua deserta](explicacao/README.md) · [Índice](../../README.md)
 
 ## A voz à porta
 
-O primeiro “Ó tu” mede a distância. O segundo mede o cansaço. A V1 guarda o chamado duplo, mas antecipa um pedido, *stay*. A [V2](versoes/02.md) deixa a mulher chegar ao fim do verso antes de lhe pedir que entre.
+“Ó tu, que vens de longe, ó tu, que vens cansada”. No segundo chamado, o cansaço dá a medida da distância. Em inglês, *O weary traveller* deixa espaço no fim do verso para um pedido que em português ainda não se fez, *stay*. A [V2](versoes/02.md) deixa a mulher chegar ao fim do verso antes de lhe pedir que entre.
 
-“Carinho” passa a *warmth* na V1. A palavra vale tanto para quem abre a porta quanto para o quarto aquecido. A tradução começa a aproximar essas duas formas de acolhimento uma estrofe antes de aparecer o ninho. *My room* tem menos intimidade que “minha alcova”.
+O *warmth* que traduz “carinho” volta em *My room is warm*. O quarto herda o calor de quem a recebe, embora *room* tenha menos intimidade que “alcova”.
 
-## Quem acaba a frase do outro?
+## De “sozinho” a “sozinha”
 
 > I’ve never once been loved. I live my life alone.  
 > You live your life alone, unloved, day after day…
@@ -21,9 +21,9 @@ A neve já embranqueceu a estrada na V1. Na V2, a mudança ainda está em curso.
 
 ## O que se leva
 
-Em português, a palavra que fica no fim é “minha”. A V1 a desloca para o meio do último verso. *A tender ache for me* ocupa o mesmo tempo de *A tender ache for you*. Depois da pausa, a saudade ganha pernas. Ao fim de um poema em que a estrada parece pertencer só à viajante, alguém mais toma o caminho.
+Wamosy termina com “tua” e “minha”. Na V1, *for you* e *for me* chegam à metade dos versos. Falta ainda um verbo para cada saudade. A dele se demora em casa, *will linger here*. A dela toma a estrada, *will take the road*.
 
-*English note.* In the Portuguese, the two lines end with “tua” and “minha”, yours and mine. The rhymed version lets the pronouns change places halfway through each line. Read as far as “A tender ache for me” and pause. Who is about to set out on the road?
+*English note.* Wamosy saves *tua* and *minha* (yours and mine) for the very ends of the lines. In V1, “for you” and “for me” come halfway through the lines. That leaves room for each *ache* to do something of its own. One lingers. The other takes to the road.
 
 ## Texto e créditos
 

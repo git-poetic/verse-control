@@ -1,10 +1,10 @@
-# Um lobo, um tigre e um cão
+# Um lobo, um tigre e um cão / A wolf, a tiger and a dog
 
-[Original](original.md) · [Tradução](translation.md) · [Três leituras](alternatives.md) · [Quem guarda quem?](explicacao/README.md) · [Índice](../../README.md)
+[Original](original.md) · [Tradução](translation.md) · [Três leituras](alternatives.md) · [A vigília do mar](explicacao/README.md) · [Índice](../../README.md)
 
 ## O sono da casa
 
-A oficina traduz a transcrição recebida, inclusive a pontuação e a combinação **palhoça torta / cão fiel**. Vale confrontar os versos 12 e 13 com outras leituras. Na [página 36 de *A Semana*, 30 de janeiro de 1886](https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6), procure a coluna da direita, logo abaixo de “O espectro”. O contraste se ouve mesmo sem ler o restante do soneto.
+A oficina traduz a transcrição recebida, inclusive a pontuação e a combinação **palhoça torta / cão fiel**. Na [página 36 de *A Semana*, 30 de janeiro de 1886](https://digital.bbm.usp.br/bitstream/bbm/6830/6/Anno.2_n.57_45000033190_Output.o.pdf#page=6), na coluna da direita, logo abaixo de “O espectro”, quem dorme é o homem e o cão é “feroz”.
 
 | Texto | Quem dorme sem rezar? | Que cão guarda a porta? |
 |---|---|---|
@@ -27,7 +27,7 @@ O inglês oferece *old sea dog* para o marinheiro experiente. A V1 e a V2 guarda
 
 Na V1, *casts the priests out of the fold* expulsa os padres do rebanho. A imagem acrescenta um animal implícito ao poema e permite que *fold* encontre *old* no fim. Em troca, desaparece a palavra mais atrevida do original. Na V2 e na V3 o marinheiro fica com o verbo inteiro.
 
-*English note.* Listen for the change in scale. A wave can cover a whole beach. A finger can barely circle a pipe. By the last line the whole sea fits on a doorstep.
+*English note.* An English sailor might be an “old sea dog”. In Portuguese he’s a *lobo do mar*, a sea wolf. V1 and V2 keep the wolf and save the dog for the last two lines. V3 has a sea dog on both sides of the door. Outside, on guard, is the sea itself.
 
 ## Procedência e créditos
 

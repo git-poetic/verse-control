@@ -1,21 +1,13 @@
-# Um autorretrato sem “eu”
+# Um autorretrato sem “eu” / A self-portrait without an “I”
 
-Faça uma experiência. Olhe uma fotografia de grupo em que você aparece. Quem foi a primeira pessoa que procurou?
+“Deste grupo bem no meio” é uma indicação que o amigo podia seguir com o dedo. Com o soneto, Euclides mandou uma fotografia de oito homens ligados à comissão de exploração do Alto Purus. Ele está no centro.
 
-Euclides poupa ao amigo esse trabalho. “Bem no meio”, diz ele. O soneto acompanhou uma fotografia de oito homens ligados à comissão de exploração do Alto Purus. No centro está o poeta.
+Até aí, o coração, a face e os sonhos eram “nossos”. Para falar só de si, bastam os dois travessões e o retrato.
 
-Até ali, o poema vinha falando em “nós”. A luz faria aparecer o nosso coração, a nossa face, os nossos sonhos. Quando chega o momento de falar de si, Euclides se inclui entre “estes sujeitos” e deixa que o amigo o reconheça.
-
-Repare agora no tamanho do elogio que ele acaba de fazer a si mesmo. É o mais belo, o mais forte, o mais ardente. Pode dizer tudo isso porque, um verso depois, vai se chamar de feio. E pode se chamar de feio porque já nos ensinou a desconfiar do retrato.
-
-Qual das duas coisas teria sido mais difícil dizer ao amigo sem a brincadeira?
+Pode se dar o luxo de dizer que é “o mais belo, o mais forte, o mais ardente”. Lá vem “o mais feio” para fazer rir o amigo. Na pressa de chegar à graça, quase se passa por cima da primeira coisa que ele diz de si no último verso. O mais triste.
 
 ## In English
 
-Take a group photograph you happen to be in. Whom did you look for first?
+“Right in the middle of this group” is a direction a friend could follow with a fingertip. With the sonnet Euclides sent a photograph of eight men associated with the Upper Purus expedition. There he is in the middle. Nowhere in the poem does he say “I”.
 
-Euclides gives his friend a clue. Right in the middle. The poet occupies the centre of a photograph of eight men associated with the Upper Purus commission. Yet in the poem he never says “I”.
-
-Consider the compliment he has just paid himself. He can afford to call himself the fairest, the strongest, the most ardent because he is about to call himself the ugliest. And he can afford to call himself the ugliest because by now he has taught us to mistrust the photograph.
-
-Which would have been harder to say to a friend without the joke?
+He can afford to call himself “the fairest, the strongest, the most ardent”. He has “the ugliest” up his sleeve. But in the rush to get to the joke it’s easy to miss the first thing he calls himself in that last line. The saddest.
