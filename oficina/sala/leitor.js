@@ -1,0 +1,379 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const books = JSON.parse($('data').textContent);
+  $('data').remove();
+  const a = document.querySelector('audio'), media = window.matchMedia('(max-width:990px)');
+  const pressed = (id, on) => $(id).setAttribute('aria-pressed', String(on));
+  const on = id => $(id).getAttribute('aria-pressed') === 'true';
+  const clock = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2, '0');
+  const letter = i => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i];
+  const make = (tag, value, name='') => {
+    const node = document.createElement(tag);
+    node.className = name;
+    node.textContent = value;
+    return node;
+  };
+  const key = 'verse-control:escuta:1';
+  let prefs = {}, local = true;
+  try { prefs = JSON.parse(localStorage.getItem(key)) || {}; } catch (_) { local=false; }
+  function save() {
+    try { localStorage.setItem(key,JSON.stringify(prefs)); }
+    catch (_) { local=false; }
+  }
+  function message(s) {
+    $('feedback').textContent = s;
+    clearTimeout(message.timer);
+    if (s) message.timer = setTimeout(()=> $('feedback').textContent='',4000);
+  }
+  function shuffle(n) {
+    const arr = Array.from({length:n},(_,i)=>i);
+    for (let j=n-1; j>0; j--) {
+      const i = Math.floor(Math.random()*(j+1));
+      [arr[j],arr[i]] = [arr[i],arr[j]];
+    }
+    return arr;
+  }
+  let book, ix, set, tracks, state, active, slot, blind, shown, aligned, url;
+  let lo=0, hi=0, stanza=0, lines=[], current=-1, pending=null, rest=0, moving=false;
+  let frame, timer, generation=0, prevSecond=-1;
+  const mediaKey = () => book.slug+(aligned ? '/duo':'');
+  const masked = () => blind && !shown;
+  const title = t => t.n ? 'V'+t.n : 'Original';
+  const currentTime = () => pending === null ? a.currentTime : pending;
+  const rate = () => { a.defaultPlaybackRate = a.playbackRate = Number($('speed').value); };
+  const playing = () => !a.paused || moving;
+  function memory() {
+    if (stanza || blind || !active || pending!==null || !a.readyState) return;
+    state.times[active.n] = a.ended || a.currentTime>=active.seconds-.05 ? 0 : a.currentTime;
+    save();
+  }
+  function stop() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    moving=false;
+    a.pause();
+    icon();
+  }
+  function icon() {
+    $('play').querySelector('path').setAttribute('d',playing() ? 'M6 4h4v16H6z M14 4h4v16h-4z' : 'M7 4L21 12 7 20Z');
+    $('play').setAttribute('aria-label',playing()?'Pausar':'Ouvir');
+    $('play').title = $('play').getAttribute('aria-label');
+  }
+  function jump(t) {
+    t=Math.max(lo, Math.min(hi,t));
+    if (a.readyState) { pending=null; a.currentTime=t; }
+    else pending=t;
+    draw();
+  }
+  function start(fresh=true) {
+    clearTimeout(timer);
+    moving=false;
+    if (fresh) rest=on('sequence') ? tracks.length-1 : 0;
+    if (a.ended || currentTime()>=hi-.04 || currentTime()<lo) jump(lo);
+    rate();
+    const id=generation;
+    a.play().catch(e=>{
+      if (id===generation && e.name!=='AbortError') {
+        stop(); message('Não foi possível tocar. Abra o arquivo baixado no navegador e pressione Ouvir.');
+      }
+    });
+  }
+  function finish() {
+    if (moving) return;
+    a.pause();
+    cancelAnimationFrame(frame);
+    if (!blind && !stanza) { state.times[active.n]=0; save(); }
+    if (!on('loop') && !rest) {
+      if (stanza && hi<active.seconds) jump(hi);
+      icon(); return;
+    }
+    moving=true; icon();
+    timer=setTimeout(()=>{
+      moving=false;
+      if (on('loop')) jump(lo);
+      else if (rest) { --rest; choose((slot+1)%tracks.length,true); }
+      else { icon(); return; }
+      start(false);
+    },550);
+  }
+  function tick() {
+    if (a.paused) return;
+    draw();
+    if (stanza && a.currentTime>=hi-.012 && hi<active.seconds) { finish(); return; }
+    frame=requestAnimationFrame(tick);
+  }
+  function follow() {
+    if (!$('follow').checked || current<0 || $('verse').hidden || $('settings').open) return;
+    const rect=lines[current].getBoundingClientRect();
+    const edge=Math.max(0,$('dock').getBoundingClientRect().bottom);
+    if (rect.top<edge+4 || rect.bottom>innerHeight-38) {
+      window.scrollBy({top:rect.top-edge-Math.max(10,(innerHeight-edge)*.25),
+        behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    }
+  }
+  function draw() {
+    const t=currentTime();
+    const end = Math.min(hi,Math.max(lo,t));
+    const pct=(end-lo)/(hi-lo);
+    $('seek').value=end;
+    $('plot').querySelector('rect').setAttribute('width',450*pct);
+    const elapsed=clock(end-lo), total=clock(Math.round(hi-lo));
+    const stamp=masked()?elapsed:elapsed+' <span>'+total+'</span>';
+    if ($('clock').innerHTML!==stamp) $('clock').innerHTML=stamp;
+    $('seek').setAttribute('aria-valuetext',masked()?elapsed:elapsed+' de '+total);
+    const cursor=stanza && hi<active.seconds ? Math.min(hi-.04, t) : t;
+    let line=0;
+    while (line+1<active.times.length && active.times[line+1]<=cursor+.015) line++;
+    if (line!==current) {
+      if (current>=0) lines[current].classList.remove('active');
+      current=line;
+      lines[current].classList.add('active');
+      if (!a.paused) follow();
+    }
+    if (!a.paused && Math.floor(t)!==prevSecond) { prevSecond=Math.floor(t); memory(); }
+  }
+  function plot() {
+    let path='';
+    const levels=active.wave;
+    for(let i=0;i<150;i++){
+      const value=masked()?13:levels[Math.min(levels.length-1,Math.floor(levels.length*(lo+(hi-lo)*i/150)/active.seconds))];
+      const h=2+value*.27;
+      path+='M'+(3*i+1)+' '+(30-h)+'v'+(2*h);
+    }
+    $('plot').innerHTML='<defs><clipPath id="progress"><rect width="0" height="60"/></clipPath></defs>'+
+      '<path stroke="var(--hatch)" opacity=".72" stroke-width="1.8" d="'+path+'"/>'+
+      '<path clip-path="url(#progress)" stroke="var(--accent)" stroke-width="2.2" d="'+path+'"/>';
+  }
+  function bounds(){
+    lo=stanza ? active.times[book.first[stanza-1]] : 0;
+    hi=stanza && stanza<book.first.length ? active.times[book.first[stanza]] : active.seconds;
+    $('seek').min=lo; $('seek').max=hi;
+    plot();
+  }
+  function renderText(){
+    const text=$('verse');
+    text.textContent=''; lines=[]; current=-1;
+    text.hidden=!$('text').checked;
+    $('quiet').hidden=!text.hidden;
+    $('tips').hidden=text.hidden;
+    const parallel=$('native').checked && book.pt;
+    text.classList.toggle('parallel',!!parallel);
+    text.classList.toggle('large',$('larger').checked);
+    active.verses.forEach((arr,i)=>{
+      const row=make('div','','stanza');
+      row.classList.toggle('faded',!!stanza && i!==stanza-1);
+      row.append(make('i',book.roman[i]));
+      const en=make('div',''); en.lang='en';
+      arr.forEach((verse,j)=>{
+        const n=lines.length;
+        const b=make('button',verse,'verse');
+        b.title='Ouvir do verso '+(n+1);
+        if ($('ipa').checked) b.append(make('em','/'+active.ipa[i][j]+'/'));
+        b.onclick=()=>{
+          if (stanza && stanza!==i+1) { stanza=i+1; $('range').value=stanza; bounds(); mark(); }
+          jump(active.times[n]); start();
+        };
+        lines.push(b); en.append(b);
+      });
+      row.append(en);
+      if(parallel) {
+        const pt=make('div','','pt');
+        for(const v of book.pt[i]) pt.append(make('span',v,'verse'));
+        row.append(pt);
+      }
+      text.append(row);
+    });
+  }
+  function mark(){
+    Array.from($('verse').children).forEach((row,i)=>row.classList.toggle('faded',!!stanza && i!==stanza-1));
+  }
+  function labels(){
+    $('name').textContent=masked()?book.name:active.title;
+    $('name').lang=masked()?'pt-BR':'en';
+    $('original').textContent=masked()?'Escuta às cegas':book.pt?book.name:'Original em inglês';
+    $('switch').hidden=tracks.length===1;
+    $('variant').textContent=masked()?'Leitura '+letter(slot):aligned?'Pausas ajustadas':active.label;
+    $('versions').textContent='';
+    tracks.forEach((t,i)=>{
+      const b=make('button',blind?letter(i):title(t));
+      b.title=masked()?'Leitura '+letter(i):title(t)+' · '+t.label;
+      if (masked()?state.pick===i:state.fav===t.n) {
+        b.classList.add('chosen');
+        b.title+=' · Favorita';
+      }
+      b.setAttribute('aria-label',b.title);
+      b.setAttribute('aria-pressed',String(slot===i));
+      b.onclick=()=>{
+        if(i===slot) return;
+        choose(i);
+        $('versions').children[i].focus({preventScroll:true});
+        if(stanza) follow();
+      };
+      $('versions').append(b);
+    });
+    $('blind').hidden=$('sequence').hidden=$('like').hidden=tracks.length<2;
+    $('blind').querySelector('span').textContent=blind?'Sair do teste':'Às cegas';
+    pressed('blind',blind);
+    $('game').hidden=!blind;
+    $('game').classList.toggle('revealed',shown);
+    $('reveal').hidden=shown;
+    $('key').textContent=shown?tracks.map((t,i)=>letter(i)+' = '+title(t)+(state.fav===t.n?' ♥':'')).join('　·　'):'Escolha pelo ouvido. O coração marca a sua favorita.';
+    $('notes').hidden=$('site').hidden=masked();
+    $('credits').textContent='';
+    if(!masked()) {
+      $('site').href='https://git-poetic.github.io/verse-control/'+book.slug+'/bilingual.html'+(active.n?'?v='+active.n:'');
+      for (const s of [active.credit,book.source]) $('credits').append(make('p',s));
+    } else $('site').removeAttribute('href');
+    pressed('like',masked()?state.pick===slot:state.fav===active.n);
+    $('like').title=on('like')?'Desmarcar favorita':'Marcar favorita';
+    $('like').setAttribute('aria-label',$('like').title);
+    $('lesson').textContent='';
+    if (!masked()) {
+      for(const p of [book.note,active.note,aligned?book.duoNote:'']) if(p) $('lesson').append(make('p',p));
+    }
+  }
+  function choose(i,series=false,reset=false){
+    if (!series && !reset && !blind && !stanza) memory();
+    stop(); generation++;
+    slot=i; active=tracks[i];
+    if(!blind) state.n=active.n;
+    else state.slot=slot;
+    state.shown=shown; save();
+    $('notes').open=$('about').open=false;
+    labels(); bounds(); renderText();
+    pending=(!series && !stanza && !blind && !reset)?Number(state.times[active.n])||0:lo;
+    if(pending>=hi-.1 || pending<lo) pending=lo;
+    const raw=atob(active.audio), bytes=new Uint8Array(raw.length);
+    for(let j=0;j<raw.length;j++) bytes[j]=raw.charCodeAt(j);
+    if(url) URL.revokeObjectURL(url);
+    url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+    a.src=url; a.load(); rate(); draw();
+  }
+  function enter(test,reshuffle=false){
+    blind=test;
+    state=prefs[mediaKey()] || (prefs[mediaKey()]={times:{}});
+    if (!state.times) state.times={};
+    set=aligned?book.duo:book.tracks;
+    shown=blind && !!state.shown;
+    if (blind) {
+      if(reshuffle || !Array.isArray(state.order) || state.order.length!==set.length ||
+         set.some((_,i)=>!state.order.includes(i))) {
+        const old=JSON.stringify(state.order);
+        do { state.order=shuffle(set.length); } while(JSON.stringify(state.order)===old);
+        state.pick=null; state.slot=0; shown=false;
+      }
+      tracks=state.order.map(i=>set[i]);
+    } else tracks=set;
+    $('text').checked=blind?shown:prefs.text!==false;
+    const pos=blind?state.slot:set.findIndex(t=>t.n===(state.n || book.edition));
+    choose(pos>=0 && pos<tracks.length?pos:0,false,blind);
+  }
+  function openBook(index){
+    if(active && !blind && !stanza) memory();
+    active=null; ix=index; book=books[ix]; prefs.last=book.slug;
+    stanza=0; aligned=!!(book.duo && prefs.duel);
+    $('range').options.length=0; $('range').add(new Option(innerWidth<370?'Inteiro':'Poema inteiro',0));
+    book.first.forEach((_,i)=>$('range').add(new Option('Estrofe '+book.roman[i],i+1)));
+    $('by').textContent=book.author;
+    $('question').textContent=book.question;
+    $('duelLab').hidden=$('duelHint').hidden=!book.duo;
+    $('nativeLab').hidden=!book.pt;
+    $('duel').checked=aligned;
+    $('settings').open=false;
+    pressed('loop',false); pressed('sequence',false);
+    Array.from($('books').children).forEach((b,i)=>b.setAttribute('aria-current',String(ix===i)));
+    $('prev').disabled=ix===0; $('next').disabled=ix===books.length-1;
+    enter(book.tracks.length>1 && !!prefs.blind);
+    window.scrollTo(0,0); message('');
+  }
+  function drawer(open){
+    $('library').classList.toggle('open',open);
+    $('menu').setAttribute('aria-expanded',String(open));
+    $('shade').hidden=!open;
+    document.querySelector('main').inert=open;
+    document.body.style.overflow=open?'hidden':'';
+    if(open) $('books').children[ix].focus();
+    else if(media.matches) $('menu').focus({preventScroll:true});
+  }
+  $('count').textContent=books.length+' poemas · '+books.reduce((s,b)=>s+b.tracks.length,0)+' leituras';
+  books.forEach((b,i)=>{
+    const nav=make('button',''),name=make('span',b.name);
+    name.append(make('small',b.author));
+    nav.append(make('i',b.id),name);
+    nav.onclick=()=>{drawer(false);openBook(i);};
+    $('books').append(nav);
+  });
+  $('menu').onclick=()=>drawer(true);
+  $('close').onclick=$('shade').onclick=()=>drawer(false);
+  media.addListener(()=>drawer(false));
+  $('prev').onclick=()=>openBook(ix-1);
+  $('next').onclick=()=>openBook(ix+1);
+  $('back').onclick=()=>jump(currentTime()-5);
+  $('play').onclick=()=>playing()?stop():start();
+  $('seek').oninput=()=>jump(Number($('seek').value));
+  $('speed').onchange=()=>{rate();prefs.speed=$('speed').value; save();};
+  $('range').onchange=()=>{
+    stop(); stanza=Number($('range').value);
+    bounds(); mark(); jump(lo); follow();
+  };
+  $('loop').onclick=()=>{
+    pressed('loop',!on('loop'));
+    if (on('loop')) { pressed('sequence',false); rest=0; message('Repetição do trecho ativada'); }
+  };
+  $('sequence').onclick=()=>{
+    pressed('sequence',!on('sequence'));
+    rest=on('sequence')?tracks.length-1:0;
+    if(rest){pressed('loop',false);message('Ouvir todas a partir desta leitura, uma vez cada');}
+  };
+  $('blind').onclick=()=>{
+    if(!blind && !stanza) memory();
+    active=null; prefs.blind=!blind; enter(!blind,true);
+  };
+  $('again').onclick=()=>enter(true,true);
+  $('reveal').onclick=()=>{
+    shown=state.shown=true;
+    if(Number.isInteger(state.pick)) state.fav=tracks[state.pick].n;
+    save(); labels(); plot(); $('text').checked=true; renderText(); draw();
+  };
+  $('like').onclick=()=>{
+    if(masked()) state.pick=on('like')?null:slot;
+    else state.fav=on('like')?null:active.n;
+    save(); labels();
+    message((on('like')?'Favorita marcada':'Marca retirada')+(local?' neste navegador.':' nesta sessão.'));
+  };
+  $('duel').onchange=()=>{
+    if(!blind&&!stanza) memory();
+    aligned=prefs.duel=$('duel').checked;
+    $('settings').open=false;
+    active=null; enter(blind,true);
+    message(aligned?'V3 e V4 · 45,01 s cada':'Quatro tomadas originais');
+  };
+  for(const id of ['text','native','larger','ipa','follow']){
+    if (prefs[id]!==undefined) $(id).checked=prefs[id];
+    $(id).onchange=()=>{
+      if (id!=='text' || !blind) { prefs[id]=$(id).checked; save(); }
+      renderText(); draw();
+    };
+  }
+  $('read').onclick=()=>{ $('text').checked=true; $('text').onchange(); };
+  if(prefs.speed) $('speed').value=prefs.speed;
+  document.addEventListener('click',e=>{
+    if(!$('settings').contains(e.target)) $('settings').open=false;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){if(!$('shade').hidden)drawer(false); $('settings').open=false;}
+    if(e.code==='Space' && e.target===document.body){ e.preventDefault(); $('play').click(); }
+  });
+  window.addEventListener('pagehide',()=>{if(!blind&&!stanza)memory();stop();});
+  a.onloadedmetadata=()=>{if(pending!==null)jump(pending);rate();};
+  a.onplay=()=>{icon();};
+  a.onplaying=()=>{cancelAnimationFrame(frame);follow();tick();};
+  a.onpause=()=>{cancelAnimationFrame(frame);icon();};
+  a.ontimeupdate=()=>{
+    if (document.hidden && !a.paused && stanza && a.currentTime>=hi && hi<active.seconds) finish();
+  };
+  a.onended=finish;
+  a.onerror=()=>{stop();message('Áudio indisponível. Abra a página baixada no Firefox ou Safari.');};
+  openBook(Math.max(0,books.findIndex(b=>b.slug===prefs.last)));
+})();
