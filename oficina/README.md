@@ -51,6 +51,8 @@ Em [TEMAS.md](../TEMAS.md), cada linha gera um filtro e uma pista de leitura. Um
 
 Em [CREDITOS.md](../CREDITOS.md), use o título do original e o número permanente da tradução. A montagem confere se há exatamente um registro por versão. Anote a participação humana ou da ferramenta, o modelo, o build e o registro disponível. Se faltar documentação, não deduza o modelo. Não use barras verticais nas células. A primeira tabela de créditos é obrigatória. A indicação do colaborador basta para o nome exibido. A segunda tabela, opcional, registra somente sequências integrais cotejadas em respostas exportadas. Use a mesma chave de poema e versão, o `model_slug` literal da mensagem, data UTC no formato `AAAA-MM-DD hh:mm:ss` e a contagem conferida (por exemplo, `14/14`). O gerador confere a contagem contra a tradução, não contra arquivos privados. Não infira o build nem publique identificadores de conta.
 
+Na coluna **Registro**, delimite os versos de qualquer cotejo parcial. Em [creditos.en.json](creditos.en.json), use o texto dessa célula como chave e a tradução como valor. A ficha e a sala de escuta usam a mesma tradução. Data, modelo e build vêm diretamente de [CREDITOS.md](../CREDITOS.md).
+
 **Dois poemas com o mesmo título.** Preserve o título em `original.md`. Para o novo poema, use “Título · Autor” em `BOOKS` e em `CREDITOS.md`. Esse nome também identifica as conversas e os votos. Mantenha o nome usado no primeiro poema para preservar os votos antigos. Em `TEMAS.md`, identifique pastas homônimas pelo caminho completo para ambos os autores.
 
 ## Cada leitura no seu lugar

@@ -2,9 +2,18 @@
 from collections import Counter
 from html import escape
 from datetime import datetime
+import json
+from pathlib import Path
 import re
 from unicodedata import normalize
 from urllib.parse import quote_plus
+
+
+NOTES_EN = json.loads(Path(__file__).with_name('creditos.en.json').read_text(encoding='utf-8'))
+
+
+def credit_value_en(text):
+    return {'Não registrado': 'Not recorded', 'Não se aplica': 'Not applicable'}.get(text, text)
 
 
 def rows(path, width, index=0):
@@ -68,13 +77,12 @@ def by_topic(tags, slug, prefix=''):
 def credit_line(book, credits, number, current=False, lines=None):
     key = book['title'], f'V{number}'
     name, model, build, source, match = credits[key]
-    missing = 'Não registrado'
 
     def pair(pt, en):
         return f'<span data-en="{escape(en)}">{escape(pt)}</span>'
 
     def value(text):
-        return pair(text, {missing: 'Not recorded', 'Não se aplica': 'Not applicable'}.get(text, text))
+        return pair(text, credit_value_en(text))
 
     def row(pt, en, body):
         return f'<dt>{pair(pt, en)}</dt><dd>{body}</dd>'
@@ -88,10 +96,13 @@ def credit_line(book, credits, number, current=False, lines=None):
         fields += row('Modelo da resposta', 'Reply model', f'<code>{escape(slug)}</code>')
         fields += row('Data da resposta', 'Reply time', escape(utc) + ' UTC')
         fields += row('Cotejo na exportação', 'Export comparison', pair(
-            f'{count} versos em sequência após normalização. Conferência local pelo mantenedor.',
-            f'{count} consecutive lines after normalisation. Checked locally by the maintainer.'))
+            f'{count} versos em sequência após normalização. A resposta pode citar uma tradução anterior.',
+            f'{count} consecutive lines after normalisation. The reply may quote an earlier translation.'))
     fields += row('Build do modelo', 'Model build', value(build))
-    fields += row('Registro da oficina', 'Workshop note in Portuguese', f'<span lang="pt-BR">{escape(source)}</span>')
+    if source in NOTES_EN:
+        fields += row('Registro da oficina', 'Workshop note', pair(source, NOTES_EN[source]))
+    else:
+        fields += row('Registro da oficina', 'Workshop note in Portuguese', f'<span lang="pt-BR">{escape(source)}</span>')
     card = f'<dl>{fields}</dl>'
     if current:
         label = pair('Tradução publicada', 'Featured translation')

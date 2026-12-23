@@ -6,7 +6,7 @@ import json
 import math
 import re
 
-from catalogo import catalog, roman
+from catalogo import NOTES_EN, catalog, credit_value_en, roman
 from fonetica import transcribe
 from montar import BOOKS, HERE, PALETTE, ROOT, clean, poem, read, versions
 
@@ -19,7 +19,18 @@ def split(text):
     return [s.splitlines() for s in clean(text).split('\n\n')]
 
 
-def assemble(config, folder, credits, public=False):
+def translation_credit(version, entry):
+    who, model, build, note, match = entry
+    pt = f'{version} · Tradução de {who}. Modelo informado — {model}. Build — {build}. {note}'
+    en = (f'{version} · Translated by {who}. Reported model — {credit_value_en(model)}. '
+          f'Build — {credit_value_en(build)}. {NOTES_EN.get(note, note)}')
+    if match:
+        pt += f' Modelo da resposta que contém o texto integral — {match[0]}.'
+        en += f' Model of the reply containing the full text — {match[0]}.'
+    return pt, en
+
+
+def assemble(config, folder, credits, translations, public=False):
     slug = config['slug']
     book = BOOKS[slug]
     base = ROOT / slug
@@ -57,10 +68,8 @@ def assemble(config, folder, credits, public=False):
             raise ValueError(f'{filename} · confira as amplitudes')
         credit = f'Texto original de {author}.'
         if n:
-            who, model, build, record, match = credits[book['title'], f'V{n}']
-            credit = f'V{n} · Tradução de {who}. Modelo informado — {model}. Build — {build}. {record}'
-            if match:
-                credit += f' Identificador da resposta — {match[0]}.'
+            credit, translated = translation_credit(f'V{n}', credits[book['title'], f'V{n}'])
+            translations[credit] = translated
         ipa = [[transcribe(line, 'en') for line in group] for group in lines]
         media = dict(src=f'../{slug}/audio/{filename}') if public else dict(audio=encode(path))
         return dict(n=n, title=heading, label=label, verses=lines, ipa=ipa, credit=credit,
@@ -87,27 +96,32 @@ def export(manifest, target):
     if any(ROOT in p.resolve().parents for p in (manifest,target)):
         raise ValueError('Mantenha gravações e prévias privadas fora do repositório.')
     _, credits = catalog(ROOT, BOOKS)
-    books = [assemble(config, manifest.parent, credits) for config in json.loads(read(manifest))]
+    translations = {}
+    books = [assemble(config, manifest.parent, credits, translations) for config in json.loads(read(manifest))]
     if not books or len({b['slug'] for b in books}) != len(books):
         raise ValueError('Índice vazio ou repetido.')
-    target.write_text(render(books, False), encoding='utf-8')
+    target.write_text(render(books, False, translations), encoding='utf-8')
 
 
 def public_page(recordings, credits):
     if not recordings or len({c['slug'] for c in recordings}) != len(recordings):
         raise ValueError('Confira os poemas com áudio')
-    return render([assemble(c, None, credits, public=True) for c in recordings], True)
+    translations = {}
+    books = [assemble(c, None, credits, translations, public=True) for c in recordings]
+    return render(books, True, translations)
 
 
-def render(books, public):
+def render(books, public, translations):
     src = HERE / 'sala'
+    words = json.loads(read(src/'ingles.json'))
+    words.update(translations)
     data = json.dumps(books, ensure_ascii=False, separators=(',',':'), allow_nan=False)
     parts = dict(MODE='public' if public else 'local',
                  MEDIA="'self'" if public else 'blob: data:',
                  HOME='../index.html' if public else 'https://git-poetic.github.io/verse-control/',
                  SCOPE='Inglês' if public else 'Escuta privada',
                  STYLE=read(HERE/'tema.css')+'\n'+read(src/'estilo.css'),
-                 ENGLISH=json.dumps(json.loads(read(src/'ingles.json')), ensure_ascii=False,
+                 ENGLISH=json.dumps(words, ensure_ascii=False,
                                     separators=(',',':')).replace('<',r'\u003c'),
                  APP=read(src/'leitor.js'), THEME=read(HERE/'tema.js'), PALETTE=PALETTE,
                  SEA=encode(HERE/'mar.webp'), RECORDS=data.replace('<',r'\u003c'))
