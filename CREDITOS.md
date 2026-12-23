@@ -6,39 +6,39 @@ As traduções nasceram de uma oficina entre um leitor e o ChatGPT. **ChatGPT** 
 
 | Poema | Versão | Participação | Modelo informado | Build | Registro |
 |---|---|---|---|---|---|
-| Visão | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “a headlong steed”. |
-| Visão | V2 | ChatGPT | Não registrado | Não registrado | Transcrição intermediária de setembro de 2026, com “a racing steed”. |
-| Visão | V3 | ChatGPT | Não registrado | Não registrado | Edição bilíngue de 18 de dezembro de 2026, com “astride a steed”. |
-| Visão | V4 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor apenas para os versos 1 a 4 da proposta nº 1 (“Sweep past”). Os versos 5 a 14 vêm da V3. A resposta de 21/12/2026 às 14:32:26 UTC contém os versos 1–4. Só os versos 2 e 4 são exclusivos da proposta. |
-| The Builders | V1 | ChatGPT | Não registrado | Não registrado | Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”. |
-| The Builders | V2 | ChatGPT | Não registrado | Não registrado | Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”. Cinco respostas de 18 e 21 de dezembro de 2026 contêm, ao todo, dez versos da V2 (3–8, 11–12 e 21–22). O verso 6 também está na V1. |
-| Cisnes | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava. |
-| Cisnes | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Versos sem rima, com “feather touching feather”. |
-| Cisnes | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Identificação informada pelo mantenedor. Verso livre, com “saudade” em português. |
-| Duas Almas | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A estrada. “A tender ache for you”. |
-| Duas Almas | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. O espelho. “The ache of missing you”. A resposta que traz a V1 inclui os versos 13–14 da V2. |
-| Duas Almas | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A ausência. “I’ll have your absence for company”. Os versos 13–14 aparecem na resposta de 21/12/2026 às 18:50:03 UTC e na que traz a V1. |
-| Se acaso uma alma se fotografasse | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O golpe final. O último verso termina em “the ugliest”. |
-| Se acaso uma alma se fotografasse | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”. Na resposta que traz a V1, coincidem os versos 1–10, comuns às duas leituras, e 12–14 da V2. Falta o verso 11 da V2. |
-| Se acaso uma alma se fotografasse | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”. |
-| Mal Secreto | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O olhar alheio. Soneto rimado, com “their own” e “another’s sight”. |
-| Mal Secreto | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O espelho. Versos sem rima que repetem “regard”. |
-| Mal Secreto | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A nossa voz. Verso livre com a fala final dos “outros”. A resposta que traz a V1 inclui os versos 12–14 da V3. O verso 14 já aparece em 21/12/2026 às 19:33:53 UTC. |
-| Soneto | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Longe e perto. A rima aproxima “clear” e “near”. |
-| Soneto | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Aos olhos. Os tercetos se dirigem aos olhos do amante. |
-| Soneto | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O lugar de partida. Sem rima, com a volta de “I rose”. |
-| O rebelde | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A onda e o sorriso. Soneto rimado com “fold / old”. |
-| O rebelde | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O resmungo. O mar resmunga consigo mesmo. |
-| O rebelde | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. De cão a cão. Verso livre com “An old sea dog”. Cotejo parcial dos versos 9–11 na resposta que traz a V1. |
-| Soneto · Junqueira Freire | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O nome e o sorriso. A rima de “prize / lies / despise”. |
-| Soneto · Junqueira Freire | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A terra que me abriga. A repetição de “harbour”. Cotejo parcial dos versos 7–8 e 12–14 na resposta que traz a V1. |
-| Soneto · Junqueira Freire | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O último passo. “Sweet” prepara o golpe de “feet”. A resposta que traz a V1 inclui os versos 12–14 da V3. As duas leituras têm em comum os versos 1–9 e 11. Falta o verso 10 da V3. |
-| Velho Tema | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Os frutos de ouro. Três ocorrências de “set”. |
-| Velho Tema | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Onde estamos. Nova leitura em verso sem rima regular. |
-| Velho Tema | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Onde plantamos. Quartetos da V1, novos tercetos com “plant”. Além dos quartetos comuns, a resposta que traz a V1 inclui os versos 12–14 da V3. |
-| Contraste | V1 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. O mesmo passo. “Brightest hopes” e “broken dreams” trocam de lugar. |
-| Contraste | V2 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. Sem pressa de rimar. Tradução integral em verso livre. |
-| Contraste | V3 | ChatGPT | 6.3 Astra Pro | Não registrado | Modelo informado pelo mantenedor. A cada dia. A V1 com novo verso 14 para fechar a rima. A resposta traz a V1 inteira e o último verso da V3 em separado. Os versos 1–13 são comuns às duas. O cotejo da V3 é parcial. |
+| Visão | V1 | ChatGPT | Não encontrado | Não encontrado | Primeira tradução de setembro de 2026, com “a headlong steed”. |
+| Visão | V2 | ChatGPT | Não encontrado | Não encontrado | Transcrição intermediária de setembro de 2026, com “a racing steed”. |
+| Visão | V3 | ChatGPT | Não encontrado | Não encontrado | Edição bilíngue de 18 de dezembro de 2026, com “astride a steed”. |
+| Visão | V4 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor apenas para os versos 1 a 4 da proposta nº 1 (“Sweep past”). Os versos 5 a 14 vêm da V3. A resposta de 21/12/2026 às 14:32:26 UTC contém os versos 1–4. Só os versos 2 e 4 são exclusivos da proposta. |
+| The Builders | V1 | ChatGPT | Não encontrado | Não encontrado | Primeira tradução de setembro de 2026, com “nas muralhas do Tempo”. |
+| The Builders | V2 | ChatGPT | Não encontrado | Não encontrado | Edição bilíngue de 18 de dezembro de 2026, com “nossa pródiga pedreira”. Cinco respostas de 18 e 21 de dezembro de 2026 contêm, ao todo, dez versos da V2 (3–8, 11–12 e 21–22). O verso 6 também está na V1. |
+| Cisnes | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Identificação informada pelo mantenedor. Soneto rimado, com “we two” no fim da oitava. |
+| Cisnes | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Identificação informada pelo mantenedor. Versos sem rima, com “feather touching feather”. |
+| Cisnes | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Identificação informada pelo mantenedor. Verso livre, com “saudade” em português. |
+| Duas Almas | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A estrada. “A tender ache for you”. |
+| Duas Almas | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. O espelho. “The ache of missing you”. A resposta que traz a V1 inclui os versos 13–14 da V2. |
+| Duas Almas | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor para a dupla de poemas de amor. A ausência. “I’ll have your absence for company”. Os versos 13–14 aparecem na resposta de 21/12/2026 às 18:50:03 UTC e na que traz a V1. |
+| Se acaso uma alma se fotografasse | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O golpe final. O último verso termina em “the ugliest”. |
+| Se acaso uma alma se fotografasse | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. A rima inteira. Variante da V1 nos versos 11 a 14, com “shot / lot”. Na resposta que traz a V1, coincidem os versos 1–10, comuns às duas leituras, e 12–14 da V2. Falta o verso 11 da V2. |
+| Se acaso uma alma se fotografasse | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. Ao pé da foto. Leitura em verso livre com “the faintest, fleetest trace”. |
+| Mal Secreto | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O olhar alheio. Soneto rimado, com “their own” e “another’s sight”. |
+| Mal Secreto | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O espelho. Versos sem rima que repetem “regard”. |
+| Mal Secreto | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. A nossa voz. Verso livre com a fala final dos “outros”. A resposta que traz a V1 inclui os versos 12–14 da V3. O verso 14 já aparece em 21/12/2026 às 19:33:53 UTC. |
+| Soneto | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. Longe e perto. A rima aproxima “clear” e “near”. |
+| Soneto | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. Aos olhos. Os tercetos se dirigem aos olhos do amante. |
+| Soneto | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O lugar de partida. Sem rima, com a volta de “I rose”. |
+| O rebelde | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. A onda e o sorriso. Soneto rimado com “fold / old”. |
+| O rebelde | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O resmungo. O mar resmunga consigo mesmo. |
+| O rebelde | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. De cão a cão. Verso livre com “An old sea dog”. Cotejo parcial dos versos 9–11 na resposta que traz a V1. |
+| Soneto · Junqueira Freire | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O nome e o sorriso. A rima de “prize / lies / despise”. |
+| Soneto · Junqueira Freire | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. A terra que me abriga. A repetição de “harbour”. Cotejo parcial dos versos 7–8 e 12–14 na resposta que traz a V1. |
+| Soneto · Junqueira Freire | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O último passo. “Sweet” prepara o golpe de “feet”. A resposta que traz a V1 inclui os versos 12–14 da V3. As duas leituras têm em comum os versos 1–9 e 11. Falta o verso 10 da V3. |
+| Velho Tema | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. Os frutos de ouro. Três ocorrências de “set”. |
+| Velho Tema | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. Onde estamos. Nova leitura em verso sem rima regular. |
+| Velho Tema | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. Onde plantamos. Quartetos da V1, novos tercetos com “plant”. Além dos quartetos comuns, a resposta que traz a V1 inclui os versos 12–14 da V3. |
+| Contraste | V1 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. O mesmo passo. “Brightest hopes” e “broken dreams” trocam de lugar. |
+| Contraste | V2 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. Sem pressa de rimar. Tradução integral em verso livre. |
+| Contraste | V3 | ChatGPT | 6.3 Astra Pro | Não encontrado | Modelo informado pelo mantenedor. A cada dia. A V1 com novo verso 14 para fechar a rima. A resposta traz a V1 inteira e o último verso da V3 em separado. Os versos 1–13 são comuns às duas. O cotejo da V3 é parcial. |
 
 ## Proveniência digital · respostas cotejadas
 
@@ -105,7 +105,7 @@ O **build** continua em aberto. Para preenchê-lo, é preciso um identificador d
 - *Velho Tema* de Vicente de Carvalho — [três leituras](vicente-de-carvalho/velho-tema/alternatives.md) e [notas e fontes](vicente-de-carvalho/velho-tema/commentary.md).
 - *Contraste* de Padre Antônio Tomás — [três leituras](padre-antonio-tomas/contraste/alternatives.md) e [notas e fontes](padre-antonio-tomas/contraste/commentary.md).
 
-“Não registrado” significa que os registros disponíveis não permitem identificar aquele dado. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
+“Não encontrado” indica que buscamos o dado nos registros disponíveis sem conseguir identificá-lo. “Não registrado” fica reservado aos dados ainda sem registro ou conferência. A data, o estilo, a ferramenta de publicação e o nome de um modelo indicado como exemplo não comprovam o que gerou os versos.
 
 ## Para a próxima tradução
 
@@ -115,4 +115,4 @@ Se houver uma conferência posterior, acrescente a correspondência à segunda t
 
 Se apenas o nome estiver documentado, preencha **Modelo** e deixe **Build** como “Não registrado”. Para tradução inteiramente humana, use “Não se aplica” nos dois campos. Não publique conversas privadas. Para corrigir uma atribuição, [indique o poema, a versão e a fonte](https://github.com/git-poetic/verse-control/issues/new?template=verse.yml).
 
-*Credits.* Each row belongs to one translation. “Não registrado” means the original record does not establish this detail. Please distinguish the product, the model name and the exact build.
+*Credits.* Each row belongs to one translation. “Não encontrado” means we looked for this detail in the available records and could not identify it. “Não registrado” means it has yet to be recorded or checked. Please distinguish the product, the model name and the exact build.

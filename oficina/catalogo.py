@@ -13,7 +13,11 @@ NOTES_EN = json.loads(Path(__file__).with_name('creditos.en.json').read_text(enc
 
 
 def credit_value_en(text):
-    return {'Não registrado': 'Not recorded', 'Não se aplica': 'Not applicable'}.get(text, text)
+    return {
+        'Não encontrado': 'Not found',
+        'Não registrado': 'Not recorded',
+        'Não se aplica': 'Not applicable',
+    }.get(text, text)
 
 
 def rows(path, width, index=0):
