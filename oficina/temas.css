@@ -63,9 +63,26 @@ h2.long-title em { display:block }
 .compare { font-size:.95rem; color:var(--ink) }
 .topics { font-size:.96rem; color:var(--gold); margin-top:.42em; line-height:1.55 }
 .topics a { display:inline-block; text-decoration:none; padding:.12em 0 }
-.listen { display:flex; align-items:center; flex-wrap:wrap; gap:0 .9em; font-size:.94rem; margin-top:.24em; color:var(--muted) }
-.listen a { display:inline-flex; align-items:center; min-height:36px; color:var(--accent); text-underline-offset:.2em }
-@media print { .listen { display:none } }
+.room-entry { display:flex; align-items:center; justify-content:center; margin:.3em auto 0 }
+.room-entry::before, .room-entry::after {
+  content:""; flex:1; max-width:6em; border-top:1px solid var(--line);
+}
+.room-entry a {
+  display:inline-flex; align-items:center; margin:0 1em; min-height:44px;
+  color:var(--accent); text-decoration:none; font-size:1.14rem;
+}
+.room-entry a svg { color:var(--muted) }
+.room-entry a span:first-of-type { margin:0 .6em }
+.room-entry a:is(:hover,:focus-visible) span:first-of-type { text-decoration:underline }
+.listen { display:flex; align-items:center; flex-wrap:wrap; font-size:.94rem }
+.listen a:first-child:not(:last-child) { margin-right:1.2em }
+.listen a {
+  display:inline-flex; align-items:center; min-height:36px; color:var(--accent);
+  text-decoration:none; white-space:nowrap;
+}
+.listen .blind-link { color:var(--ink); font-style:italic }
+.listen a:is(:hover,:focus-visible) { text-decoration:underline }
+@media print { .listen, .room-entry { display:none } }
 .topics a:hover { text-decoration:underline }
 .topics span { margin:0 .23em }
 .reserve { text-align:center; font-size:1rem; margin:1.45em 0 .65em }

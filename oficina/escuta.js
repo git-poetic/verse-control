@@ -1,10 +1,25 @@
-// The printed text is also the transcript. Native audio works without JavaScript.
+// The MP3 link also works without JavaScript. Attach a source only on Play.
 (function () {
   const en = document.documentElement.dataset.lang === 'en';
   const players = Array.from(document.querySelectorAll('main .recital audio'));
+  const room = document.querySelector('main .recital-room');
+  if (room && en) {
+    room.lang = 'en';
+    room.textContent = room.dataset.en;
+    room.href += '&lang=en';
+  }
+  // The Builders has nine stanzas. Keep the link near its sound on narrow screens.
+  if (room && document.querySelector('main .recital[data-reading="original"]')) {
+    const [first, second] = document.querySelectorAll('main .recital-slot');
+    const narrow = matchMedia('(max-width:850px)');
+    const place = () => (narrow.matches ? first : second).append(room);
+    place();
+    narrow.addListener(place);
+  }
   const clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
   for (const audio of players) {
     const row = audio.closest('.recital');
+    const link = row.querySelector('a');
     const version = row.dataset.reading === 'original' ? 'Original' : 'V' + row.dataset.reading;
     const label = en ? 'AI voice' : 'Voz de IA';
     const name = label + ' · ' + version;
@@ -47,7 +62,6 @@
       play.setAttribute('aria-label', play.title);
     }
     function fallback() {
-      const link = row.querySelector('a');
       link.hidden = false;
       link.textContent = en ? 'Open MP3' : 'Abrir MP3';
       for (const el of [play, seek, time, speed]) el.hidden = true;
@@ -74,14 +88,17 @@
     audio.addEventListener('ended', state);
     play.addEventListener('click', () => {
       if (!audio.paused) audio.pause();
-      else audio.play().catch(error => { if (error.name !== 'AbortError') fallback(); });
+      else {
+        if (!audio.hasAttribute('src')) audio.src = link.href;
+        audio.play().catch(error => { if (error.name !== 'AbortError') fallback(); });
+      }
       state();
     });
     row.prepend(play);
     row.append(seek, time, speed);
     position();
     state();
-    audio.hidden = true;
+    link.hidden = true;
     row.classList.add('ready');
   }
 })();

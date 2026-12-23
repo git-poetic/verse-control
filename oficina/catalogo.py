@@ -155,17 +155,23 @@ def shelf(root, books, tags, gh):
         source_lang = 'pt-BR' if book['lang'] == 'en' else 'en'
         path = f'{slug}/bilingual.html'
         count = len(book['versions'])
-        listening = []
-        for key in book.get('audio', {}):
+        tracks = book.get('audio', {})
+        audio = ''
+        if tracks:
+            key = book['edition'] if book['edition'] in tracks else 'original'
+            if key not in tracks:
+                raise ValueError(f'{slug}: confira a gravação em destaque')
             lang = source_lang.split('-')[0] if key == 'original' else book['lang']
             label = lang.upper() if key == 'original' else f'{lang.upper()} V{key}'
             version = '' if key == 'original' else f'?v={key}'
-            listening.append(f'<a href="{path}{version}#{lang}" aria-labelledby="listen-{i} track-{i}-{lang} title-{i}">'
-                             f'<span id="track-{i}-{lang}">{label}</span></a>')
-        audio = ''
-        if listening:
-            audio = (f'<div class="listen"><span id="listen-{i}" data-en="Listen">Ouvir</span>'
-                     + ''.join(listening) + '</div>')
+            blind = ''
+            if len(tracks) > 1:
+                blind = (f'<a class="blind-link" href="escuta/index.html?p={escape(slug)}" '
+                         f'aria-labelledby="blind-{i} title-{i}"><span id="blind-{i}" '
+                         f'data-en="Blind listening">Às cegas</span></a>')
+            audio = (f'<div class="listen"><a href="{path}{version}#{lang}" '
+                     f'aria-labelledby="listen-{i} title-{i}"><span id="listen-{i}" '
+                     f'data-en="Listen · {label}">Ouvir · {label}</span></a>{blind}</div>')
         compare = ''
         if count > 1:
             compare = (f'<a class="compare" href="{path}#versoes" aria-labelledby="compare-{i} title-{i}">'
@@ -189,7 +195,13 @@ def shelf(root, books, tags, gh):
         choices = ' <span data-en="or">ou</span> '.join(reserve)
         invitation = ('<p class="reserve"><span data-en="Suggest a poem about">'
                       f'Sugira um poema sobre</span> {choices}.</p>')
-    return f'''<nav id="temas" aria-labelledby="topic-title">
+    room = ''
+    if any(book.get('audio') for book in books.values()):
+        room = '''<div class="room-entry">
+<a href="escuta/index.html"><svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-17v20m4-14v8m4-5v2"/></svg>
+<span data-en="Listening room">Sala de escuta</span><span aria-hidden="true">→</span></a>
+</div>'''
+    return f'''{room}<nav id="temas" aria-labelledby="topic-title">
 <div class="topic-title" id="topic-title" data-en="Themes">Temas</div>
 <div class="choices">{' '.join(active)}</div>
 <noscript>Os temas estão junto aos títulos. Ative o JavaScript para filtrar a estante.</noscript>

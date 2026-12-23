@@ -2,6 +2,10 @@
 
 [Estante](https://git-poetic.github.io/verse-control/) · [Como participar](CONTRIBUTING.md) · [Histórico completo](https://github.com/git-poetic/verse-control/commits/main/)
 
+## 23 de dezembro de 2026 · A escuta
+
+As onze edições dão acesso a 32 leituras em inglês com voz de IA da OpenAI. Em [*Visão*](https://git-poetic.github.io/verse-control/escuta/?p=julio-salusse/visao), experimente ouvir só a primeira quadra. Depois, em **Opções**, compare duas leituras com as pausas ajustadas. A nota de escuta de ChatGPT fica disponível após a revelação. A favorita é pessoal e as estrelas da oficina permanecem as mesmas.
+
 ## 21 de dezembro de 2026 · Notas da tradução e versão do site
 
 Cada poema traz as [notas da tradução](https://git-poetic.github.io/verse-control/padre-antonio-tomas/contraste/bilingual.html#notas) junto da explicação, com fontes, exemplos e variantes. É possível compartilhar a seção, consultar as notas sem conexão e propor uma edição do texto pelo GitHub.

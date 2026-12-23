@@ -321,9 +321,26 @@ h2.long-title em { display:block }
 .compare { font-size:.95rem; color:var(--ink) }
 .topics { font-size:.96rem; color:var(--gold); margin-top:.42em; line-height:1.55 }
 .topics a { display:inline-block; text-decoration:none; padding:.12em 0 }
-.listen { display:flex; align-items:center; flex-wrap:wrap; gap:0 .9em; font-size:.94rem; margin-top:.24em; color:var(--muted) }
-.listen a { display:inline-flex; align-items:center; min-height:36px; color:var(--accent); text-underline-offset:.2em }
-@media print { .listen { display:none } }
+.room-entry { display:flex; align-items:center; justify-content:center; margin:.3em auto 0 }
+.room-entry::before, .room-entry::after {
+  content:""; flex:1; max-width:6em; border-top:1px solid var(--line);
+}
+.room-entry a {
+  display:inline-flex; align-items:center; margin:0 1em; min-height:44px;
+  color:var(--accent); text-decoration:none; font-size:1.14rem;
+}
+.room-entry a svg { color:var(--muted) }
+.room-entry a span:first-of-type { margin:0 .6em }
+.room-entry a:is(:hover,:focus-visible) span:first-of-type { text-decoration:underline }
+.listen { display:flex; align-items:center; flex-wrap:wrap; font-size:.94rem }
+.listen a:first-child:not(:last-child) { margin-right:1.2em }
+.listen a {
+  display:inline-flex; align-items:center; min-height:36px; color:var(--accent);
+  text-decoration:none; white-space:nowrap;
+}
+.listen .blind-link { color:var(--ink); font-style:italic }
+.listen a:is(:hover,:focus-visible) { text-decoration:underline }
+@media print { .listen, .room-entry { display:none } }
 .topics a:hover { text-decoration:underline }
 .topics span { margin:0 .23em }
 .reserve { text-align:center; font-size:1rem; margin:1.45em 0 .65em }
@@ -374,7 +391,10 @@ h2.long-title em { display:block }
 <!-- /paisagem -->
 </header>
 <!-- estante -->
-<nav id="temas" aria-labelledby="topic-title">
+<div class="room-entry">
+<a href="escuta/index.html"><svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-17v20m4-14v8m4-5v2"/></svg>
+<span data-en="Listening room">Sala de escuta</span><span aria-hidden="true">→</span></a>
+</div><nav id="temas" aria-labelledby="topic-title">
 <div class="topic-title" id="topic-title" data-en="Themes">Temas</div>
 <div class="choices"><a href="#temas" aria-current="true" data-en="All">Todos</a> <a href="#tema-amor" data-en="Love">Amor</a> <a href="#tema-aparencias" data-en="Appearances">Aparências</a> <a href="#tema-arte" data-en="Art">Arte</a> <a href="#tema-autorretrato" data-en="Self-portrait">Autorretrato</a> <a href="#tema-compaixao" data-en="Compassion">Compaixão</a> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <a href="#tema-esperanca" data-en="Hope">Esperança</a> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a> <a href="#tema-mar" data-en="Sea">Mar</a> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a> <a href="#tema-saudade" data-en="Longing">Saudade</a> <a href="#tema-solidao" data-en="Solitude">Solidão</a> <a href="#tema-tempo" data-en="Time">Tempo</a> <a href="#tema-trabalho" data-en="Work">Trabalho</a></div>
 <noscript>Os temas estão junto aos títulos. Ative o JavaScript para filtrar a estante.</noscript>
@@ -384,7 +404,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">I</span>
 <div><p class="author">Júlio Salusse <span class="lifespan">(1872–1948)</span></p>
 <h2 id="title-1"><a href="julio-salusse/visao/bilingual.html"><span lang="pt-BR">Visão</span> <span class="sep">·</span> <em lang="en">Vision</em></a></h2>
-<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div></div>
+<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div><div class="listen"><a href="julio-salusse/visao/bilingual.html?v=3#en" aria-labelledby="listen-1 title-1"><span id="listen-1" data-en="Listen · EN V3">Ouvir · EN V3</span></a><a class="blind-link" href="escuta/index.html?p=julio-salusse/visao" aria-labelledby="blind-1 title-1"><span id="blind-1" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="julio-salusse/visao/bilingual.html" aria-labelledby="read-1 title-1"><span id="read-1" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="julio-salusse/visao/bilingual.html#versoes" aria-labelledby="compare-1 title-1"><span id="compare-1" data-en="Compare 4 versions">Comparar 4 versões</span></a>
@@ -394,7 +414,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">II</span>
 <div><p class="author">Henry Wadsworth Longfellow <span class="lifespan">(1807–1882)</span></p>
 <h2 id="title-2"><a href="henry-wadsworth-longfellow/the-builders/bilingual.html"><span lang="en">The Builders</span> <span class="sep">·</span> <em lang="pt-BR">Os Construtores</em></a></h2>
-<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-arte" data-en="Art">Arte</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="#tema-trabalho" data-en="Work">Trabalho</a></div></div>
+<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-arte" data-en="Art">Arte</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a> <span aria-hidden="true">·</span> <a href="#tema-trabalho" data-en="Work">Trabalho</a></div><div class="listen"><a href="henry-wadsworth-longfellow/the-builders/bilingual.html#en" aria-labelledby="listen-2 title-2"><span id="listen-2" data-en="Listen · EN">Ouvir · EN</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="henry-wadsworth-longfellow/the-builders/bilingual.html" aria-labelledby="read-2 title-2"><span id="read-2" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="henry-wadsworth-longfellow/the-builders/bilingual.html#versoes" aria-labelledby="compare-2 title-2"><span id="compare-2" data-en="Compare 2 versions">Comparar 2 versões</span></a>
@@ -404,7 +424,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">III</span>
 <div><p class="author">Júlio Salusse <span class="lifespan">(1872–1948)</span></p>
 <h2 id="title-3"><a href="julio-salusse/cisnes/bilingual.html"><span lang="pt-BR">Cisnes</span> <span class="sep">·</span> <em lang="en">Swans</em></a></h2>
-<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a></div></div>
+<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a></div><div class="listen"><a href="julio-salusse/cisnes/bilingual.html?v=1#en" aria-labelledby="listen-3 title-3"><span id="listen-3" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=julio-salusse/cisnes" aria-labelledby="blind-3 title-3"><span id="blind-3" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="julio-salusse/cisnes/bilingual.html" aria-labelledby="read-3 title-3"><span id="read-3" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="julio-salusse/cisnes/bilingual.html#versoes" aria-labelledby="compare-3 title-3"><span id="compare-3" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -414,7 +434,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">IV</span>
 <div><p class="author">Alceu Wamosy <span class="lifespan">(1895–1923)</span></p>
 <h2 id="title-4"><a href="alceu-wamosy/duas-almas/bilingual.html"><span lang="pt-BR">Duas Almas</span> <span class="sep">·</span> <em lang="en">Two Souls</em></a></h2>
-<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a> <span aria-hidden="true">·</span> <a href="#tema-solidao" data-en="Solitude">Solidão</a></div></div>
+<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-saudade" data-en="Longing">Saudade</a> <span aria-hidden="true">·</span> <a href="#tema-solidao" data-en="Solitude">Solidão</a></div><div class="listen"><a href="alceu-wamosy/duas-almas/bilingual.html?v=1#en" aria-labelledby="listen-4 title-4"><span id="listen-4" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=alceu-wamosy/duas-almas" aria-labelledby="blind-4 title-4"><span id="blind-4" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="alceu-wamosy/duas-almas/bilingual.html" aria-labelledby="read-4 title-4"><span id="read-4" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="alceu-wamosy/duas-almas/bilingual.html#versoes" aria-labelledby="compare-4 title-4"><span id="compare-4" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -424,7 +444,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">V</span>
 <div><p class="author">Euclides da Cunha <span class="lifespan">(1866–1909)</span></p>
 <h2 id="title-5" class="long-title"><a href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html"><span lang="pt-BR">Se acaso uma alma se fotografasse</span> <span class="sep">·</span> <em lang="en">If One Could Photograph a Soul</em></a></h2>
-<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-autorretrato" data-en="Self-portrait">Autorretrato</a></div></div>
+<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-autorretrato" data-en="Self-portrait">Autorretrato</a></div><div class="listen"><a href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html?v=1#en" aria-labelledby="listen-5 title-5"><span id="listen-5" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=euclides-da-cunha/se-acaso-uma-alma-se-fotografasse" aria-labelledby="blind-5 title-5"><span id="blind-5" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html" aria-labelledby="read-5 title-5"><span id="read-5" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="euclides-da-cunha/se-acaso-uma-alma-se-fotografasse/bilingual.html#versoes" aria-labelledby="compare-5 title-5"><span id="compare-5" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -434,7 +454,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">VI</span>
 <div><p class="author">Raimundo Correia <span class="lifespan">(1859–1911)</span></p>
 <h2 id="title-6"><a href="raimundo-correia/mal-secreto/bilingual.html"><span lang="pt-BR">Mal Secreto</span> <span class="sep">·</span> <em lang="en">The Secret Ill</em></a></h2>
-<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-compaixao" data-en="Compassion">Compaixão</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a></div></div>
+<div class="topics"><a href="#tema-aparencias" data-en="Appearances">Aparências</a> <span aria-hidden="true">·</span> <a href="#tema-compaixao" data-en="Compassion">Compaixão</a> <span aria-hidden="true">·</span> <a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a></div><div class="listen"><a href="raimundo-correia/mal-secreto/bilingual.html?v=1#en" aria-labelledby="listen-6 title-6"><span id="listen-6" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=raimundo-correia/mal-secreto" aria-labelledby="blind-6 title-6"><span id="blind-6" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="raimundo-correia/mal-secreto/bilingual.html" aria-labelledby="read-6 title-6"><span id="read-6" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="raimundo-correia/mal-secreto/bilingual.html#versoes" aria-labelledby="compare-6 title-6"><span id="compare-6" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -444,7 +464,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">VII</span>
 <div><p class="author">Guimarães Passos <span class="lifespan">(1867–1909)</span></p>
 <h2 id="title-7"><a href="guimaraes-passos/soneto/bilingual.html"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
-<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a></div></div>
+<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-idealizacao" data-en="Idealisation">Idealização</a></div><div class="listen"><a href="guimaraes-passos/soneto/bilingual.html?v=1#en" aria-labelledby="listen-7 title-7"><span id="listen-7" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=guimaraes-passos/soneto" aria-labelledby="blind-7 title-7"><span id="blind-7" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="guimaraes-passos/soneto/bilingual.html" aria-labelledby="read-7 title-7"><span id="read-7" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="guimaraes-passos/soneto/bilingual.html#versoes" aria-labelledby="compare-7 title-7"><span id="compare-7" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -454,7 +474,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">VIII</span>
 <div><p class="author">Lúcio de Mendonça <span class="lifespan">(1854–1909)</span></p>
 <h2 id="title-8"><a href="lucio-de-mendonca/o-rebelde/bilingual.html"><span lang="pt-BR">O rebelde</span> <span class="sep">·</span> <em lang="en">The Rebel</em></a></h2>
-<div class="topics"><a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div></div>
+<div class="topics"><a href="#tema-mar" data-en="Sea">Mar</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div><div class="listen"><a href="lucio-de-mendonca/o-rebelde/bilingual.html?v=1#en" aria-labelledby="listen-8 title-8"><span id="listen-8" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=lucio-de-mendonca/o-rebelde" aria-labelledby="blind-8 title-8"><span id="blind-8" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="lucio-de-mendonca/o-rebelde/bilingual.html" aria-labelledby="read-8 title-8"><span id="read-8" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="lucio-de-mendonca/o-rebelde/bilingual.html#versoes" aria-labelledby="compare-8 title-8"><span id="compare-8" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -464,7 +484,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">IX</span>
 <div><p class="author">Junqueira Freire <span class="lifespan">(1832–1855)</span></p>
 <h2 id="title-9"><a href="junqueira-freire/soneto/bilingual.html"><span lang="pt-BR">Soneto</span> <span class="sep">·</span> <em lang="en">Sonnet</em></a></h2>
-<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div></div>
+<div class="topics"><a href="#tema-amor" data-en="Love">Amor</a> <span aria-hidden="true">·</span> <a href="#tema-rebeldia" data-en="Rebellion">Rebeldia</a></div><div class="listen"><a href="junqueira-freire/soneto/bilingual.html?v=1#en" aria-labelledby="listen-9 title-9"><span id="listen-9" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=junqueira-freire/soneto" aria-labelledby="blind-9 title-9"><span id="blind-9" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="junqueira-freire/soneto/bilingual.html" aria-labelledby="read-9 title-9"><span id="read-9" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="junqueira-freire/soneto/bilingual.html#versoes" aria-labelledby="compare-9 title-9"><span id="compare-9" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -474,7 +494,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">X</span>
 <div><p class="author">Vicente de Carvalho <span class="lifespan">(1866–1924)</span></p>
 <h2 id="title-10"><a href="vicente-de-carvalho/velho-tema/bilingual.html"><span lang="pt-BR">Velho Tema</span> <span class="sep">·</span> <em lang="en">An Old Theme</em></a></h2>
-<div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a></div></div>
+<div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a></div><div class="listen"><a href="vicente-de-carvalho/velho-tema/bilingual.html?v=1#en" aria-labelledby="listen-10 title-10"><span id="listen-10" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=vicente-de-carvalho/velho-tema" aria-labelledby="blind-10 title-10"><span id="blind-10" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="vicente-de-carvalho/velho-tema/bilingual.html" aria-labelledby="read-10 title-10"><span id="read-10" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="vicente-de-carvalho/velho-tema/bilingual.html#versoes" aria-labelledby="compare-10 title-10"><span id="compare-10" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -484,7 +504,7 @@ h2.long-title em { display:block }
 <span class="n" aria-hidden="true">XI</span>
 <div><p class="author">Padre Antônio Tomás <span class="lifespan">(1868–1941)</span></p>
 <h2 id="title-11"><a href="padre-antonio-tomas/contraste/bilingual.html"><span lang="pt-BR">Contraste</span> <span class="sep">·</span> <em lang="en">Contrast</em></a></h2>
-<div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div><div class="listen"><span id="listen-11" data-en="Listen">Ouvir</span><a href="padre-antonio-tomas/contraste/bilingual.html?v=1#en" aria-labelledby="listen-11 track-11-en title-11"><span id="track-11-en">EN V1</span></a></div></div>
+<div class="topics"><a href="#tema-desilusao" data-en="Disillusionment">Desilusão</a> <span aria-hidden="true">·</span> <a href="#tema-esperanca" data-en="Hope">Esperança</a> <span aria-hidden="true">·</span> <a href="#tema-tempo" data-en="Time">Tempo</a></div><div class="listen"><a href="padre-antonio-tomas/contraste/bilingual.html?v=1#en" aria-labelledby="listen-11 title-11"><span id="listen-11" data-en="Listen · EN V1">Ouvir · EN V1</span></a><a class="blind-link" href="escuta/index.html?p=padre-antonio-tomas/contraste" aria-labelledby="blind-11 title-11"><span id="blind-11" data-en="Blind listening">Às cegas</span></a></div></div>
 <div class="shelf-actions">
 <a class="read" href="padre-antonio-tomas/contraste/bilingual.html" aria-labelledby="read-11 title-11"><span id="read-11" data-en="Read">Ler</span> <span aria-hidden="true">→</span></a>
 <a class="compare" href="padre-antonio-tomas/contraste/bilingual.html#versoes" aria-labelledby="compare-11 title-11"><span id="compare-11" data-en="Compare 3 versions">Comparar 3 versões</span></a>
@@ -525,7 +545,7 @@ h2.long-title em { display:block }
     const guide = document.getElementById('shelf-guide');
     const ptGuide = guide.href;
     const moon = document.getElementById('sleep');
-    const links = document.querySelectorAll('article a[href*="bilingual.html"]');
+    const links = document.querySelectorAll('article a[href*="bilingual.html"], a[href^="escuta/index.html"]');
     function apply(lang) {
       const english = lang === 'en';
       document.documentElement.lang = english ? 'en' : 'pt-BR';
