@@ -59,10 +59,13 @@
 <div id="feedback" role="status"></div>
 </div>
 <div id="game" hidden>
-<div class="row"><button id="reveal">Revelar versões</button><button id="again">Novo sorteio</button></div>
+<div class="row">
+<button id="read" aria-controls="verse" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Acompanhar o texto</span></button>
+<div id="round"><button id="reveal">Revelar versões</button><button id="again">Novo sorteio</button></div>
+</div>
 <p id="key" aria-live="polite"></p></div>
 <article id="verse"></article>
-<div id="quiet" hidden><div aria-hidden="true">✦</div><p id="question"></p><button id="read">Acompanhar o texto</button></div>
+<div id="quiet" hidden><div aria-hidden="true">✦</div><p id="question"></p></div>
 <footer>
 <div id="tips">Toque num verso para ouvir a partir dele.</div>
 <details id="notes"><summary>Notas de escuta</summary><p class="signature">Leitura comentada por ChatGPT · Preferência independente da edição</p><div id="lesson"></div></details>

@@ -196,6 +196,10 @@
     const text=$('verse');
     text.textContent=''; lines=[]; current=-1;
     text.hidden=!$('text').checked;
+    $('game').hidden=!blind && !text.hidden;
+    $('read').hidden=!masked() && !text.hidden;
+    $('read').setAttribute('aria-expanded', String(!text.hidden));
+    $('read').querySelector('span').textContent=tr(text.hidden?'Acompanhar o texto':'Ocultar o texto');
     $('quiet').hidden=!text.hidden;
     $('tips').hidden=text.hidden;
     const parallel=$('native').checked && book.pt;
@@ -256,7 +260,7 @@
     $('blind').hidden=$('sequence').hidden=$('like').hidden=tracks.length<2;
     $('blind').querySelector('span').textContent=blind?tr('Sair do teste'):tr('Às cegas');
     pressed('blind',blind);
-    $('game').hidden=!blind;
+    $('round').hidden=$('key').hidden=!blind;
     $('game').classList.toggle('revealed',shown);
     $('reveal').hidden=shown;
     $('key').textContent=shown?tracks.map((t,i)=>letter(i)+' = '+title(t)+(state.fav===t.n?' ♥':'')).join('　·　'):tr('Escolha pelo ouvido. O coração marca a sua favorita.');
@@ -411,7 +415,7 @@
       renderText(); draw();
     };
   }
-  $('read').onclick=()=>{ $('text').checked=true; $('text').onchange(); };
+  $('read').onclick=()=>{ $('text').click(); follow(); };
   if(prefs.speed) $('speed').value=prefs.speed;
   document.addEventListener('click',e=>{
     if(!$('settings').contains(e.target)) $('settings').open=false;
